@@ -8,6 +8,26 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
 (Blender 5.2 at `C:/Program Files/Blender Foundation/Blender 5.2/blender.exe`, Python `py`, GoM under
 `C:/Program Files (x86)/Steam/steamapps/workshop/content/108600`); `make_art.py` finds either install.
 
+## Working rules (the user's; kept here because Claude's memory stays on one computer)
+
+- **Clipping = arms through the body only** (2026-10-28: "I'm generally fine with guns clipping. I just hate unnatural
+  movement in the body"). Fix arms with elbow / shoulder, smoothly; never move the gun or hands off the clip's place.
+  Done only when every frame measures no deeper than vanilla's own clip (TienInspectWeapon's clearance), the idle /
+  aim it starts from included, no frame-to-frame pops; show GIFs and get a yes before packing over a shipped set.
+- **Stance reviews**: one GIF per movement with the new stance, vanilla and the approved bullpup (AUG) side by side
+  (`scripts/anim/stance_compare.py` + `stance_compare_gif.py`; masked emote copies through `shown_compare.py`).
+- **Before modelling a part**: render GoM's equivalent and find a real photo (search Commons / the web before calling a
+  part unbuildable or asking for photos). Drums face forward, round faces along the barrel: copy the axis of GoM's
+  drums (PCA of the vertices). Triggers: see "Decisions taken with the user".
+- **Photos**: don't spoof a browser user agent to get past refusals (auto mode refused it for IMFDB); Commons' API works
+  with a generic one but answers 429 after a handful of downloads, so fetch the measuring photo first. Measure small
+  photos by per-column foreground runs.
+- **Preview captions**: only what plays (calibre, hold, magazines, attachments, fire rate); no barrel lengths, rails,
+  variant trivia or visual details.
+- **Follow GoM's balance** on every GoM / Gunworks update without asking. Custom carry stances (short SMG) stay dropped.
+- **Ammo Maker** (2788256295) forbids extending it or AI use without STIMP's permission; the user has it (2026-11-21).
+  If they say it ended, stop.
+
 ## What this is
 
 One Workshop item, two mods in `Contents/mods/`:
