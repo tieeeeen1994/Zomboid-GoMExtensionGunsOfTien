@@ -4888,6 +4888,13 @@ HB = `W/3610677934/mods/Hot_Brass_Visible_Casing_Ejection_Framework/42.15/media`
 
 ## Ammo Maker (workshop 2788256295, mod id `ammomaker`, optional)
 
+- **Casing clean-up taken over** (2026-11-30, `server/GunsOfTien/CasingCleanUp.lua`): Ammo Maker's EveryTenMinutes
+  `itemCleanUp` split and checked every entry of `ammoMakerDroppedCasings` each run (~160 ms on the server, Zomboid
+  Fixes' profile) and kept entries whose casing was picked up from a square with other items. At
+  `OnInitGlobalModData` Guns of Tien moves that list (and its own old `GunsOfTien_DroppedLinks`) onto one queue in drop
+  order, empties it, and wraps `ammoMakerItemCleanUpAddModData` (outside BeltLinks' wrapper, which still takes links);
+  a run handles only due entries from the head, unloaded squares wait per chunk until `LoadChunk`. Same lifetime and
+  match as Ammo Maker's. Offline check: `tests/cleanup_test.py`.
 - **Optional, the way GoM does it** (user, 2026-10-24: Marz asked for it). GoM only ships a Lua table
   (`MarzWeapons/ammomaker_apiTablesGoM.lua`, `ammoMakerAddAmmoTypesMap0`) and uses Ammo Maker's own placeholders, so
   it has no Ammo Maker script at all. Ours keep scripts that must load without it (42.21, traced 2026-10-24):

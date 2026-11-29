@@ -24,8 +24,11 @@
     bar comes from `WeaponPart.DoBatteryTooltip` inside that loop, which Lua cannot join). `getAllWeaponParts()`
     returns that live list, so for the one fill the parts that wear are moved to its end (`set`, order only: the
     `attachments` map and the stats are untouched) and put back at once; the bars added after the fill then sit
-    under their part's row. Rows Java adds after the parts (the NoMaintenanceXp tag, a script `Tooltip`) would come
-    between; no gun in GoM or ours has either. Two ways a gun tooltip is drawn, both through the HandWeapon class
+    under their part's row. The game's own "Mod: <name>" row (InventoryItem.DoTooltipEmbedded ~1219, shown while
+    the player's Show Item Mod Info option is on) comes right after the weapon's rows, so the option is off for the
+    fill and the row is written after the bars (user, 2026-11-30: it sat between "Canon:" and "Condition:"). Rows
+    Java adds after the parts (the NoMaintenanceXp tag, a script `Tooltip`) would still come between; no gun in GoM
+    or ours has either. Two ways a gun tooltip is drawn, both through the HandWeapon class
     metatable:
     - `item:DoTooltipEmbedded(tooltip, layout, y)` from Lua (ZomboidFixesB42's GoM tooltip redraw): the bars go into
       that layout before it is rendered.
@@ -95,16 +98,27 @@ index.DoTooltipEmbedded = function(weapon, tooltip, layout, ...)
     local before = {}
     for i = 0, parts:size() - 1 do before[i + 1] = parts:get(i) end
     setOrder(parts, order)
+    -- the game's "Mod: <name>" row (option Show Item Mod Info, InventoryItem ~1219) comes right after the weapon's
+    -- rows: held back for the fill and written after the bars
+    local core = getCore()
+    local showMod = core:getOptionShowItemModInfo()
+    if showMod then core:setOptionShowItemModInfo(false) end
     local ok, err = pcall(doTooltipEmbedded, weapon, tooltip, layout, ...)
+    if showMod then core:setOptionShowItemModInfo(true) end
     setOrder(parts, before)
     if not ok then error(err) end
-    local bad, good = getCore():getBadHighlitedColor(), getCore():getGoodHighlitedColor()
+    local bad, good = core:getBadHighlitedColor(), core:getGoodHighlitedColor()
     for _, part in ipairs(worn) do
         local f = part:getCondition() / math.max(1, part:getConditionMax())
         local row = layout:addItem()
         row:setLabel(getText("Tooltip_weapon_Condition") .. ":", 1.0, 1.0, 0.8, 1.0)
         row:setProgress(f, bad:getR() + (good:getR() - bad:getR()) * f, bad:getG() + (good:getG() - bad:getG()) * f,
             bad:getB() + (good:getB() - bad:getB()) * f, 1.0)
+    end
+    if showMod and not weapon:isVanilla() then
+        -- Colors.CornFlowerBlue, as the game writes it (its "This item overrides" lines need WorldDictionary, which
+        -- Lua cannot reach: left out for a gun that overrides another mod's)
+        layout:addItem():setLabel("Mod: " .. tostring(weapon:getModName()), 0.392, 0.584, 0.929, 1.0)
     end
 end
 
