@@ -17,15 +17,23 @@
     a broken registered part, and nothing else: other broken items stay as vanilla wants them. A failed repair at
     condition 0 only uses the fixer (vanilla's `fixItem`).
 
-    Condition bar. The gun's tooltip gets a bar per mounted registered part, labelled with its name and coloured as
-    vanilla's Condition bar (`HandWeapon.DoTooltip(tooltip, layout)`: bad-to-good highlight colour by condition /
-    max). Two ways a gun tooltip is drawn, both through the HandWeapon class metatable:
-    - `item:DoTooltip(tooltip)` (vanilla ISToolTipInv, GoM's CustomItemTooltips): Java fills and renders its layout
-      internally, so the bar goes in a layout of its own under it, as Gunworks' "Chamber is open" row
-      (client/WeaponSystems/CanShootMessage.lua). The one-argument call only: the two-argument overload is Java's
-      own fill.
-    - `item:DoTooltipEmbedded(tooltip, layout, y)` from Lua (ZomboidFixesB42's GoM tooltip redraw, which never goes
-      through DoTooltip): the bar is added to that layout, in the game's own columns, before it is rendered.
+    Condition bar. Laid out like a laser's or flashlight's battery (user, 2026-11-29): vanilla's part row
+    "Canon: <name>", then "Condition:" with a bar right under it, coloured as vanilla's Condition bar
+    (bad-to-good highlight colour by condition / max). Java writes one "<PartType>: <name>" row per part in the
+    order of `attachmentList` (42.22.2 `HandWeapon.DoTooltip(tooltip, layout)` ~454; a battery part's "Remaining:"
+    bar comes from `WeaponPart.DoBatteryTooltip` inside that loop, which Lua cannot join). `getAllWeaponParts()`
+    returns that live list, so for the one fill the parts that wear are moved to its end (`set`, order only: the
+    `attachments` map and the stats are untouched) and put back at once; the bars added after the fill then sit
+    under their part's row. Rows Java adds after the parts (the NoMaintenanceXp tag, a script `Tooltip`) would come
+    between; no gun in GoM or ours has either. Two ways a gun tooltip is drawn, both through the HandWeapon class
+    metatable:
+    - `item:DoTooltipEmbedded(tooltip, layout, y)` from Lua (ZomboidFixesB42's GoM tooltip redraw): the bars go into
+      that layout before it is rendered.
+    - `item:DoTooltip(tooltip)` (vanilla ISToolTipInv, GoM's CustomItemTooltips, Gunworks' CanShootMessage), which
+      is `DoTooltipEmbedded(tooltip, null, 0)` in Java: for a gun with a part that wears it is answered as Java
+      would, but with a layout of ours handed in, rendered here (InventoryItem ~1245: layout at padTop + line
+      height + 5, a line more with extra items; height + padBottom; width at least 150; pads from one digit's
+      width, as ObjectTooltip.checkFont). The one-argument call only: the two-argument overload is Java's own fill.
 --]]
 
 require("ISUI/ISInventoryPaneContextMenu")
@@ -59,43 +67,61 @@ end)
 
 -- Condition bar ---------------------------------------------------------------------------------------------------
 
---- Add a bar per mounted part that wears; returns whether any was added.
-local function addBars(layout, weapon)
+--- The mounted parts, the ones that wear last, or nil when none wears.
+local function wornLast(weapon)
     local parts = weapon:getAllWeaponParts()
-    if not parts then return false end
-    local added = false
-    local bad, good = getCore():getBadHighlitedColor(), getCore():getGoodHighlitedColor()
+    if not parts then return nil end
+    local order, worn = {}, {}
     for i = 0, parts:size() - 1 do
         local part = parts:get(i)
-        if part and wears(part) then
-            local f = part:getCondition() / math.max(1, part:getConditionMax())
-            local row = layout:addItem()
-            row:setLabel(part:getDisplayName() .. ":", 1.0, 1.0, 0.8, 1.0)
-            row:setProgress(f, bad:getR() + (good:getR() - bad:getR()) * f, bad:getG() + (good:getG() - bad:getG()) * f,
-                bad:getB() + (good:getB() - bad:getB()) * f, 1.0)
-            added = true
-        end
+        table.insert(part and wears(part) and worn or order, part)
     end
-    return added
+    if #worn == 0 then return nil end
+    for _, part in ipairs(worn) do order[#order + 1] = part end
+    return parts, order, worn
+end
+
+local function setOrder(parts, order)
+    for i, part in ipairs(order) do parts:set(i - 1, part) end
 end
 
 local index = __classmetatables[HandWeapon.class].__index
 
-local doTooltip = index.DoTooltip
-index.DoTooltip = function(weapon, tooltip, ...)
-    doTooltip(weapon, tooltip, ...)
-    if select("#", ...) ~= 0 then return end
-    local layout = tooltip:beginLayout()
-    if addBars(layout, weapon) then
-        local padSide = getTextManager():MeasureStringX(tooltip:getFont(), "0")
-        local endY = layout:render(padSide, tooltip:getHeight() - math.floor(padSide / 2), tooltip)
-        tooltip:setHeight(endY + math.floor(padSide / 2))
-    end
-    tooltip:endLayout(layout)
-end
-
 local doTooltipEmbedded = index.DoTooltipEmbedded
 index.DoTooltipEmbedded = function(weapon, tooltip, layout, ...)
-    doTooltipEmbedded(weapon, tooltip, layout, ...)
-    if layout then addBars(layout, weapon) end
+    local parts, order, worn = nil, nil, nil
+    if layout then parts, order, worn = wornLast(weapon) end
+    if not parts then return doTooltipEmbedded(weapon, tooltip, layout, ...) end
+    local before = {}
+    for i = 0, parts:size() - 1 do before[i + 1] = parts:get(i) end
+    setOrder(parts, order)
+    local ok, err = pcall(doTooltipEmbedded, weapon, tooltip, layout, ...)
+    setOrder(parts, before)
+    if not ok then error(err) end
+    local bad, good = getCore():getBadHighlitedColor(), getCore():getGoodHighlitedColor()
+    for _, part in ipairs(worn) do
+        local f = part:getCondition() / math.max(1, part:getConditionMax())
+        local row = layout:addItem()
+        row:setLabel(getText("Tooltip_weapon_Condition") .. ":", 1.0, 1.0, 0.8, 1.0)
+        row:setProgress(f, bad:getR() + (good:getR() - bad:getR()) * f, bad:getG() + (good:getG() - bad:getG()) * f,
+            bad:getB() + (good:getB() - bad:getB()) * f, 1.0)
+    end
+end
+
+local doTooltip = index.DoTooltip
+index.DoTooltip = function(weapon, tooltip, ...)
+    if select("#", ...) ~= 0 or not wornLast(weapon) then return doTooltip(weapon, tooltip, ...) end
+    local layout = tooltip:beginLayout()
+    layout:setMinLabelWidth(80)
+    layout:setMinValueWidth(80)
+    weapon:DoTooltipEmbedded(tooltip, layout, 0)
+    local padSide = getTextManager():MeasureStringX(tooltip:getFont(), "0")
+    local padEnd = math.floor(padSide / 2)
+    local top = padEnd + tooltip:getLineSpacing() + 5
+    local extra = weapon:getExtraItems()
+    if extra and extra:size() > 0 then top = top + tooltip:getLineSpacing() + 5 end
+    local y = layout:render(padSide, top, tooltip)
+    tooltip:endLayout(layout)
+    tooltip:setHeight(y + padEnd)
+    if tooltip:getWidth() < 150 then tooltip:setWidth(150) end
 end
