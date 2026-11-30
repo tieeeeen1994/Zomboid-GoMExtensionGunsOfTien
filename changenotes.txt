@@ -1,3 +1,0 @@
-3.26.1 (not uploaded yet)
-- Less server lag with Ammo Maker: its dropped-casing clean-up re-read every casing dropped in the last week every ten in-game minutes (about 0.16 s each time on our server), and kept casings someone had picked up on its list for good. Guns of Tien now takes over that list, together with its own belt links: each run only looks at the casings that are due, and casings in parts of the map nobody is near are removed once that area loads again. Casings disappear after the same time as before.
-- A suppressor's condition in a gun's tooltip reads like a laser's battery: its "Canon:" line with the suppressor's name, then "Condition:" with the bar right under it.
