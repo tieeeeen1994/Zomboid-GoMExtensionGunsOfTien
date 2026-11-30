@@ -279,6 +279,7 @@ def model_parts(gun, mags, rails, suppressor, mount, stock, foregrip=False):
     lines += [f"        ModelWeaponPart              = {M}.{m} {M}.{m} magazine magazine," for m in mags]
     lines += [f"        ModelWeaponPart              = {M}.{mount} {M}.{mount} canon canon,",
               f"        ModelWeaponPart              = {M}.{suppressor} {M}.{suppressor} canon canon,"]
+    lines += MD.model_lines("        ModelWeaponPart              = ", f"{M}.{gun}")
     lines += [f"        ModelWeaponPart              = MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
     lines += [f"        ModelWeaponPart              = MarzGuns.{o} MarzGuns.{o} laser_right laser_right," for o in LASERS]
     # the lit laser's beam (main mod: shared/GunsOfTien/Lasers.lua adds these lines to GoM's own guns at load)
@@ -1313,6 +1314,7 @@ def vector_parts(gun):
                   f"{w}MarzGuns.M&P_Suppressor GunsOfTien.M&P_Suppressor_GoT canon canon,",
                   f"{w}MarzGuns.Shh9_Suppressor GunsOfTien.Shh9_Suppressor_GoT canon canon,",
                   f"{w}MarzGuns.Pistol_Muzzle_Mount_Device GunsOfTien.SMG9_Muzzle_Mount_Device_GoT canon canon,"]
+    lines += MD.model_lines(w, f"{M}.{gun}")
     lines += [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
     lines += [f"{w}MarzGuns.{g} MarzGuns.{g} foregrip foregrip," for g in FOREGRIPS]
     lines += [f"{w}MarzGuns.Picatinny_Rail_Left {M}.{n}_RAIL_LEFT rail_left rail_left,",
@@ -2911,7 +2913,10 @@ GROZA_MAGS = {   # GoM's magazines each takes, and the model it is drawn with at
 GROZA_MAGS['GROZAGL'] = GROZA_MAGS['GROZA1']
 GROZA_GOT_SCALE = round(0.603 / 0.645, 4)          # GoM's rifles' magazines at our size (build_rpk.py's SCALE)
 GOM_9X39_PROP2 = ('0.0279 0.0937 -0.0020', '-86.2737 31.4012 -93.4148')   # GoM's own, kept unscaled (HandMagazines)
-GROZA_AK_CANON_BACK = 0.0282     # GoM's AK-47: its canon 0.0302 behind its muzzle at 0.645 = 46.8 mm, at our 0.603
+# the AK thread: GoM's AK-47 has its canon 0.0096 behind the end of its barrel (14.9 mm at 0.645), 0.0090 at our 0
+# .603. Until 2026-12-01 this was 0.0282, taken from GoM's AK-47 muzzle *point*, which sits 0.02 ahead of its barr
+# el: parts started 3 cm too far back and the AKM slant compensator ended flush with the barrel (scripts/muzzle_fit_audit.py)
+GROZA_AK_CANON_BACK = 0.0090
 
 
 def grozas():
@@ -4208,6 +4213,7 @@ def muzzle_devices():
     }}
 """)
         names[MD.full_type(d)] = d['name']
+    models += MD.models_of('post93')
     models.append("}\n")
     items.append("}\n")
     write(f'scripts/{M}/models_muzzle_devices.txt', ''.join(models))

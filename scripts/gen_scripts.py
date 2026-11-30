@@ -1000,17 +1000,18 @@ def muzzle_devices():
     item {node} {{
         DisplayCategory  = WeaponPart,
         ItemType         = base:weaponpart,
-        Icon             = GunsOfTien_{node},
+        Icon             = GunsOfTien_{d.get('looks_as', node)},
         Weight           = {weight},
         WeightModifier   = {weight},
         MountOn          = {';'.join(d['guns'])},
         PartType         = Canon,
-        WorldStaticModel = {MODULE}.{node},
+        WorldStaticModel = {MODULE}.{d.get('looks_as', node)},
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
         CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }}
 """)
         names[MD.full_type(d)] = d['name']
+    models += MD.models_of('main')
     models.append("}\n")
     items.append("}\n")
     write('scripts/GunsOfTien/models_muzzle_devices.txt', ''.join(models))

@@ -76,11 +76,11 @@ option GunsOfTien.ExtendLootAreas {
     translation = GunsOfTien_ExtendLootAreas,
 }
 
-option GunsOfTien.UpdateSavedParts {
+option GunsOfTien.MigrateSavedParts2 {
     type        = boolean,
     default     = true,
     page        = GunsOfTien,
-    translation = GunsOfTien_UpdateSavedParts,
+    translation = GunsOfTien_MigrateSavedParts,
 }
 
 option GunsOfTien.GunLootPercent {

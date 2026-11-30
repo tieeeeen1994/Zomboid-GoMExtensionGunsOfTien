@@ -7,7 +7,7 @@
   poll changes nothing.
 - On a server: the owner gets syncHandWeaponFields and sendAddItemToContainer; a vehicle's container gets
   sendReplaceItemInContainer and sendAddItemToContainer.
-- Sandbox option UpdateSavedParts off: a chunk load and a new player change nothing.
+- Sandbox option MigrateSavedParts2 off: a chunk load and a new player change nothing.
 - Replaced parts (the main mod's old 9x19mm SMG mount device -> GoM's 9mm mount): on a chunk load the old mount on a
   Glock 17 in a crate and on an Uzi in a bag is swapped (the Uzi's Mk9 stays), a loose one in the crate and one on
   the floor (same offsets, not transmitted) too, a gun its MountOn does not name is left alone, nothing is sent; on
@@ -31,7 +31,7 @@ local now = 0
 function getTimestampMs() return now end
 function ADVANCE(ms) now = now + ms end
 SERVER = false
-SandboxVars = { GunsOfTien = { UpdateSavedParts = true } }
+SandboxVars = { GunsOfTien = { MigrateSavedParts2 = true } }
 function isClient() return false end
 function isServer() return SERVER end
 SENT = {}
@@ -266,7 +266,7 @@ check("a second poll changes nothing", len(list(lua.eval('SENT').values())) == n
 
 # --- the option off: nothing is touched
 lua.execute(r'''
-SandboxVars.GunsOfTien.UpdateSavedParts = false
+SandboxVars.GunsOfTien.MigrateSavedParts2 = false
 SENT = {}
 crateOff = Container("crateOff")
 sqOff = SQUARE(50, 60, 0)
@@ -285,7 +285,7 @@ ADVANCE(11000) FIRE("OnTick")
 ''')
 check("option off: a loading chunk's gun keeps its part", lua.eval('#m4Off.parts == 1 and #crateOff.items == 1'))
 check("option off: a player's gun keeps its part, nothing sent", lua.eval('#gunOff.parts == 1 and #SENT == 0'))
-lua.execute('SandboxVars.GunsOfTien.UpdateSavedParts = true PLAYERS = { player, player2 }')
+lua.execute('SandboxVars.GunsOfTien.MigrateSavedParts2 = true PLAYERS = { player, player2 }')
 
 # --- replaced parts: the old 9mm mount becomes GoM's
 OLD = "GunsOfTien.SMG9_Muzzle_Mount_Device"
@@ -343,6 +343,35 @@ check("replaced, server: the player's MP5 swapped and synced",
 check("replaced, server: the player's loose one removed and its replacement sent",
       lua.eval('carried.container == nil') and 'remove ' + OLD + ' from inventory3' in sent
       and 'add ' + NEW + ' to inventory3' in sent)
+
+# --- several merged parts at once: the two old Clark compensators become one (2026-12-01)
+CLARK = "GunsOfTien.Clark_Compensator"
+lua.execute(r'''
+SERVER = false
+SENT = {}
+GunsOfTien_ReplacedParts["GunsOfTien.Clark_Compensator_9mm"] = "GunsOfTien.Clark_Compensator"
+GunsOfTien_ReplacedParts["GunsOfTien.Clark_Compensator_45"] = "GunsOfTien.Clark_Compensator"
+local pistols = { "MarzGuns.M92FS", "MarzGuns.HIPOWER", "MarzGuns.P226", "MarzGuns.M1911" }
+MOUNTON["GunsOfTien.Clark_Compensator_9mm"] = pistols
+MOUNTON["GunsOfTien.Clark_Compensator_45"] = pistols
+crate4 = Container("crate4")
+sq4 = SQUARE(50, 60, 0)
+sq4.objects = { OBJECT({ crate4 }) }
+beretta = GUN("MarzGuns.M92FS", { PART("MarzGuns.Pistol_Muzzle_Mount_Device"), PART("GunsOfTien.Clark_Compensator_9mm") })
+colt = GUN("MarzGuns.M1911", { PART("MarzGuns.45_Muzzle_Mount_Device"), PART("GunsOfTien.Clark_Compensator_45") })
+crate4:AddItem(beretta)
+crate4:AddItem(colt)
+loose9 = crate4:AddItem(PART("GunsOfTien.Clark_Compensator_9mm"))
+loose45 = crate4:AddItem(PART("GunsOfTien.Clark_Compensator_45"))
+FIRE("LoadChunk", CHUNK({ ["0,0"] = sq4 }))
+''')
+check("merged: the 92FS's old 9mm Clark swapped, its mount stays",
+      lua.eval('types(beretta.parts)') == CLARK + ",MarzGuns.Pistol_Muzzle_Mount_Device")
+check("merged: the M1911's old .45 Clark swapped, its mount stays",
+      lua.eval('types(colt.parts)') == CLARK + ",MarzGuns.45_Muzzle_Mount_Device")
+check("merged: both loose old Clarks swapped in the crate", lua.eval(
+    'loose9.container == nil and loose45.container == nil') and lua.eval('types(crate4.items)').split(',').count(CLARK) == 2)
+check("merged: the old 9mm mount entry still applies", lua.eval('GunsOfTien_ReplacedParts["GunsOfTien.SMG9_Muzzle_Mount_Device"]') == NEW)
 
 print("%d failed" % failed if failed else "all passed")
 sys.exit(1 if failed else 0)

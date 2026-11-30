@@ -10,7 +10,7 @@ module GunsOfTienPost93 {
         attachment bolt_fired { offset = 0.0000 -0.0603 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment rail_up { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment scope { offset = 0.0000 0.0304 0.0756, rotate = 0.0000 0.0000 0.0000, }
-        attachment canon { offset = 0.0000 0.1969 0.0196, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.2161 0.0196, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model A91M_GL {
@@ -23,7 +23,7 @@ module GunsOfTienPost93 {
         attachment bolt_fired { offset = 0.0000 -0.0603 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment rail_up { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment scope { offset = 0.0000 0.0304 0.0756, rotate = 0.0000 0.0000 0.0000, }
-        attachment canon { offset = 0.0000 0.1969 0.0196, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.2161 0.0196, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model A91M_BOLT {

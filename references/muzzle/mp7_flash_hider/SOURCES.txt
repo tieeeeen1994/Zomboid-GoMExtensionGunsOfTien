@@ -1,0 +1,3 @@
+file	image url	page
+mp7_00.png	Commons File:HK MP7 Bundeswehr noBG.png	https://commons.wikimedia.org/wiki/File:HK_MP7_Bundeswehr_noBG.png (H&K muzzle, for size)
+no photo	-	https://www.robertrtg.com/surefire-3-prong-flash-hider-for-hk-mp7 (SureFire 3-prong flash hider for HK MP7)

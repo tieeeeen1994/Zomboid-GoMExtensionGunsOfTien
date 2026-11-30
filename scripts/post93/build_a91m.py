@@ -190,7 +190,7 @@ AK_SEAT = (22.7, 28.7)
 CARRIER_TRAVEL = 100.0             # mm: the piston rod's stroke (7.62x39 AK; the hook rides it)
 GOM_RAIL_LEN, GOM_RAIL_BELOW = 0.0756, 0.0011
 GOM_SCOPE_FROM_RAIL = (0.0, -0.0066, 0.0039)
-AK_CANON_BACK = 0.0282             # GoM's AK-47 canon behind its muzzle, at our 0.603 (the Grozas')
+AK_CANON_BACK = 0.0090             # GoM's AK-47 canon behind its barrel's end, at our 0.603 (the Grozas': gen_post93_guns.py)
 
 
 def slab(b, outline, holes=(), half=10.0, bevel=1.0, res=0, mat="steel", x0=0.0):
@@ -660,7 +660,7 @@ def main():
         "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the grip's rear top",
         "magazine": "GoM's AK magazines' feed lips (the Grozas' seat)",
         "muzzle_gl": "the launcher tube's bore at its front: the launcher weapon's muzzle",
-        "canon": "GoM's AK mount (0.0282 behind the muzzle, the Grozas')",
+        "canon": "GoM's AK mount (0.0090 behind the muzzle, the Grozas')",
         "bolt_fired": "the charging hook back %.0f mm (GoM's AK swap)" % CARRIER_TRAVEL,
     }
     with open(POINTS_JSON, "w") as fh:

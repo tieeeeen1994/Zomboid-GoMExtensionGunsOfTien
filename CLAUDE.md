@@ -439,6 +439,59 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   Clark's own photo, dimensions not published for the Soviet, H&K and Cutts parts, so measured on photos against one
   assumed size (AK-74 brake OD 26.5 mm, HK collar 30 mm, Cutts body 24 mm). attachment_audit.py classifies every
   Canon / CanonMount part as muzzle now (it missed "Flash_Hider"). Not seen in game yet.
+  2026-12-01, filling calibre gaps with real devices (user: "Let's start with real existing ones that don't exist
+  yet"; the rest, and the ones to invent, in TODO.md): Post-93 KRISS Vector flash hider, one item for all four
+  Vectors on the .45 or 9mm mount (user: "merge ... compatible with the 2 vectors"; KRISS makes one design per
+  calibre; Gen 3 photo, OD assumed 22.2 mm). KRISS's "muzzle brake" listing (KVA-FH) is its older closed-front flash
+  hider, not a brake. **Merged across calibres** the same day (user: "merge some devices across calibres"; a device's
+  `mounts` list is any-of in Gunworks' RequiredAttachment): the AK-74 brake also fits every 7.62x39 AK (AK-74 pattern
+  brakes are sold for 7.62x39 / 14x1 LH, Century's "Modern 74"); the SF3P also fits the MP7s on the MP7 mount
+  (SureFire makes one for the MP7; drawn there as `SF3P_Flash_Hider_MP7`, the same mesh at 0.75, through
+  `drawn_as`; H&K's own grooved muzzle is part of our gun model, cosmetic); the two Clarks became
+  `Clark_Compensator` (9mm or .45 mount, the .45's bore, scale 0.00071). The old Clarks (shipped in 3.20.0) stay
+  defined with `replaced_by`, looking and working as the new one the way the old 9mm SMG mount was kept (same name,
+  icon and floor model through `looks_as`, same mounts, guns and per-gun models; not `Obsolete`): out of loot,
+  swapped on guns and loose by RemovedParts.lua (tests/removed_parts_test.py "merged") under the sandbox option
+  MigrateSavedParts2 (MuzzleFamilies.lua fills `GunsOfTien_ReplacedParts`).
+  Each gun draws its own calibre's real part (user: "keep it merged ... like the optional picatinny rails being
+  different sizes per gun"): `drawn_as` (gun -> model) and `MODELS` in muzzle_devices.py: the Vector hider at 0.856
+  on the 9mm Vectors, the old 9mm Clark's model on the 9mm pistols, an own `AK74_Muzzle_Brake_762` mesh (7.62 bore,
+  build_muzzle_devices.py MESHES) on the 7.62x39 AKs; GoM's guns get it through the table's `models`
+  (MuzzleFamilies.lua). The SF3P is full size on the MP7s (at 0.75 it sat inside the MP7's mount sleeve).
+- **Muzzle parts must show: `scripts/muzzle_fit_audit.py`** (2026-12-01, from a check render; user: "Correctness is
+  important"). A mount device and the part fitted on it both hang at `canon` along +Y, so a part shows only where it
+  is wider than the mount (or the gun's own muzzle end) or reaches past it. Real-size devices on sleeve-size mounts
+  did not: the AKM slant compensator (3.20.0) and the new Vector hider were wholly inside GoM's mount, SureFire's
+  three 79% inside our 7.62x51mm sleeve, the Vector hider 70% inside the 9mm adapter, and GoM's mount stuck out of
+  the front of the Clark and Cutts. Findings:
+  - **GoM's `Muzzle_Mount_Device` is drawn at half its raw mesh size**: its FBX node has scaling 0.5 (the only
+    weapon node of GoM's or ours with a transform of its own; Blender imports it at 0.005 against 0.01), and the
+    engine draws a mesh through its node's transform (42.22 `ProcessedAiScene.initMeshTransform`: node x parents).
+    So r 0.0079 x 0.0412 game units, not the 0.0157 x 0.0824 these notes gave; GoM's LX (r 0.0117 x 0.068) covers
+    it. `scale_audit.py mesh_of` (used by muzzle_audit.py and the fit audit) and `render_ad_guns.py load` apply node
+    transforms since; the older UMP45 / P45 review renders drew the mount twice too big.
+  - **A `ModelWeaponPart` line for a part type the gun already lists replaces that line's model** (42.22
+    `Item.DoParam`: finds the entry by part type, overwrites model and points, then adds the same object to the
+    list again, so the part is drawn twice with the same model: harmless). This is how a mount's model is changed
+    on GoM's guns.
+  - **Slim mount**: `GunsOfTien.Muzzle_Mount_Device_Slim` = GoM's mount mesh at `scale = 0.55` (r 0.0043 x 0.0227,
+    thinner and shorter than every device). On every gun that takes one of our devices, the mounts those devices
+    need (`SLIM_MOUNTS`: AK, .45, both 9mm, 7.62x51mm; not the MP7's sleeve, which covers the gun's own flash
+    hider and is covered by the SF3P) are drawn with it: `MD.model_lines` writes the line after our guns' own
+    mount lines, MuzzleFamilies.lua (`KINDS.slimMount` / `slimMounts`) gives it to GoM's guns. Guns that take only
+    cans keep GoM's mount or our adapters; floor models and icons are unchanged.
+  - **AK canon on the Grozas and A-91M** was 0.0282 behind the muzzle, taken from GoM's AK-47 muzzle *point*, which
+    sits 0.02 ahead of its barrel; GoM's AK-47 barrel ends 0.0096 past its canon (14.9 mm, the thread). Now 0.0090
+    (`GROZA_AK_CANON_BACK`, build_a91m.py `AK_CANON_BACK`, a91m_points.json edited by hand, FBX not rebuilt): the
+    PBS-1 and the AK devices sit 0.019 further forward, at the barrel's end.
+  - The audit: `py scripts/attachment_audit.py --muzzle-lines <lines.json>` (per gun, the model each muzzle part is
+    drawn with after every mod's Lua, and the points our Lua adds), then `blender -b --factory-startup -P
+    scripts/muzzle_fit_audit.py -- <lines.json> [<out.json>] [--render <dir> GUN:PART ...]`: HIDDEN / TIP / POKES per
+    gun, part and mount, exit 1 on any; `--render` draws the muzzle end in flat colours (gun grey, mount red, part
+    green). 344 cases, 0 reported; left on purpose (`ACCEPTED`): GoM's AK-74 models its own brake, which covers a
+    fitted AK-74 brake or booster (built-in devices stay cosmetic), and parts 60% clear of a collar or the barrel's
+    threaded end pass. Run it for every new muzzle part or mount.
+  Main Loot.lua pairs a device with each of its mounts but a merged-away mount; Post-93 Loot.lua PART_ALTERNATIVES.
 - **M249 Light Machine Gun** (user, 2026-10-22; building): the main mod's first gun (adopted 1982, so it is 1993
   material). The PIP gun ("M249E2", the user's word for it), its own 200-round box plus every GoM STANAG in one
   profile (STANAG jam x2), two Auto rates 750 / 1000 (the original gas regulator, the user's choice over the PIP's one
@@ -618,7 +671,7 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   `FirearmCritRule` (1 Default = 42.22 per shot / 2 Old = 42.21 per target / 3 Enhanced = per target led by the
   shot),
   `FirearmCritLead` (0-100, default 50), see "Firearm crits per target", `FirearmMinimumDamage` (0-100 %,
-  default 0), see "Minimum firearm damage", `FixedBayonets` ("Toggle Bayonet Usage", default off, read live), see "Fixed bayonets", and `UpdateSavedParts` ("Update Parts on Saved Guns", default on, read live by `server/GunsOfTien/RemovedParts.lua`: off = no chunk, player or vehicle checks; user, 2026-11-23). `RescaleGuns` ("[BETA] Resize Guns of Marz",
+  default 0), see "Minimum firearm damage", `FixedBayonets` ("Toggle Bayonet Usage", default off, read live), see "Fixed bayonets", and `MigrateSavedParts2` ("Update Parts on Saved Guns", default on, read live by `server/GunsOfTien/RemovedParts.lua`: off = no chunk, player or vehicle checks; user, 2026-11-23). **Versioned key** (user, 2026-12-01: "MigrateSavedParts2 ... because this may happen again soon"): every time parts are removed or merged again, bump the number in sandbox-options.txt and `OPTION` in RemovedParts.lua (translation key `GunsOfTien_MigrateSavedParts` stays), so it is on again on every server; tell admins in forum.txt's option line. 1 was `UpdateSavedParts` (until 2026-12-01), 2 the Clark merge. `RescaleGuns` ("[BETA] Resize Guns of Marz",
   `GunScale.lua`) was removed on 2026-10-26 (user: "remove that option for now"); a server that had it keeps no
   value (its data and where the code is kept: `docs/gom_gun_scale.md`).
 - **Art** (all generated, deterministic): rounds and boxes recoloured from GoM's renders / textures
@@ -1413,8 +1466,9 @@ parts. Features follow GoM's pistols ("match the features of what GoM has"); des
   sight. No ReloadAnims entry (Gunworks' default handgun reload) and no RPM entry for GoM's semi-automatic pistols.
   Police pistols: `MarzGuns.Zombie_Police_Handgun_Spawner` (M92FS, Glock: gun, 4 magazines, 4 boxes),
   `Zombie_SWAT_Handgun_Spawner`.
-- GoM's pistol `Muzzle_Mount_Device` model is about as big as its suppressors (r 0.0136 / 0.0157 x 0.082 units) and
-  the M&P suppressor sits inside it. Ours: the P90's mount device (a 0.0089-radius sleeve, MountOn P90 + Five-seveN)
+- GoM's pistol `Muzzle_Mount_Device` mesh is about as big as its suppressors (r 0.0136 / 0.0157 x 0.082 units raw),
+  but its node is scaled 0.5 and the game draws it at half that (found 2026-12-01, "Muzzle parts must show"), so the
+  M&P suppressor (r 0.0090) covers it, not the other way round as first noted here. Ours: the P90's mount device (a 0.0089-radius sleeve, MountOn P90 + Five-seveN)
   is drawn at the Five-seveN's `canon` too (`ModelWeaponPart` picks the model per gun), with the Five-seveN's own
   `FIVESEVEN_Suppressor` (built by build_fiveseven.py in the gun's upside-down space, origin at `canon`; its collar,
   r 13.8 mm, covers the mount; CustomStats, RequiredAttachment on the shared mount, tooltip and suppressor spawner as
@@ -1522,9 +1576,10 @@ parts. Features follow GoM's pistols ("match the features of what GoM has"); des
   vanished (body 44 and port 15 sRGB both rendered ~65); `render_ump.py` turns `show_specular_highlight` off. The
   tan SCARs never showed it.
 - `canon` (UMP45 only uses it) = the barrel collar's front face, `CANON_L` 21.5 mm behind the muzzle (0.0155 units;
-  GoM's MAC-10 has its canon 0.0173 behind its muzzle, its M1911 0.0034). GoM's `Muzzle_Mount_Device` model runs from
-  its origin to +0.0824 (r up to 0.0157), `P45_Suppressor` to +0.1303 (r 0.0137), both along +Y from canon; checked in
-  a review render (render_ad_guns.py specs with GoM's two parts at canon). Added to ump_points.json by hand with the
+  GoM's MAC-10 has its canon 0.0173 behind its muzzle, its M1911 0.0034). GoM's `Muzzle_Mount_Device` mesh runs from
+  its origin to +0.0824 (r up to 0.0157) raw, drawn at half that (its node's scaling 0.5, found 2026-12-01),
+  `P45_Suppressor` to +0.1303 (r 0.0137), both along +Y from canon; checked in
+  a review render (which drew the mount at its raw size) (render_ad_guns.py specs with GoM's two parts at canon). Added to ump_points.json by hand with the
   value build_ump.py now writes, so the FBX was not rebuilt.
 - Since the 2026-10-26 resize (K 0.000603) the UMP45 draws GoM's P45 and `Muzzle_Mount_Device` at GoM's size, ~19%
   large for the gun (the UMP9's Mk9 goes through `_GoT` models); the SCAR-L's MKI is ~3-5% large. Both left as they

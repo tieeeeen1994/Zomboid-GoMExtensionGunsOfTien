@@ -27,7 +27,7 @@
     "canon": {
       "offset": [
         0.0,
-        0.1969,
+        0.2161,
         0.0196
       ],
       "rotate": [
@@ -142,7 +142,7 @@
     "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the grip's rear top",
     "magazine": "GoM's AK magazines' feed lips (the Grozas' seat)",
     "muzzle_gl": "the launcher tube's bore at its front: the launcher weapon's muzzle",
-    "canon": "GoM's AK mount (0.0282 behind the muzzle, the Grozas')",
+    "canon": "GoM's AK mount (0.0090 behind the muzzle, the Grozas')",
     "bolt_fired": "the charging hook back 100 mm (GoM's AK swap)"
   }
 }

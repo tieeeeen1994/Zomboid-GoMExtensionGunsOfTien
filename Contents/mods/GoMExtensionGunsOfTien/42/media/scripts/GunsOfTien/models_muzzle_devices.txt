@@ -25,6 +25,12 @@ module GunsOfTien {
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 
+    model Clark_Compensator {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|Clark_Compensator,
+        texture  = weapons/GunsOfTien/Clark_Compensator,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
     model Clark_Compensator_9mm {
         mesh     = weapons/parts/GunsOfTien_muzzle_devices|Clark_Compensator_9mm,
         texture  = weapons/GunsOfTien/Clark_Compensator_9mm,
@@ -40,6 +46,19 @@ module GunsOfTien {
     model Clark_Compensator_45 {
         mesh     = weapons/parts/GunsOfTien_muzzle_devices|Clark_Compensator_45,
         texture  = weapons/GunsOfTien/Clark_Compensator_45,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model Muzzle_Mount_Device_Slim {
+        mesh     = weapons/parts/muzzles|Muzzle_Mount_Device,
+        texture  = weapons/parts/muzzles/Muzzle_Mount_Device,
+        cullFace = None,
+        scale    = 0.5500,
+    }
+
+    model AK74_Muzzle_Brake_762 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|AK74_Muzzle_Brake_762,
+        texture  = weapons/GunsOfTien/AK74_Muzzle_Brake_762,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 }

@@ -882,6 +882,11 @@ def load(path, texture, keep):
             continue
         o.data.materials.clear()
         o.data.materials.append(m)
+        # the node's own transform, which the engine applies and place() would overwrite (GoM's Muzzle_Mount_Device
+        # has scaling 0.5: scale_audit.py mesh_of), baked into the mesh data
+        own = (Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Scale(0.01, 4)).inverted() @ o.matrix_world
+        if any(abs(own[i][j] - (1.0 if i == j else 0.0)) > 1e-5 for i in range(4) for j in range(4)):
+            o.data.transform(own)
         found = o
     return found
 

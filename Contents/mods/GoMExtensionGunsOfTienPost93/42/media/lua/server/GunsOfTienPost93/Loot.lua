@@ -340,6 +340,10 @@ local PART_ALTERNATIVES = {
     { "MarzGuns.World_Suppressor_Spawner", { M .. "9A91_Suppressor" }, M .. "9A91_Muzzle_Mount_Device" },
     { "MarzGuns.World_Muzzle_Device_Spawner",
         { M .. "SF3P_Flash_Hider", M .. "SFMB_Muzzle_Brake", M .. "WarComp_Flash_Hider" }, M .. "SCARH_Muzzle_Mount_Device" },
+    -- the real devices that filled calibre gaps (2026-12-01), each with the mount it needs
+    { "MarzGuns.World_Muzzle_Device_Spawner", { M .. "SF3P_Flash_Hider" }, M .. "MP7_Muzzle_Mount_Device" },
+    { "MarzGuns.World_Muzzle_Device_Spawner", { M .. "Vector_Flash_Hider" }, "MarzGuns.45_Muzzle_Mount_Device" },
+    { "MarzGuns.World_Muzzle_Device_Spawner", { M .. "Vector_Flash_Hider" }, "MarzGuns.Pistol_Muzzle_Mount_Device" },
 }
 
 -- Parts added to the item list of a GoM vanilla attachment replacement's first alternative.

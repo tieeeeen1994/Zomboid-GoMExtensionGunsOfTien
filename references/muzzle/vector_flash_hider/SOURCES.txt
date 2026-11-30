@@ -1,0 +1,4 @@
+file	image url	page
+vector_fh45_00.jpg	https://www.midwestgunworks.com/mm5/graphics/00000001/54/KVA-3FH45BL00%20%202.jpg	https://www.midwestgunworks.com/page/mgwi/prod/kva-3fh45bl00
+vector_fh9_00.jpg	https://www.midwestgunworks.com/mm5/graphics/00000001/54/KVA-3FH90BL00%20%201.jpg	https://www.midwestgunworks.com/page/mgwi/prod/kva-3fh90bl00
+vector_fh45_gen2_00.jpg	https://www.midwestgunworks.com/mm5/graphics/00000001/KVA-FH.jpg	https://midwestgunworks.com/page/mgwi/prod/kva-fh45bl00 (sold as "muzzle brake": the older closed-front hider)

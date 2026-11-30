@@ -17,4 +17,17 @@ module GunsOfTienPost93 {
         texture  = weapons/GunsOfTienPost93/WarComp_Flash_Hider,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
+
+    model Vector_Flash_Hider {
+        mesh     = weapons/parts/GunsOfTienPost93_muzzle_devices|Vector_Flash_Hider,
+        texture  = weapons/GunsOfTienPost93/Vector_Flash_Hider,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model Vector_Flash_Hider_9mm {
+        mesh     = weapons/parts/GunsOfTienPost93_muzzle_devices|Vector_Flash_Hider,
+        texture  = weapons/GunsOfTienPost93/Vector_Flash_Hider,
+        scale    = 0.8560,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
 }

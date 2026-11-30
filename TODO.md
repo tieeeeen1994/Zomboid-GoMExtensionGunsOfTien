@@ -85,6 +85,53 @@ Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
       Breath fire in single player and on a server (a zombie run by another client), that no ground fire starts
       and corpses do not burn.
 
+## Muzzle devices for every calibre (user, 2026-12-01)
+
+User: "We need to add suppressor, muzzle brakes, compensators and flash hiders for each ... Base this on reality, only
+after do we make it game-y", then "keep [duplicates] ... Let's start with real existing ones that don't exist yet. Add
+in todo the ones that we need to invent." Post-93 items are fine where the real one is post-1993. Duplicates stay
+(cosmetic choice for players). Revolvers: no real can (cylinder gap) and porting is cut into the barrel.
+
+Built 2026-12-01 (not played): KRISS Vector flash hider (Post-93, every Vector); merged across calibres: the AK-74
+brake on every AK, the SF3P on the MP7s too, one Clark Compensator for 9mm and .45 (old ones swapped under sandbox
+option MigrateSavedParts2, a new key: test the swap on a saved world with old Clarks fitted and loose). Preview pages 39-41
+not redone yet. Same day: mounts drawn slim under our devices and the Grozas' / A-91M's AK canon moved to the barrel's
+end (CLAUDE.md "Muzzle parts must show"; scripts/muzzle_fit_audit.py: 0 reported). To see in game: a device on a slim
+mount (AK-47 + slant, M1911 + Clark, Vector .45 + hider, SCAR-H + SF3P), the mount alone, and the PBS-1 on a Groza-1.
+Every new muzzle part or mount below: run the fit audit before calling it done.
+
+### Real devices still to build (needs a new family mount where noted, and `canon` on GoM's guns)
+
+- [ ] PBS-4 suppressor (5.45 AKs, about 1979, main mod): the real 5.45 can (the PBS-1 is the AKM's). No published
+      dimensions found (airsoft copies 222-260 x 45 mm); find a real photo first.
+- [ ] 7.62x54R family mount (new): Bramit suppressor (Mosin only, 1940, main), SV-98 muzzle brake and TGP-V
+      suppressor (SV-98 only, Post-93).
+- [ ] .30-06 family mount (new): Maxim Model 15 silencer (M1903, 1910s, main), M2 flash hider (M1 Garand, WWII, main).
+- [ ] 12-gauge family mount (new): Lyman Cutts Compensator (pump shotguns: 870, maybe 590; 1926 on, main),
+      SilencerCo Salvo 12 (Post-93; which guns take its choke-thread mount to check).
+- [ ] 9x18 family mount (new): Kedr-B suppressor (Kedr, 1994, Post-93).
+- [ ] .50 AE mount (new): Magnum Research Desert Eagle muzzle brake (Post-93).
+- [ ] .22 LR: a real .22 can for the HK416 .22 and SV-99 (both threaded, Post-93); which can to check.
+
+### To invent (no real device; make it game-y, each needs its family mount)
+
+- [ ] 7.62x39: flash hider.
+- [ ] 5.45: compensator.
+- [ ] 9x19: brake; compensator for the SMGs; flash hider for non-MP5, non-Vector guns.
+- [ ] .45: brake (hider only on the Vectors).
+- [ ] 9x39: brake, compensator, flash hider.
+- [ ] 4.6x30: brake, compensator.
+- [ ] 5.7x28: brake, compensator, flash hider (aftermarket PS90 / Five-seveN comps exist but are undocumented).
+- [ ] .22 LR: brake, compensator, flash hider.
+- [ ] 9x18: brake, compensator, flash hider (the Bizon's ported device is built into its model).
+- [ ] 7.62x25 (TT-33, PPSh-41, Bizon-2-07): mount, suppressor (the wartime TT-33 can is unverified), brake,
+      compensator, flash hider.
+- [ ] 7.62x54R: compensator, removable flash hider (the SVD's is built in).
+- [ ] .30-06: brake, compensator; .30-30 (W1894) and .45-70 (M1895): mount and all four.
+- [ ] 12 gauge: brake, flash hider.
+- [ ] .50 AE: suppressor, compensator, flash hider.
+- [ ] .38 / .357 / .44 revolvers and the W1873s: mount and all four (the revolver can is invented outright).
+
 ## Smaller open items
 
 - [ ] Boxy cross-sections (user, 2026-11-27: "we can make them polygonal ... HK416, HK417 and Scars have this

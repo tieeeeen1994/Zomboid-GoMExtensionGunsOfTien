@@ -19,7 +19,7 @@ module GunsOfTien {
         Icon             = GunsOfTien_AK74_Muzzle_Brake,
         Weight           = 1.2,
         WeightModifier   = 1.2,
-        MountOn          = MarzGuns.AK74;MarzGuns.AKS74U;GunsOfTien.RPK74;GunsOfTienPost93.GROZA2,
+        MountOn          = MarzGuns.AK74;MarzGuns.AKS74U;GunsOfTien.RPK74;GunsOfTienPost93.GROZA2;MarzGuns.AK47;GunsOfTien.RPK;MarzGuns.SKS;GunsOfTienPost93.GROZA1;GunsOfTienPost93.GROZAGL;GunsOfTienPost93.A91M,
         PartType         = Canon,
         WorldStaticModel = GunsOfTien.AK74_Muzzle_Brake,
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
@@ -52,15 +52,28 @@ module GunsOfTien {
         CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }
 
+    item Clark_Compensator {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_Clark_Compensator,
+        Weight           = 1.0,
+        WeightModifier   = 1.0,
+        MountOn          = MarzGuns.M92FS;MarzGuns.HIPOWER;MarzGuns.P226;MarzGuns.M1911,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTien.Clark_Compensator,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
     item Clark_Compensator_9mm {
         DisplayCategory  = WeaponPart,
         ItemType         = base:weaponpart,
-        Icon             = GunsOfTien_Clark_Compensator_9mm,
+        Icon             = GunsOfTien_Clark_Compensator,
         Weight           = 1.0,
         WeightModifier   = 1.0,
-        MountOn          = MarzGuns.M92FS;MarzGuns.HIPOWER;MarzGuns.P226,
+        MountOn          = MarzGuns.M92FS;MarzGuns.HIPOWER;MarzGuns.P226;MarzGuns.M1911,
         PartType         = Canon,
-        WorldStaticModel = GunsOfTien.Clark_Compensator_9mm,
+        WorldStaticModel = GunsOfTien.Clark_Compensator,
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
         CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }
@@ -81,12 +94,12 @@ module GunsOfTien {
     item Clark_Compensator_45 {
         DisplayCategory  = WeaponPart,
         ItemType         = base:weaponpart,
-        Icon             = GunsOfTien_Clark_Compensator_45,
+        Icon             = GunsOfTien_Clark_Compensator,
         Weight           = 1.0,
         WeightModifier   = 1.0,
-        MountOn          = MarzGuns.M1911,
+        MountOn          = MarzGuns.M92FS;MarzGuns.HIPOWER;MarzGuns.P226;MarzGuns.M1911,
         PartType         = Canon,
-        WorldStaticModel = GunsOfTien.Clark_Compensator_45,
+        WorldStaticModel = GunsOfTien.Clark_Compensator,
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
         CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }

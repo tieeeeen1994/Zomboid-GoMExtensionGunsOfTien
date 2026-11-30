@@ -90,11 +90,13 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
   the SR-25, FN FAL, G3, M14, M24, PSG-1 and Remington 700. No mount on the RPD, M60, AUG HBAR, Colt Single Action Army, MP5K or
   MP5SD, where nothing would fit
 - Real muzzle devices, each fitting only the guns the real one was made for, on its calibre's muzzle mount: the AKM
-  slant compensator (AK-47, RPK, SKS), the AK-74 muzzle brake and AKS-74U muzzle booster (AK-74, AKS-74U, RPK-74), H&K's
-  three-lug flash hider (MP5A3, MP5A2), Clark race compensators for 9mm pistols (Beretta 92FS, Hi-Power, P226) and the
-  M1911, and the Thompson's Cutts compensator; with the Post-93 add-on SureFire's SF3P flash hider (FN FAL, FN SCAR-H,
-  G3, HK417, M14, M24, MDRx .308, Mk 11, PSG-1, Remington 700, SR-25), SFMB muzzle brake and WarComp (FN SCAR-H, G3,
-  HK417, M24, MDRx .308, Mk 11, PSG-1, Remington 700, SR-25); the Grozas take the AK ones. Each removes the muzzle flash
+  slant compensator (AK-47, RPK, SKS), the AK-74 muzzle brake (every AK: AK-74, AKS-74U, RPK-74, AK-47, RPK, SKS) and
+  AKS-74U muzzle booster (AK-74, AKS-74U, RPK-74), H&K's three-lug flash hider (MP5A3, MP5A2), the Clark race
+  compensator (Beretta 92FS, Hi-Power, P226, M1911; the two old Clarks are swapped for it, sandbox option Update
+  Parts on Saved Guns, on by default), and the Thompson's Cutts compensator; with the Post-93 add-on SureFire's SF3P flash
+  hider (FN FAL, FN SCAR-H, G3, HK417, M14, M24, MDRx .308, Mk 11, PSG-1, Remington 700, SR-25, MP7A1, MP7A2), SFMB
+  muzzle brake and WarComp (FN SCAR-H, G3, HK417, M24, MDRx .308, Mk 11, PSG-1, Remington 700, SR-25) and KRISS's
+  Vector flash hider (every Vector); the Grozas and A-91M take the AK ones. Each removes the muzzle flash
   and lowers the sound a little (compensators Sound Radius by 15 and Volume by 4, hiders and brakes by 10 and 2, as
   Guns of Marz's own), and does its real job: compensators Aiming Time -3 and automatic fire spread -10%, muzzle
   brakes Aiming Time -5 and spread -5%, flash hiders Hit Chance +2%, Guns of Marz's LR2, LX and Trix42 included. Found

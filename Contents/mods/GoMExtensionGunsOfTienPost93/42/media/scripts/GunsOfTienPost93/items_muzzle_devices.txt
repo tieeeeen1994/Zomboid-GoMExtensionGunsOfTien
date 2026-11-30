@@ -6,7 +6,7 @@ module GunsOfTienPost93 {
         Icon             = GunsOfTienPost93_SF3P_Flash_Hider,
         Weight           = 0.9,
         WeightModifier   = 0.9,
-        MountOn          = GunsOfTien.SR25;GunsOfTienPost93.SCARH;GunsOfTienPost93.HK417;GunsOfTienPost93.HK417S;GunsOfTienPost93.MK11;GunsOfTienPost93.MDR308;MarzGuns.G3;MarzGuns.M24;MarzGuns.PSG1;MarzGuns.REMINGTON_700;MarzGuns.FAL;MarzGuns.M14,
+        MountOn          = GunsOfTien.SR25;GunsOfTienPost93.SCARH;GunsOfTienPost93.HK417;GunsOfTienPost93.HK417S;GunsOfTienPost93.MK11;GunsOfTienPost93.MDR308;MarzGuns.G3;MarzGuns.M24;MarzGuns.PSG1;MarzGuns.REMINGTON_700;MarzGuns.FAL;MarzGuns.M14;GunsOfTienPost93.MP7A1;GunsOfTienPost93.MP7A2,
         PartType         = Canon,
         WorldStaticModel = GunsOfTienPost93.SF3P_Flash_Hider,
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
@@ -35,6 +35,19 @@ module GunsOfTienPost93 {
         MountOn          = GunsOfTien.SR25;GunsOfTienPost93.SCARH;GunsOfTienPost93.HK417;GunsOfTienPost93.HK417S;GunsOfTienPost93.MK11;GunsOfTienPost93.MDR308;MarzGuns.G3;MarzGuns.M24;MarzGuns.PSG1;MarzGuns.REMINGTON_700,
         PartType         = Canon,
         WorldStaticModel = GunsOfTienPost93.WarComp_Flash_Hider,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item Vector_Flash_Hider {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTienPost93_Vector_Flash_Hider,
+        Weight           = 0.9,
+        WeightModifier   = 0.9,
+        MountOn          = GunsOfTienPost93.VECTOR45;GunsOfTienPost93.VECTORCRB;GunsOfTienPost93.VECTOR9;GunsOfTienPost93.VECTORSDP,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTienPost93.Vector_Flash_Hider,
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
         CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }

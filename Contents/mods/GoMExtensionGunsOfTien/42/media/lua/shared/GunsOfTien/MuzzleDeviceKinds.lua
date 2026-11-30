@@ -4,4 +4,6 @@ return {
     brake = { aim = -5, spread = 0.95, lines = { "Aiming Time reduced by 5", "Automatic fire spread reduced by 5%" } },
     hider = { hit = 2, lines = { "Hit Chance increased by 2%" } },
     gom = { ["MarzGuns.LR2_Compensator"] = "comp", ["MarzGuns.LX_Flashhider"] = "hider", ["MarzGuns.Trix42_Muzzlebreak"] = "brake" },
+    slimMount = "GunsOfTien.Muzzle_Mount_Device_Slim",
+    slimMounts = { ["MarzGuns.AK_Muzzle_Mount_Device"] = true, ["MarzGuns.45_Muzzle_Mount_Device"] = true, ["MarzGuns.Pistol_Muzzle_Mount_Device"] = true, ["GunsOfTien.SMG9_Muzzle_Mount_Device"] = true, ["GunsOfTienPost93.SCARH_Muzzle_Mount_Device"] = true },
 }

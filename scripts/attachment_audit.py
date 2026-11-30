@@ -552,5 +552,32 @@ if "--suppressors" in sys.argv:
     json.dump({"cans": cans, "names": {g: name(g) for g in guns}, "guns": guns,
                "built_in": sorted(g for g, parts in integrated.items() if "suppressor" in parts and g in report)},
               open(sys.argv[sys.argv.index("--suppressors") + 1], "w"), indent=1)
+if "--muzzle-lines" in sys.argv:
+    # muzzle_fit_audit.py: per gun, every fittable muzzle part with the model the gun draws it with (the last
+    # ModelWeaponPart line of that part type: Item.DoParam overwrites the model of a part type already listed), its
+    # point, its part type, and the mounts it needs (any of) that fit the gun too
+    lines = {}
+    for gun in guns:
+        drawn = {}
+        for v in items[gun].get("modelweaponpart[]", []):
+            bits = v.split()
+            if len(bits) >= 2:
+                drawn[bits[0]] = (bits[1], bits[3] if len(bits) > 3 else None)
+        fit = set(report[gun]["fittable"])
+        entry = {}
+        for part in sorted(fit):
+            kind = items.get(part, {}).get("parttype", "")
+            if kind in ("Canon", "CanonMount") and part in drawn:
+                entry[part] = {"model": drawn[part][0], "point": drawn[part][1], "kind": kind,
+                               "mounts": sorted(deps_any.get(part, set()) & fit)}
+        if entry:
+            lines[gun] = entry
+    # points our Lua gives GoM's gun models at load (GoMAttachments.POINTS: model -> point -> offset)
+    added = {}
+    for model, pts in lua_table(req("GunsOfTien/GoMAttachments").POINTS).items():
+        added[model] = {pt: lua_list(o) for pt, o in lua_table(pts).items()}
+    json.dump({"names": {g: name(g) for g in lines}, "sprite": {g: items[g].get("weaponsprite") for g in lines},
+               "points": added, "lines": lines},
+              open(sys.argv[sys.argv.index("--muzzle-lines") + 1], "w"), indent=1)
 if "--json" in sys.argv:
     json.dump(report, open(sys.argv[sys.argv.index("--json") + 1], "w"), indent=1, default=list)

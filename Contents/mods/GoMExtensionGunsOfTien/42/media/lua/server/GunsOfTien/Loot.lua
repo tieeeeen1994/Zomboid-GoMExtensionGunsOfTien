@@ -106,18 +106,23 @@ local LISTS = {
 }
 
 -- the real muzzle devices (MuzzleFamilies.lua): one alternative per family in GoM's muzzle device spawner, the
--- devices and their family's mount, as GoM's AR devices with the AR mount (the main mod's devices; Post-93's own)
+-- devices and their family's mount, as GoM's AR devices with the AR mount (the main mod's devices; Post-93's own).
+-- A device merged into another (`replacedBy`) never spawns; one that fits several mounts (the Clark) spawns with each
+-- of them but an old merged mount (GunsOfTien_ReplacedParts, Suppressors.lua).
 local DEVICE_ALTERNATIVES = {}
 do
     local byMount, order = {}, {}
     for device, d in pairs(require("GunsOfTien/MuzzleDevicesTable")) do
-        if device:sub(1, 11) == "GunsOfTien." and d.mounts[1] then
-            local mount = d.mounts[1]
-            if not byMount[mount] then
-                byMount[mount] = {}
-                order[#order + 1] = mount
+        if device:sub(1, 11) == "GunsOfTien." and not d.replacedBy then
+            for _, mount in ipairs(d.mounts) do
+                if not (GunsOfTien_ReplacedParts and GunsOfTien_ReplacedParts[mount]) then
+                    if not byMount[mount] then
+                        byMount[mount] = {}
+                        order[#order + 1] = mount
+                    end
+                    table.insert(byMount[mount], device)
+                end
             end
-            table.insert(byMount[mount], device)
         end
     end
     table.sort(order)

@@ -15,8 +15,13 @@
     out of its container (or off the floor) and a new one put in the same place. The old item stays defined and works
     as the new one meanwhile, so anything this misses still works.
 
-    Sandbox option UpdateSavedParts ("Update Parts on Saved Guns", on by default; user, 2026-11-23: "let's just add a
-    sandbox option that turns it off"), read live: off, nothing is checked (the old mount still works as GoM's).
+    Sandbox option MigrateSavedParts<N> ("Update Parts on Saved Guns", on by default; user, 2026-11-23: "let's just add
+    a sandbox option that turns it off"), read live: off, nothing is checked (old parts keep working). Its key carries
+    a version (user, 2026-12-01: "we need to add like MigrateSavedParts2 ... because this may happen again soon"):
+    whenever parts are removed or merged again, bump OPTION here and the option's name in sandbox-options.txt (its
+    translation key GunsOfTien_MigrateSavedParts stays), so every server has it on again, the old key is dropped by
+    the game and admins who had turned it off get the new work done. 1 = UpdateSavedParts (bipods, the 9mm SMG mount),
+    2 = the Clark compensators merged (MuzzleFamilies.lua), 2026-12-01.
 
     When, on the server and in single player:
     - every chunk as it loads (LoadChunk, at the end of the chunk's load): its objects' containers, corpses and floor
@@ -48,9 +53,11 @@ local function replacedParts()
     return GunsOfTien_ReplacedParts or {}
 end
 
+local OPTION = "MigrateSavedParts2"            -- bump with sandbox-options.txt when parts are removed or merged again
+
 local function isEnabled()
     local vars = SandboxVars and SandboxVars.GunsOfTien
-    return vars ~= nil and vars.UpdateSavedParts == true
+    return vars ~= nil and vars[OPTION] == true
 end
 
 local function anyWork()

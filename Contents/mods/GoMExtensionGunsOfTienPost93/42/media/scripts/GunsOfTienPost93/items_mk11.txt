@@ -96,6 +96,7 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = GunsOfTienPost93.SF3P_Flash_Hider GunsOfTienPost93.SF3P_Flash_Hider canon canon,
         ModelWeaponPart              = GunsOfTienPost93.SFMB_Muzzle_Brake GunsOfTienPost93.SFMB_Muzzle_Brake canon canon,
         ModelWeaponPart              = GunsOfTienPost93.WarComp_Flash_Hider GunsOfTienPost93.WarComp_Flash_Hider canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.SCARH_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
         ModelWeaponPart              = MarzGuns.EXPS1_Sight MarzGuns.EXPS1_Sight scope scope,
         ModelWeaponPart              = MarzGuns.EXPS3_Sight MarzGuns.EXPS3_Sight scope scope,
         ModelWeaponPart              = MarzGuns.ElcanX2_Scope MarzGuns.ElcanX2_Scope scope scope,

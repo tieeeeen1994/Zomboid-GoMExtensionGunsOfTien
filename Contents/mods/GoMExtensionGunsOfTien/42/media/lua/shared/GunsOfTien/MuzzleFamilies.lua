@@ -137,6 +137,20 @@ local function addBonus(device, kind, mods)
     return mods
 end
 
+-- A mount is a sleeve at `canon`, where the device hangs too, so a real-size device sat inside it (the AKM slant
+-- compensator whole; scripts/muzzle_devices.py SLIM_MOUNT, muzzle_fit_audit.py): on GoM's guns that take one of our
+-- devices, the mounts it needs are drawn with the slim model (a line for a part type the gun already lists replaces
+-- that line's model: Item.DoParam). Our own guns have the line in their scripts.
+local slimmed = {}
+local function slimMounts(gun, mounts)
+    for _, mount in ipairs(mounts) do
+        if KINDS.slimMounts[mount] and not slimmed[gun .. mount] then
+            slimmed[gun .. mount] = true
+            table.insert(GoMAttachments.LINES[gun], { mount, KINDS.slimMount, "canon" })
+        end
+    end
+end
+
 local stats = {}
 for device, d in pairs(DEVICES) do
     stats[device] = addBonus(device, d.kind, {
@@ -145,10 +159,18 @@ for device, d in pairs(DEVICES) do
         SF.Set("MuzzleFlashModelKey", nil),
     })
     RequiredAttachment.RegisterRequired({ device }, d.mounts)
+    if d.replacedBy then
+        -- merged into one item (2026-12-01): swapped on saved guns and loose by server/GunsOfTien/RemovedParts.lua
+        -- while the sandbox option MigrateSavedParts2 is on; until then the old one keeps working as before
+        GunsOfTien_ReplacedParts = GunsOfTien_ReplacedParts or {}
+        GunsOfTien_ReplacedParts[device] = d.replacedBy
+    end
     for _, gun in ipairs(d.guns) do
         if string.sub(gun, 1, 9) == "MarzGuns." then
             GoMAttachments.LINES[gun] = GoMAttachments.LINES[gun] or {}
-            table.insert(GoMAttachments.LINES[gun], { device, device, "canon" })
+            -- a merged device draws that calibre's part on the gun (`models`, muzzle_devices.py MODELS)
+            table.insert(GoMAttachments.LINES[gun], { device, d.models and d.models[gun] or device, "canon" })
+            slimMounts(gun, d.mounts)
         end
     end
 end

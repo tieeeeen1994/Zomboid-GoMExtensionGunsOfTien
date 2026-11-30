@@ -20,6 +20,7 @@ import re
 import sys
 
 import bpy
+from mathutils import Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
@@ -42,7 +43,7 @@ NOT_ACCESSORY = ("Integrated", "Bolt_", "Slide_", "Hammer_", "Cylinder_", "Pump_
 def blocks(text, kind):
     """(module, name, body) of every `kind NAME { ... }` block, braces matched."""
     mod = None
-    for m in re.finditer(r"\bmodule\s+(\w+)|\b%s\s+([\w\-]+)\s*\{" % kind, text):
+    for m in re.finditer(r"\bmodule\s+(\w+)|\b%s\s+([\w\-&]+)\s*\{" % kind, text):
         if m.group(1):
             mod = m.group(1)
             continue
@@ -96,9 +97,18 @@ def mesh_of(model):
     if fbx not in meshes:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         bpy.ops.import_scene.fbx(filepath=fbx)
-        meshes[fbx] = {o.name.lower(): ([(v.co.x, v.co.y, -v.co.z) for v in o.data.vertices],
-                                        [tuple(p.vertices) for p in o.data.polygons])
-                       for o in bpy.data.objects if o.type == "MESH"}
+        # The engine draws a mesh through its node's own transform (ProcessedAiScene.initMeshTransform: node x
+        # parents). Blender's import shows a plain node as rotation (90, 0, 0), scale 0.01, so what a node has
+        # beyond that is applied here. One weapon node has any (found 2026-12-01): GoM's Muzzle_Mount_Device,
+        # scaling 0.5, so it is drawn at half its raw size (r 0.0079 x 0.0412, not 0.0157 x 0.0824).
+        plain = (Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Scale(0.01, 4)).inverted()
+        meshes[fbx] = {}
+        for o in bpy.data.objects:
+            if o.type != "MESH":
+                continue
+            own = plain @ o.matrix_world
+            co = [own @ v.co for v in o.data.vertices]
+            meshes[fbx][o.name.lower()] = ([(c.x, c.y, -c.z) for c in co], [tuple(p.vertices) for p in o.data.polygons])
     nodes = meshes[fbx]
     verts, polys = nodes[node.lower()] if node else next(iter(nodes.values()))
     return [tuple(c * m["scale"] for c in v) for v in verts], polys

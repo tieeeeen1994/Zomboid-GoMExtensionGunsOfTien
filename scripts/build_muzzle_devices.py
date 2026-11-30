@@ -119,21 +119,23 @@ def akm_slant():
     return cut(ob, wedge, cavity)
 
 
-def ak74_brake():
+def ak74_brake(bore_r=2.9, name="AK74_Muzzle_Brake"):
     """AK-74 muzzle brake (Izhmash, 1974): 24x1.5 RH, about 82 x 26.5 mm. Rear collar with the pin notches, the body
     with three small vent holes on top, the big window through both sides near the front, and the front nose
-    (references/muzzle/ak74_brake: Arsenal's AK-141, measured on its side view, 0.1 mm a pixel)."""
+    (references/muzzle/ak74_brake: Arsenal's AK-141, measured on its side view, 0.1 mm a pixel). Drawn on the
+    7.62x39 AKs too, as its 7.62 version (references/muzzle/ak74_brake_762: Century's "Modern 74"): the same
+    outside, a 7.62 bore."""
     def build(b):
         b.lathe("y", (0, 0, 0), [(0, 9.0), (0, 13.7), (15.5, 13.7), (16.0, 13.25), (73.5, 13.25), (74.0, 8.0),
                                   (82.0, 8.0), (82.0, 2.9)], seg=SEG, mat="metal")
-    ob = solid(build, "AK74_Muzzle_Brake")
+    ob = solid(build, name)
     chamber = cyl_cutter("c", 20.0, 73.8, 9.5)
     window = box_cutter("wnd", -20, 20, 57.0, 73.5, -9.0, 9.0)
     holes = [cyl_cutter("h%d" % i, -15.0, 15.0, 1.5, axis="z", at=(0, 31.0 + 2.5 * i, 0),
                         rot=Matrix.Rotation(math.radians(a), 4, 'Y')) for i, a in enumerate((-35, 0, 35))]
     notches = [box_cutter("n%d" % i, -2.0, 2.0, -1.0, 3.0, 11.5, 15.0, rot=Matrix.Rotation(math.radians(a), 4, 'Y'))
                for i, a in enumerate((0, 180))]
-    bore = cyl_cutter("b", -1.0, 83.0, 2.9)
+    bore = cyl_cutter("b", -1.0, 83.0, bore_r)
     return cut(ob, chamber, window, *holes, *notches, bore)
 
 
@@ -172,7 +174,7 @@ def mp5_flash_hider():
     return cut(ob, inner, sleeve, latch, *slots)
 
 
-def clark_comp(cal):
+def clark_comp(cal, name=None):
     """Clark Custom's IPSC race compensator (1980s, 0.575-40 on a race barrel): a short cylinder with flats on its
     sides and two wide ports across its top, about 38 x 24 mm (references/muzzle/clark_comp: Clark's own photo of the
     .38 Super / 9mm and .45 comps side by side, and one on a barrel). The two differ in bore (Clark: .390 / .475 in)."""
@@ -180,7 +182,7 @@ def clark_comp(cal):
     def build(b):
         b.lathe("y", (0, 0, 0), [(0, bore), (0, 11.0), (0.8, 12.0), (37.2, 12.0), (38.0, 11.0), (38.0, bore)],
                 seg=SEG, mat="metal")
-    ob = solid(build, "Clark_Compensator_" + ("9mm" if cal == "9mm" else "45"))
+    ob = solid(build, name or "Clark_Compensator_" + ("9mm" if cal == "9mm" else "45"))
     flats = [box_cutter("f%d" % i, x0, x1, -1.0, 39.0, -14.0, 14.0)
              for i, (x0, x1) in enumerate(((10.5, 14.0), (-14.0, -10.5)))]
     chamber = cyl_cutter("c", 7.0, 34.0, 7.5)
@@ -254,17 +256,45 @@ def warcomp():
     return cut(ob, inner, *tines, *ports, *teeth, bore)
 
 
+def vector_hider(od, name):
+    """KRISS's Gen 3 Vector flash hider (.45 on .578x28, 9mm on 1/2-28; references/muzzle/vector_flash_hider:
+    KRISS's photos): a plain rear collar, a narrow groove, then a tube with four long slots ending before a closed
+    front ring with a chamfer. Measured on the .45's side view in diameters (2.27 long, collar 0.16, groove to 0.23,
+    slots 0.29 - 0.92); `od` assumed (the .45's 22.2 mm, drawn on every Vector)."""
+    L = 2.27 * od
+    R = od / 2
+    def build(b):
+        b.lathe("y", (0, 0, 0), [(0, R * 0.42), (0, R), (0.16 * L, R), (0.165 * L, R * 0.84), (0.225 * L, R * 0.84),
+                                  (0.23 * L, R), (L - 1.2, R), (L, R - 1.0), (L, R * 0.62)], seg=SEG, mat="metal")
+    ob = solid(build, name)
+    inner = cyl_cutter("i", 0.26 * L, L + 1.0, R * 0.62)
+    rear = cyl_cutter("r", -1.0, 0.27 * L, R * 0.42)
+    slots = []
+    for i in range(4):
+        r = Matrix.Rotation(math.radians(90 * i), 4, 'Y')
+        slots.append(box_cutter("s%d" % i, -R * 0.2, R * 0.2, 0.33 * L, 0.88 * L, R * 0.4, R + 2.0, rot=r))
+        slots.append(box_cutter("t%d" % i, -R * 0.1, R * 0.1, 0.29 * L, 0.92 * L, R * 0.4, R + 2.0, rot=r))
+    return cut(ob, inner, rear, *slots)
+
+
+# meshes of muzzle_devices.MODELS that are no device's own: node -> (builder, game units per mm)
+MESHES = {
+    "AK74_Muzzle_Brake_762": (lambda: ak74_brake(4.3, "AK74_Muzzle_Brake_762"), 0.00064),
+}
+
 BUILDERS = {
     "AKM_Slant_Compensator": akm_slant,
     "AK74_Muzzle_Brake": ak74_brake,
     "AKS74U_Muzzle_Booster": aks74u_booster,
     "MP5_Flash_Hider": mp5_flash_hider,
+    "Clark_Compensator": lambda: clark_comp("45", "Clark_Compensator"),     # merged: the .45's wider bore
     "Clark_Compensator_9mm": lambda: clark_comp("9mm"),
     "Cutts_Compensator": cutts,
     "Clark_Compensator_45": lambda: clark_comp("45"),
     "SF3P_Flash_Hider": sf3p,
     "SFMB_Muzzle_Brake": sfmb,
     "WarComp_Flash_Hider": warcomp,
+    "Vector_Flash_Hider": lambda: vector_hider(22.2, "Vector_Flash_Hider"),
 }
 
 
@@ -317,13 +347,16 @@ def main():
     scene.world.color = (0, 0, 0)
     for mod in ("main", "post93"):
         obs = []
-        for d in MD.of_mod(mod):
-            ob = finish(BUILDERS[d["node"]](), d["scale"])
+        jobs = [(d["node"], BUILDERS[d["node"]], d["scale"]) for d in MD.of_mod(mod)]
+        jobs += [(node, MESHES[node][0], MESHES[node][1]) for node, (m, mesh, _) in sorted(MD.MODELS.items())
+                 if m == mod and mesh == node]
+        for node, build, scale in jobs:
+            ob = finish(build(), scale)
             kit.unwrap([ob], 0.012)
             os.makedirs(os.path.join(MEDIA[mod], TEX[mod]), exist_ok=True)
-            texture(ob, 128, os.path.join(MEDIA[mod], TEX[mod], d["node"] + ".png"))
+            texture(ob, 128, os.path.join(MEDIA[mod], TEX[mod], node + ".png"))
             b = kit.bounds_of(ob)
-            print("%-24s tris %5d  min %s  max %s" % (d["node"], b["tris"], b["min"], b["max"]))
+            print("%-24s tris %5d  min %s  max %s" % (node, b["tris"], b["min"], b["max"]))
             obs.append(ob)
         kit.export(obs, os.path.join(MEDIA[mod], FBX[mod]))
 
