@@ -116,16 +116,17 @@ DEVICES = [
     # server/GunsOfTien/RemovedParts.lua, sandbox option MigrateSavedParts2)
     dict(node='Clark_Compensator', mod='main', kind='comp', name='Clark Compensator (9mm and .45 Pistols)',
          mounts=[NINE_MOUNT, OLD_NINE_MOUNT, ACP45_MOUNT], family='9x19mm or .45 ACP',
-         guns=['MarzGuns.M92FS', 'MarzGuns.HIPOWER', 'MarzGuns.P226', 'MarzGuns.M1911'], scale=0.00071,
+         guns=['MarzGuns.M92FS', 'MarzGuns.HIPOWER', 'MarzGuns.P226', 'MarzGuns.M1911'], scale=0.00071, turned=True,
          drawn_as={g: 'Clark_Compensator_9mm' for g in ('MarzGuns.M92FS', 'MarzGuns.HIPOWER', 'MarzGuns.P226')}),
     dict(node='Clark_Compensator_9mm', mod='main', kind='comp', name='Clark Compensator (9mm Pistols)',
          mounts=[NINE_MOUNT, OLD_NINE_MOUNT], family='9x19mm',
          guns=['MarzGuns.M92FS', 'MarzGuns.HIPOWER', 'MarzGuns.P226'],
-         scale=0.00072, replaced_by='Clark_Compensator'),
+         scale=0.00072, replaced_by='Clark_Compensator', turned=True),
     dict(node='Cutts_Compensator', mod='main', kind='comp', name='Cutts Compensator (Thompson)',
          mounts=[ACP45_MOUNT], family='.45', guns=['MarzGuns.THOMPSON'], scale=0.00066),
     dict(node='Clark_Compensator_45', mod='main', kind='comp', name='Clark Compensator (.45 Pistols)',
-         mounts=[ACP45_MOUNT], family='.45', guns=['MarzGuns.M1911'], scale=0.00070, replaced_by='Clark_Compensator'),
+         mounts=[ACP45_MOUNT], family='.45', guns=['MarzGuns.M1911'], scale=0.00070, replaced_by='Clark_Compensator',
+         turned=True),
     # SureFire's suppressor mounts (Post-93): 5/8-24, SR25 and M15x1 versions; FAL and M14 versions of the SF3P only
     # also SureFire's 3-prong for the H&K MP7 since 2026-12-01 (merged: one item), at its 7.62 size there too: the
     # MP7's mount is a sleeve over the gun's own flash hider (r 0.0058 x 0.0311 units), which a device must cover
@@ -185,6 +186,195 @@ DEVICES = [
          mounts=[AE50_MOUNT], family='.50 AE', guns=['MarzGuns.DEAGLE'], scale=0.000636, tex=256),
 ]
 
+# ---------------------------------------------------------------------------------------------------------------
+# Invented parts (user, 2026-12-01: "At least each calibre gets a suppressor, muzzle break, compensator and a flash
+# hider", then "We can merge stuff"; TODO.md). No real part fills these gaps, so one plain design per kind
+# (build_muzzle_devices.py `inv_*`), named as a line of its own so a player can tell them from the real ones:
+# TB = muzzle brake (two windows a side), TC = compensator (three ports on top), TF = flash hider (six slots),
+# TS = suppressor. **One item per kind and bore class** (CLASSES: 6 = .22 / 4.6 / 5.45 / 5.7, 9 = 9mm and .38 / .357,
+# 30 = .30 and 7.62, 45 = .44 to .50, 12 = 12 gauge), fitting every gun of the class's calibre families on that
+# family's mount (a part's mounts are any-of), and drawn on each gun at its own family's size (`drawn_as`), as the
+# Clark and the Vector hider are. Stats by kind as every other device, GoM's can stats for the suppressors.
+# FAMILIES fields: tag, mounts, family (the mount's name in tooltips), guns, bore mm, game units per mm, (outer
+# diameter, brake length, compensator length, hider length) mm, (can diameter, length) mm. Diameters are the bore +
+# 13 mm, never under 21 (a part must be wider than the MP7's mount sleeve) and 27 on the 5.7x28mm guns (the P90's
+# sleeve), the cans wider still: scripts/muzzle_fit_audit.py.
+# ---------------------------------------------------------------------------------------------------------------
+# Guns held like a pistol are modelled turned over (half a turn about the bore: GoM's way, CLAUDE.md "Held like a
+# pistol, so exported upside down"), and a part at `canon` is drawn in the gun's frame, so a part with a top and a
+# bottom shows upside down on them. Such a part is built turned for these guns (`turned=True` when it fits only
+# them, else a second `<mesh>_Turned` mesh through `drawn_as`). Not the Groza-2: its `canon` point is turned
+# itself. Checked against the scripts by `py scripts/muzzle_devices.py` (SwingAnim = Handgun).
+TURNED = {
+    'GunsOfTien.GLOCK21', 'GunsOfTien.MICROUZI', 'GunsOfTien.MINIUZI', 'GunsOfTien.P90', 'GunsOfTien.PPK',
+    'GunsOfTien.SKORPION', 'GunsOfTien.TMP', 'GunsOfTien.TT33', 'GunsOfTien.UZI', 'GunsOfTienPost93.HK416QR22',
+    'GunsOfTienPost93.KEDR', 'GunsOfTienPost93.MP7A1', 'GunsOfTienPost93.MP7A2', 'GunsOfTienPost93.P90TR',
+    'GunsOfTienPost93.UCP', 'GunsOfTienPost93.VECTOR9', 'GunsOfTienPost93.VECTORSDP', 'MarzGuns.COLT_SINGLE',
+    'MarzGuns.DEAGLE', 'MarzGuns.DETECTIVE_38', 'MarzGuns.FIVESEVEN', 'MarzGuns.GLOCK17', 'MarzGuns.HIPOWER',
+    'MarzGuns.M1911', 'MarzGuns.M92FS', 'MarzGuns.M93R', 'MarzGuns.MAC10', 'MarzGuns.MP412', 'MarzGuns.MP5K',
+    'MarzGuns.P226', 'MarzGuns.PYTHON', 'MarzGuns.RHINO', 'MarzGuns.SW629', 'MarzGuns.TEC9', 'MarzGuns.USP',
+    'MarzGuns.VP70M',
+}
+TURNED_CANON = {'GunsOfTienPost93.GROZA2'}          # pistol-held, but its `canon` point turns parts upright itself
+
+P93 = 'GunsOfTienPost93.'
+NINE_GUNS = ['GunsOfTien.MICROUZI', 'GunsOfTien.MINIUZI', 'GunsOfTien.TMP', 'GunsOfTien.UZI', 'GunsOfTien.UZI_2H',
+             P93 + 'AUGPARA', P93 + 'BIZON201', P93 + 'UMP9', P93 + 'VECTOR9', P93 + 'VECTORSDP', P93 + 'VITYAZ',
+             'MarzGuns.GLOCK17', 'MarzGuns.HIPOWER', 'MarzGuns.M92FS', 'MarzGuns.M93R', 'MarzGuns.MP5',
+             'MarzGuns.MP5A2', 'MarzGuns.P226', 'MarzGuns.TEC9', 'MarzGuns.VP70M']
+ACP45_GUNS = ['GunsOfTien.GLOCK21', P93 + 'UMP45', P93 + 'VECTOR45', P93 + 'VECTORCRB', 'MarzGuns.CAMP_CARBINE',
+              'MarzGuns.M1911', 'MarzGuns.MAC10', 'MarzGuns.THOMPSON', 'MarzGuns.USP']
+A91_MOUNT = P93 + '9A91_Muzzle_Mount_Device'
+P90_MOUNT = P93 + 'P90_Muzzle_Mount_Device'
+SLIM_MOUNTS_MORE = [A91_MOUNT]                      # our 9x39mm adapter (r 0.0094) is wider than a device
+PDW = (56, 52, 58)                                  # brake, compensator, hider lengths: longer than the MP7's sleeve
+PISTOL = (46, 42, 48)
+RIFLE = (60, 55, 62)
+FAMILIES = {f['tag']: f for f in [
+    dict(tag='22', mounts=[LR22_MOUNT], family='.22 LR', guns=['GunsOfTien.PPK', P93 + 'HK416QR22'], bore=5.9,
+         scale=0.000603, size=(21,) + PISTOL, can=(27, 130)),
+    dict(tag='46', mounts=[MP7_MOUNT], family='4.6x30mm', guns=[P93 + 'MP7A1', P93 + 'MP7A2', P93 + 'UCP'], bore=4.9,
+         scale=0.000603, size=(21,) + PDW, can=(30, 150)),
+    dict(tag='57', mounts=[P90_MOUNT], family='5.7x28mm',
+         guns=['GunsOfTien.P90', P93 + 'P90TR', P93 + 'PS90', 'MarzGuns.FIVESEVEN'], bore=6.0, scale=0.000603,
+         size=(27,) + PDW, can=(32, 160)),
+    # 24 mm: wider than the RPK-74's own flash hider (r 0.0070), which a part hangs behind
+    dict(tag='545', mounts=[AK_MOUNT], family='AK', guns=AK545, bore=5.9, scale=0.00064, size=(24,) + RIFLE,
+         can=(36, 190)),
+    dict(tag='919', mounts=[NINE_MOUNT, OLD_NINE_MOUNT], family='9x19mm', guns=NINE_GUNS, bore=9.2, scale=0.00066,
+         size=(22,) + PISTOL, can=(35, 180)),
+    dict(tag='918', mounts=[MAK_MOUNT], family='9x18mm', guns=['GunsOfTien.SKORPION', P93 + 'BIZON', P93 + 'KEDR'],
+         bore=9.5, scale=0.000603, size=(22,) + PISTOL, can=(33, 170)),
+    dict(tag='939', mounts=[A91_MOUNT], family='9x39mm', guns=[P93 + '9A91', P93 + 'VSK94'], bore=9.4,
+         scale=0.000603, size=(22,) + RIFLE, can=(38, 190)),
+    # one family for .38 Special and .357 Magnum (one bore, and a .357 gun fires both), the revolvers and the 1873s
+    dict(tag='357', mounts=['GunsOfTien.357_Muzzle_Mount_Device'], family='.38 / .357',
+         guns=['MarzGuns.PYTHON', 'MarzGuns.RHINO', 'MarzGuns.DETECTIVE_38', 'MarzGuns.MP412', 'MarzGuns.W1873',
+               'MarzGuns.W1873_CARBINE'], bore=9.3, scale=0.00068, size=(22,) + PISTOL, can=(36, 170)),
+    dict(tag='739', mounts=[AK_MOUNT], family='AK', guns=AK762, bore=7.9, scale=0.00064, size=(22,) + RIFLE,
+         can=(40, 200)),
+    dict(tag='725', mounts=['GunsOfTien.762x25_Muzzle_Mount_Device'], family='7.62x25mm',
+         guns=['GunsOfTien.PPSH41', 'GunsOfTien.TT33', P93 + 'BIZON207'], bore=8.0, scale=0.000603,
+         size=(21,) + PISTOL, can=(35, 180)),
+    dict(tag='54R', mounts=[R54_MOUNT], family='7.62x54mmR', guns=['MarzGuns.MOSIN'], bore=8.0,
+         scale=0.00061, size=(23,) + RIFLE, can=(40, 200)),
+    # the SV-98 at its own size: a part there goes over the thread protector sleeve our model carries (r 0.0082)
+    dict(tag='54S', mounts=[R54_MOUNT], family='7.62x54mmR', guns=[P93 + 'SV98'], bore=8.0,
+         scale=0.000603, size=(29,) + RIFLE, can=(40, 200)),
+    dict(tag='3006', mounts=[M3006_MOUNT], family='.30-06', guns=['MarzGuns.M1903', 'MarzGuns.M1_GARAND'], bore=8.0,
+         scale=0.00062, size=(23,) + RIFLE, can=(40, 200)),
+    dict(tag='3030', mounts=['GunsOfTien.3030_Muzzle_Mount_Device'], family='.30-30', guns=['MarzGuns.W1894'],
+         bore=8.0, scale=0.00064, size=(23,) + RIFLE, can=(40, 200)),
+    # wider and longer than the HK417's own flash hider (r 0.0071 x 0.0380 from `canon`), as SureFire's are
+    dict(tag='751', mounts=[NATO762_MOUNT], family='7.62x51mm', guns=NATO762_THREADED + ['MarzGuns.FAL', 'MarzGuns.M14'],
+         bore=8.0, scale=0.000603, size=(25, 66, 64, 68), can=(40, 200)),
+    dict(tag='45A', mounts=[ACP45_MOUNT], family='.45', guns=ACP45_GUNS, bore=11.7, scale=0.00068,
+         size=(25,) + PISTOL, can=(38, 185)),
+    dict(tag='44M', mounts=['GunsOfTien.44_Muzzle_Mount_Device'], family='.44', guns=['MarzGuns.SW629'], bore=11.2,
+         scale=0.00068, size=(24,) + PISTOL, can=(38, 180)),
+    dict(tag='4570', mounts=['GunsOfTien.4570_Muzzle_Mount_Device'], family='.45-70', guns=['MarzGuns.M1895'],
+         bore=11.9, scale=0.00064, size=(25,) + RIFLE, can=(44, 210)),
+    dict(tag='50AE', mounts=[AE50_MOUNT], family='.50 AE', guns=['MarzGuns.DEAGLE'], bore=13.0, scale=0.000636,
+         size=(26,) + PISTOL, can=(40, 185)),
+    dict(tag='12G', mounts=[G12_MOUNT], family='12 Gauge',
+         guns=['MarzGuns.REMINGTON_870', 'MarzGuns.MOSSBERG_590', 'MarzGuns.BENELLI_M4'], bore=18.6, scale=0.00063,
+         size=(32, 70, 64, 72), can=None),
+]}
+# class: its families (the first is the item's own size: floor model, icon), kinds, label, and for the suppressor
+# GoM's wear class, the tooltip's cut (GoM's way, from the class's usual gun: the HK416 .22, GoM's own 9mm and .45
+# lines, the Model 1894) and weight. No 12 gauge suppressor: the Salvo 12 fits all three shotguns.
+CLASSES = [
+    dict(tag='6', families=['22', '46', '57', '545'], kinds='SBCH', label='.22, 4.6mm, 5.45mm and 5.7mm Weapons',
+         can=('pistol', (50, 14, 0.05, 0.05), 0.6)),
+    dict(tag='9', families=['919', '918', '939', '357'], kinds='SBCH', label='9mm, .38 and .357 Weapons',
+         can=('pistol', (70, 20, 0.05, 0.1), 0.8)),
+    dict(tag='30', families=['739', '725', '54R', '54S', '3006', '3030', '751'], kinds='SBCH',
+         label='.30 Calibre and 7.62mm Weapons', can=('rifle', (105, 126, 0.1, 0.15), 1.0)),
+    dict(tag='45', families=['45A', '44M', '4570', '50AE'], kinds='SBCH', label='.44, .45 and .50 Weapons',
+         can=('pistol', (80, 25, 0.1, 0.1), 1.0)),
+    dict(tag='12', families=['12G'], kinds='BCH', label='12 Gauge Shotguns', can=None),
+]
+MOUNTS += [
+    dict(node='762x25_Muzzle_Mount_Device', name='7.62x25mm Family Muzzle Mounting Device', family='7.62x25mm',
+         guns=['GunsOfTien.PPSH41', 'GunsOfTien.TT33', P93 + 'BIZON207']),
+    dict(node='3030_Muzzle_Mount_Device', name='.30-30 Family Muzzle Mounting Device', family='.30-30',
+         guns=['MarzGuns.W1894']),
+    dict(node='4570_Muzzle_Mount_Device', name='.45-70 Family Muzzle Mounting Device', family='.45-70',
+         guns=['MarzGuns.M1895']),
+    dict(node='357_Muzzle_Mount_Device', name='.38 / .357 Family Muzzle Mounting Device', family='.38 / .357',
+         guns=['MarzGuns.PYTHON', 'MarzGuns.RHINO', 'MarzGuns.DETECTIVE_38', 'MarzGuns.MP412', 'MarzGuns.W1873',
+               'MarzGuns.W1873_CARBINE']),
+    dict(node='44_Muzzle_Mount_Device', name='.44 Family Muzzle Mounting Device', family='.44',
+         guns=['MarzGuns.SW629']),
+]
+for _m in MOUNTS:                                   # the guns the invented parts bring to the older new mounts
+    if _m['node'] == '22LR_Muzzle_Mount_Device':
+        _m['guns'] = ['GunsOfTien.PPK'] + _m['guns']
+    if _m['node'] == '9x18_Muzzle_Mount_Device':
+        _m['guns'] = ['GunsOfTien.SKORPION', P93 + 'BIZON'] + _m['guns']
+# bore fronts (muzzle_audit.py) and barrel centres (the muzzle slice's top less its half width; GoM's own muzzle
+# point where a magazine tube or ejector shroud hangs under the barrel), 2026-12-01
+CANON.update({
+    'MarzGuns.W1894': (0.0, 0.4815, 0.0295), 'MarzGuns.M1895': (0.0, 0.4821, 0.0313),
+    'MarzGuns.W1873': (0.0, 0.5054, 0.0296), 'MarzGuns.W1873_CARBINE': (0.0, 0.3373, 0.0297),
+    'MarzGuns.PYTHON': (0.0, 0.2004, -0.0455), 'MarzGuns.RHINO': (0.0, 0.1861, -0.0240),
+    'MarzGuns.DETECTIVE_38': (0.0, 0.1491, -0.0385), 'MarzGuns.MP412': (0.0, 0.1924, -0.0385),
+    'MarzGuns.SW629': (0.0, 0.2359, -0.0470),
+})
+# our own models that get `canon` at their `muzzle` point (patch_models: the generators' model files)
+CANON_AT_MUZZLE = {'GunsOfTien.PPK', 'GunsOfTien.SKORPION', 'GunsOfTien.PPSH41', 'GunsOfTien.TT33',
+                   P93 + 'BIZON', P93 + 'BIZON207'}
+_KIND = {'B': ('brake', 'TB', 'Muzzle_Brake', 'Muzzle Brake'), 'C': ('comp', 'TC', 'Compensator', 'Compensator'),
+         'H': ('hider', 'TF', 'Flash_Hider', 'Flash Hider'), 'S': ('can', 'TS', 'Suppressor', 'Suppressor')}
+INVENTED_MODELS = {}                                # mesh node -> (mod, mesh, scale) for MODELS
+MESH_SPECS = {}                                     # mesh node -> (shape kind, bore, D, L, game units per mm, texture px)
+
+
+def _shape(f, k):
+    if k == 'S':
+        return ('can', f['bore'], f['can'][0], f['can'][1])
+    return (_KIND[k][0], f['bore'], f['size'][0], f['size']['BCH'.index(k) + 1])
+
+
+def _family_names(fams):
+    names = []
+    for f in fams:
+        if f['family'] not in names:
+            names.append(f['family'])
+    return ', '.join(names[:-1]) + (' or ' if len(names) > 1 else '') + names[-1]
+
+
+for _c in CLASSES:
+    _fams = [FAMILIES[t] for t in _c['families']]
+    for _k in _c['kinds']:
+        _kind, _pre, _id, _word = _KIND[_k]
+        _node = f"{_pre}{_c['tag']}_{_id}"
+        _mounts, _guns, _drawn = [], [], {}
+        for _i, _f in enumerate(_fams):
+            _mounts += [m for m in _f['mounts'] if m not in _mounts]
+            _guns += _f['guns']
+            _mesh = _node if _i == 0 else f"{_node}_{_f['tag']}"
+            _tex = 256 if _k == 'S' else 128
+            if _i:                                  # another family's size: a mesh of its own
+                MESH_SPECS[_mesh] = _shape(_f, _k) + (_f['scale'], _tex)
+                INVENTED_MODELS[_mesh] = ('main', _mesh, 1.0)
+            _up = _k == 'C' and any(g in TURNED for g in _f['guns'])     # the ports face up: a turned twin
+            if _up:
+                MESH_SPECS[_mesh + '_Turned'] = _shape(_f, _k) + (_f['scale'], _tex)
+                INVENTED_MODELS[_mesh + '_Turned'] = ('main', _mesh + '_Turned', 1.0)
+            for _g in _f['guns']:
+                _m = _mesh + '_Turned' if _up and _g in TURNED else _mesh
+                if _m != _node:
+                    _drawn[_g] = _m
+        _d = dict(node=_node, mod='main', kind=_kind, name=f"{_pre}-{_c['tag']} {_word} ({_c['label']})",
+                  mounts=_mounts, family=_family_names(_fams),
+                  guns=_guns, scale=_fams[0]['scale'], invented=True, shape=_shape(_fams[0], _k))
+        if _drawn:
+            _d['drawn_as'] = _drawn
+        if _k == 'S':
+            _d.update(cls=_c['can'][0], cut=_c['can'][1], weight=_c['can'][2], tex=256)
+        DEVICES.append(_d)
+
 # A device merged into another (`replaced_by`) looks and works as the one it became until
 # server/GunsOfTien/RemovedParts.lua swaps it, the way the old 9mm SMG mount was kept (CLAUDE.md "Migration"): same
 # name, icon and floor model (`looks_as`), mounts and guns, drawn as it on every gun, never spawned. Not
@@ -238,6 +428,7 @@ MODELS = {
     'Vector_Flash_Hider_9mm': ('post93', 'Vector_Flash_Hider', 0.856),  # KRISS's 9mm hider, OD assumed 19 mm
     'AK74_Muzzle_Brake_762': ('main', 'AK74_Muzzle_Brake_762', 1.0),    # the 7.62x39 brake: same outside, 7.62 bore
 }
+MODELS.update(INVENTED_MODELS)        # the invented parts' meshes at each family's size, and turned twins
 
 
 # A mount device is a sleeve at `canon` and a muzzle device hangs at `canon` too, so a real-size device sat inside
@@ -251,7 +442,7 @@ MODELS = {
 # gun's own flash hider, and the SF3P covers it.
 SLIM_MOUNT = 'GunsOfTien.Muzzle_Mount_Device_Slim'
 SLIM_MOUNT_SCALE = 0.55
-SLIM_MOUNTS = [AK_MOUNT, ACP45_MOUNT, NINE_MOUNT, OLD_NINE_MOUNT, NATO762_MOUNT]
+SLIM_MOUNTS = [AK_MOUNT, ACP45_MOUNT, NINE_MOUNT, OLD_NINE_MOUNT, NATO762_MOUNT] + SLIM_MOUNTS_MORE
 # the new family mounts (MOUNTS): a thread collar shorter than the shortest part on them (the Desert Eagle brake,
 # 0.0204 long): r 0.0036 x 0.0185
 SHORT_MOUNT = 'GunsOfTien.Muzzle_Mount_Device_Short'
@@ -364,3 +555,76 @@ def lua_kinds():
     out.append("    },\n")
     out.append("}\n")
     return ''.join(out)
+
+
+def patch_items(text, module):
+    """An items file of ours with, in every gun's block, the ModelWeaponPart lines of the muzzle parts it takes
+    that the block lacks (`model_lines`: devices, cans, slim and short mounts), after its last such line. Both
+    generators pass every `items_*.txt` through here, so a gun joins a family by being listed in the table."""
+    import re
+
+    def pair(line):
+        return tuple(line.split('=', 1)[1].split()[:2])
+
+    def fix(m):
+        body = m.group(2)
+        lead = re.search(r'^([ \t]*ModelWeaponPart[ \t]*=[ \t]*)', body, re.M)
+        if not lead:
+            return m.group(0)
+        have = {pair(l) for l in body.split('\n') if 'ModelWeaponPart' in l}
+        add = [l for l in model_lines(lead.group(1), f"{module}.{m.group(1)}") if pair(l) not in have]
+        if not add:
+            return m.group(0)
+        last = [x for x in re.finditer(r'^[ \t]*ModelWeaponPart[^\n]*\n', body, re.M)][-1].end()
+        body = body[:last] + ''.join(l + '\n' for l in add) + body[last:]
+        whole, at = m.group(0), m.start(0)
+        return whole[:m.start(2) - at] + body + whole[m.end(2) - at:]
+
+    return re.sub(r'(?ms)^    item (\S+)\s*\{(.*?)^    \}', fix, text)
+
+
+def patch_models(text, module):
+    """A models file of ours with `canon` at the `muzzle` point on the models of CANON_AT_MUZZLE that lack it."""
+    import re
+
+    def fix(m):
+        if f"{module}.{m.group(1)}" not in CANON_AT_MUZZLE or 'attachment canon' in m.group(2):
+            return m.group(0)
+        muzzle = re.search(r'([ \t]*)attachment\s+muzzle\s*\{\s*offset\s*=\s*([-\d. ]+),[^}]*\}[ \t]*\n', m.group(2))
+        if not muzzle:
+            return m.group(0)
+        line = (f"{muzzle.group(1)}attachment canon {{ offset = {muzzle.group(2).strip()}, "
+                f"rotate = 0.0000 0.0000 0.0000, }}\n")
+        at = m.start(2) - m.start(0) + muzzle.end()
+        return m.group(0)[:at] + line + m.group(0)[at:]
+
+    return re.sub(r'(?ms)^    model (\S+)\s*\{(.*?)^    \}', fix, text)
+
+
+if __name__ == '__main__':
+    # self-check: TURNED against SwingAnim = Handgun in GoM's and our item scripts
+    import glob
+    import os
+    import re
+    here = os.path.dirname(os.path.abspath(__file__))
+    steam = next((p for p in (os.path.expanduser("~/Library/Application Support/Steam/steamapps"),
+                              r"C:/Program Files (x86)/Steam/steamapps") if os.path.isdir(p)), None)
+    files = glob.glob(os.path.join(here, '..', 'Contents', 'mods', '*', '42', 'media', 'scripts', '**', '*.txt'),
+                      recursive=True)
+    if steam:
+        files += glob.glob(os.path.join(steam, 'workshop', 'content', '108600', '3722134990', 'mods', 'GunsOfMarz',
+                                        '*', 'media', 'scripts', '**', '*.txt'), recursive=True)
+    held = set()
+    for f in files:
+        s = open(f, encoding='utf-8', errors='ignore').read()
+        mod = (re.search(r'module\s+(\S+)', s) or [0, '?'])[1]
+        for m in re.finditer(r'\n\s*item\s+(\S+)\s*\{(.*?)\n\s*\}', s, re.S):
+            if 'WeaponSprite' in m.group(2) and re.search(r'SwingAnim\s*=\s*Handgun', m.group(2)):
+                held.add(f"{mod}.{m.group(1)}")
+    want = held - TURNED_CANON
+    assert want == TURNED, f"TURNED is off: add {sorted(want - TURNED)}, drop {sorted(TURNED - want)}"
+    kinds = {}
+    for d in DEVICES:
+        for g in d['guns']:
+            kinds.setdefault(g, set()).add(d['kind'])
+    print(f"TURNED matches the scripts ({len(TURNED)} guns); {len(DEVICES)} parts, {len(MOUNTS)} new mounts")

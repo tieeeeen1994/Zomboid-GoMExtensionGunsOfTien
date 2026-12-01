@@ -137,6 +137,11 @@ def box_art(cal, art):
 
 
 def write(path, text):
+    # every gun's muzzle part lines and our `canon` points come from the table (muzzle_devices.py patch_*)
+    if os.path.basename(path).startswith('items_'):
+        text = MD.patch_items(text, MODULE)
+    elif os.path.basename(path).startswith('models_'):
+        text = MD.patch_models(text, MODULE)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w') as f:

@@ -546,6 +546,41 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
     `muzzle` points to the bore without touching the meshes, and the Mosin's mesh with its points). Checked the
     same day against muzzle_audit.py: all 16 `muzzle` points of MuzzlePoints.lua and all 21 `canon` points we add
     to GoM's guns sit where they were measured (to 0.0001); only the sawn Mosin copies are behind.
+- **Invented parts: every calibre has all four kinds** (2026-12-01; user: "At least each calibre gets a suppressor,
+  muzzle break, compensator and a flash hider", then "We can merge stuff"; built, audited, not played, **icons not
+  made**: the user reviews the shapes first, TODO.md). `muzzle_devices.py FAMILIES` (one row per calibre family:
+  mounts, guns, bore, scale, sizes) and `CLASSES` (bore classes) expand into DEVICES: **19 items, one per kind and
+  class**, all in the main mod: `TS / TB / TC / TF` + `6` (.22, 4.6, 5.45, 5.7), `9` (9x19, 9x18, 9x39, .38 / .357),
+  `30` (7.62x39, 7.62x25, 7.62x54R, .30-06, .30-30, 7.62x51), `45` (.45 ACP, .44, .45-70, .50 AE), and
+  `TB / TC / TF12` (no 12 gauge can: the Salvo 12 covers it); "TB-9 Muzzle Brake (9mm, .38 and .357 Weapons)".
+  Each fits every gun of its families on that family's mount (any-of) and is drawn there at the family's size:
+  the item's own mesh is its first family's, the others are `<node>_<family tag>` meshes through `drawn_as`
+  (`INVENTED_MODELS`, `MESH_SPECS`; 66 extra meshes, turned twins included). Per calibre it was 52 items first.
+  Five more mounts (7.62x25mm, .30-30, .45-70, .38 / .357 as one family, .44); the .22 LR mount also on the PPK,
+  the 9x18mm one on the Skorpion and Bizon. The invented suppressors fit every gun of their class with a mount,
+  so most guns have all four kinds; real cans keep the user's older rule (only where the real gun takes one).
+  - **Shapes** (build_muzzle_devices.py `inv_brake / inv_comp / inv_hider / inv_can`, picked by `shape`): brake =
+    two windows a side, compensator = three ports on top, hider = six slots, can = plain tube. Diameter bore +
+    13 mm, at least 21 (wider than the MP7's mount sleeve), 27 on 5.7x28mm (the P90's sleeve); the PDW lengths are
+    longer than those sleeves. Our 9x39mm adapter joined `SLIM_MOUNTS`.
+  - **Pistol-held guns are modelled upside down, and so is any part at their `canon`** (found here): a part with a
+    top showed bottom up on them. `TURNED` (36 guns, SwingAnim = Handgun less the Groza-2, whose `canon` point is
+    turned itself; `py scripts/muzzle_devices.py` checks the list against the scripts). A compensator mesh gets a
+    `_Turned` twin, drawn on those guns through `drawn_as`; a part that fits only such guns is built turned
+    (`turned=True`). muzzle_fit_audit.py reports UPSIDE DOWN for a top-ported part facing a gun's underside.
+    **Fixed with it**: the Clark compensator's ports faced down on every pistol since 3.20.0; the Desert Eagle
+    brake's ports were on the underside and the Kedr-B can's lug on top (both of the same day).
+  - **Every gun's muzzle lines come from the table now**: both generators pass each `items_*.txt` through
+    `MD.patch_items` (adds the `model_lines` a gun's block lacks: devices, cans, slim and short mounts) and each
+    `models_*.txt` through `MD.patch_models` (`canon` at `muzzle` for `CANON_AT_MUZZLE`: PPK, Skorpion, PPSh-41,
+    TT-33, Bizon, Bizon-2-07). Listing a gun in the table is enough; the explicit `MD.model_lines` calls stay
+    harmless. So every 9mm and .45 gun draws the slim mount now (the Uzi's and TEC-9's adapters, GoM's mount on the
+    Glock 17 until then).
+  - `canon` on GoM's Model 1894, 1895, both 1873s, Python, Rhino, Detective .38, MP-412, Model 629: bore front and
+    barrel centre (GoM's `muzzle` z on the lever guns; the Detective's GoM point is the Python's, 6 mm off).
+  - Loot: main Loot.lua from the table (one alternative per mount and kind group; a mount of the other mod only
+    while its item exists). Post-93 has no invented items of its own.
+  - Gaps left on purpose, per gun: TODO.md. The spawner is thinner per part with this many families.
 - **M249 Light Machine Gun** (user, 2026-10-22; building): the main mod's first gun (adopted 1982, so it is 1993
   material). The PIP gun ("M249E2", the user's word for it), its own 200-round box plus every GoM STANAG in one
   profile (STANAG jam x2), two Auto rates 750 / 1000 (the original gas regulator, the user's choice over the PIP's one

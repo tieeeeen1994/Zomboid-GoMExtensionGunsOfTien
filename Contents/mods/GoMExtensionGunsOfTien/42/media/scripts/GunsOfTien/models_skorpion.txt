@@ -5,6 +5,7 @@ module GunsOfTien {
         texture  = weapons/GunsOfTien/SKORPION,
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.1510 -0.0262, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.1510 -0.0262, rotate = 0.0000 0.0000 0.0000, }
         attachment world { offset = -0.0209 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment magazine { offset = 0.0000 0.0699 -0.0217, rotate = -180.0000 0.0000 -180.0000, }
         attachment bolt_fired { offset = 0.0000 -0.0336 0.0000, rotate = 0.0000 0.0000 0.0000, }

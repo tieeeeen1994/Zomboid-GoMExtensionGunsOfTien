@@ -17,6 +17,9 @@ axis (a flash hider or barrel end modelled into the gun, which a fitted part sho
     HIDDEN   no wider than the mount (or the gun's own muzzle) and no longer: nothing of it shows
     TIP      no wider but longer: only what reaches past shows (how much of its length is given)
     POKES    wider than the mount but shorter: the mount sticks out of the part's front (by how much is given)
+    UPSIDE DOWN  a part with ports on top (muzzle_devices.py: the invented compensators, the Clark) whose ports face
+             the gun's underside: guns held like a pistol are modelled turned over (TURNED), and a part at `canon`
+             is drawn in the gun's frame, so such a gun needs the part's turned mesh
 Exit code 1 when anything is reported.
 
 `--render <dir> GUN:PART ...` (full types; PART fitted with its first mount) writes <dir>/<gun>__<part>.png: the
@@ -55,8 +58,30 @@ SHOWN_OK = 0.6                    # this share of a part's length clear of anyth
 ACCEPTED = {("MarzGuns.AK74", "GunsOfTien.AK74_Muzzle_Brake"), ("MarzGuns.AK74", "GunsOfTien.AKS74U_Muzzle_Booster")}
 ACCEPTED |= {("GunsOfTienPost93.MP7A%d" % n, "GunsOfTienPost93." + p) for n in (1, 2)
              for p in ("SF3P_Flash_Hider", "MP7_Suppressor")}
+INVENTED6 = ("TB6_Muzzle_Brake", "TC6_Compensator", "TF6_Flash_Hider", "TS6_Suppressor")
+ACCEPTED |= {("GunsOfTienPost93.MP7A%d" % n, "GunsOfTien." + p) for n in (1, 2) for p in INVENTED6}
+# the TMP's front collar and the 9A-91's and VSK-94's muzzle nut stand round the first 18-20 of a 9mm class part
+# (the real barrels' threads are inside them): it comes out of them, 35-48% of it clear
+ACCEPTED |= {(g, "GunsOfTien." + p) for g in ("GunsOfTien.TMP", "GunsOfTienPost93.9A91", "GunsOfTienPost93.VSK94")
+             for p in ("TB9_Muzzle_Brake", "TC9_Compensator", "TF9_Flash_Hider")}
+# the invented small-bore parts behind the same modelled brake and booster (GoM's AK-74 and AKS-74U)
+ACCEPTED |= {("MarzGuns." + g, "GunsOfTien." + p) for g in ("AK74", "AKS74U") for p in INVENTED6}
 
 sizes, own_cache = {}, {}
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import muzzle_devices as MD  # noqa: E402
+TOPPED = {MD.full_type(d) for d in MD.DEVICES
+          if (d.get("shape") or [""])[0] == "comp" or d["node"].startswith("Clark_Compensator")}
+side_cache = {}
+
+
+def ports_up(model):
+    """True when the model's ports are at +z: cut ports leave more vertices on their side of the bore."""
+    if model not in side_cache:
+        verts, _ = mesh_of(model)
+        side_cache[model] = sum(1 for v in verts if v[2] > 0.0005) > sum(1 for v in verts if v[2] < -0.0005)
+    return side_cache[model]
 
 
 def size(model):
@@ -125,6 +150,8 @@ for gun, parts in sorted(data["lines"].items()):
                 verdict = "HIDDEN"
             if verdict != "ok" and (gun, part) in ACCEPTED:
                 verdict = "ok"
+            if part in TOPPED and ports_up(p["model"]) != (gun not in MD.TURNED):
+                verdict = "UPSIDE DOWN"
             bad += verdict != "ok"
             rows.append(dict(gun=gun, part=part, mount=mount, verdict=verdict, part_model=p["model"],
                              part_r=round(pr, 4), part_front=round(pf, 4), mount_model=parts[mount]["model"],

@@ -108,6 +108,14 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = GunsOfTien.LaserBeam_LRX7_Laser GunsOfTien.LaserBeam_LRX7_Laser laser_right laser_right,
         ModelWeaponPart              = MarzGuns.BrightPoint-5_Light MarzGuns.BrightPoint-5_Light light_left light_left,
         ModelWeaponPart              = MarzGuns.SR7_Light MarzGuns.SR7_Light light_left light_left,
+        ModelWeaponPart              = GunsOfTien.TS9_Suppressor GunsOfTien.TS9_Suppressor_918 canon canon,
+        ModelWeaponPart              = GunsOfTien.TB9_Muzzle_Brake GunsOfTien.TB9_Muzzle_Brake_918 canon canon,
+        ModelWeaponPart              = GunsOfTien.TC9_Compensator GunsOfTien.TC9_Compensator_918 canon canon,
+        ModelWeaponPart              = GunsOfTien.TF9_Flash_Hider GunsOfTien.TF9_Flash_Hider_918 canon canon,
+        ModelWeaponPart              = MarzGuns.Pistol_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTien.SMG9_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.9A91_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTien.9x18_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Short canon canon,
         KnockBackOnNoDeath           = true,
     }
 
@@ -226,6 +234,13 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = GunsOfTien.LaserBeam_LRX7_Laser GunsOfTien.LaserBeam_LRX7_Laser laser_right laser_right,
         ModelWeaponPart              = MarzGuns.BrightPoint-5_Light MarzGuns.BrightPoint-5_Light light_left light_left,
         ModelWeaponPart              = MarzGuns.SR7_Light MarzGuns.SR7_Light light_left light_left,
+        ModelWeaponPart              = GunsOfTien.TS9_Suppressor GunsOfTien.TS9_Suppressor canon canon,
+        ModelWeaponPart              = GunsOfTien.TB9_Muzzle_Brake GunsOfTien.TB9_Muzzle_Brake canon canon,
+        ModelWeaponPart              = GunsOfTien.TC9_Compensator GunsOfTien.TC9_Compensator canon canon,
+        ModelWeaponPart              = GunsOfTien.TF9_Flash_Hider GunsOfTien.TF9_Flash_Hider canon canon,
+        ModelWeaponPart              = MarzGuns.Pistol_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTien.SMG9_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.9A91_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
         KnockBackOnNoDeath           = true,
     }
 
@@ -336,6 +351,13 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = GunsOfTien.LaserBeam_LRX7_Laser GunsOfTien.LaserBeam_LRX7_Laser laser_right laser_right,
         ModelWeaponPart              = MarzGuns.BrightPoint-5_Light MarzGuns.BrightPoint-5_Light light_left light_left,
         ModelWeaponPart              = MarzGuns.SR7_Light MarzGuns.SR7_Light light_left light_left,
+        ModelWeaponPart              = GunsOfTien.TS30_Suppressor GunsOfTien.TS30_Suppressor_725 canon canon,
+        ModelWeaponPart              = GunsOfTien.TB30_Muzzle_Brake GunsOfTien.TB30_Muzzle_Brake_725 canon canon,
+        ModelWeaponPart              = GunsOfTien.TC30_Compensator GunsOfTien.TC30_Compensator_725 canon canon,
+        ModelWeaponPart              = GunsOfTien.TF30_Flash_Hider GunsOfTien.TF30_Flash_Hider_725 canon canon,
+        ModelWeaponPart              = MarzGuns.AK_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.SCARH_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTien.762x25_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Short canon canon,
         KnockBackOnNoDeath           = true,
     }
 
@@ -460,6 +482,13 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = GunsOfTien.LaserBeam_LRX7_Laser GunsOfTien.LaserBeam_LRX7_Laser laser_right laser_right,
         ModelWeaponPart              = MarzGuns.BrightPoint-5_Light MarzGuns.BrightPoint-5_Light light_left light_left,
         ModelWeaponPart              = MarzGuns.SR7_Light MarzGuns.SR7_Light light_left light_left,
+        ModelWeaponPart              = GunsOfTien.TS9_Suppressor GunsOfTien.TS9_Suppressor canon canon,
+        ModelWeaponPart              = GunsOfTien.TB9_Muzzle_Brake GunsOfTien.TB9_Muzzle_Brake canon canon,
+        ModelWeaponPart              = GunsOfTien.TC9_Compensator GunsOfTien.TC9_Compensator canon canon,
+        ModelWeaponPart              = GunsOfTien.TF9_Flash_Hider GunsOfTien.TF9_Flash_Hider canon canon,
+        ModelWeaponPart              = MarzGuns.Pistol_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTien.SMG9_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.9A91_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
         KnockBackOnNoDeath           = true,
     }
 

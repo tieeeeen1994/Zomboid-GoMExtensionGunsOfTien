@@ -79,6 +79,120 @@ module GunsOfTien {
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 
+    model TS6_Suppressor {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS6_Suppressor,
+        texture  = weapons/GunsOfTien/TS6_Suppressor,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB6_Muzzle_Brake {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB6_Muzzle_Brake,
+        texture  = weapons/GunsOfTien/TB6_Muzzle_Brake,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC6_Compensator {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC6_Compensator,
+        texture  = weapons/GunsOfTien/TC6_Compensator,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF6_Flash_Hider {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF6_Flash_Hider,
+        texture  = weapons/GunsOfTien/TF6_Flash_Hider,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS9_Suppressor {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS9_Suppressor,
+        texture  = weapons/GunsOfTien/TS9_Suppressor,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB9_Muzzle_Brake {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB9_Muzzle_Brake,
+        texture  = weapons/GunsOfTien/TB9_Muzzle_Brake,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC9_Compensator {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC9_Compensator,
+        texture  = weapons/GunsOfTien/TC9_Compensator,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF9_Flash_Hider {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF9_Flash_Hider,
+        texture  = weapons/GunsOfTien/TF9_Flash_Hider,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS30_Suppressor {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS30_Suppressor,
+        texture  = weapons/GunsOfTien/TS30_Suppressor,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB30_Muzzle_Brake {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB30_Muzzle_Brake,
+        texture  = weapons/GunsOfTien/TB30_Muzzle_Brake,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC30_Compensator {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC30_Compensator,
+        texture  = weapons/GunsOfTien/TC30_Compensator,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF30_Flash_Hider {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF30_Flash_Hider,
+        texture  = weapons/GunsOfTien/TF30_Flash_Hider,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS45_Suppressor {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS45_Suppressor,
+        texture  = weapons/GunsOfTien/TS45_Suppressor,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB45_Muzzle_Brake {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB45_Muzzle_Brake,
+        texture  = weapons/GunsOfTien/TB45_Muzzle_Brake,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC45_Compensator {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC45_Compensator,
+        texture  = weapons/GunsOfTien/TC45_Compensator,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF45_Flash_Hider {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF45_Flash_Hider,
+        texture  = weapons/GunsOfTien/TF45_Flash_Hider,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB12_Muzzle_Brake {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB12_Muzzle_Brake,
+        texture  = weapons/GunsOfTien/TB12_Muzzle_Brake,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC12_Compensator {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC12_Compensator,
+        texture  = weapons/GunsOfTien/TC12_Compensator,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF12_Flash_Hider {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF12_Flash_Hider,
+        texture  = weapons/GunsOfTien/TF12_Flash_Hider,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
     model Muzzle_Mount_Device_Slim {
         mesh     = weapons/parts/muzzles|Muzzle_Mount_Device,
         texture  = weapons/parts/muzzles/Muzzle_Mount_Device,
@@ -96,6 +210,426 @@ module GunsOfTien {
     model AK74_Muzzle_Brake_762 {
         mesh     = weapons/parts/GunsOfTien_muzzle_devices|AK74_Muzzle_Brake_762,
         texture  = weapons/GunsOfTien/AK74_Muzzle_Brake_762,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB30_Muzzle_Brake_3006 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB30_Muzzle_Brake_3006,
+        texture  = weapons/GunsOfTien/TB30_Muzzle_Brake_3006,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB30_Muzzle_Brake_3030 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB30_Muzzle_Brake_3030,
+        texture  = weapons/GunsOfTien/TB30_Muzzle_Brake_3030,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB30_Muzzle_Brake_54R {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB30_Muzzle_Brake_54R,
+        texture  = weapons/GunsOfTien/TB30_Muzzle_Brake_54R,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB30_Muzzle_Brake_54S {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB30_Muzzle_Brake_54S,
+        texture  = weapons/GunsOfTien/TB30_Muzzle_Brake_54S,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB30_Muzzle_Brake_725 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB30_Muzzle_Brake_725,
+        texture  = weapons/GunsOfTien/TB30_Muzzle_Brake_725,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB30_Muzzle_Brake_751 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB30_Muzzle_Brake_751,
+        texture  = weapons/GunsOfTien/TB30_Muzzle_Brake_751,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB45_Muzzle_Brake_44M {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB45_Muzzle_Brake_44M,
+        texture  = weapons/GunsOfTien/TB45_Muzzle_Brake_44M,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB45_Muzzle_Brake_4570 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB45_Muzzle_Brake_4570,
+        texture  = weapons/GunsOfTien/TB45_Muzzle_Brake_4570,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB45_Muzzle_Brake_50AE {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB45_Muzzle_Brake_50AE,
+        texture  = weapons/GunsOfTien/TB45_Muzzle_Brake_50AE,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB6_Muzzle_Brake_46 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB6_Muzzle_Brake_46,
+        texture  = weapons/GunsOfTien/TB6_Muzzle_Brake_46,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB6_Muzzle_Brake_545 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB6_Muzzle_Brake_545,
+        texture  = weapons/GunsOfTien/TB6_Muzzle_Brake_545,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB6_Muzzle_Brake_57 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB6_Muzzle_Brake_57,
+        texture  = weapons/GunsOfTien/TB6_Muzzle_Brake_57,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB9_Muzzle_Brake_357 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB9_Muzzle_Brake_357,
+        texture  = weapons/GunsOfTien/TB9_Muzzle_Brake_357,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB9_Muzzle_Brake_918 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB9_Muzzle_Brake_918,
+        texture  = weapons/GunsOfTien/TB9_Muzzle_Brake_918,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TB9_Muzzle_Brake_939 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB9_Muzzle_Brake_939,
+        texture  = weapons/GunsOfTien/TB9_Muzzle_Brake_939,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC30_Compensator_3006 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC30_Compensator_3006,
+        texture  = weapons/GunsOfTien/TC30_Compensator_3006,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC30_Compensator_3030 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC30_Compensator_3030,
+        texture  = weapons/GunsOfTien/TC30_Compensator_3030,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC30_Compensator_54R {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC30_Compensator_54R,
+        texture  = weapons/GunsOfTien/TC30_Compensator_54R,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC30_Compensator_54S {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC30_Compensator_54S,
+        texture  = weapons/GunsOfTien/TC30_Compensator_54S,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC30_Compensator_725 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC30_Compensator_725,
+        texture  = weapons/GunsOfTien/TC30_Compensator_725,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC30_Compensator_725_Turned {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC30_Compensator_725_Turned,
+        texture  = weapons/GunsOfTien/TC30_Compensator_725_Turned,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC30_Compensator_751 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC30_Compensator_751,
+        texture  = weapons/GunsOfTien/TC30_Compensator_751,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC45_Compensator_44M {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC45_Compensator_44M,
+        texture  = weapons/GunsOfTien/TC45_Compensator_44M,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC45_Compensator_44M_Turned {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC45_Compensator_44M_Turned,
+        texture  = weapons/GunsOfTien/TC45_Compensator_44M_Turned,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC45_Compensator_4570 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC45_Compensator_4570,
+        texture  = weapons/GunsOfTien/TC45_Compensator_4570,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC45_Compensator_50AE {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC45_Compensator_50AE,
+        texture  = weapons/GunsOfTien/TC45_Compensator_50AE,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC45_Compensator_50AE_Turned {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC45_Compensator_50AE_Turned,
+        texture  = weapons/GunsOfTien/TC45_Compensator_50AE_Turned,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC45_Compensator_Turned {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC45_Compensator_Turned,
+        texture  = weapons/GunsOfTien/TC45_Compensator_Turned,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC6_Compensator_46 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC6_Compensator_46,
+        texture  = weapons/GunsOfTien/TC6_Compensator_46,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC6_Compensator_46_Turned {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC6_Compensator_46_Turned,
+        texture  = weapons/GunsOfTien/TC6_Compensator_46_Turned,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC6_Compensator_545 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC6_Compensator_545,
+        texture  = weapons/GunsOfTien/TC6_Compensator_545,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC6_Compensator_57 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC6_Compensator_57,
+        texture  = weapons/GunsOfTien/TC6_Compensator_57,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC6_Compensator_57_Turned {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC6_Compensator_57_Turned,
+        texture  = weapons/GunsOfTien/TC6_Compensator_57_Turned,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC6_Compensator_Turned {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC6_Compensator_Turned,
+        texture  = weapons/GunsOfTien/TC6_Compensator_Turned,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC9_Compensator_357 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC9_Compensator_357,
+        texture  = weapons/GunsOfTien/TC9_Compensator_357,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC9_Compensator_357_Turned {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC9_Compensator_357_Turned,
+        texture  = weapons/GunsOfTien/TC9_Compensator_357_Turned,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC9_Compensator_918 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC9_Compensator_918,
+        texture  = weapons/GunsOfTien/TC9_Compensator_918,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC9_Compensator_918_Turned {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC9_Compensator_918_Turned,
+        texture  = weapons/GunsOfTien/TC9_Compensator_918_Turned,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC9_Compensator_939 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC9_Compensator_939,
+        texture  = weapons/GunsOfTien/TC9_Compensator_939,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TC9_Compensator_Turned {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC9_Compensator_Turned,
+        texture  = weapons/GunsOfTien/TC9_Compensator_Turned,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF30_Flash_Hider_3006 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF30_Flash_Hider_3006,
+        texture  = weapons/GunsOfTien/TF30_Flash_Hider_3006,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF30_Flash_Hider_3030 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF30_Flash_Hider_3030,
+        texture  = weapons/GunsOfTien/TF30_Flash_Hider_3030,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF30_Flash_Hider_54R {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF30_Flash_Hider_54R,
+        texture  = weapons/GunsOfTien/TF30_Flash_Hider_54R,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF30_Flash_Hider_54S {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF30_Flash_Hider_54S,
+        texture  = weapons/GunsOfTien/TF30_Flash_Hider_54S,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF30_Flash_Hider_725 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF30_Flash_Hider_725,
+        texture  = weapons/GunsOfTien/TF30_Flash_Hider_725,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF30_Flash_Hider_751 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF30_Flash_Hider_751,
+        texture  = weapons/GunsOfTien/TF30_Flash_Hider_751,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF45_Flash_Hider_44M {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF45_Flash_Hider_44M,
+        texture  = weapons/GunsOfTien/TF45_Flash_Hider_44M,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF45_Flash_Hider_4570 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF45_Flash_Hider_4570,
+        texture  = weapons/GunsOfTien/TF45_Flash_Hider_4570,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF45_Flash_Hider_50AE {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF45_Flash_Hider_50AE,
+        texture  = weapons/GunsOfTien/TF45_Flash_Hider_50AE,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF6_Flash_Hider_46 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF6_Flash_Hider_46,
+        texture  = weapons/GunsOfTien/TF6_Flash_Hider_46,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF6_Flash_Hider_545 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF6_Flash_Hider_545,
+        texture  = weapons/GunsOfTien/TF6_Flash_Hider_545,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF6_Flash_Hider_57 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF6_Flash_Hider_57,
+        texture  = weapons/GunsOfTien/TF6_Flash_Hider_57,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF9_Flash_Hider_357 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF9_Flash_Hider_357,
+        texture  = weapons/GunsOfTien/TF9_Flash_Hider_357,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF9_Flash_Hider_918 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF9_Flash_Hider_918,
+        texture  = weapons/GunsOfTien/TF9_Flash_Hider_918,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TF9_Flash_Hider_939 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF9_Flash_Hider_939,
+        texture  = weapons/GunsOfTien/TF9_Flash_Hider_939,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS30_Suppressor_3006 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS30_Suppressor_3006,
+        texture  = weapons/GunsOfTien/TS30_Suppressor_3006,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS30_Suppressor_3030 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS30_Suppressor_3030,
+        texture  = weapons/GunsOfTien/TS30_Suppressor_3030,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS30_Suppressor_54R {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS30_Suppressor_54R,
+        texture  = weapons/GunsOfTien/TS30_Suppressor_54R,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS30_Suppressor_54S {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS30_Suppressor_54S,
+        texture  = weapons/GunsOfTien/TS30_Suppressor_54S,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS30_Suppressor_725 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS30_Suppressor_725,
+        texture  = weapons/GunsOfTien/TS30_Suppressor_725,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS30_Suppressor_751 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS30_Suppressor_751,
+        texture  = weapons/GunsOfTien/TS30_Suppressor_751,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS45_Suppressor_44M {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS45_Suppressor_44M,
+        texture  = weapons/GunsOfTien/TS45_Suppressor_44M,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS45_Suppressor_4570 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS45_Suppressor_4570,
+        texture  = weapons/GunsOfTien/TS45_Suppressor_4570,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS45_Suppressor_50AE {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS45_Suppressor_50AE,
+        texture  = weapons/GunsOfTien/TS45_Suppressor_50AE,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS6_Suppressor_46 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS6_Suppressor_46,
+        texture  = weapons/GunsOfTien/TS6_Suppressor_46,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS6_Suppressor_545 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS6_Suppressor_545,
+        texture  = weapons/GunsOfTien/TS6_Suppressor_545,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS6_Suppressor_57 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS6_Suppressor_57,
+        texture  = weapons/GunsOfTien/TS6_Suppressor_57,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS9_Suppressor_357 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS9_Suppressor_357,
+        texture  = weapons/GunsOfTien/TS9_Suppressor_357,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS9_Suppressor_918 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS9_Suppressor_918,
+        texture  = weapons/GunsOfTien/TS9_Suppressor_918,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS9_Suppressor_939 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS9_Suppressor_939,
+        texture  = weapons/GunsOfTien/TS9_Suppressor_939,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 }

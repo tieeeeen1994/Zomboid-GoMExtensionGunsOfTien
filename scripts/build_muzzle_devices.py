@@ -1,6 +1,9 @@
 """The real muzzle devices of both mods (Blender 5.2, headless).
 
-    blender -b --factory-startup -P scripts/build_muzzle_devices.py -- [--size 1024] [--debug DIR]
+    blender -b --factory-startup -P scripts/build_muzzle_devices.py -- [--size 1024] [--debug DIR] [--rebake A,B]
+
+`--rebake A,B` bakes only the textures whose node name contains A or B, and those not on disk yet (the bake is the
+slow part, and a mesh that did not change unwraps the same); every mesh is always rebuilt and exported.
 
 Writes the meshes and 128 px textures of every device in scripts/muzzle_devices.py (user, 2026-11-23: "Option A",
 real devices built from scratch):
@@ -37,6 +40,7 @@ TEX = {"main": "textures/weapons/GunsOfTien", "post93": "textures/weapons/GunsOf
 FBX = {"main": "models_X/weapons/parts/GunsOfTien_muzzle_devices.fbx",
        "post93": "models_X/weapons/parts/GunsOfTienPost93_muzzle_devices.fbx"}
 MATS = ["metal", "dark"]
+REBAKE = sys.argv[sys.argv.index("--rebake") + 1].split(",") if "--rebake" in sys.argv else None
 kit.MATS[:] = MATS
 SEG = 24
 
@@ -411,11 +415,12 @@ def kedrb():
     """The PP-91-01 Kedr-B's silencer (gunrf.ru: an expansion chamber round the ported barrel and a detachable
     silencer screwed onto it; 671 mm against the Kedr's 530). zonawar's photo (references/muzzle/kedrb/raw/
     gunrf_000.jpg, 443 mm folded = 0.534 mm a pixel): the chamber 34 mm across from the receiver's front, the
-    silencer 30 x 124 mm with a long knurled band. Origin at the Kedr's muzzle, 61 mm ahead of the receiver."""
+    silencer 30 x 124 mm with a long knurled band. Origin at the Kedr's muzzle, 61 mm ahead of the receiver. The
+    Kedr is held like a pistol, so modelled upside down: the lug under the chamber is at +z here."""
     prof = ([(-61, 7.6), (-61, 16.8), (13, 16.8), (14, 15.2)] + rings(14, 100, 15.2, 0.5, 24)[1:]
             + [(135, 15.2), (138, 13.5), (138, 4.8)])
     tube = cut(turned("t", prof), cyl_cutter("b", -62.0, 139.0, 4.8))
-    lug = solid(lambda b: b.box(-3, 3, -57, -40, -22, -15, mat="metal"), "l")
+    lug = solid(lambda b: b.box(-3, 3, -57, -40, 15, 22, mat="metal"), "l")
     return join("KedrB_Suppressor", tube, lug)
 
 
@@ -428,7 +433,8 @@ def sparrow22():
 
 
 # GoM's Desert Eagle barrel in section at its muzzle (x, z in mm from the bore at GoM's 0.636 of real size; the hull
-# of the mesh's last 19 mm, its underlug left out): the brake carries the barrel's outline on
+# of the mesh's last 19 mm, its underlug left out): the brake carries the barrel's outline on. The pistol is modelled
+# upside down (as every gun held like one), so +z here is the gun's underside: the bore sits in the upper third
 DEAGLE_SECTION = [(-15.4, 11.8), (-9.5, -9.0), (-5.0, -13.0), (5.0, -13.0), (9.5, -9.0), (15.4, 11.8), (15.4, 28.6),
                   (6.8, 32.5), (-6.8, 32.5), (-15.4, 28.6)]
 
@@ -437,12 +443,77 @@ def deagle_brake():
     """Magnum Research's Desert Eagle muzzle brake (the Mark XIX's integral-brake barrels, 2010s): the barrel carried
     on 32 mm with three upright oval ports in each upper flank (Rock Island's .50 AE, references/muzzle/
     deagle_brake/raw/ria_000.jpg, 0.319 mm a pixel over the pistol's 305 mm: ports 5 x 9 mm at 6, 16 and 26 mm from
-    the front). The real one is part of the barrel; here it is the barrel's front, fitted on the mount."""
+    the front, 8 to 19 mm under the barrel's top, which is the bore's height). The real one is part of the barrel;
+    here it is the barrel's front, fitted on the mount."""
     ob = solid(lambda b: b.prism("y", DEAGLE_SECTION, 0.0, 32.0, mat="metal", bevel=0.8), "Deagle_Muzzle_Brake")
-    ports = [box_cutter("p%d%d" % (i, s), 5.0 * s, 22.0 * s, y - 2.5, y + 2.5, 15.5, 25.0)
+    ports = [box_cutter("p%d%d" % (i, s), 4.0 * s, 22.0 * s, y - 2.5, y + 2.5, -5.0, 6.0)
              for i, y in enumerate((6.0, 16.0, 26.0)) for s in (1, -1)]
-    return cut(ob, lathe_cutter("c", [(4, 0), (4, 9.5), (28, 9.5), (28, 0)], centre=(0, 0, 14.0)), *ports,
-               cyl_cutter("b", -1.0, 33.0, 6.6))
+    return cut(ob, *ports, cyl_cutter("b", -1.0, 33.0, 6.6))
+
+
+# ==================================================================================================
+# Invented parts (muzzle_devices.py INVENTED: no real part fills these gaps): one plain design per kind, sized by
+# the table (bore, outer diameter, length in mm). Brake, hider and can look the same turned over; the compensator
+# has a top, so it is also built turned for the guns modelled upside down (`turn`).
+# ==================================================================================================
+
+def turn(ob):
+    """Half a turn about the bore, for guns modelled upside down (muzzle_devices.py TURNED)."""
+    ob.data.transform(Matrix.Rotation(math.pi, 4, 'Y'))
+    return ob
+
+
+def inv_brake(name, bore, D, L):
+    """A rear collar, then a body with two windows through each side and a closed top and bottom."""
+    R, rb = D / 2, bore / 2 + 0.3
+    ob = turned(name, [(0, rb), (0, R), (0.18 * L, R), (0.2 * L, 0.92 * R), (L - 1.5, 0.92 * R), (L, 0.92 * R - 1.2),
+                       (L, rb)])
+    windows = [box_cutter("w%d" % i, -D, D, a * L, c * L, -0.42 * R, 0.42 * R)
+               for i, (a, c) in enumerate(((0.30, 0.52), (0.62, 0.86)))]
+    return cut(ob, cyl_cutter("c", 0.26 * L, 0.92 * L, 0.66 * R), *windows, cyl_cutter("b", -1.0, L + 1.0, rb))
+
+
+def inv_comp(name, bore, D, L):
+    """A rear collar, then a body with three ports across its top and a tapered nose."""
+    R, rb = D / 2, bore / 2 + 0.3
+    ob = turned(name, [(0, rb), (0, R), (0.16 * L, R), (0.2 * L, 0.94 * R), (L - 2.5, 0.94 * R), (L, 0.76 * R),
+                       (L, rb)])
+    ports = [box_cutter("p%d" % i, -0.6 * R, 0.6 * R, a * L, (a + 0.13) * L, 0.2 * R, D)
+             for i, a in enumerate((0.30, 0.50, 0.70))]
+    return cut(ob, cyl_cutter("c", 0.26 * L, 0.9 * L, 0.6 * R), *ports, cyl_cutter("b", -1.0, L + 1.0, rb))
+
+
+def inv_hider(name, bore, D, L):
+    """A rear collar, then a cage of six long slots with a closed front ring."""
+    R, rb = D / 2, bore / 2 + 0.3
+    ob = turned(name, [(0, rb), (0, R), (0.2 * L, R), (0.24 * L, 0.86 * R), (L - 1.5, 0.86 * R),
+                       (L, 0.86 * R - 1.0), (L, 0.58 * R)])
+    slots = [box_cutter("s%d" % i, -0.17 * R, 0.17 * R, 0.36 * L, 0.9 * L, 0.3 * R, D,
+                        rot=Matrix.Rotation(math.radians(60 * i), 4, 'Y')) for i in range(6)]
+    return cut(ob, cyl_cutter("i", 0.3 * L, L + 1.0, 0.58 * R), cyl_cutter("b", -1.0, 0.32 * L, rb), *slots)
+
+
+def inv_can(name, bore, D, L):
+    """A plain tube: a grooved rear cap, the seam of the front cap, a chamfered front."""
+    R, rb = D / 2, bore / 2 + 0.3
+    prof = ([(0, rb)] + rings(0, 0.09 * L, R, 0.7, 4) + [(0.9 * L, R), (0.9 * L, R - 0.6), (0.91 * L, R - 0.6),
+                                                        (0.91 * L, R), (L - 2.0, R), (L, R - 2.0), (L, rb)])
+    return cut(turned(name, prof), cyl_cutter("b", -1.0, L + 1.0, rb))
+
+
+INVENTED = {"brake": inv_brake, "comp": inv_comp, "hider": inv_hider, "can": inv_can}
+
+
+def builder_of(d, name=None):
+    """The mesh builder of a table device: its own (BUILDERS) or its invented shape; turned where the table says."""
+    node = name or d["node"]
+    if "shape" in d:
+        build = lambda: INVENTED[d["shape"][0]](node, *d["shape"][1:])            # noqa: E731
+    else:
+        build = BUILDERS[d["node"]]
+    if d.get("turned") or node.endswith("_Turned"):
+        return lambda: turn(build())
+    return build
 
 
 # meshes of muzzle_devices.MODELS that are no device's own: node -> (builder, game units per mm)
@@ -525,14 +596,22 @@ def main():
     scene.world.color = (0, 0, 0)
     for mod in ("main", "post93"):
         obs = []
-        jobs = [(d["node"], BUILDERS[d["node"]], d["scale"], d.get("tex", 128)) for d in MD.of_mod(mod)]
-        jobs += [(node, MESHES[node][0], MESHES[node][1], 128) for node, (m, mesh, _) in sorted(MD.MODELS.items())
-                 if m == mod and mesh == node]
+        jobs = [(d["node"], builder_of(d), d["scale"], d.get("tex", 128)) for d in MD.of_mod(mod)]
+        for node, (m, mesh, _) in sorted(MD.MODELS.items()):
+            if m != mod or mesh != node:
+                continue
+            if node in MESHES:
+                jobs.append((node, MESHES[node][0], MESHES[node][1], 128))
+            else:                                   # an invented part at another family's size, or turned
+                kind, bore, D, L, scale, tex = MD.MESH_SPECS[node]
+                jobs.append((node, builder_of(dict(node=node, shape=(kind, bore, D, L))), scale, tex))
         for node, build, scale, size in jobs:
             ob = finish(build(), scale)
             kit.unwrap([ob], 0.012)
             os.makedirs(os.path.join(MEDIA[mod], TEX[mod]), exist_ok=True)
-            texture(ob, size, os.path.join(MEDIA[mod], TEX[mod], node + ".png"))
+            png = os.path.join(MEDIA[mod], TEX[mod], node + ".png")
+            if REBAKE is None or not os.path.exists(png) or any(t in node for t in REBAKE):
+                texture(ob, size, png)
             b = kit.bounds_of(ob)
             print("%-24s tris %5d  min %s  max %s" % (node, b["tris"], b["min"], b["max"]))
             obs.append(ob)

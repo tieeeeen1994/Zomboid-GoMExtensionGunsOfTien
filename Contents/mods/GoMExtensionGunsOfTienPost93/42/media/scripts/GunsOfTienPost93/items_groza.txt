@@ -107,7 +107,12 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = MarzGuns.PBS-1_Suppressor MarzGuns.PBS-1_Suppressor canon canon,
         ModelWeaponPart              = GunsOfTien.AKM_Slant_Compensator GunsOfTien.AKM_Slant_Compensator canon canon,
         ModelWeaponPart              = GunsOfTien.AK74_Muzzle_Brake GunsOfTien.AK74_Muzzle_Brake_762 canon canon,
+        ModelWeaponPart              = GunsOfTien.TS30_Suppressor GunsOfTien.TS30_Suppressor canon canon,
+        ModelWeaponPart              = GunsOfTien.TB30_Muzzle_Brake GunsOfTien.TB30_Muzzle_Brake canon canon,
+        ModelWeaponPart              = GunsOfTien.TC30_Compensator GunsOfTien.TC30_Compensator canon canon,
+        ModelWeaponPart              = GunsOfTien.TF30_Flash_Hider GunsOfTien.TF30_Flash_Hider canon canon,
         ModelWeaponPart              = MarzGuns.AK_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.SCARH_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
         KnockBackOnNoDeath           = true,
     }
 
@@ -216,6 +221,10 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = GunsOfTien.AK74_Muzzle_Brake GunsOfTien.AK74_Muzzle_Brake canon canon,
         ModelWeaponPart              = GunsOfTien.AKS74U_Muzzle_Booster GunsOfTien.AKS74U_Muzzle_Booster canon canon,
         ModelWeaponPart              = GunsOfTien.PBS4_Suppressor GunsOfTien.PBS4_Suppressor canon canon,
+        ModelWeaponPart              = GunsOfTien.TS6_Suppressor GunsOfTien.TS6_Suppressor_545 canon canon,
+        ModelWeaponPart              = GunsOfTien.TB6_Muzzle_Brake GunsOfTien.TB6_Muzzle_Brake_545 canon canon,
+        ModelWeaponPart              = GunsOfTien.TC6_Compensator GunsOfTien.TC6_Compensator_545 canon canon,
+        ModelWeaponPart              = GunsOfTien.TF6_Flash_Hider GunsOfTien.TF6_Flash_Hider_545 canon canon,
         ModelWeaponPart              = MarzGuns.AK_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
         KnockBackOnNoDeath           = true,
     }
@@ -432,7 +441,12 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = MarzGuns.PBS-1_Suppressor MarzGuns.PBS-1_Suppressor canon canon,
         ModelWeaponPart              = GunsOfTien.AKM_Slant_Compensator GunsOfTien.AKM_Slant_Compensator canon canon,
         ModelWeaponPart              = GunsOfTien.AK74_Muzzle_Brake GunsOfTien.AK74_Muzzle_Brake_762 canon canon,
+        ModelWeaponPart              = GunsOfTien.TS30_Suppressor GunsOfTien.TS30_Suppressor canon canon,
+        ModelWeaponPart              = GunsOfTien.TB30_Muzzle_Brake GunsOfTien.TB30_Muzzle_Brake canon canon,
+        ModelWeaponPart              = GunsOfTien.TC30_Compensator GunsOfTien.TC30_Compensator canon canon,
+        ModelWeaponPart              = GunsOfTien.TF30_Flash_Hider GunsOfTien.TF30_Flash_Hider canon canon,
         ModelWeaponPart              = MarzGuns.AK_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.SCARH_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
         KnockBackOnNoDeath           = true,
     }
 
@@ -543,7 +557,12 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = MarzGuns.PBS-1_Suppressor MarzGuns.PBS-1_Suppressor canon canon,
         ModelWeaponPart              = GunsOfTien.AKM_Slant_Compensator GunsOfTien.AKM_Slant_Compensator canon canon,
         ModelWeaponPart              = GunsOfTien.AK74_Muzzle_Brake GunsOfTien.AK74_Muzzle_Brake_762 canon canon,
+        ModelWeaponPart              = GunsOfTien.TS30_Suppressor GunsOfTien.TS30_Suppressor canon canon,
+        ModelWeaponPart              = GunsOfTien.TB30_Muzzle_Brake GunsOfTien.TB30_Muzzle_Brake canon canon,
+        ModelWeaponPart              = GunsOfTien.TC30_Compensator GunsOfTien.TC30_Compensator canon canon,
+        ModelWeaponPart              = GunsOfTien.TF30_Flash_Hider GunsOfTien.TF30_Flash_Hider canon canon,
         ModelWeaponPart              = MarzGuns.AK_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.SCARH_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
     }
 
     item GROZAGL_GP25_Integrated {

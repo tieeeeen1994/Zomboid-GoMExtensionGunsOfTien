@@ -86,6 +86,13 @@ module GunsOfTien {
         ModelWeaponPart              = MarzGuns.Bolt_Fired GunsOfTien.PPSH41_BOLT bolt_fired bolt_fired,
         ModelWeaponPart              = GunsOfTien.762x25Drum71_PPSH41 GunsOfTien.762x25Drum71_PPSH41 magazine magazine,
         ModelWeaponPart              = GunsOfTien.762x25Magazine35_PPSH41 GunsOfTien.762x25Magazine35_PPSH41 magazine magazine,
+        ModelWeaponPart              = GunsOfTien.TS30_Suppressor GunsOfTien.TS30_Suppressor_725 canon canon,
+        ModelWeaponPart              = GunsOfTien.TB30_Muzzle_Brake GunsOfTien.TB30_Muzzle_Brake_725 canon canon,
+        ModelWeaponPart              = GunsOfTien.TC30_Compensator GunsOfTien.TC30_Compensator_725 canon canon,
+        ModelWeaponPart              = GunsOfTien.TF30_Flash_Hider GunsOfTien.TF30_Flash_Hider_725 canon canon,
+        ModelWeaponPart              = MarzGuns.AK_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.SCARH_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTien.762x25_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Short canon canon,
         KnockBackOnNoDeath           = true,
     }
 

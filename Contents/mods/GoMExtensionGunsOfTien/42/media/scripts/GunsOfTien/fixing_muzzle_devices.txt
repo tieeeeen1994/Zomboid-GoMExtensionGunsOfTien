@@ -14,4 +14,24 @@ module Base {
         Fixer   = MarzGuns.RepairPack; Aiming=5,
         Fixer   = GunsOfTien.Maxim_Silencer; MetalWelding=2,
     }
+    fixing Fix TS6_Suppressor {
+        Require = GunsOfTien.TS6_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTien.TS6_Suppressor; MetalWelding=2,
+    }
+    fixing Fix TS9_Suppressor {
+        Require = GunsOfTien.TS9_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTien.TS9_Suppressor; MetalWelding=2,
+    }
+    fixing Fix TS30_Suppressor {
+        Require = GunsOfTien.TS30_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTien.TS30_Suppressor; MetalWelding=2,
+    }
+    fixing Fix TS45_Suppressor {
+        Require = GunsOfTien.TS45_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTien.TS45_Suppressor; MetalWelding=2,
+    }
 }

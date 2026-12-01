@@ -115,24 +115,27 @@ suppressor wearing out and being repaired, both spawners. Left out, and why:
   (scripts/move_nodes.py, gen_scripts.py MOSIN_*). To see in game: a Mosin does not jump in the hands when its
   stock or barrel is sawn, and a scope sits on a sawn one as on the whole rifle.
 
-### To invent (no real device; make it game-y, each needs its family mount)
+### Invented parts: built 2026-12-01 (CLAUDE.md "Invented parts"; not played, icons not made)
 
-- [ ] 7.62x39: flash hider.
-- [ ] 5.45: compensator.
-- [ ] 9x19: brake; compensator for the SMGs; flash hider for non-MP5, non-Vector guns.
-- [ ] .45: brake (hider only on the Vectors).
-- [ ] 9x39: brake, compensator, flash hider.
-- [ ] 4.6x30: brake, compensator.
-- [ ] 5.7x28: brake, compensator, flash hider (aftermarket PS90 / Five-seveN comps exist but are undocumented).
-- [ ] .22 LR: brake, compensator, flash hider.
-- [ ] 9x18: brake, compensator, flash hider (the Bizon's ported device is built into its model).
-- [ ] 7.62x25 (TT-33, PPSh-41, Bizon-2-07): mount, suppressor (the wartime TT-33 can is unverified), brake,
-      compensator, flash hider.
-- [ ] 7.62x54R: compensator, removable flash hider (the SVD's is built in).
-- [ ] .30-06: brake, compensator; .30-30 (W1894) and .45-70 (M1895): mount and all four.
-- [ ] 12 gauge: brake, flash hider.
-- [ ] .50 AE: suppressor, compensator, flash hider.
-- [ ] .38 / .357 / .44 revolvers and the W1873s: mount and all four (the revolver can is invented outright).
+19 items in one made-up line, merged by bore class (user: "We can merge stuff"): TS / TB / TC / TF -6, -9, -30, -45
+and TB / TC / TF -12, each drawn on a gun at its calibre family's size; five more mounts (7.62x25mm, .30-30, .45-70,
+.38 / .357, .44). Every calibre has all four kinds now.
+- [ ] **Icons are not made** (user, 2026-12-01: "Don't make the icons yet. I'll review them"): after the user has
+      seen the shapes (docs/muzzle_invented_review.jpg), `py scripts/make_muzzle_device_art.py`, then restore the
+      icons it rewrites unchanged (`git checkout` the modified item_*.png).
+- [ ] **Gun family ones** (user, same message: "then invent gun family ones too"): asked what is meant; wait.
+- To see in game: one of each kind on a rifle and on a pistol (the compensator's ports up on both), a revolver
+  with its mount and can, the slim mounts on the 9mm and .45 guns that had GoM's or our adapter until now (Uzi,
+  TEC-9, Glock 17). Also fixed there: parts with a top were upside down on pistol-held guns (the Clark compensator
+  since 3.20.0, the Desert Eagle brake's ports and the Kedr-B can's lug of the same day).
+
+Still without a mount, by choice (a gun, not a calibre):
+- [ ] SVD, SVU, A-91M Prototype (7.62x54mmR; the SVD's hider and the SVU's muzzle unit are part of the models),
+      BAR (.30-06, its own flash hider), Colt Single Action Army (.45), AA-12, SPAS-12, Trench Gun, Model 1887 and
+      the double barrels (12 gauge), and those left out before (RPD, M60, AUG HBAR, MP5K, MP5SD, Groza-4, AS VAL,
+      SV-99). Give them a mount if the user wants every gun covered, not every calibre.
+- [ ] GoM's muzzle device spawner picks one family at a time, and there are many more families now, so each part
+      is rarer than before. Weigh the spawner if parts turn out too hard to find.
 
 ## Smaller open items
 

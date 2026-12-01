@@ -116,7 +116,10 @@ do
     for device, d in pairs(require("GunsOfTien/MuzzleDevicesTable")) do
         if device:sub(1, 11) == "GunsOfTien." and not d.replacedBy then
             for _, mount in ipairs(d.mounts) do
-                if not (GunsOfTien_ReplacedParts and GunsOfTien_ReplacedParts[mount]) then
+                -- a mount of the other mod (an invented part fits Post-93's 4.6x30mm, 5.7x28mm, 9x39mm and
+                -- 7.62x51mm mounts too) only spawns while that mod is on
+                if not (GunsOfTien_ReplacedParts and GunsOfTien_ReplacedParts[mount])
+                    and ScriptManager.instance:getItem(mount) then
                     local key = (d.can and "can " or "device ") .. mount
                     if not byMount[key] then
                         byMount[key] = { mount = mount, items = {}, spawner = d.can

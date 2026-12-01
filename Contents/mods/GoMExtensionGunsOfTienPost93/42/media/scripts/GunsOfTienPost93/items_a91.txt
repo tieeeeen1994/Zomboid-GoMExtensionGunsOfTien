@@ -104,6 +104,13 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = MarzGuns.TR06X_Scope MarzGuns.TR06X_Scope scope scope,
         ModelWeaponPart              = MarzGuns.PSO1_Scope MarzGuns.PSO1_Scope scope scope,
         ModelWeaponPart              = MarzGuns.LRX12X_Scope MarzGuns.LRX12X_Scope scope scope,
+        ModelWeaponPart              = GunsOfTien.TS9_Suppressor GunsOfTien.TS9_Suppressor_939 canon canon,
+        ModelWeaponPart              = GunsOfTien.TB9_Muzzle_Brake GunsOfTien.TB9_Muzzle_Brake_939 canon canon,
+        ModelWeaponPart              = GunsOfTien.TC9_Compensator GunsOfTien.TC9_Compensator_939 canon canon,
+        ModelWeaponPart              = GunsOfTien.TF9_Flash_Hider GunsOfTien.TF9_Flash_Hider_939 canon canon,
+        ModelWeaponPart              = MarzGuns.Pistol_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTien.SMG9_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.9A91_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
         KnockBackOnNoDeath           = true,
     }
 
@@ -209,6 +216,13 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = MarzGuns.TR06X_Scope MarzGuns.TR06X_Scope scope scope,
         ModelWeaponPart              = MarzGuns.PSO1_Scope MarzGuns.PSO1_Scope scope scope,
         ModelWeaponPart              = MarzGuns.LRX12X_Scope MarzGuns.LRX12X_Scope scope scope,
+        ModelWeaponPart              = GunsOfTien.TS9_Suppressor GunsOfTien.TS9_Suppressor_939 canon canon,
+        ModelWeaponPart              = GunsOfTien.TB9_Muzzle_Brake GunsOfTien.TB9_Muzzle_Brake_939 canon canon,
+        ModelWeaponPart              = GunsOfTien.TC9_Compensator GunsOfTien.TC9_Compensator_939 canon canon,
+        ModelWeaponPart              = GunsOfTien.TF9_Flash_Hider GunsOfTien.TF9_Flash_Hider_939 canon canon,
+        ModelWeaponPart              = MarzGuns.Pistol_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTien.SMG9_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.9A91_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
         KnockBackOnNoDeath           = true,
     }
 

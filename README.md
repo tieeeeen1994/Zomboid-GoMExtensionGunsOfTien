@@ -102,7 +102,7 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
   brakes Aiming Time -5 and spread -5%, flash hiders Hit Chance +2%, Guns of Marz's LR2, LX and Trix42 included. Found
   where Guns of Marz's muzzle devices are
 - Real parts for the calibres that had no muzzle parts, each on a new muzzle mount for its calibre (7.62x54mmR,
-  .30-06, 12 gauge, and with the Post-93 add-on's parts 9x18mm, .50 AE and .22 LR): the PBS-4 suppressor on the AK
+  .30-06, 12 gauge, 9x18mm, .50 AE and .22 LR): the PBS-4 suppressor on the AK
   mount (AK-74, AKS-74U, RPK-74, Groza-2), the Bramit suppressor (Mosin-Nagant; its rubber wipes wear out fastest),
   the Maxim Model 15 silencer (M1903), the M2 flash hider (M1 Garand) and the Lyman Cutts compensator (Remington 870,
   Mossberg 590); with the Post-93 add-on the TGP-V suppressor (SV-98), SilencerCo's Salvo 12 (Remington 870, Mossberg
@@ -110,6 +110,16 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
   The suppressors have the stats of Guns of Marz's (Sound Radius and Volume to 30%, damage to 90%, no muzzle flash),
   wear and are repaired the same way; the hider, compensator and brake work as the other real muzzle devices. Found
   where Guns of Marz's suppressors and muzzle devices are
+- Every calibre has a suppressor, a muzzle brake, a compensator and a flash hider. Where no real part exists, a plain
+  made-up line fills the gap, named by kind and bore so it is told from the real ones (TB = muzzle brake, TC =
+  compensator, TF = flash hider, TS = suppressor): one of each for the small bores ("TB-6": .22 LR, 4.6x30mm,
+  5.45x39mm, 5.7x28mm), the 9mm class ("TB-9": 9x19mm, 9x18mm, 9x39mm, .38 / .357), the .30 class ("TB-30": 7.62x39mm,
+  7.62x25mm, 7.62x54mmR, .30-06, .30-30, 7.62x51mm) and the big bores ("TB-45": .45 ACP, .44, .45-70, .50 AE), and a
+  brake, compensator and flash hider for 12 gauge ("TB-12"). Each fits every gun of those calibres that takes a muzzle
+  mount, on that calibre's mount, is drawn at that gun's size, and works as the real parts of its kind do. New muzzle
+  mounts for 7.62x25mm (TT-33, PPSh-41, Bizon-2-07), .30-30 (Model 1894), .45-70 (Model 1895), .38 / .357 (Python,
+  Rhino, Detective .38, MP-412, both Model 1873s) and .44 (Model 629); the .22 LR mount also fits the PPK, the 9x18mm
+  one the Skorpion and Bizon
 - Guns of Marz's MP5 is named for what it is, the MP5A3 (retractable stock). In game no gun name carries its maker, Guns of Marz's included, and every pistol's ends in "Pistol": the Remington 870 shows as "Model 870 Shotgun", the Colt M1911 as "M1911 Pistol", the Steyr AUG A1 as "AUG A1 Assault Rifle"; this list gives the full names
 - Follows Guns of Marz's November 2026 update on every gun of this mod and the Post-93 add-on: each gun has its
   class's optimal range (submachine guns 3-11 tiles, machine pistols 2-10, carbines 4-13 or 5-14, assault rifles 7-17,
