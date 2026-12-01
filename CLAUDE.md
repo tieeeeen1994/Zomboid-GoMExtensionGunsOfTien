@@ -547,8 +547,8 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
     same day against muzzle_audit.py: all 16 `muzzle` points of MuzzlePoints.lua and all 21 `canon` points we add
     to GoM's guns sit where they were measured (to 0.0001); only the sawn Mosin copies are behind.
 - **Invented parts: every calibre has all four kinds** (2026-12-01; user: "At least each calibre gets a suppressor,
-  muzzle break, compensator and a flash hider", then "We can merge stuff"; built, audited, not played, **icons not
-  made**: the user reviews the shapes first, TODO.md). `muzzle_devices.py FAMILIES` (one row per calibre family:
+  muzzle break, compensator and a flash hider", then "We can merge stuff"; built, audited, not played; the user approved
+  the shapes and the names from docs/muzzle_invented_review.jpg before the icons were made). `muzzle_devices.py FAMILIES` (one row per calibre family:
   mounts, guns, bore, scale, sizes) and `CLASSES` (bore classes) expand into DEVICES: **19 items, one per kind and
   class**, all in the main mod: `TS / TB / TC / TF` + `6` (.22, 4.6, 5.45, 5.7), `9` (9x19, 9x18, 9x39, .38 / .357),
   `30` (7.62x39, 7.62x25, 7.62x54R, .30-06, .30-30, 7.62x51), `45` (.45 ACP, .44, .45-70, .50 AE), and

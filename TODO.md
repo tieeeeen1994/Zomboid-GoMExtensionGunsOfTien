@@ -115,14 +115,12 @@ suppressor wearing out and being repaired, both spawners. Left out, and why:
   (scripts/move_nodes.py, gen_scripts.py MOSIN_*). To see in game: a Mosin does not jump in the hands when its
   stock or barrel is sawn, and a scope sits on a sawn one as on the whole rifle.
 
-### Invented parts: built 2026-12-01 (CLAUDE.md "Invented parts"; not played, icons not made)
+### Invented parts: built 2026-12-01 (CLAUDE.md "Invented parts"; not played)
 
 19 items in one made-up line, merged by bore class (user: "We can merge stuff"): TS / TB / TC / TF -6, -9, -30, -45
 and TB / TC / TF -12, each drawn on a gun at its calibre family's size; five more mounts (7.62x25mm, .30-30, .45-70,
 .38 / .357, .44). Every calibre has all four kinds now.
-- [ ] **Icons are not made** (user, 2026-12-01: "Don't make the icons yet. I'll review them"): after the user has
-      seen the shapes (docs/muzzle_invented_review.jpg), `py scripts/make_muzzle_device_art.py`, then restore the
-      icons it rewrites unchanged (`git checkout` the modified item_*.png).
+- Icons made 2026-12-01 after the user approved the shapes (docs/muzzle_invented_icons.png).
 - [ ] **Gun family ones** (user, same message: "then invent gun family ones too"): asked what is meant; wait.
 - To see in game: one of each kind on a rifle and on a pistol (the compensator's ports up on both), a revolver
   with its mount and can, the slim mounts on the 9mm and .45 guns that had GoM's or our adapter until now (Uzi,
