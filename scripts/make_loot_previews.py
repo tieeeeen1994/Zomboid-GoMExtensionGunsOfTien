@@ -1,4 +1,4 @@
-"""Workshop previews 33-37: every gun spawner and its guns, one page per family (user, 2026-11-21: "list every spawner
+"""Workshop previews 33-37 and 54 (the attachment spawners, `ATTACHMENTS`): every gun spawner and its guns, one page per family (user, 2026-11-21: "list every spawner
 and their guns in each preview. we can make the image big if needed").
 
 Each spawner is a block: its name, where it turns up (Guns of Marz's own places and zombies, then what the Post-93
@@ -329,12 +329,12 @@ def one_line(d, y, text):
     return y + 19
 
 
-def render(path, subtitle, blocks, columns=1, intro=None, note=NOTE):
+def render(path, subtitle, blocks, columns=1, intro=None, note=NOTE, heading="WHERE THE GUNS ARE FOUND"):
     tall = 6000
     layer = Image.new("RGBA", (W, tall), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     fonts = page_fonts()
-    layer.alpha_composite(text_layer(layer.size, (W // 2, 40), "WHERE THE GUNS ARE FOUND", font(BOLD, 40, b"Bold"),
+    layer.alpha_composite(text_layer(layer.size, (W // 2, 40), heading, font(BOLD, 40, b"Bold"),
                                      DARK + (255,), anchor="mm", spacing=3))
     layer.alpha_composite(text_layer(layer.size, (W // 2, 80), subtitle, font(BOLD, 20, b"Bold"), GREY + (255,),
                                      anchor="mm", spacing=3))
@@ -378,6 +378,64 @@ def spawner_blocks(data, entries):
     return blocks
 
 
+# preview54 (2026-12-01; user: "Add the new attachment places for both non extend loot and extend loot"): GoM's
+# attachment spawners, each with GoM's own places and what Extend Loot Areas adds (ExtendLootAreas.lua
+# EXTENDED_PLACES), and every part it gives, ours included. The muzzle mounts are left out of the slots (each part
+# comes with its calibre's mount). Place texts by hand from attachments.json (scripts/loot/spawner_data.py).
+ATTACHMENTS = [
+    ("World_Muzzle_Device_Spawner", "MUZZLE DEVICES AND CHOKES",
+     "Gun store counters, rifle racks and accessory shelves, garage gun lockers, SWAT and army gun storage. "
+     "One calibre's parts at a time, with that calibre's muzzle mount",
+     "Gun store pistol and shotgun racks, police gun storage, pawn shops, hunting lockers, the army bunker, "
+     "home gun cabinets (mid and late game), survivalists' and hunters' trucks"),
+    ("World_Suppressor_Spawner", "SUPPRESSORS",
+     "SWAT, police and army gun storage, police evidence, drug labs and shacks, gun stores, pawn shops, garage "
+     "gun lockers, late home gun cabinets and safehouses, plank stashes, survivalists', bandits' and SWAT vehicles, "
+     "late bandit and survivor bags. With its calibre's muzzle mount",
+     "The army bunker, mid-game home gun cabinets"),
+    ("World_Optics_Reflex_Spawner", "REFLEX AND HOLOGRAPHIC SIGHTS",
+     "Gun store counters, pistol racks and accessory shelves, garage gun lockers, SWAT gun storage",
+     "Police and army gun storage, the army bunker, pawn shops, late home gun cabinets, survivalists' trucks"),
+    ("World_Optics_Magnified_Spawner", "SCOPES",
+     "Gun store counters, rifle racks and accessory shelves, garage gun lockers, hunting lockers, army, SWAT and "
+     "ranger gun storage",
+     "Pawn shops, home gun cabinets (mid and late game), hunters' and survivalists' trucks"),
+    ("World_Optics_Pistol_Spawner", "PISTOL OPTICS",
+     "Gun store pistol racks and accessory shelves, SWAT and police gun storage",
+     "Pawn shops, late home gun cabinets, survivalists' trucks"),
+    ("World_Foregrip_Rail_Spawner", "FOREGRIPS, SLINGS, RAILS AND BIPOD",
+     "Gun store counters, rifle and shotgun racks and accessory shelves, garage gun lockers, hunting lockers, "
+     "camping stores, SWAT, army and police gun storage",
+     "Pawn shops, the army bunker, late home gun cabinets, survivalists' trucks"),
+    ("World_Tactical_Light_Laser_Spawner", "LIGHTS AND LASERS",
+     "SWAT, police and army gun storage, bandits' glove boxes, gun store accessory shelves, hunting lockers",
+     "Gun store counters and pistol racks, pawn shops, the army bunker, late home gun cabinets, survivalists' "
+     "trucks"),
+    ("World_Bayonet_Spawner", "BAYONETS",
+     "Gun store cases and accessory shelves, army gun storage, garage gun lockers, safehouses",
+     "Army surplus stores, the army bunker, pawn shops"),
+    ("World_Russian_Attachment_Spawner", "RUSSIAN PARTS",
+     "Drug labs and shacks, police evidence, late safehouses, army surplus stores, survivalists' vehicles",
+     "Pawn shops, gun store accessory shelves"),
+]
+
+
+def part_name(full):
+    """A part's name without its "(fits ...)" tail."""
+    return re.sub(r"\s*\([^)]*\)", "", NAMES.get(full, full.split(".", 1)[1])).upper()
+
+
+def attachment_blocks(att):
+    blocks = []
+    for key, title_text, where, extend in ATTACHMENTS:
+        d = att[S + key]
+        # no mounts; nor the old 9mm SMG mount, which the game no longer spawns (the dump does not load the list of
+        # merged parts)
+        items = [i for i in d["items"] + d["ext_items"] if "Mount" not in i and "Adapter" not in i]
+        blocks.append((title_text, items, set(d["ext_items"]), where, "", extend))
+    return blocks
+
+
 def replacement_blocks(rep_map, ext_map):
     blocks = []
     for vanilla, where in REPLACEMENTS:
@@ -390,7 +448,7 @@ def replacement_blocks(rep_map, ext_map):
 def main():
     data = json.load(open(sys.argv[1]))
     reps = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), "replacements.json")))
-    want = [a for a in sys.argv[2:]] or list(PAGES) + ["preview37"]
+    want = [a for a in sys.argv[2:]] or list(PAGES) + ["preview37", "preview54"]
     for name, (subtitle, entries) in PAGES.items():
         if name in want:
             render(os.path.join(ROOT, name + ".png"), subtitle, spawner_blocks(data, entries))
@@ -399,6 +457,16 @@ def main():
                replacement_blocks(reps["base"], reps["ext"]), columns=2,
                intro="Guns of Marz turns each of the game's own guns into one of these, wherever the game puts it, zombies included",
                note="Only while Guns of Marz's Vanilla Weapon Replacement is on (the default); each gives one of its guns at random")
+
+
+    if "preview54" in want:
+        global short_name
+        att = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), "attachments.json")))
+        short_name = part_name                        # draw_cells names the slots through the module's global
+        render(os.path.join(ROOT, "preview54.png"), "MUZZLE PARTS, SUPPRESSORS, OPTICS, GRIPS, LIGHTS, BAYONETS",
+               attachment_blocks(att), heading="WHERE THE ATTACHMENTS ARE FOUND",
+               intro="Guns of Marz's places in grey  ·  what Extend Loot Areas adds in amber (sandbox option, off by default)",
+               note="Each spawner gives one of its parts at random, scaled by Guns of Marz's loot multiplier")
 
 
 if __name__ == "__main__":

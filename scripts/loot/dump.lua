@@ -25,7 +25,9 @@ dofile(GOM .. "MarzWeapons/Definitions/AttachedWeaponDefinitions.lua")
 SandboxVars = { MarzGuns = { LootMultiplier = 1 }, GunsOfTien = { ExtendLootAreas = EXTEND } }
 local handlers = {}
 Events = setmetatable({}, { __index = function(_, k) return { Add = function(f) handlers[k] = handlers[k] or {}; table.insert(handlers[k], f) end } end })
-ScriptManager = { instance = { getItem = function() return nil end } }
+-- a muzzle mount exists (the main mod's Loot.lua spawns a part only with a mount whose item is loaded: both
+-- mods are on here); nothing else is looked up for these pages
+ScriptManager = { instance = { getItem = function(_, name) if tostring(name):find("Mount") then return {} end return nil end } }
 assert(pcall(dofile, ROOT .. "GoMExtensionGunsOfTien/42/media/lua/server/GunsOfTien/Loot.lua"))
 dofile(ROOT .. "GoMExtensionGunsOfTien/42/media/lua/server/GunsOfTien/ExtendLootAreas.lua")
 dofile(ROOT .. "GoMExtensionGunsOfTienPost93/42/media/lua/server/GunsOfTienPost93/Loot.lua")
@@ -34,6 +36,12 @@ for _, f in ipairs(handlers.OnPreDistributionMerge or {}) do f() end
 local out = io.open([[]] .. (select(2, ...)) .. [[]], "w")
 local map = require("MarzWeapons/OnCreate/ItemSpawnerTable").ItemSpawnerMap
 for k, list in pairs(map) do for _, alt in ipairs(list) do if alt[1] then for _, g in ipairs(alt[1].items) do out:write("SP\t", k, "\t", g, "\n") end end end end
+-- attachment spawners (preview54): every item of every group, the mounts included
+for k, list in pairs(map) do
+  if k:find("Optic") or k:find("Muzzle") or k:find("Suppressor") or k:find("Foregrip") or k:find("Light") or k:find("Bayonet") or k:find("Attachment") then
+    for _, alt in ipairs(list) do for _, group in ipairs(alt) do for _, g in ipairs(group.items or {}) do out:write("SA\t", k, "\t", g, "\n") end end end
+  end
+end
 local rep = require("MarzWeapons/OnCreate/VanillaReplacerTable").VanillaWeaponMap
 for k, list in pairs(rep) do for _, alt in ipairs(list) do for _, g in ipairs(alt[1].items) do out:write("RP\t", k, "\t", g, "\n") end end end
 for k, d in pairs(AttachedWeaponDefinitions) do
