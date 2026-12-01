@@ -555,10 +555,12 @@ GUNS = {
     "m249": {"m249": True, "view": M249_VIEW, "scale": M249_SCALE, "size": M249_SIZE},
     # fitted out: the SCAR-L with GoM's EXPS3, MKC foregrip, AR mount + MKI; the SCAR-H with GoM's Elcan and bipod,
     # its own mount device and SOCOM762-RC suppressor; stocks deployed
+    # the bodies below are the ones the fitted optic picks in game (IronSights.lua: `_RD` under a red dot, the rear
+    # sight folded; `_FD` under a scope, both folded), from each gun's `_Sights` file (2026-12-01)
     "scarl": {
         "rifle": True, "points": "post93/scarl_points.json",
         "fbx": "GunsOfTienPost93_SCARL", "tex": "SCARL",
-        "nodes": [("SCARL_BODY", None), ("SCARL_BOLT", None),
+        "nodes": [("SCARL_BODY_RD", None, "GunsOfTienPost93_SCARL_Sights", "SCARL"), ("SCARL_BOLT", None),
                   ("SCAR_STOCK", "stock", "parts/GunsOfTienPost93_SCAR_parts", "SCAR_STOCK")],
         "gom_mag": ("magazines/assault_rifles", "556x45Magazine30_STANAG", "magazine"),
         "parts": [],
@@ -569,7 +571,7 @@ GUNS = {
     "scarh": {
         "rifle": True, "points": "post93/scarh_points.json",
         "fbx": "GunsOfTienPost93_SCARH", "tex": "SCARH",
-        "nodes": [("SCARH_BODY", None), ("SCARH_BOLT", None),
+        "nodes": [("SCARH_BODY_FD", None, "GunsOfTienPost93_SCARH_Sights", "SCARH"), ("SCARH_BOLT", None),
                   ("SCAR_STOCK", "stock", "parts/GunsOfTienPost93_SCAR_parts", "SCAR_STOCK")],
         "mag": ("GunsOfTienPost93_SCARH_magazines", "762x51Magazine20_SCARH", "magazine"),
         "parts": [("GunsOfTienPost93_SCAR_parts", "SCARH_Muzzle_Mount_Device"),
@@ -636,7 +638,7 @@ GUNS = {
     "vector45": {
         "rifle": True, "points": "post93/vector_points.json",
         "fbx": "GunsOfTienPost93_VECTOR", "tex": "VECTOR45",
-        "nodes": [("VECTOR_BODY", None), ("VECTOR_BOLT", None), ("VECTOR_HANDLE", None),
+        "nodes": [("VECTOR_BODY_RD", None, "GunsOfTienPost93_VECTOR_Sights", "VECTOR45"), ("VECTOR_BOLT", None), ("VECTOR_HANDLE", None),
                   ("VECTOR_RAIL_RIGHT", "rail_right"),
                   ("VECTOR_STOCK", "stock", "parts/GunsOfTienPost93_VECTOR_parts", "VECTOR45_STOCK")],
         "mag": ("GunsOfTienPost93_VECTOR_magazines", "45Magazine30_VECTOR", "magazine"),
@@ -647,7 +649,7 @@ GUNS = {
     "vector9": {
         "rifle": True, "points": "post93/vector_points.json",
         "fbx": "GunsOfTienPost93_VECTOR", "tex": "VECTOR9",
-        "nodes": [("VECTOR_BODY", None), ("VECTOR_BOLT", None), ("VECTOR_HANDLE", None),
+        "nodes": [("VECTOR_BODY_RD", None, "GunsOfTienPost93_VECTOR_Sights", "VECTOR9"), ("VECTOR_BOLT", None), ("VECTOR_HANDLE", None),
                   ("VECTOR_STOCK", "stock", "parts/GunsOfTienPost93_VECTOR_parts", "VECTOR9_STOCK")],
         "mag": ("GunsOfTienPost93_VECTOR_magazines", "9x19Magazine33_VECTOR", "magazine"),
         "parts": [],
@@ -660,7 +662,7 @@ GUNS = {
     "vectorcrb": {
         "rifle": True, "points": "post93/vectorcrb_points.json",
         "fbx": "GunsOfTienPost93_VECTORCRB", "tex": "VECTORCRB",
-        "nodes": [("VECTORCRB_BODY", None), ("VECTOR_BOLT", None, "GunsOfTienPost93_VECTOR", "VECTOR45"),
+        "nodes": [("VECTORCRB_BODY_RD", None, "GunsOfTienPost93_VECTORCRB_Sights", "VECTORCRB"), ("VECTOR_BOLT", None, "GunsOfTienPost93_VECTOR", "VECTOR45"),
                   ("VECTOR_HANDLE", None, "GunsOfTienPost93_VECTOR", "VECTOR45"),
                   ("VECTOR_RAIL_RIGHT", "rail_right", "GunsOfTienPost93_VECTOR", "VECTOR45"),
                   ("VECTORCRB_STOCK", "stock", "GunsOfTienPost93_VECTORCRB", "VECTORCRB_STOCK")],
@@ -673,7 +675,7 @@ GUNS = {
     "vectorsdp": {
         "points": "post93/vectorsdp_points.json",
         "fbx": "GunsOfTienPost93_VECTORSDP", "tex": "VECTORSDP",
-        "nodes": [("VECTORSDP_BODY", None), ("VECTOR9_BOLT", None, "GunsOfTienPost93_VECTOR", "VECTOR9"),
+        "nodes": [("VECTORSDP_BODY_RD", None, "GunsOfTienPost93_VECTORSDP_Sights", "VECTORSDP"), ("VECTOR9_BOLT", None, "GunsOfTienPost93_VECTOR", "VECTOR9"),
                   ("VECTOR9_HANDLE", None, "GunsOfTienPost93_VECTOR", "VECTOR9"),
                   ("VECTOR9_RAIL_RIGHT", "rail_right", "GunsOfTienPost93_VECTOR", "VECTOR9")],
         "mag": ("GunsOfTienPost93_VECTOR_magazines", "9x19Magazine33_VECTOR", "magazine"),
@@ -778,7 +780,7 @@ GUNS = {
     "mp7": {
         "points": "post93/mp7_points.json",
         "fbx": "GunsOfTienPost93_MP7A1", "tex": "MP7A1",
-        "nodes": [("MP7A1_BODY", None), ("MP7A1_BOLT", None), ("MP7A1_HANDLE", None), ("MP7A1_STOCK", "stock_folded"),
+        "nodes": [("MP7A1_BODY_RD", None, "GunsOfTienPost93_MP7A1_Sights", "MP7A1"), ("MP7A1_BOLT", None), ("MP7A1_HANDLE", None), ("MP7A1_STOCK", "stock_folded"),
                   ("MP7A1_FOREGRIP", None)],
         "mag": ("GunsOfTienPost93_MP7_magazines", "46x30Magazine30_MP7", "magazine"),
         "parts": [("GunsOfTienPost93_MP7_parts", "MP7_Muzzle_Mount_Device"),
@@ -790,7 +792,7 @@ GUNS = {
     "mp7a2": {
         "points": "post93/mp7a2_points.json",
         "fbx": "GunsOfTienPost93_MP7A2", "tex": "MP7A2",
-        "nodes": [("MP7A2_BODY", None), ("MP7A1_BOLT", None, "GunsOfTienPost93_MP7A1", "MP7A1"),
+        "nodes": [("MP7A2_BODY_RD", None, "GunsOfTienPost93_MP7A2_Sights", "MP7A2"), ("MP7A1_BOLT", None, "GunsOfTienPost93_MP7A1", "MP7A1"),
                   ("MP7A1_HANDLE", None, "GunsOfTienPost93_MP7A1", "MP7A1"),
                   ("MP7A1_STOCK", None, "GunsOfTienPost93_MP7A1", "MP7A1")],
         "mag": ("GunsOfTienPost93_MP7_magazines", "46x30Magazine40_MP7", "magazine"),

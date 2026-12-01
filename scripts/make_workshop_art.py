@@ -404,8 +404,11 @@ def preview6(path, W=1024):
     for name, label, sub in (("scarl", "FN SCAR-L", "MK 16  ·  5.56X45MM"),
                              ("scarh", "FN SCAR-H", "MK 17 LONG BARREL  ·  7.62X51MM")):
         im = ims[name].resize((round(ims[name].width * s), round(ims[name].height * s)), Image.LANCZOS)
-        page.alpha_composite(text_layer(size, (x0 + u(4), y), label, font(BOLD, u(17), b"Bold"), (28, 30, 34, 255)))
-        page.alpha_composite(text_layer(size, (x0 + u(92), y + u(5)), sub, font(BOLD, u(11), b"Bold"),
+        big = font(BOLD, u(17), b"Bold")
+        page.alpha_composite(text_layer(size, (x0 + u(4), y), label, big, (28, 30, 34, 255)))
+        # after the name's own width (a fixed 92 overlapped it in Bahnschrift, 2026-12-01)
+        page.alpha_composite(text_layer(size, (x0 + u(4) + round(big.getlength(label)) + u(8), y + u(5)), sub,
+                                        font(BOLD, u(11), b"Bold"),
                                         (60, 64, 70, 255), spacing=u(1)))
         paste_with_shadow(page, placed(size, im, (x0, y + u(24))), (0, u(6)), u(6), 160)
         y += u(24) + im.height + u(16)
