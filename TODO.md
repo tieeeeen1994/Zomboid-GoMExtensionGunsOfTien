@@ -42,11 +42,6 @@ models, Gunworks registries, rails, muzzles, stats, Hot Brass, tooltips, loot, i
 mod.info, changenotes.txt (3.26.0; both mod.info bumped). Everything as decided in docs/post93_design.md "PP-19
 Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
 
-- [ ] **Decide**: no optional Picatinny top rail on the PP-19 and Bizon-2-01 (Q5 listed Up, Left, Right). GoM's AK
-      mount and Picatinny_Rail_Up are both PartType RailUp (one or the other on a gun) and every optic has one
-      `scope` point, which sits 12 mm higher on the AK mount than it would on a top rail; both on one gun would leave
-      optics floating or sunk on one of them. Kept the AK mount (the real guns' optics mount). A top rail would need a
-      riser model of ours drawn for Picatinny_Rail_Up on these two guns (its top at the AK mount's height).
 - [ ] Play it on a server: holding (rifle clips, all four upright), GoM's AK reload with each magazine in the off
       hand (the helicals are long; `_mag_prop2` puts their middle where GoM's AS VAL 20's is), the -2-07's box at
       `magazine_box` and helical at `magazine`, the Vityaz pair flipping sides (GoM's jungle animation; side 2 drawn
@@ -119,7 +114,6 @@ suppressor wearing out and being repaired, both spawners. Left out, and why:
 and TB / TC / TF -12, each drawn on a gun at its calibre family's size; five more mounts (7.62x25mm, .30-30, .45-70,
 .38 / .357, .44). Every calibre has all four kinds now.
 - Icons made 2026-12-01 after the user approved the shapes (docs/muzzle_invented_icons.png).
-- [ ] **Gun family ones** (user, same message: "then invent gun family ones too"): asked what is meant; wait.
 - To see in game: one of each kind on a rifle and on a pistol (the compensator's ports up on both), a revolver
   with its mount and can, the slim mounts on the 9mm and .45 guns that had GoM's or our adapter until now (Uzi,
   TEC-9, Glock 17). Also fixed there: parts with a top were upside down on pistol-held guns (the Clark compensator

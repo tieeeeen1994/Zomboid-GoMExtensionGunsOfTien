@@ -4214,8 +4214,8 @@ the aluminium SV-98.
   `rail_up` / `scope` (the same receiver at the same origin and scale; fit_audit puts every optic within GoM's
   margins), not a bracket of ours as on the 9A-91 (whose receiver is lower). **AK mount and the optional top rail
   exclude each other**: both are PartType RailUp, and one `scope` point serves every optic, 12 mm higher on the
-  mount than on a cover rail, so the PP-19 and -2-01 got no optional top rail (Q5 listed one; left to the user in
-  TODO.md). GoM's optional rails come through the main mod's Rails.lua (PP-19, -2-01 Left / Right on the
+  mount than on a cover rail, so the PP-19 and -2-01 got no optional top rail (Q5 listed one; the user confirmed
+  the AK mount as built, 2026-12-01). GoM's optional rails come through the main mod's Rails.lua (PP-19, -2-01 Left / Right on the
   handguard's sides; Vityaz Down / Left / Right, its sides at the lower handguard, photo L 120, H 130, half width
   W_HG); the -2-07's left / right are hidden integrated parts with RequiredAttachment, as the PS90's. Accessory points use
   GoM's offsets from the rail point (its M249 / our SCARs): scope +2.3 mm up, light +6.2 mm out, laser +7.3 mm out
