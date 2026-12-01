@@ -133,8 +133,10 @@ Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and 
   TB / TC / TF-45. The MP5K takes the MP5s' parts (user: "mp5k should get from the mp5 family").
 - Shotgun chokes (2026-12-01; CLAUDE.md "Shotgun chokes"): Full, Improved Cylinder, Spreader on the 12 gauge
   mount, one slot with the other parts. To see in game: the pattern tighter / wider at 5-15 tiles, the range change.
-- [ ] **Durability for muzzle devices** (user, 2026-12-01: "In the future the compensator, muzzle break and flash
-      hider may also have durability"): today only suppressors wear (GoM's AttachmentsDurability).
+- [ ] **Durability for muzzle devices, only when GoM does it** (user, 2026-12-01: "Durability for other canon
+      attachments will rely on GoM if theirs start to have condition"): today only suppressors wear (GoM's
+      AttachmentsDurability). On each GoM update, check whether its LR2 / LX / Trix42 gained condition; if so, give
+      our brakes, compensators, flash hiders and chokes the same (follow GoM's numbers and repairs).
 - [ ] GoM's muzzle device spawner picks one family at a time, and there are many more families now, so each part
       is rarer than before. With Extend Loot Areas on, it (and every other attachment spawner) is in more places
       since 2026-12-01; off stays GoM's six places. Weigh it further only if parts are still too hard to find.

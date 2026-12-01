@@ -10,6 +10,9 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
 
 ## Working rules (the user's; kept here because Claude's memory stays on one computer)
 
+- **Muzzle device wear follows GoM** (2026-12-01: "Durability for other canon attachments will rely on GoM if theirs
+  start to have condition"): our brakes, compensators, flash hiders and chokes get condition only once GoM's own
+  devices do, then with GoM's numbers and repairs. Suppressors already wear as GoM's.
 - **Clipping = arms through the body only** (2026-10-28: "I'm generally fine with guns clipping. I just hate unnatural
   movement in the body"). Fix arms with elbow / shoulder, smoothly; never move the gun or hands off the clip's place.
   Done only when every frame measures no deeper than vanilla's own clip (TienInspectWeapon's clearance), the idle /
