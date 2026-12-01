@@ -5400,6 +5400,111 @@ def ac556():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# M3 / M3A1 submachine gun, the "grease gun" (user, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635";
+# meshes and points: scripts/build_m3.py from a photo, icons: scripts/make_2026_12_guns_art.py, registries:
+# shared/GunsOfTien/M3.lua). The US Army's .45 SMG of 1943, in National Guard and police armouries into the 1990s.
+# Its magazine is the one the .45 MAC-10 was built round, so GoM's MAC-10 30 and 40 fit it (drawn at the M3's size
+# as 45Magazine30_M3 / 45Magazine40_M3), beside its own 30 (the hand's magazine in GoM's Thompson reload: its
+# Bip01_Prop2 from GoM's Thompson box). GoM's MAC-10 sliding wire stock parts (folded / deployed) for its wire stock.
+# Stats between GoM's MAC-10 (5.75": 0.7-1.1) and Thompson (10.5": 1.0-1.6, hit 50, aim 40, recoil 15, range 30) for
+# its 8" barrel: 0.9-1.4, crit 20, hit 50 (450 rpm holds on target), aim 38, recoil 14, range 28; 3.7 kg drawn as GoM's
+# Thompson is (4.0 for 4.9 kg): 3.0. Sound from sound_model.py's formula (.45 from 8"): 70 / 20; GoM's Thompson's
+# shot and handling sounds.
+M3_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'm3_points.json')
+M3_MAG = '45Magazine30_M3'
+M3_MODELS = {'MarzGuns.45Magazine30_MAC10': '45Magazine30_M3', 'MarzGuns.45Magazine40_MAC10': '45Magazine40_M3',
+             f'{MODULE}.{M3_MAG}': '45Magazine30_M3'}
+
+
+def m3():
+    import re
+    pts = json.load(open(M3_POINTS))
+    tex = 'weapons/GunsOfTien'
+    att = ''.join(m249_attachment(n, pts[n]) for n in ('muzzle', 'canon', 'magazine', 'stock', 'stock_folded', 'world'))
+    prop2 = prop2_moved(GOM_THOMPSON_MAG_PROP2, GOM_THOMPSON_BOX_BOUNDS,
+                        (pts['_bounds'][M3_MAG]['min'], pts['_bounds'][M3_MAG]['max']))
+    mags = ''.join(f"""
+    model {m} {{
+        mesh     = weapons/magazines/GunsOfTien_M3_magazines|{m},
+        texture  = {tex}/{m},
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+{m249_attachment('Bip01_Prop2', prop2)}    }}
+""" for m in ('45Magazine30_M3', '45Magazine40_M3'))
+    write('scripts/GunsOfTien/models_m3.txt', f"""module {MODULE} {{
+
+    model M3 {{
+        mesh     = weapons/firearms/GunsOfTien_M3|M3_BODY,
+        texture  = {tex}/M3,
+        cullFace = None,
+{att}    }}
+
+    model M3_STOCK {{
+        mesh     = weapons/firearms/GunsOfTien_M3|M3_STOCK,
+        texture  = {tex}/M3,
+        cullFace = None,
+    }}
+{mags}}}
+""")
+    rel = 'scripts/MarzWeapons/items/weapons/smgs.txt'
+    path = next(os.path.join(r, rel) for r in gom_data.GOM if os.path.isfile(os.path.join(r, rel)))
+    gom = open(path, encoding='utf-8').read().replace('\r\n', '\n')
+    a = gom.index('    item THOMPSON {')
+    b = gom.index('\n    }\n', a) + 7
+    item = gom[a:b]
+    rep = {'MinDamage': '0.9', 'MaxDamage': '1.4', 'Aimingtime': '38', 'RecoilDelay': '14', 'MaxRange': '28.0',
+           'MinSightRange': str(SIGHT['M3'][0]), 'MaxSightRange': str(SIGHT['M3'][1]), 'MaxHitcount': '1',
+           'Weight': '3.0', 'MagazineType': f'{MODULE}.{M3_MAG}', 'Icon': f'{MODULE}_M3',
+           'WeaponSprite': f'{MODULE}.M3', 'SoundRadius': '70', 'SoundVolume': '20'}
+    for k, v in rep.items():
+        item, n = re.subn(r'(\n        %s\s*=\s*)[^,\n]+,' % re.escape(k), r'\g<1>%s,' % v, item)
+        assert n == 1, k
+    item = item.replace('    item THOMPSON {', '    item M3 {')
+    # no bolt part (nothing of it shows: the ejection port cover is shut but for the shot) and GoM's Thompson
+    # magazines out; the M3's magazines and the MAC-10's wire stock in
+    item = '\n'.join(l for l in item.split('\n') if 'ModelWeaponPart' not in l)
+    w = "        ModelWeaponPart             = "
+    parts = [f"{w}MarzGuns.MAC10_Integrated_Stock_Folded {MODULE}.M3_STOCK stock_folded stock_folded,",
+             f"{w}MarzGuns.MAC10_Integrated_Stock_Deployed {MODULE}.M3_STOCK stock stock,"]
+    parts += [f"{w}{part} {MODULE}.{model} magazine magazine," for part, model in M3_MODELS.items()]
+    item = item.replace('        KnockBackOnNoDeath', '\n'.join(parts) + '\n        KnockBackOnNoDeath')
+    write('scripts/GunsOfTien/items_m3.txt', f"""module {MODULE} {{
+
+{item}
+    item {M3_MAG} {{
+        AmmoType         = swmg:bullet_45,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTien_{M3_MAG},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = 30,
+        MountOn          = {MODULE}.M3,
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:riflemagazine,
+        Weight           = 0.1,
+        WeightModifier   = 0.1,
+        StaticModel      = {MODULE}.{M3_MAG},
+        WorldStaticModel = {MODULE}.{M3_MAG},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+}}
+""")
+    write('scripts/GunsOfTien/fixing_m3.txt', f"""module Base {{
+    fixing Fix M3 {{
+        Require = {MODULE}.M3,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    names[f'{MODULE}.M3'] = 'M3 Submachine Gun'
+    names[f'{MODULE}.{M3_MAG}'] = 'M3 30Rds .45 ACP Magazine'     # GoM's "MAC-10 30Rds .45 ACP Magazine"
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 if __name__ == '__main__':
     items()
     models()
@@ -5429,6 +5534,7 @@ if __name__ == '__main__':
     makarov()
     colt635()
     ac556()
+    m3()
     ppsh41()
     rpk()
     rpd()

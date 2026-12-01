@@ -24,6 +24,7 @@ GripAnim.RegisterMultipleWeapons({
     ["GunsOfTien.UZI_2H"] = SMG,
     -- GoM holds its Thompson this way too; the PPSh-41 borrows its reload
     ["GunsOfTien.PPSH41"] = SMG,
+    ["GunsOfTien.M3"] = SMG,
 })
 
 return SMG

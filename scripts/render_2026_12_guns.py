@@ -138,6 +138,29 @@ def ac556():
     render("ac556_lug", (-1, 0, 0), Vector((0.0, 0.41, 0.02)), 0.1, 900, 600)
 
 
+def m3():
+    pts = json.load(open(os.path.join(HERE, "m3_points.json")))
+    fbx = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTien_M3.fbx")
+    body = load(fbx, os.path.join(TEX, "M3.png"), "M3_BODY")
+    stock = load(fbx, os.path.join(TEX, "M3.png"), "M3_STOCK")
+    mags = {r: load(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_M3_magazines.fbx"),
+                    os.path.join(TEX, "45Magazine%d_M3.png" % r), "45Magazine%d_M3" % r) for r in (30, 40)}
+    place(body)
+    place(stock, pts["stock"])
+    k = pts["_extras"]["k"]
+    L0, H0 = pts["_extras"]["photo_origin_mm"]
+    centre = Vector((0.0, (L0 - 380.0) * k, (40.0 - H0) * k))
+    for r, m in mags.items():
+        place(m, pts["magazine"])
+        views("m3_%d" % r, [body, stock, m], centre, 820 * k)
+    # the reference crop's frame (right side, 1.663 px a mm): 1400 x 520 px, its centre at crop (700, 260)
+    show_only([body, stock, mags[30]])
+    cL, cH = (1315.0 - 700.0) / 1.663, 100.0 + (67.0 - 260.0) / 1.663
+    render("m3_photo_right", (1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 1400 / 1.663 * k, 1400, 520)
+    place(stock, pts["stock_folded"])
+    render("m3_folded_left", (-1, 0, 0), centre, 820 * k, 1600, 700)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -157,6 +180,8 @@ def main():
         colt635()
     if "ac556" in WANT:
         ac556()
+    if "m3" in WANT:
+        m3()
 
 
 main()

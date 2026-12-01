@@ -33,7 +33,8 @@
     - "m60_lmg" (GoM's M60): the M249;
     - "ak_rifle" (GoM's AKs and SVD: the handle on the right, racked with the left hand over the top): the RPK and
       RPK-74;
-    - "thompson_marz" (GoM's Thompson: a drum or box under a wooden gun, the handle on the right): the PPSh-41;
+    - "thompson_marz" (GoM's Thompson: a drum or box under a wooden gun, the handle on the right): the PPSh-41,
+      the M3;
     - "m203_reload" (GoM's M203, non-magazine: `nonMagazineProfile`): Post-93's GP-25 on the Groza-1;
     - "boltaction" (GoM's magazine-fed bolt-action nodes, AnimSets/player/actions/Rifle/*Rifle_HB.xml: vanilla's
       hunting rifle reload, `Bob_Reload_Rifle_Load` and `Bob_Reload_Bolt_Rack` / `Bob_AttackRifle_AimBoltRack`, keyed

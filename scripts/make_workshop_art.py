@@ -1324,7 +1324,8 @@ def mod_icon(path, item, W=128):
     print("wrote", path)
 
 
-def gun_pair(path, guns, slots, slot_label, lines, W=1024, bottom=396, slot_y=414, gap=22):
+def gun_pair(path, guns, slots, slot_label, lines, W=1024, bottom=396, slot_y=414, gap=22,
+             header="OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION"):
     """Two (or more) guns laid out like preview6 (no big title, the add-on line on top): both fitted out at one scale (their
     render_ad_guns.py renders, mirrored back), each centred, under its name, calibre and rate; then a slot
     row and what plays. guns = ((render name, label, sub-label), ...)."""
@@ -1335,7 +1336,7 @@ def gun_pair(path, guns, slots, slot_label, lines, W=1024, bottom=396, slot_y=41
         return round(v * k)
 
     page = background(size).convert("RGBA")
-    page.alpha_composite(text_layer(size, (W // 2, u(34)), "OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION",
+    page.alpha_composite(text_layer(size, (W // 2, u(34)), header,
                                     font(BOLD, u(14), b"Bold"), (60, 64, 70, 255), anchor="mm", spacing=u(2)))
     ims = {}
     for name, _, _ in guns:
@@ -1579,55 +1580,98 @@ def preview43(path, W=1024):
 def preview44(path, W=1024):
     """The main mod's Tokarev TT-33 and PPSh-41 (the Tokarev release): the PPSh-41 with its drum across the top and
     the pistol under it, both at their real sizes against each other (render_ad_guns.py "ppsh41" and "tt33",
-    mirrored back to the game's view; the pistol's render is finer by PISTOL_K). Each gun's name and numbers stand
-    in the free space beside it (the PPSh-41's under its trigger guard, the pistol's to its right), none squeezed between
-    the guns (user, 2026-11-26: "preview 44 can use some work in the spacing"); then one row of slots and what
-    plays."""
+    mirrored back to the game's view; the pistol's render is finer). Each gun's name and numbers stand in the free
+    space beside it (the PPSh-41's under its trigger guard, the pistol's to its right), none squeezed between the guns
+    (user, 2026-11-26: "preview 44 can use some work in the spacing"); then one row of slots and what plays."""
+    main = lambda n: os.path.join(MAIN, "item_GunsOfTien_%s.png" % n)
+    long_over_pistol(path, "PPSH-41  ·  TT-33",
+                     ("ppsh41", 0.78 * 843 / 1040, "PPSH-41", "7.62X25MM  ·  900 RPM", 0.365),
+                     ("tt33", 0.46 * 195 / 208, ("TOKAREV TT-33", "7.62X25MM", "SEMI-AUTOMATIC")),
+                     [main("PPSH41"), main("762x25Drum71_PPSH41"), main("762x25Magazine35_PPSH41"), main("TT33"),
+                      main("762x25Magazine8_TT33"), main("762x25_Box")],
+                     "71-ROUND DRUM  ·  35-ROUND BOX  ·  8-ROUND MAGAZINE",
+                     ("THE TOKAREV ROUND AND ITS STEEL CORE AND SUBSONIC LOADS",
+                      "FOUND WITH THE WARTIME GUNS  ·  THE PISTOL IN GUN STORES TOO"), W)
+
+
+def preview55(path, W=1024):
+    """The main mod's M3 and Makarov PM (2026-12-02), laid out as preview44: the M3 with its stock out and its 30
+    across the top, the pistol under it at their real sizes (render_ad_guns.py "m3" and "makarov")."""
+    main = lambda n: os.path.join(MAIN, "item_GunsOfTien_%s.png" % n)
+    gom = lambda n: os.path.join(GOM, "item_%s.png" % n)
+    long_over_pistol(path, "M3  ·  MAKAROV PM",
+                     ("m3", round(0.78 * 757 / 1040, 3), "M3 GREASE GUN", ".45 ACP  ·  450 RPM", LABEL_M3),
+                     ("makarov", round(0.46 * 161 / 208, 3), ("MAKAROV PM", "9X18MM MAKAROV", "SEMI-AUTOMATIC")),
+                     [main("M3"), main("45Magazine30_M3"), gom("45Magazine30_MAC10"), gom("45_Box"), main("MAKAROV"),
+                      main("9x18Magazine8_MAKAROV"), main("9x18_Box")],
+                     "ITS OWN 30 AND THE MAC-10'S  ·  8-ROUND MAGAZINE",
+                     ("THE M3 IN ARMY STORAGE AND WITH THE WARTIME GUNS",
+                      "THE MAKAROV ON CIVILIANS AND IN GUN STORES"), W)
+
+
+LABEL_M3 = 0.30          # the M3's name under its barrel, ahead of the magazine (mirrored: the muzzle on the left)
+
+
+def preview56(path, W=1024):
+    """The main mod's Colt 635 and AC-556 (2026-12-02), as gun_pair at one scale (render_ad_guns.py "colt635": GoM's
+    XM177 stock out, the Uzi 32; "ac556": GoM's Mini-14 30), the main mod's line on top."""
+    main = lambda n: os.path.join(MAIN, "item_GunsOfTien_%s.png" % n)
+    gom = lambda n: os.path.join(GOM, "item_%s.png" % n)
+    gun_pair(path, (("colt635", "MODEL 635", "9X19MM  ·  900 RPM  ·  UZI MAGAZINES"),
+                    ("ac556", "AC-556", "5.56X45MM  ·  750 RPM  ·  SELECT FIRE")),
+             [main("COLT635"), main("9x19Magazine32_UZI"), gom("9x19_Box"), main("AC556"),
+              gom("223Magazine30_Mini14"), gom("556x45_Box")],
+             "THE UZI'S AND THE MINI-14'S MAGAZINES",
+             ("GUNS OF MARZ'S RAILS AND OPTICS  ·  FOUND ON POLICE ZOMBIES",), W, bottom=384, slot_y=398, gap=14,
+             header="GUNS OF MARZ EXTENSION")
+
+
+def long_over_pistol(path, heading, long_spec, pistol_spec, slots, slot_label, lines, W=1024):
+    """A long gun across the top and a pistol under it at their real sizes (preview44's layout). long_spec = (render,
+    its camera's game units across the render, name, numbers, where its name stands across it); pistol_spec = (render,
+    units across, (name, line, line)); then the slot row and the lines."""
     size = (W, W)
     k = W / 512
 
     def u(v):
         return round(v * k)
 
-    PISTOL_K = (0.78 * 843 / 1040 / 2400) / (0.46 * 195 / 208 / 2400)   # game units a pixel: the PPSh's over the pistol's
+    long_name, long_units, long_label, long_sub, label_at = long_spec
+    pistol_name, pistol_units, plines = pistol_spec
+    PISTOL_K = long_units / pistol_units          # game units a pixel: the long gun's over the pistol's
     page = background(size).convert("RGBA")
-    title(page, "PPSH-41  ·  TT-33", 34, "GUNS OF MARZ EXTENSION")
+    title(page, heading, 34, "GUNS OF MARZ EXTENSION")
     ims = {}
-    for name, f in (("ppsh41", 1.0), ("tt33", 1.0 / PISTOL_K)):
+    for name, f in ((long_name, 1.0), (pistol_name, 1.0 / PISTOL_K)):
         im = Image.open(os.path.join(RENDERS, "ad_%s.png" % name)).convert("RGBA").transpose(Image.FLIP_LEFT_RIGHT)
         im = im.crop(im.getchannel("A").getbbox())
         ims[name] = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
     s = min(u(470) / max(im.width for im in ims.values()), u(250) / sum(im.height for im in ims.values()))
     long, pistol = [ims[n].resize((round(ims[n].width * s), round(ims[n].height * s)), Image.LANCZOS)
-                    for n in ("ppsh41", "tt33")]
+                    for n in (long_name, pistol_name)]
     big, mid = font(BOLD, u(17), b"Bold"), font(BOLD, u(13), b"Bold")
     dark, grey = (28, 30, 34, 255), (60, 64, 70, 255)
-    # the PPSh-41 across the top; its name under the trigger guard, between the stock's belly and the drum, clear of
-    # the gun's drop shadow (user, 2026-11-26: "nearer to the center and avoid touching the ppsh shadow outline")
+    # the long gun across the top; its name under it, clear of the gun's drop shadow (user, 2026-11-26: "nearer to
+    # the center and avoid touching the ppsh shadow outline")
     x0, y0 = (W - long.width) // 2, u(90)
     paste_with_shadow(page, placed(size, long, (x0, y0)), (0, u(6)), u(6), 160)
-    cx, ty = x0 + round(long.width * 0.365), y0 + long.height - u(22)
-    page.alpha_composite(text_layer(size, (cx, ty), "PPSH-41", big, dark, anchor="ma", spacing=u(1)))
-    page.alpha_composite(text_layer(size, (cx, ty + u(24)), "7.62X25MM  ·  900 RPM", mid, grey, anchor="ma",
-                                    spacing=u(1)))
+    cx, ty = x0 + round(long.width * label_at), y0 + long.height - u(22)
+    page.alpha_composite(text_layer(size, (cx, ty), long_label, big, dark, anchor="ma", spacing=u(1)))
+    page.alpha_composite(text_layer(size, (cx, ty + u(24)), long_sub, mid, grey, anchor="ma", spacing=u(1)))
     # the pistol in the middle of the space left under it, its name and numbers to its right
-    lines = ("TOKAREV TT-33", "7.62X25MM", "SEMI-AUTOMATIC")
-    label_w = round(max(big.getlength(lines[0]), mid.getlength(lines[2])) * 1.12)
+    label_w = round(max(big.getlength(plines[0]), mid.getlength(plines[2])) * 1.12)
     gap = u(24)
     px = (W - (pistol.width + gap + label_w)) // 2
-    top, bottom = y0 + long.height + u(22), u(390)      # under the PPSh-41's two lines
+    top, bottom = y0 + long.height + u(22), u(390)      # under the long gun's two lines
     py = top + (bottom - top - pistol.height) // 2
     paste_with_shadow(page, placed(size, pistol, (px, py)), (0, u(6)), u(6), 160)
     tx, ty = px + pistol.width + gap, py + (pistol.height - u(62)) // 2
-    page.alpha_composite(text_layer(size, (tx, ty), lines[0], big, dark, spacing=u(1)))
-    for n, line in enumerate(lines[1:]):
+    page.alpha_composite(text_layer(size, (tx, ty), plines[0], big, dark, spacing=u(1)))
+    for n, line in enumerate(plines[1:]):
         page.alpha_composite(text_layer(size, (tx, ty + u(26) + n * u(18)), line, mid, grey, spacing=u(1)))
-    main = lambda n: os.path.join(MAIN, "item_GunsOfTien_%s.png" % n)
-    slot_row(page, [main("PPSH41"), main("762x25Drum71_PPSH41"), main("762x25Magazine35_PPSH41"), main("TT33"),
-                    main("762x25Magazine8_TT33"), main("762x25_Box")], 256, 398,
-             "71-ROUND DRUM  ·  35-ROUND BOX  ·  8-ROUND MAGAZINE")
-    caption(page, 462, "THE TOKAREV ROUND AND ITS STEEL CORE AND SUBSONIC LOADS")
-    caption(page, 478, "FOUND WITH THE WARTIME GUNS  ·  THE PISTOL IN GUN STORES TOO")
+    slot_row(page, slots, 256, 398, slot_label)
+    for n, line in enumerate(lines):
+        caption(page, 462 + n * 16, line)
     save_under(page.convert("RGB"), path)
 
 
@@ -2160,6 +2204,10 @@ if __name__ == "__main__":
         preview43(os.path.join(ROOT, "preview43.png"))   # Post-93's A-91M 39 and 54 Prototype (3.25.0), the same way
     if want("preview44"):
         preview44(os.path.join(ROOT, "preview44.png"))   # the Tokarev TT-33 and PPSh-41, added the same way
+    if want("preview55"):
+        preview55(os.path.join(ROOT, "preview55.png"))   # the main mod's M3 and Makarov PM (2026-12-02)
+    if want("preview56"):
+        preview56(os.path.join(ROOT, "preview56.png"))   # the main mod's Colt 635 and AC-556 (2026-12-02)
     if want("preview45"):
         preview45(os.path.join(ROOT, "preview45.png"))   # the main mod's Skorpion vz. 82
     if want("preview46"):

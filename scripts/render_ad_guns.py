@@ -179,6 +179,20 @@ TT33_SCALE = round(G21_SCALE * 195 / 208, 3)
 PPSH41_FBX = os.path.join(MAIN_FIRE, "GunsOfTien_PPSH41.fbx")
 PPSH41_MAGS = os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_PPSH41_magazines.fbx")
 
+# preview55 / 56 (2026-12-02, user: "m3 grease gun, ac-556, Makarov PM and Colt 635"): the Makarov PM bare with its
+# magazine in (gun space, as the TT-33's), the Glock 21's view, scaled to its 161 mm; the M3 with its stock out and
+# its 30, the RPKs' view scaled to its 757 mm; the Colt 635 (GoM's XM177 stock, bolt and AR-15 handle, the Uzi 32)
+# and the AC-556 (GoM's Mini-14 bolt and 30) from the RPKs' view at the RPK's own scale, so the pair keeps their sizes
+MAKAROV_FBX = os.path.join(MAIN_FIRE, "GunsOfTien_MAKAROV.fbx")
+MAKAROV_BARE = [(MAKAROV_FBX, "MAKAROV_BODY", os.path.join(MAIN_TEX, "MAKAROV.png"), None),
+                (MAKAROV_FBX, "MAKAROV_SLIDE", os.path.join(MAIN_TEX, "MAKAROV.png"), None),
+                (os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_MAKAROV_magazines.fbx"),
+                 "9x18Magazine8_MAKAROV", os.path.join(MAIN_TEX, "9x18Magazine8_MAKAROV.png"), None)]
+MAKAROV_SCALE = round(G21_SCALE * 161 / 208, 3)
+M3_FBX = os.path.join(MAIN_FIRE, "GunsOfTien_M3.fbx")
+XM177_TEX = os.path.join(GOM, "textures/weapons/firearms/assault_rifles/XM177.png")
+MINI14_TEX = os.path.join(GOM, "textures/weapons/firearms/semi_rifles/MINI_14.png")
+
 
 # preview17, the main mod's RPK and RPK-74 (2026-11-02): GoM's AK textures on our meshes; the RPK with its 75-round
 # drum and its bipod deployed, the RPK-74 with GoM's Bakelite 45 (drawn at our scale, as its `_GoT` model) and its
@@ -544,6 +558,36 @@ GUNS = {
         "assembled": [(PPSH41_FBX, n, os.path.join(MAIN_TEX, "PPSH41.png"), None) for n in ("PPSH41_BODY", "PPSH41_BOLT")] + [
             (PPSH41_MAGS, "762x25Drum71_PPSH41", os.path.join(MAIN_TEX, "762x25Drum71_PPSH41.png"), "magazine")],
         "view": RPK_VIEW, "scale": round(RPK_ORTHO * 843 / 1040, 3), "size": RPK_SIZE,
+    },
+    "makarov": {"points": "makarov_points.json", "assembled": MAKAROV_BARE, "upright": True,
+                "centre_on_assembled": True, "view": G21_VIEW, "scale": MAKAROV_SCALE, "size": G21_SIZE},
+    "m3": {
+        "points": "m3_points.json",
+        "assembled": [(M3_FBX, "M3_BODY", os.path.join(MAIN_TEX, "M3.png"), None),
+                      (M3_FBX, "M3_STOCK", os.path.join(MAIN_TEX, "M3.png"), "stock"),
+                      (os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_M3_magazines.fbx"),
+                       "45Magazine30_M3", os.path.join(MAIN_TEX, "45Magazine30_M3.png"), "magazine")],
+        "view": RPK_VIEW, "scale": round(RPK_ORTHO * 757 / 1040, 3), "size": RPK_SIZE,
+    },
+    "colt635": {
+        "points": "colt635_points.json",
+        "assembled": [(os.path.join(MAIN_FIRE, "GunsOfTien_COLT635.fbx"), "COLT635_BODY", XM177_TEX, None),
+                      (os.path.join(GOM, "models_X/weapons/firearms/XM177.fbx"), "XM177_BOLT", XM177_TEX, None),
+                      (os.path.join(GOM, "models_X/weapons/firearms/XM177.fbx"), "XM177_STOCK", XM177_TEX, None),
+                      (os.path.join(GOM, "models_X/weapons/firearms/AR15.fbx"), "AR15_CHARGING_HANDLE",
+                       os.path.join(GOM, "textures/weapons/firearms/assault_rifles/AR15.png"), None),
+                      (os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_UZI_magazines.fbx"),
+                       "9x19Magazine32_UZI", os.path.join(MAIN_TEX, "9x19Magazine32_UZI.png"), "magazine")],
+        "view": RPK_VIEW, "scale": RPK_ORTHO, "size": RPK_SIZE,
+    },
+    "ac556": {
+        "points": "ac556_points.json",
+        "assembled": [(os.path.join(MAIN_FIRE, "GunsOfTien_AC556.fbx"), "AC556_BODY", MINI14_TEX, None),
+                      (os.path.join(GOM, "models_X/weapons/firearms/MINI_14.fbx"), "MINI_14_BOLT", MINI14_TEX, None),
+                      (os.path.join(GOM, "models_X/weapons/magazines/semi_rifles.fbx"), "223Magazine30_Mini14",
+                       os.path.join(GOM, "textures/weapons/magazines/semi_rifles/223Magazine30_Mini14.png"),
+                       "magazine")],
+        "view": RPK_VIEW, "scale": RPK_ORTHO, "size": RPK_SIZE,
     },
     # the main mod's Uzis (preview10): (gun, stock folded, magazine)
     "uzi": {"uzi": ("UZI", True, "9x19Magazine32_UZI"), "view": UZI_VIEW, "scale": UZI_SCALE, "size": UZI_SIZE},

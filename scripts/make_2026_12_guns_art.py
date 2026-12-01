@@ -62,6 +62,16 @@ def scenes():
     out["AC556"] = (rifle, "rifle", [(A.load_game(os.path.join(FIRE, "GunsOfTien_AC556.fbx"), "AC556_BODY"), 0),
                                      (A.load_game(mini, "MINI_14_BOLT"), 0), (A.attach(m30, pts["magazine"]), 1)],
                     [mtex, A.img(os.path.join(A.G, "textures/weapons/magazines/semi_rifles/223Magazine30_Mini14.png"))])
+    # the M3: its stock out, its own 30, the same camera; the magazine as the PPSh-41's box (the SCARs' magazine
+    # camera, the rifle's light)
+    pts = json.load(open(os.path.join(HERE, "m3_points.json")))
+    m3 = os.path.join(FIRE, "GunsOfTien_M3.fbx")
+    m3mags = os.path.join(MAGS, "GunsOfTien_M3_magazines.fbx")
+    mag = "45Magazine30_M3"
+    out["M3"] = (rifle, "rifle", [(A.load_game(m3, "M3_BODY"), 0), (A.load_game(m3, "M3_STOCK"), 0),
+                                  (A.attach(A.load_game(m3mags, mag), pts["magazine"]), 1)], [tex("M3"), tex(mag)])
+    out[mag] = ({"m": {"camera": rifle["rifle_magazine"]["camera"], "light": rifle["rifle"]["light"]}}, "m",
+                [(A.load_game(m3mags, mag), 0)], [tex(mag)])
     return out
 
 

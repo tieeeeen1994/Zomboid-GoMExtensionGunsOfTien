@@ -229,7 +229,7 @@ NINE_GUNS = ['GunsOfTien.COLT635', 'GunsOfTien.MICROUZI', 'GunsOfTien.MINIUZI', 
              P93 + 'AUGPARA', P93 + 'BIZON201', P93 + 'UMP9', P93 + 'VECTOR9', P93 + 'VECTORSDP', P93 + 'VITYAZ',
              'MarzGuns.GLOCK17', 'MarzGuns.HIPOWER', 'MarzGuns.M92FS', 'MarzGuns.M93R', 'MarzGuns.MP5',
              'MarzGuns.MP5A2', 'MarzGuns.MP5K', 'MarzGuns.P226', 'MarzGuns.TEC9', 'MarzGuns.VP70M']
-ACP45_GUNS = ['GunsOfTien.GLOCK21', P93 + 'UMP45', P93 + 'VECTOR45', P93 + 'VECTORCRB', 'MarzGuns.CAMP_CARBINE',
+ACP45_GUNS = ['GunsOfTien.GLOCK21', 'GunsOfTien.M3', P93 + 'UMP45', P93 + 'VECTOR45', P93 + 'VECTORCRB', 'MarzGuns.CAMP_CARBINE',
               'MarzGuns.M1911', 'MarzGuns.MAC10', 'MarzGuns.THOMPSON', 'MarzGuns.USP']
 A91_MOUNT = P93 + '9A91_Muzzle_Mount_Device'
 P90_MOUNT = P93 + 'P90_Muzzle_Mount_Device'

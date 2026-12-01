@@ -4315,6 +4315,56 @@ the aluminium SV-98.
 - Not yet checked in game: the off-hand prop during reloads (every drum takes its gun's short magazine's Bip01_Prop2,
   as GoM's long magazines do), the drums against the body in the hold animations.
 
+## Makarov PM, M3, Colt 635 and AC-556 (main mod, 2026-12-02; built overnight on branch four-guns, not played, models for review)
+
+User: "m3 grease gun, ac-556, Makarov PM and Colt 635 ... finish everything and let me review the finished products",
+after asking for guns "that ha[ve] existing stuff in our calibres". All four pre-1993, all in the main mod.
+- **Makarov PM** (9x18mm; `build_makarov.py` from build_tt.py, photo overlay in `makarov_reference_outline.json`,
+  `render_makarov.py`): 161 mm, its own 8 (`9x18Magazine8_MAKAROV`, profile "9x18mm Makarov PM"), modelled upside down
+  like every pistol-held gun (TURNED), the slide swapped on firing (`slide_fired`), GoM's pistol reload; stats under
+  GoM's 9mm service pistols (0.7-1.0, crit 15, hit 44, aim 26, recoil 13, range 18, 0.73 kg, sound 106 / 30), 600 rpm
+  in RealSingleFire. The 9x18 muzzle mount (family 918) at the muzzle (CANON_AT_MUZZLE): its barrel is not threaded,
+  as the TT-33's and Skorpion's take the mount the same way. Loot: a legal import from 1991 (East German / Bulgarian
+  surplus), so the civilian handgun and imported pistol spawners, as the PPK's kits, with 9x18 boxes.
+- **M3A1** (.45 ACP; `build_m3.py`, photo `references/m3`, overlay checked in `render_2026_12_guns.py m3`): its own
+  mesh at our scale (0.000603), receiver tube, crank and cover on the right, the wire stock as `M3_STOCK` (points
+  `stock` / `stock_folded`, slid in 178 mm), two magazine meshes. Items (`gen_scripts.py m3()`): GoM's THOMPSON item
+  copied from GoM's script each run (sounds, handling), every GoM ModelWeaponPart line dropped (no bolt part: the
+  bolt is only seen through the covered port), stats between GoM's MAC-10 and Thompson for its 8" barrel (0.9-1.4,
+  hit 50, aim 38, recoil 14, range 28, 3.0, sound 70 / 20 from sound_model.py). Feed: its own `45Magazine30_M3` (its
+  Bip01_Prop2 from GoM's Thompson box via `prop2_moved`) and GoM's MAC-10 30 / 40, drawn on the M3 as
+  `45Magazine30_M3` / `45Magazine40_M3` (GoM's mesh is at GoM's size and in another axis frame), profile ".45 ACP M3",
+  the MAC-10 magazines' MountOn appended. Ours does not go on GoM's MAC-10: a `_GoM` model line as the RPK's on the
+  AK-47 would need GoM's magazine axis frame (its 30 is 0.169 long along data y, ours along z); left for the user to
+  ask. Stock: GoM's `MAC10_Integrated_Stock_Folded / _Deployed` parts and stats (FoldingStock, found folded). 450 rpm,
+  Auto / Single (every GoM automatic keeps a single mode, its M60 too), Thompson reload and SMG stance, Hot Brass out
+  to the right. ACP45_GUNS (the .45 mount and parts at its muzzle). Loot (lore): World_Army_Rifle_Spawner (the M3A1
+  was the US tank crews' gun into the 1990s; Fort Knox, the Armor School, is in Knox County) and
+  World_Oldies_Spawner beside the Thompson, as GoM's kits (6 magazines, 6 boxes).
+- **Colt 635** (9x19mm; `build_colt635.py`): GoM's XM177 body with its barrel and moderator shortened by a y-map and a
+  magwell block textured from a dark patch of the same texture; GoM's XM177 item copied (stats 1.0-1.6, hit 52, aim 36,
+  recoil 12, range 32, 2.1), XM177 stock parts, AR bolt / handle, `ar15_rifle` reload, 900 rpm; joins the main mod's
+  "9x19mm Uzi" profile (Colt's magazines are modified Uzi ones), Rails.Register as the XM177; NINE_GUNS. Kept from
+  GoM's XM177: its A1-style upper; the real 635 has an A2 upper with a brass deflector (not modelled). Loot: the
+  police SMG spawner beside the Uzi, its Uzi 20 / 32.
+- **AC-556** (5.56; `build_ac556.py`): GoM's Mini-14 body plus a fire selector on the right rear of the receiver and
+  a bayonet lug under the barrel (both boxes on a blued-steel texture patch); GoM's MINI_14 item copied, Auto / Single
+  (Ruger's three-round burst has no Gunworks mode), 2.9 kg; GoM's "Mini14" profile (so the main mod's C-Mag and
+  Post-93's ProMag 65, whose DoParam line now names it too), the Mini-14 bolt and `mini14_marz` reload (GoMReloads),
+  750 rpm, top rail + optics, AR devices (MuzzleFamilies). Loot: police rifle spawner only (sold to police and
+  government).
+- **Hot Brass sign** (found the same night): `sideOffset` positive = the gun's right in Hot Brass (GoM: M16A1 0.10,
+  MINI_14 0.10, MP5 0.08). The AC-556 and Colt 635 entries were first written at -0.04 / -0.03 (left) and now copy
+  GoM's Mini-14 and XM177 throws.
+- **Icons** `make_2026_12_guns_art.py` (all six: the pistols on the Five-seveN's cameras, the long guns on the SCARs'
+  rifle camera, the M3 magazine on the SCARs' magazine camera); review renders `render_2026_12_guns.py`.
+- **Workshop pages**: preview55 (M3 over the Makarov, preview44's layout, now the shared `long_over_pistol`) and
+  preview56 (Colt 635 and AC-556 through `gun_pair`, which takes a `header` now: the main mod's line); renders
+  render_ad_guns.py `m3 makarov colt635 ac556`, then `make_workshop_art.py --renders <dir> preview55 preview56`. Loot
+  pages preview33-36 and the suppressor page preview41 regenerated. Not yet on the Steam page.
+- Not checked in game: everything (hold poses, reload props, the M3's stock states, the Makarov's slide, the
+  Colt 635's Uzi magazines in its well, the AC-556 selector seen from the shooter).
+
 ## Fixed bayonets (2026-11-19; built, not played)
 
 User, 2026-11-19: bayonet stabs never raised Spear; asked for a rework "using the underbarrel design" (a mode the gun

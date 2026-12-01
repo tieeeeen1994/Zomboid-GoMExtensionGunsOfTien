@@ -78,6 +78,11 @@
     The Colt 635 (shared/GunsOfTien/Colt635.lua; user, 2026-12-02), Colt's 9mm AR submachine gun of US police, the
     DEA and the Marshals: one more kit in MarzGuns.Zombie_Police_SMG_Spawner beside the Uzi's (its Uzi-type
     magazines and 9mm boxes).
+    The M3A1 "grease gun" (shared/GunsOfTien/M3.lua; user, 2026-12-02) was still the US Army's tank crews' gun in
+    1993 (replaced by the M4 later in the decade), and Fort Knox, the Armor School, is in Knox County: one more kit
+    in MarzGuns.World_Army_Rifle_Spawner (army gun storage, army truck beds, bunkers; beside GoM's M16s, M14 and M24),
+    and a surplus or bring-back gun beside GoM's Thompson in MarzGuns.World_Oldies_Spawner; both packed as GoM's kits
+    there (the gun, up to 6 of its own magazines, up to 6 boxes of GoM's .45).
     The Makarov PM (shared/GunsOfTien/Makarov.lua; user, 2026-12-02) was a legal import (East German and Bulgarian
     surplus from 1991): packed as the PPK's kits, with 9x18mm boxes, in MarzGuns.Zombie_Civilian_Handgun_Spawner and
     MarzGuns.World_Import_Pistol_Spawner.
@@ -340,6 +345,15 @@ UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.Zombie_Oldies_Spawner", {
     { items = { "GunsOfTien.PPSH41", "GunsOfTien.762x25Drum71_PPSH41" }, maxAmountChance = 4 },
     { items = { "GunsOfTien.762x25_Box" }, maxAmountChance = 4 },
 } }
+
+-- M3 kits (2026-12-02): army gun storage (the tank crews' SMG) and beside GoM's Thompson, as GoM's kits there
+for _, spawner in ipairs({ "MarzGuns.World_Army_Rifle_Spawner", "MarzGuns.World_Oldies_Spawner" }) do
+    UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { spawner, {
+        { items = { "GunsOfTien.M3" }, maxAmountChance = 1 },
+        { items = { "GunsOfTien.45Magazine30_M3" }, maxAmountChance = 6 },
+        { items = { "MarzGuns.45_Box" }, maxAmountChance = 6 },
+    } }
+end
 
 -- the P90 kit in the police SMG spawner, as Post-93's P90 TR kit there (up to 3 magazines and 2 boxes)
 UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.Zombie_Police_SMG_Spawner", {

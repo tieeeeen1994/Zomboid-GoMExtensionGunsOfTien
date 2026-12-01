@@ -264,27 +264,39 @@ SpentCasingPhysics.RegisterWeaponParams({
         ejectAngle    = 90,
         spinForce     = { 20, 30 },
     },
-    -- The Tokarev TT-33: the Glock 21's throw from a port further ahead of the hand (its centre 83 mm ahead of the
-    -- grip's web against the Glock 21's 70).
-    -- The AC-556 (2026-12-02): GoM's Mini-14's port (the bolt's right side), 5.56 cases thrown well clear
+    -- The AC-556 (2026-12-02): GoM's Mini-14's throw (the same port, the bolt's right side)
     ["GunsOfTien.AC556"] = {
-        forwardOffset = 0.15,
-        sideOffset    = -0.04,
-        heightOffset  = 0.58,
-        shellForce    = 0.75,
-        sideSpread    = 40,
-        heightSpread  = 80,
-        spinForce     = { 16, 24 },
+        forwardOffset = 0.37,
+        sideOffset    = 0.10,
+        heightOffset  = 0.47,
+        shellForce    = 0.65,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 55,
+        spinForce     = { 56, 70 },
     },
-    -- The Colt 635 (2026-12-02): GoM's AR port, 9mm cases a little lighter than 5.56 ones
+    -- The Colt 635 (2026-12-02): GoM's XM177's throw (the AR port), 9mm cases a little lighter than 5.56 ones
     ["GunsOfTien.COLT635"] = {
-        forwardOffset = 0.20,
-        sideOffset    = -0.03,
-        heightOffset  = 0.55,
-        shellForce    = 0.60,
-        sideSpread    = 40,
-        heightSpread  = 80,
-        spinForce     = { 14, 20 },
+        forwardOffset = 0.30,
+        sideOffset    = 0.10,
+        heightOffset  = 0.45,
+        shellForce    = 0.75,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 75,
+        spinForce     = { 48, 96 },
+    },
+    -- The M3 (2026-12-02): out to the right from the port under its hinged cover, ahead of the grip and under the
+    -- bore; GoM's Thompson's position (a .45 SMG of the same war), thrown sideways instead of up
+    ["GunsOfTien.M3"] = {
+        forwardOffset = 0.34,
+        sideOffset    = 0.08,
+        heightOffset  = 0.46,
+        shellForce    = 0.65,
+        sideSpread    = 50,
+        heightSpread  = 30,
+        ejectAngle    = 60,
+        spinForce     = { 24, 34 },
     },
     -- The Makarov PM (2026-12-02): a compact blowback pistol, the TT-33's throw a little shorter and lighter.
     ["GunsOfTien.MAKAROV"] = {
@@ -296,6 +308,8 @@ SpentCasingPhysics.RegisterWeaponParams({
         heightSpread  = 90,
         spinForce     = { 14, 20 },
     },
+    -- The Tokarev TT-33: the Glock 21's throw from a port further ahead of the hand (its centre 83 mm ahead of the
+    -- grip's web against the Glock 21's 70).
     ["GunsOfTien.TT33"] = {
         forwardOffset = 0.45,
         sideOffset    = 0.0,

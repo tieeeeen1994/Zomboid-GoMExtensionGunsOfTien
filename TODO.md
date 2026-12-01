@@ -53,6 +53,21 @@ Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
 - Weak still (models, not blocking): the -2-07's AK-74 stock reads as a plank, the Vityaz's lower handguard is boxy,
   textures are plain (few markings), the selector / ejection side details are flat.
 
+### 3. Four guns of 1993, 3.28.0 (main mod; built overnight 2026-12-02 on branch four-guns, not played)
+
+User, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635". CLAUDE.md "Makarov PM, M3, Colt 635 and AC-556";
+pages preview55 / preview56. Models not yet seen by the user.
+
+- [ ] **Review the models** (tmp/review renders, the workshop pages), then merge four-guns into main.
+- [ ] **Makarov PM**: GoM's pistol reload, the slide back on each shot, the 8 in the off hand, Hot Brass; its kits
+      with the civilian and import pistols.
+- [ ] **M3**: Thompson reload and SMG stance, its 30 and GoM's MAC-10 30 / 40 on the gun and in the off hand, the
+      wire stock in and out (Gunworks' stock key), 450 rpm, cases to the right; kits in army storage and the Oldies.
+- [ ] **Colt 635**: AR reload with the Uzi magazines in its well (all six), the XM177 stock, rails and parts;
+      police SMG kits.
+- [ ] **AC-556**: Mini-14 reload, Auto / Single, the C-Mag and ProMag 65, the selector and lug seen in game; police
+      rifle kits.
+
 ## Release 3.25.0 (uploaded 2026-11-26, not played)
 
 - [ ] Play the new rounds: box and carton icons, open / pack recipes, Ammo Maker's Tokarev loads, Hot Brass casings.

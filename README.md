@@ -40,8 +40,8 @@ A new calibre, .22 Long Rifle, the small rimfire round of plinkers and small gam
 
 ## 7.62x25mm Tokarev and 9x18mm Makarov
 
-Two Soviet pistol calibres. The Tokarev TT-33 and the PPSh-41 (below) fire the first, the Skorpion vz. 82 and
-Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev and the PP-19 Bizon the Makarov too.
+Two Soviet pistol calibres. The Tokarev TT-33 and the PPSh-41 (below) fire the first, the Makarov PM, the Skorpion
+vz. 82 and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev and the PP-19 Bizon the Makarov too.
 
 - 7.62x25mm Tokarev, the fast, hard-hitting round of the Tokarev pistols and Soviet submachine guns, in boxes of 50, cartons and crates; with its Steel Core load (armour piercing, up to 5 targets) and a heavy Subsonic load (quieter, a little weaker)
 - 9x18mm Makarov, the Soviet police and army pistol round, in boxes of 50, cartons and crates
@@ -320,6 +320,45 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
 - The SP90 suppressor and its 5.7x28mm muzzle mount with the Post-93 add-on
 - Found with Guns of Marz's police SMGs and on SWAT zombies, with its magazines and SS190 boxes; SS190 boxes and
   cartons also in police, SWAT and gun store storage
+
+## Makarov PM
+
+- Makarov PM in 9x18mm Makarov, the Soviet army and police pistol: its own 8-round magazine, the brown grip with the
+  star, the safety on the slide
+- Hits a little softer than Guns of Marz's 9mm service pistols, quieter, light and quick to aim
+- No attachments: no rail and no threaded barrel
+- A legal import from 1991 (East German and Bulgarian surplus): carried by civilian zombies and sold in gun stores
+  with Guns of Marz's imported pistols, with 9x18mm boxes
+
+## M3 submachine gun
+
+- M3A1 "grease gun" in .45 ACP, the US Army's submachine gun from 1943 and still the tank crews' gun in 1993: a
+  stamped steel tube, the cocking crank on the right, its sliding wire stock (in or out, as Guns of Marz's MAC-10
+  stock)
+- Its own 30-round magazine, and Guns of Marz's MAC-10 30 and 40 fit it (the .45 MAC-10 was built round the M3's
+  magazine)
+- Automatic at a slow 450 rounds a minute, easy to keep on target; reloaded and held as Guns of Marz's Thompson
+- The .45 muzzle mount and the .45 muzzle parts on its barrel; no rail
+- Found in army gun storage and army trucks (Fort Knox's tank crews) and with Guns of Marz's wartime guns, with its
+  magazines and .45 boxes
+
+## Colt 635
+
+- Colt's Model 635 9mm submachine gun (1982; US police, the DEA, the Marshals), built on Guns of Marz's XM177: its
+  sliding stock, the AR charging handle, automatic at 900 rounds a minute or single shots
+- Takes the Uzi magazines (Colt's 9mm magazines are made from Uzi ones): 20, 25, 32, 40, 50 and the 9mm C-Mag
+- Guns of Marz's rails, optics, foregrips, lights and lasers as on its XM177; the 9mm muzzle mount and parts
+- Found with Guns of Marz's police SMGs and on SWAT zombies, with Uzi magazines and 9mm boxes
+
+## AC-556
+
+- Ruger's AC-556, the select-fire Mini-14 sold only to police and government (1979), built on Guns of Marz's Mini-14:
+  the fire selector on the right of the receiver, a bayonet lug under the barrel, automatic at 750 rounds a minute or
+  single shots
+- Takes the Mini-14's magazines: Guns of Marz's 10, 20 and 30, Beta's 100-round C-Mag, with the Post-93 add-on
+  ProMag's 65-round drum
+- Guns of Marz's top rail and optics, its AR muzzle mount and cans, and the real AR muzzle devices
+- Found with Guns of Marz's police rifles, with Mini-14 magazines and 5.56 boxes
 
 ## Ammo Maker (optional)
 

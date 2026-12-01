@@ -1,0 +1,36 @@
+module GunsOfTien {
+
+    model M3 {
+        mesh     = weapons/firearms/GunsOfTien_M3|M3_BODY,
+        texture  = weapons/GunsOfTien/M3,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3084 0.0096, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.3084 0.0096, rotate = 0.0000 0.0000 0.0000, }
+        attachment magazine { offset = 0.0000 0.1574 0.0066, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 0.1073 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+    }
+
+    model M3_STOCK {
+        mesh     = weapons/firearms/GunsOfTien_M3|M3_STOCK,
+        texture  = weapons/GunsOfTien/M3,
+        cullFace = None,
+    }
+
+    model 45Magazine30_M3 {
+        mesh     = weapons/magazines/GunsOfTien_M3_magazines|45Magazine30_M3,
+        texture  = weapons/GunsOfTien/45Magazine30_M3,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0031 0.0939 0.0025, rotate = -87.5316 0.6323 -109.3767, }
+    }
+
+    model 45Magazine40_M3 {
+        mesh     = weapons/magazines/GunsOfTien_M3_magazines|45Magazine40_M3,
+        texture  = weapons/GunsOfTien/45Magazine40_M3,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0031 0.0939 0.0025, rotate = -87.5316 0.6323 -109.3767, }
+    }
+}
