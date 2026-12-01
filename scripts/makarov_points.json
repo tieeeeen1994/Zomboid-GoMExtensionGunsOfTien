@@ -1,0 +1,105 @@
+{
+  "muzzle": {
+    "offset": [
+      0.0,
+      0.0939,
+      -0.0169
+    ],
+    "rotate": [
+      -90.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "slide_fired": {
+    "offset": [
+      0.0,
+      -0.0229,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "world": {
+    "offset": [
+      -0.0075,
+      0.0519,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size, the M16A2's proportion); +Y muzzle; modelled upside down as GoM's pistols are: +Z the gun's BOTTOM, +X its RIGHT; origin = the web of the grip under the tang (photo L 155.8, H 79)",
+    "magazine": "no magazine point: 9x18Magazine8_MAKAROV is modelled in the gun's space and drawn at its origin",
+    "parts": "none: no rail and no threaded barrel on a Makarov",
+    "slide_fired": "MAKAROV_SLIDE back 38 mm real"
+  },
+  "_extras": {
+    "handgun_hold": true,
+    "photo_origin_mm": [
+      155.8,
+      79.0
+    ],
+    "real_mm_per_game_unit": 1658.37,
+    "mag_prop2": {
+      "offset": [
+        -0.0104,
+        0.0021,
+        -0.0499
+      ],
+      "rotate": [
+        7.4929,
+        -4.9199,
+        -40.7737
+      ]
+    }
+  },
+  "_bounds": {
+    "MAKAROV_BODY": {
+      "min": [
+        -0.0089,
+        -0.0029,
+        -0.0215
+      ],
+      "max": [
+        0.0089,
+        0.0938,
+        0.0449
+      ],
+      "tris": 2212
+    },
+    "MAKAROV_SLIDE": {
+      "min": [
+        -0.0075,
+        0.0001,
+        -0.0257
+      ],
+      "max": [
+        0.0068,
+        0.0937,
+        -0.0103
+      ],
+      "tris": 940
+    },
+    "9x18Magazine8_MAKAROV": {
+      "min": [
+        -0.0041,
+        0.0025,
+        -0.0104
+      ],
+      "max": [
+        0.0041,
+        0.0326,
+        0.0476
+      ],
+      "tris": 396
+    }
+  }
+}

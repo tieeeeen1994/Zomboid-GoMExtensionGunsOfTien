@@ -23,7 +23,9 @@ GOM_EQUIVALENT = {
     'AUG': 'FAMAS',                                                                    # assault rifle 7-17
     'M249': 'M60', 'RPD': 'M60', 'RPK': 'M60',                                         # LMGs 9-20
     'SR25': 'SVD', 'SVU': 'SVD',                                                       # marksman rifles 11-23
-    'GLOCK21': 'M1911', 'PPK': 'GLOCK17', 'TT33': 'M1911',                             # pistols 2-8
+    'GLOCK21': 'M1911', 'PPK': 'GLOCK17', 'TT33': 'M1911', 'MAKAROV': 'GLOCK17',       # pistols 2-8
+    'M3': 'THOMPSON', 'COLT635': 'MP5',                                                # 2026-12-02
+    'AC556': 'MINI_14',
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -4129,6 +4131,181 @@ def tt33():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# Makarov PM in 9x18mm (user, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635"; the main mod: East
+# German and Bulgarian surplus in US gun shops from 1991; meshes and points: scripts/build_makarov.py, icons:
+# scripts/make_makarov_art.py, registries: shared/GunsOfTien/Makarov.lua). The TT-33's pattern (GoM's pistols): body +
+# slide drawn through MarzGuns.Slide_Lock / Slide_Fired, the magazine in the gun's own space; no GoM parts (no rail);
+# the 9x18mm muzzle parts as the TT-33 takes its calibre's (muzzle_devices.py).
+MAKAROV_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'makarov_points.json')
+MAKAROV_MAG = '9x18Magazine8_MAKAROV'
+
+
+def makarov():
+    pts = json.load(open(MAKAROV_POINTS))
+    prop2 = pts['_extras']['mag_prop2']
+    p2o = ' '.join('%.4f' % v for v in prop2['offset'])
+    p2r = ' '.join('%.4f' % v for v in prop2['rotate'])
+    tex = 'weapons/GunsOfTien'
+    models = [f"module {MODULE} {{\n", f"""
+    model MAKAROV {{
+        mesh     = weapons/firearms/GunsOfTien_MAKAROV|MAKAROV_BODY,
+        texture  = {tex}/MAKAROV,
+        cullFace = None,
+"""]
+    for name in ('muzzle', 'slide_fired', 'world'):
+        models.append(m249_attachment(name, pts[name]))
+    models.append(f"""    }}
+
+    model MAKAROV_SLIDE {{
+        mesh     = weapons/firearms/GunsOfTien_MAKAROV|MAKAROV_SLIDE,
+        texture  = {tex}/MAKAROV,
+        cullFace = None,
+    }}
+
+    model {MAKAROV_MAG} {{
+        mesh     = weapons/magazines/GunsOfTien_MAKAROV_magazines|{MAKAROV_MAG},
+        texture  = {tex}/{MAKAROV_MAG},
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+        attachment Bip01_Prop2 {{ offset = {p2o}, rotate = {p2r}, }}
+    }}
+}}
+""")
+    write('scripts/GunsOfTien/models_makarov.txt', ''.join(models))
+
+    w = "        ModelWeaponPart              = "
+    parts = [f"{w}MarzGuns.Slide_Lock {MODULE}.MAKAROV_SLIDE slide_Lock slide_Lock,",
+             f"{w}MarzGuns.Slide_Fired {MODULE}.MAKAROV_SLIDE slide_fired slide_fired,",
+             f"{w}{MODULE}.{MAKAROV_MAG} {MODULE}.{MAKAROV_MAG} magazine magazine,"]
+    # Stats: below GoM's 9mm service pistols (Hi-Power, P226: 0.8-1.1, StopPower 5): the 9x18mm carries about 60 % of
+    # the 9x19mm's energy, so 0.7-1.0, StopPower 4, crit 15; small fixed sights and a heavy double-action pull
+    # (HitChance 44, Aimingtime 26), a light blowback gun's snappy recoil (RecoilDelay 13), range 18; eight rounds,
+    # 730 g (GoM's M1911: 1.1 for 1105 g, so 0.73); famously reliable (jam 1, condition 1 in 220). Sound from
+    # sound_model.py's formula (9x18mm from a 3.7" barrel: 106 / 30; GoM's 9mm pistols 114 / 33), GoM's 9mm shot and
+    # M9 handling sounds. Holster as GoM's pistols.
+    item = f"""module {MODULE} {{
+
+    item MAKAROV {{
+        MinDamage                    = 0.7,
+        MaxDamage                    = 1.0,
+        CriticalChance               = 15.0,
+        AimingPerkCritModifier       = 5,
+        CritDmgMultiplier            = 4.0,
+        HitChance                    = 44,
+        AimingPerkHitChanceModifier  = 4,
+        Aimingtime                   = 26,
+        RecoilDelay                  = 13,
+        MaxRange                     = 18.0,
+        AimingPerkRangeModifier      = 0,
+        MinSightRange                = {SIGHT['MAKAROV'][0]},
+        MaxSightRange                = {SIGHT['MAKAROV'][1]},
+        MinRange                     = 0.61,
+        MinAngle                     = 0.95,
+        AimingPerkMinAngleModifier   = 0.05,
+        FireMode                     = Single,
+        FireModePossibilities        = Single,
+        JamGunChance                 = 1,
+        ConditionLowerChanceOneIn    = 220,
+        ConditionMax                 = 10,
+        PushBackMod                  = 0.3,
+        StopPower                    = 4.0,
+        DoorDamage                   = 5,
+        Projectilecount              = 1,
+        MaxHitcount                  = 1,
+        PiercingBullets              = false,
+        DisplayCategory              = Weapon,
+        ItemType                     = base:weapon,
+        SubCategory                  = Firearm,
+        AttachmentType               = Holster,
+        Tags                         = base:hasmetal;base:firearm,
+        Weight                       = 0.73,
+        MetalValue                   = 30.0,
+        IsAimedFirearm               = true,
+        Ranged                       = true,
+        AmmoType                     = gunsoftien:bullet_9x18,
+        AmmoBox                      = {Q9x18['box']},
+        ClipSize                     = 8,
+        MagazineType                 = {MODULE}.{MAKAROV_MAG},
+        MaxAmmo                      = 8,
+        Reloadtime                   = 30,
+        WeaponReloadType             = handgun,
+        UseEndurance                 = false,
+        MinimumSwingtime             = 0.5,
+        Swingtime                    = 0.5,
+        SwingAmountBeforeImpact      = 0.0,
+        Icon                         = GunsOfTien_MAKAROV,
+        RunAnim                      = Run_Weapon2,
+        SwingAnim                    = Handgun,
+        WeaponSprite                 = {MODULE}.MAKAROV,
+        AimReleaseSound              = M9AimRelease,
+        BreakSound                   = M9Break,
+        BringToBearSound             = M9BringToBear,
+        ClickSound                   = M9Jam,
+        DropSound                    = M9Drop,
+        EjectAmmoStartSound          = M9EjectAmmoStart,
+        EjectAmmoSound               = M9EjectAmmo,
+        EjectAmmoStopSound           = M9EjectAmmoStop,
+        EquipSound                   = M9Equip,
+        HitSound                     = BulletImpact,
+        ImpactSound                  = null,
+        InsertAmmoStartSound         = M9InsertAmmoStart,
+        InsertAmmoSound              = M9InsertAmmo,
+        InsertAmmoStopSound          = M9InsertAmmoStop,
+        RackSound                    = M9Rack,
+        ShellFallSound               = M9CartridgeFall,
+        SwingSound                   = M9Shoot,
+        UnequipSound                 = M9UnEquip,
+        SoundGain                    = 1.7,
+        SoundRadius                  = 106,
+        SoundVolume                  = 30,
+        NPCSoundBoost                = 1.5,
+        MuzzleFlashModelKey          = muzzle_flash_handgun,
+        SplatBloodOnNoDeath          = true,
+        SplatNumber                  = 3,
+        SplatSize                    = 3,
+        OnCreate                     = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(parts)}
+        KnockBackOnNoDeath           = true,
+        KnockdownMod                 = 2.0,
+        MultipleHitConditionAffected = false,
+        ToHitModifier                = 1.5,
+    }}
+
+    item {MAKAROV_MAG} {{
+        AmmoType         = gunsoftien:bullet_9x18,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTien_{MAKAROV_MAG},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = 8,
+        MountOn          = {MODULE}.MAKAROV,
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:pistolmagazine,
+        Weight           = 0.05,
+        WeightModifier   = 0.05,
+        StaticModel      = {MODULE}.{MAKAROV_MAG},
+        WorldStaticModel = {MODULE}.{MAKAROV_MAG},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+}}
+"""
+    write('scripts/GunsOfTien/items_makarov.txt', item)
+    # GoM repairs its pistols with RepairPack, Aiming 3
+    write('scripts/GunsOfTien/fixing_makarov.txt', f"""module Base {{
+    fixing Fix MAKAROV {{
+        Require = {MODULE}.MAKAROV,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    names[f'{MODULE}.MAKAROV'] = 'Makarov PM Pistol'                                   # no maker names (GOM_NAMES)
+    names[f'{MODULE}.{MAKAROV_MAG}'] = 'Makarov PM 8Rds 9x18mm Magazine'            # GoM's "USP 12Rds .45 ACP Magazine"
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 # PPSh-41 in 7.62x25mm (user, 2026-11-23: the Tokarev release, with the TT-33; meshes and points:
 # scripts/build_ppsh41.py, icons: scripts/make_ppsh41_art.py, registries: shared/GunsOfTien/PPSH41.lua). GoM's
 # Thompson pattern (its closest gun): rifle-held, the cocking handle on GoM's Bolt_Lock / Bolt_Fired swap, the
@@ -5126,6 +5303,7 @@ if __name__ == '__main__':
     glock21()
     ppk()
     tt33()
+    makarov()
     ppsh41()
     rpk()
     rpd()

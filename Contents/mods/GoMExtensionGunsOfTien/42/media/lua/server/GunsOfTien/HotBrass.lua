@@ -266,6 +266,16 @@ SpentCasingPhysics.RegisterWeaponParams({
     },
     -- The Tokarev TT-33: the Glock 21's throw from a port further ahead of the hand (its centre 83 mm ahead of the
     -- grip's web against the Glock 21's 70).
+    -- The Makarov PM (2026-12-02): a compact blowback pistol, the TT-33's throw a little shorter and lighter.
+    ["GunsOfTien.MAKAROV"] = {
+        forwardOffset = 0.40,
+        sideOffset    = 0.0,
+        heightOffset  = 0.50,
+        shellForce    = 0.55,
+        sideSpread    = 45,
+        heightSpread  = 90,
+        spinForce     = { 14, 20 },
+    },
     ["GunsOfTien.TT33"] = {
         forwardOffset = 0.45,
         sideOffset    = 0.0,

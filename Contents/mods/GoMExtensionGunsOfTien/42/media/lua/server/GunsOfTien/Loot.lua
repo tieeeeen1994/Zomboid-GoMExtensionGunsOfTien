@@ -73,6 +73,9 @@
     the Glock 21's kits there (the gun, up to 4 or 6 of its magazines, as many .22 LR boxes): one more alternative in
     MarzGuns.Zombie_Civilian_Handgun_Spawner and MarzGuns.World_Import_Pistol_Spawner (gun stores, an import); not the
     police spawner (no US police force carried it).
+    The Makarov PM (shared/GunsOfTien/Makarov.lua; user, 2026-12-02) was a legal import (East German and Bulgarian
+    surplus from 1991): packed as the PPK's kits, with 9x18mm boxes, in MarzGuns.Zombie_Civilian_Handgun_Spawner and
+    MarzGuns.World_Import_Pistol_Spawner.
     The Tokarev TT-33 (shared/GunsOfTien/TT33.lua; user, 2026-11-25) is a war bring-back and an import: one more
     alternative beside GoM's Thompson, BAR, Garand and Mosin in MarzGuns.World_Oldies_Spawner and in
     MarzGuns.World_Import_Pistol_Spawner (surplus Tokarevs were sold in the US), packed as the Glock 21's kits (the
@@ -287,6 +290,16 @@ for _, entry in ipairs({ { "MarzGuns.Zombie_Civilian_Handgun_Spawner", 4 }, { "M
         { items = { "GunsOfTien.PPK" }, maxAmountChance = 1 },
         { items = { "GunsOfTien.22LRMagazine8_PPK" }, maxAmountChance = entry[2] },
         { items = { "GunsOfTien.22LR_Box" }, maxAmountChance = entry[2] },
+    } }
+end
+
+-- Makarov PM kits (2026-12-02), as the PPK's: East German and Bulgarian Makarovs were sold in US gun shops from 1991,
+-- so with GoM's civilian handguns and its imported pistols, with 9x18mm boxes
+for _, entry in ipairs({ { "MarzGuns.Zombie_Civilian_Handgun_Spawner", 4 }, { "MarzGuns.World_Import_Pistol_Spawner", 6 } }) do
+    UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { entry[1], {
+        { items = { "GunsOfTien.MAKAROV" }, maxAmountChance = 1 },
+        { items = { "GunsOfTien.9x18Magazine8_MAKAROV" }, maxAmountChance = entry[2] },
+        { items = { "GunsOfTien.9x18_Box" }, maxAmountChance = entry[2] },
     } }
 end
 
