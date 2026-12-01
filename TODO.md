@@ -136,7 +136,8 @@ Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and 
 - [ ] **Durability for muzzle devices** (user, 2026-12-01: "In the future the compensator, muzzle break and flash
       hider may also have durability"): today only suppressors wear (GoM's AttachmentsDurability).
 - [ ] GoM's muzzle device spawner picks one family at a time, and there are many more families now, so each part
-      is rarer than before. Weigh the spawner if parts turn out too hard to find.
+      is rarer than before. With Extend Loot Areas on, it (and every other attachment spawner) is in more places
+      since 2026-12-01; off stays GoM's six places. Weigh it further only if parts are still too hard to find.
 
 ## Smaller open items
 
