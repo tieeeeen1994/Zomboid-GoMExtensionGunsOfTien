@@ -266,6 +266,16 @@ SpentCasingPhysics.RegisterWeaponParams({
     },
     -- The Tokarev TT-33: the Glock 21's throw from a port further ahead of the hand (its centre 83 mm ahead of the
     -- grip's web against the Glock 21's 70).
+    -- The AC-556 (2026-12-02): GoM's Mini-14's port (the bolt's right side), 5.56 cases thrown well clear
+    ["GunsOfTien.AC556"] = {
+        forwardOffset = 0.15,
+        sideOffset    = -0.04,
+        heightOffset  = 0.58,
+        shellForce    = 0.75,
+        sideSpread    = 40,
+        heightSpread  = 80,
+        spinForce     = { 16, 24 },
+    },
     -- The Colt 635 (2026-12-02): GoM's AR port, 9mm cases a little lighter than 5.56 ones
     ["GunsOfTien.COLT635"] = {
         forwardOffset = 0.20,

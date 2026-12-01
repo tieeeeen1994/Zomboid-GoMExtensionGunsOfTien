@@ -59,6 +59,8 @@ local DURATIONS = {
     ak_rifle = { unload = 1.866667, load = 1.866667, rack = 2.066667, rackAim = 1.666667 },
     -- GoM's Thompson (Marz_Reload_Thompson_Unload / _Load / _Rack): the PPSh-41
     thompson_marz = { unload = 1.807246, load = 1.741304, rack = 1.80942, rackAim = 1.80942 },
+    -- GoM's Mini-14 (Marz_Reload_Mini14_2_Unload / _Load / _Rack): the AC-556 (2026-12-02)
+    mini14_marz = { unload = 1.966667, load = 1.666667, rack = 1.35, rackAim = 1.35 },
     -- GoM's AR-15 / M4A1 (its rear T-handle; with its rule "boltCatchAfterEmptyInsert"): the SR-25, Mk 11 Mod 0 and HK416
     ar15_rifle = { unload = 2.5, load = 2.5, rack = 2.166667, rackAim = 1.666667, rackClose = 1.695455 },
     -- GoM's M203 (one grenade, its double-barrel archetype): Post-93's GP-25 on the Groza

@@ -1,0 +1,15 @@
+module GunsOfTien {
+
+    model AC556 {
+        mesh     = weapons/firearms/GunsOfTien_AC556|AC556_BODY,
+        texture  = weapons/firearms/semi_rifles/MINI_14,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.4521 0.0301, rotate = -90.0000 0.0000 -180.0000, }
+        attachment magazine { offset = 0.0000 0.1168 0.0190, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0359 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = 0.0200 0.1300 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment rail_up { offset = 0.0000 0.1877 0.0405, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.1901 0.0439, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.4151 0.0304, rotate = 0.0000 0.0000 0.0000, }
+    }
+}

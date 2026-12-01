@@ -24,10 +24,14 @@ PreventRemoval.Register({ DRUM })
 
 local done = {}
 local function gomModel()
-    local script = ScriptManager.instance:getItem(MINI14)
-    if not script or done[script] then return end
-    done[script] = true
-    script:DoParam("ModelWeaponPart = " .. DRUM .. " " .. DRUM .. " magazine magazine")
+    -- GoM's Mini-14 and the main mod's AC-556 (its select-fire Mini-14, 2026-12-02)
+    for _, gun in ipairs({ MINI14, "GunsOfTien.AC556" }) do
+        local script = ScriptManager.instance:getItem(gun)
+        if script and not done[script] then
+            done[script] = true
+            script:DoParam("ModelWeaponPart = " .. DRUM .. " " .. DRUM .. " magazine magazine")
+        end
+    end
 end
 Events.OnGameBoot.Add(gomModel)
 Events.OnInitGlobalModData.Add(gomModel)

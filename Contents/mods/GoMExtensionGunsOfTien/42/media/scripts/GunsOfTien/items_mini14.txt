@@ -6,7 +6,7 @@ module GunsOfTien {
         Icon             = GunsOfTien_223Magazine100_Mini14,
         ItemType         = base:weaponpart,
         MaxAmmo          = 100,
-        MountOn          = MarzGuns.MINI_14,
+        MountOn          = MarzGuns.MINI_14;GunsOfTien.AC556,
         PartType         = Clip,
         Tags             = base:hasmetal;base:riflemagazine,
         Weight           = 0.55,

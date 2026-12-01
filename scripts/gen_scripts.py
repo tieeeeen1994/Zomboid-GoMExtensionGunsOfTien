@@ -5258,7 +5258,7 @@ def mini14_drum():
         Icon             = GunsOfTien_{name},
         ItemType         = base:weaponpart,
         MaxAmmo          = 100,
-        MountOn          = MarzGuns.MINI_14,
+        MountOn          = MarzGuns.MINI_14;GunsOfTien.AC556,
         PartType         = Clip,
         Tags             = base:hasmetal;base:riflemagazine,
         Weight           = 0.55,
@@ -5346,6 +5346,60 @@ def colt635():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# Ruger AC-556 (user, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635"; meshes and points:
+# scripts/build_ac556.py on GoM's Mini-14, icons: scripts/make_2026_12_guns_art.py, registries:
+# shared/GunsOfTien/AC556.lua). Ruger's select-fire Mini-14 for police and government buyers (1979): GoM's MINI_14 item
+# copied from GoM's own script at every run (its bolt, magazines, top rail and optics, AR mount and cans, sounds), with
+# the AC-556's body, select fire, the main mod's Beta C-Mag for the Mini-14 (Post-93's ProMag 65 adds its own line).
+# Stats: GoM's Mini-14 (18.5": 1.1-1.7, crit 25, hit 40, aim 45, recoil 15, range 50) unchanged but for the fire control:
+# Auto / Single (Ruger's three-round burst has no mode of its own in Gunworks: GoM's guns give none), a heavier
+# action (3.0 kg: 2.9 against GoM's 2.8).
+AC556_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ac556_points.json')
+
+
+def ac556():
+    import re
+    pts = json.load(open(AC556_POINTS))
+    rel = 'scripts/MarzWeapons/items/weapons/semi_rifles.txt'
+    path = next(os.path.join(r, rel) for r in gom_data.GOM if os.path.isfile(os.path.join(r, rel)))
+    gom = open(path, encoding='utf-8').read().replace('\r\n', '\n')
+    a = gom.index('    item MINI_14 {')
+    b = gom.index('\n    }\n', a) + 7
+    item = gom[a:b]
+    rep = {'Weight': '2.9', 'FireMode': 'Auto', 'FireModePossibilities': 'Auto/Single',
+           'Icon': f'{MODULE}_AC556', 'WeaponSprite': f'{MODULE}.AC556',
+           'MinSightRange': str(SIGHT['AC556'][0]), 'MaxSightRange': str(SIGHT['AC556'][1])}
+    for k, v in rep.items():
+        item, n = re.subn(r'(\n        %s\s*=\s*)[^,\n]+,' % re.escape(k), r'\g<1>%s,' % v, item)
+        assert n == 1, k
+    item = item.replace('    item MINI_14 {', '    item AC556 {')
+    w = "        ModelWeaponPart             = "
+    cmag = f"{w}{MODULE}.223Magazine100_Mini14 {MODULE}.223Magazine100_Mini14 magazine magazine,"
+    item = item.replace('        KnockBackOnNoDeath', cmag + '\n        KnockBackOnNoDeath', 1)
+    write('scripts/GunsOfTien/items_ac556.txt', f"module {MODULE} {{\n\n{item}}}\n")
+    att = ''.join(m249_attachment(name, pt) for name, pt in pts.items() if not name.startswith('_'))
+    write('scripts/GunsOfTien/models_ac556.txt', f"""module {MODULE} {{
+
+    model AC556 {{
+        mesh     = weapons/firearms/GunsOfTien_AC556|AC556_BODY,
+        texture  = weapons/firearms/semi_rifles/MINI_14,
+        cullFace = None,
+{att}    }}
+}}
+""")
+    write('scripts/GunsOfTien/fixing_ac556.txt', f"""module Base {{
+    fixing Fix AC556 {{
+        Require = {MODULE}.AC556,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    names[f'{MODULE}.AC556'] = 'AC-556 Rifle'                     # no maker names; GoM's "Mini-14 Rifle"
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 if __name__ == '__main__':
     items()
     models()
@@ -5374,6 +5428,7 @@ if __name__ == '__main__':
     tt33()
     makarov()
     colt635()
+    ac556()
     ppsh41()
     rpk()
     rpd()

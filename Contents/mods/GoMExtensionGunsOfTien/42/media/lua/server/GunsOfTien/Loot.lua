@@ -73,6 +73,8 @@
     the Glock 21's kits there (the gun, up to 4 or 6 of its magazines, as many .22 LR boxes): one more alternative in
     MarzGuns.Zombie_Civilian_Handgun_Spawner and MarzGuns.World_Import_Pistol_Spawner (gun stores, an import); not the
     police spawner (no US police force carried it).
+    The AC-556 (shared/GunsOfTien/AC556.lua; user, 2026-12-02), Ruger's select-fire Mini-14, sold to police and
+    government only: one more kit in MarzGuns.Zombie_Police_Rifle_Spawner (GoM's Mini-14 magazines, 5.56 boxes).
     The Colt 635 (shared/GunsOfTien/Colt635.lua; user, 2026-12-02), Colt's 9mm AR submachine gun of US police, the
     DEA and the Marshals: one more kit in MarzGuns.Zombie_Police_SMG_Spawner beside the Uzi's (its Uzi-type
     magazines and 9mm boxes).
@@ -186,6 +188,13 @@ local UZI_ALTERNATIVES = {
     { "MarzGuns.Zombie_Police_SMG_Spawner", uziAlternative(
         { "GunsOfTien.UZI" },
         { "GunsOfTien.9x19Magazine25_UZI", "GunsOfTien.9x19Magazine32_UZI" }, 4) },
+    -- the AC-556 (2026-12-02): Ruger sold it to police and government only: GoM's police rifles (M16A1, XM177,
+    -- CAR-15), with GoM's Mini-14 magazines and 5.56 boxes
+    { "MarzGuns.Zombie_Police_Rifle_Spawner", {
+        { items = { "GunsOfTien.AC556" }, maxAmountChance = 1 },
+        { items = { "MarzGuns.223Magazine20_Mini14", "MarzGuns.223Magazine30_Mini14" }, maxAmountChance = 4 },
+        { items = { "MarzGuns.556x45_Box" }, maxAmountChance = 4 },
+    } },
     -- the Colt 635 (2026-12-02): US police, DEA and Marshals SMG, with its Uzi-type magazines, beside the Uzi
     { "MarzGuns.Zombie_Police_SMG_Spawner", uziAlternative(
         { "GunsOfTien.COLT635" },

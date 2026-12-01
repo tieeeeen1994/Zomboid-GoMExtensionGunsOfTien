@@ -54,6 +54,14 @@ def scenes():
                                        (A.load_game(ar, "AR15_CHARGING_HANDLE"), 1),
                                        (A.attach(A.load_game(uzi, "9x19Magazine32_UZI"), pts["magazine"]), 2)],
                       [xtex, artex, tex("9x19Magazine32_UZI")])
+    # the AC-556: GoM's Mini-14 bolt and 30 at its points, the same camera
+    pts = json.load(open(os.path.join(HERE, "ac556_points.json")))
+    mini = os.path.join(A.G, "models_X/weapons/firearms/MINI_14.fbx")
+    mtex = A.img(os.path.join(A.G, "textures/weapons/firearms/semi_rifles/MINI_14.png"))
+    m30 = A.load_game(os.path.join(A.G, "models_X/weapons/magazines/semi_rifles.fbx"), "223Magazine30_Mini14")
+    out["AC556"] = (rifle, "rifle", [(A.load_game(os.path.join(FIRE, "GunsOfTien_AC556.fbx"), "AC556_BODY"), 0),
+                                     (A.load_game(mini, "MINI_14_BOLT"), 0), (A.attach(m30, pts["magazine"]), 1)],
+                    [mtex, A.img(os.path.join(A.G, "textures/weapons/magazines/semi_rifles/223Magazine30_Mini14.png"))])
     return out
 
 

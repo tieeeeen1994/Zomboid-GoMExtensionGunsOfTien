@@ -4979,7 +4979,7 @@ def mini14_drum():
         Icon             = GunsOfTienPost93_{name},
         ItemType         = base:weaponpart,
         MaxAmmo          = 65,
-        MountOn          = MarzGuns.MINI_14,
+        MountOn          = MarzGuns.MINI_14;GunsOfTien.AC556,
         PartType         = Clip,
         Tags             = base:hasmetal;base:riflemagazine,
         Weight           = 0.45,

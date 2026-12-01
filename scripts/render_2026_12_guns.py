@@ -117,6 +117,27 @@ def colt635():
     render("colt635_well_close", (0.3, 0.2, 0.93), Vector((0.0, 0.1, 0.0)), 0.12, 800, 800)
 
 
+def ac556():
+    pts = json.load(open(os.path.join(HERE, "ac556_points.json")))
+    mtex = os.path.join(GOM, "textures/weapons/firearms/semi_rifles/MINI_14.png")
+    body = load(os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTien_AC556.fbx"), mtex, "AC556_BODY")
+    bolt = load(os.path.join(GOM, "models_X/weapons/firearms/MINI_14.fbx"), mtex, "MINI_14_BOLT")
+    mags = {"30": load(os.path.join(GOM, "models_X/weapons/magazines/semi_rifles.fbx"),
+                       os.path.join(GOM, "textures/weapons/magazines/semi_rifles/223Magazine30_Mini14.png"),
+                       "223Magazine30_Mini14"),
+            "cmag": load(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_MINI14_drum.fbx"),
+                         os.path.join(TEX, "223Magazine100_Mini14.png"), "223Magazine100_Mini14")}
+    for o in (body, bolt):
+        place(o)
+    centre = Vector((0.0, 0.14, -0.01))
+    for n, m in mags.items():
+        place(m, pts["magazine"])
+        views("ac556_" + n, [body, bolt, m], centre, 0.72)
+    show_only([body, bolt, mags["30"]])
+    render("ac556_selector", (1, 0.1, -0.15), Vector((0.0, 0.08, 0.03)), 0.12, 900, 700)
+    render("ac556_lug", (-1, 0, 0), Vector((0.0, 0.41, 0.02)), 0.1, 900, 600)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -134,6 +155,8 @@ def main():
     sc.camera = cam
     if "colt635" in WANT:
         colt635()
+    if "ac556" in WANT:
+        ac556()
 
 
 main()
