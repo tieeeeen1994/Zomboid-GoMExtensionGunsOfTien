@@ -133,7 +133,6 @@ own line (TS / TB / TC / TF-LMG: M249, AUG HBAR, RPD, RPK, RPK-74, M60, BAR) on 
 Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and parts (docs/muzzle_leftout_review.jpg).
 - [ ] Colt Single Action Army: asked, no answer yet (left out under the real-fit rule: the cylinder gap). The
       MP5K takes the MP5s' parts (user, 2026-12-01: "mp5k should get from the mp5 family").
-- [ ] The RPK, RPK-74 and BAR were counted as LMGs by Claude (not asked): confirm.
 - [ ] **Durability for muzzle devices** (user, 2026-12-01: "In the future the compensator, muzzle break and flash
       hider may also have durability"): today only suppressors wear (GoM's AttachmentsDurability).
 - [ ] GoM's muzzle device spawner picks one family at a time, and there are many more families now, so each part
