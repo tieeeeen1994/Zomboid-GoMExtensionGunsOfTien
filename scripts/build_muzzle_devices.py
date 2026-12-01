@@ -277,6 +277,174 @@ def vector_hider(od, name):
     return cut(ob, inner, rear, *slots)
 
 
+# ==================================================================================================
+# Calibre gaps filled with real parts (2026-12-01; TODO.md "Muzzle devices for every calibre"): suppressors and the
+# devices of the new family mounts. Few of these have published dimensions, so each is measured on a photo against
+# one known or assumed size (references/muzzle/<part>/, SOURCES.tsv). A part made of several solids is cut solid by
+# solid and joined (`join`): the exact Boolean wants one closed shell.
+# ==================================================================================================
+
+def rings(y0, y1, r, depth, n):
+    """Lathe profile of n ring grooves from y0 to y1 (knurling, ribs): starts at (y0, r), ends at (y1, r)."""
+    step = (y1 - y0) / n
+    pts = []
+    for i in range(n):
+        a = y0 + i * step
+        pts += [(a, r), (a + step * 0.5, r), (a + step * 0.55, r - depth), (a + step * 0.95, r - depth)]
+    return pts + [(y1, r)]
+
+
+def turned(name, profile, seg=SEG, centre=(0, 0, 0)):
+    return solid(lambda b: b.lathe("y", centre, profile, seg=seg, mat="metal"), name)
+
+
+def lathe_cutter(name, profile, centre=(0, 0, 0)):
+    return solid(lambda b: b.lathe("y", centre, profile, seg=SEG, mat="dark"), name)
+
+
+def join(name, *obs):
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in obs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = obs[0]
+    if len(obs) > 1:
+        bpy.ops.object.join()
+    ob = bpy.context.view_layer.objects.active
+    ob.name = ob.data.name = name
+    return ob
+
+
+def pbs4():
+    """PBS-4 (about 1979, the AKS-74UB's): a steel can with a stack of steel baffles, no rubber wipe, 24x1.5 RH in
+    place of the booster. No published size; modernfirearms' AKS-74UB side view (references/muzzle/pbs4/raw/
+    mf_000.jpg) at 0.756 mm a pixel (front sight block to the butt = 730 - 80 mm): 243 x 47.6 mm. A neck on the
+    thread, the knurled rear collar, the body with a knurled band, a slim front tube and the bore stub."""
+    prof = ([(0, 6.0), (0, 9.0), (19, 9.0)] + rings(19, 64, 22.0, 0.8, 9) + [(64, 23.8), (117, 23.8)]
+            + rings(117, 143, 24.6, 0.8, 5) + [(143, 23.8), (173, 23.8), (174, 13.5), (230, 13.5), (231, 5.0),
+                                              (243, 5.0), (243, 2.9)])
+    return cut(turned("PBS4_Suppressor", prof), cyl_cutter("b", -1.0, 244.0, 2.9))
+
+
+def bramit():
+    """The Bramit device (Mitin brothers, 1940) for the Mosin 91/30: two chambers closed by rubber wipes, slipped
+    over the muzzle and locked like the bayonet. About 147 x 32 mm (0.5 kg); on the museum rifle (references/muzzle/
+    bramit/raw/c_003.jpg) 5.0 lengths to a diameter, the front half a little wider and knurled, a rounded cap, and
+    the tube starting just ahead of the front sight (20 mm of it over the barrel)."""
+    prof = ([(-20, 4.2), (-20, 16.0), (62, 16.0)] + rings(62, 132, 18.0, 0.7, 14)
+            + [(138, 18.0), (143, 16.0), (146, 12.0), (146, 4.2)])
+    vents = [box_cutter("v%d" % i, -1.2, 1.2, y, y + 2.4, 10.0, 20.0) for i, y in enumerate((30.0, 100.0))]
+    return cut(turned("Bramit_Suppressor", prof), cyl_cutter("b", -21.0, 147.0, 4.2), *vents)
+
+
+def maxim15():
+    """Maxim Silencer Company's Model 15 (the "Government Model" for the .30 M1903, 1910s): the coupling that takes
+    the place of the front sight band (a hexagonal lock nut and a sleeve over the muzzle, the gun's sight standing
+    through it), and the tube with its band of ribs, a little below the bore (Maxim's eccentric tubes keep the sight
+    line clear). Measured on Rock Island's rifle (references/muzzle/maxim15/raw/ria_001.jpg) at 0.757 mm a pixel
+    (butt to muzzle = 1097 mm; the barrel reads 15.6 mm): tube 176 x 24 mm, coupling 58 mm. The 1909 press gave the
+    first model as 6 3/4 x 1 5/16 in."""
+    nut = cut(turned("n", [(-31, 7.9), (-31, 16.0), (-18, 16.0), (-18, 7.9)], seg=6), cyl_cutter("nb", -32.0, -17.0, 7.9))
+    sleeve = cut(turned("s", [(-18.5, 7.9), (-18.5, 12.5), (27, 12.5), (27, 7.9)]), cyl_cutter("sb", -19.0, 28.0, 7.9))
+    tube = turned("t", [(26.5, 4.2), (26.5, 12.0), (85, 12.0)] + rings(85, 137, 12.0, 1.0, 10)[1:]
+                  + [(196, 12.0), (201, 10.5), (203, 8.0), (203, 4.2)], centre=(0, 0, -2.0))
+    tube = cut(tube, cyl_cutter("tb", 25.0, 204.0, 4.2))
+    return join("Maxim_Silencer", sleeve, nut, tube)
+
+
+def m2_flash_hider():
+    """Hider, Flash, M2 (1945, the M1C's): a sheet-steel cone on a ring round the muzzle, held by an arm that
+    hooks on the bayonet lug. No drawing found; Rock Island's M1C (references/muzzle/m2hider/raw/ria_000.jpg, a
+    three-quarter view) gives the cone 1.62 lengths to its mouth and a throat 0.56 of the mouth, the mouth about
+    3.7 barrels wide: 94 mm long, 58 mm mouth, 32 mm throat. The arm runs under the gas cylinder to the lug
+    (GoM's M1 Garand: 31 mm under the bore, 86-105 mm behind the muzzle)."""
+    ring = cut(turned("r", [(-10, 7.6), (-10, 19.0), (-3, 19.0), (-3, 7.6)]), cyl_cutter("rb", -11.0, -2.0, 7.6))
+    cone = cut(turned("c", [(-3.5, 15.0), (88, 29.0), (94, 29.0)]),
+               lathe_cutter("ci", [(1, 7.4), (88, 27.2), (95, 28.4)]), cyl_cutter("cb", -4.5, 2.0, 7.4))
+    arm = solid(lambda b: (b.box(-5, 5, -10, -3, -35, -17, mat="metal"),
+                           b.box(-4, 4, -100, -3, -35, -31.5, mat="metal"),
+                           b.box(-5, 5, -100, -86, -31.5, -25, mat="metal")), "a")
+    return join("M2_Flash_Hider", cone, ring, arm)
+
+
+def lyman_cutts():
+    """The Lyman Cutts Compensator for shotguns (1926 on): brazed or screwed to a cut-back barrel, a slotted
+    expansion body and an interchangeable choke tube in its front. Measured on a Winchester Model 12 (references/
+    muzzle/cutts_shotgun/raw/ria2_001.jpg): the body 1.37 barrels wide and 3.9 diameters long, six slanted slots in
+    each of four rows, a collar at the rear; on a 12 gauge barrel (21.5 mm) 30 x 150 mm with the tube."""
+    prof = [(0, 9.3), (0, 16.5), (10, 16.5), (10.5, 15.0), (125, 15.0), (127, 13.5), (135, 13.5), (136, 12.0),
+            (148, 12.0), (150, 10.5), (150, 9.3)]
+    slots = []
+    for row, a in enumerate((40, -40, 140, -140)):
+        for i in range(6):
+            xf = (Matrix.Rotation(math.radians(a), 4, 'Y') @ Matrix.Translation(Vector((0, 32.0 + 13.0 * i, 0)))
+                  @ Matrix.Rotation(math.radians(24), 4, 'X'))
+            slots.append(box_cutter("s%d_%d" % (row, i), -7.5, 7.5, -2.3, 2.3, 9.0, 20.0, rot=xf))
+    return cut(turned("Lyman_Cutts_Compensator", prof), cyl_cutter("c", 13.0, 123.0, 12.5), *slots,
+               cyl_cutter("b", -1.0, 151.0, 9.3))
+
+
+def salvo12():
+    """SilencerCo Salvo 12 (2014): the first production shotgun can, twelve aluminium sections on rods, screwed
+    into the barrel's choke thread; 12.19 x 2.21 x 2.96 in (310 x 56 x 75 mm), the bore near its top so the bead
+    stays in view (SilencerCo's figures; references/muzzle/salvo12: Rock Island's pair)."""
+    sect = [(-19, 16), (19, 16), (28, 7), (28, -50), (19, -59), (-19, -59), (-28, -50), (-28, 7)]
+    n, y0, y1 = 12, 14.0, 310.0
+    step = (y1 - y0) / n
+    body = solid(lambda b: [b.prism("y", sect, y0 + i * step, y0 + (i + 1) * step, mat="metal", bevel=0.7)
+                            for i in range(n - 1)], "body")
+    front = cut(solid(lambda b: b.prism("y", sect, y1 - step, y1, mat="metal", bevel=1.6), "front"),
+                cyl_cutter("fb", y1 - step - 1.0, y1 + 1.0, 10.0))
+    stub = cut(turned("stub", [(0, 9.3), (0, 13.0), (14.5, 13.0), (14.5, 9.3)]), cyl_cutter("sb", -1.0, 15.5, 9.3))
+    return join("Salvo12_Suppressor", body, front, stub)
+
+
+def tgpv():
+    """TGP-V, the SV-98's tactical suppressor: screwed on in place of the thread protector sleeve, from the front
+    sight band forward. Kalashnikov's side view (references/sv98/sv98/kalA_vintovka-SV-98-6V10.jpg; 1375 mm with it)
+    gives 250 x 40 mm: a knurled lock collar, a neck and the plain tube."""
+    prof = [(0, 8.0)] + rings(0, 14, 14.5, 0.8, 5) + [(14, 17.0), (28, 17.0), (29, 20.0), (246, 20.0), (250, 17.5),
+                                                      (250, 4.2)]
+    return cut(turned("TGPV_Suppressor", prof), cyl_cutter("b", -1.0, 251.0, 4.2))
+
+
+def kedrb():
+    """The PP-91-01 Kedr-B's silencer (gunrf.ru: an expansion chamber round the ported barrel and a detachable
+    silencer screwed onto it; 671 mm against the Kedr's 530). zonawar's photo (references/muzzle/kedrb/raw/
+    gunrf_000.jpg, 443 mm folded = 0.534 mm a pixel): the chamber 34 mm across from the receiver's front, the
+    silencer 30 x 124 mm with a long knurled band. Origin at the Kedr's muzzle, 61 mm ahead of the receiver."""
+    prof = ([(-61, 7.6), (-61, 16.8), (13, 16.8), (14, 15.2)] + rings(14, 100, 15.2, 0.5, 24)[1:]
+            + [(135, 15.2), (138, 13.5), (138, 4.8)])
+    tube = cut(turned("t", prof), cyl_cutter("b", -62.0, 139.0, 4.8))
+    lug = solid(lambda b: b.box(-3, 3, -57, -40, -22, -15, mat="metal"), "l")
+    return join("KedrB_Suppressor", tube, lug)
+
+
+def sparrow22():
+    """SilencerCo Sparrow 22 (2010): 5.08 x 1.06 in (129 x 27 mm), 1/2-28, a plain tube with a grooved rear cap and
+    a front cap line (SilencerCo's figures)."""
+    prof = ([(0, 3.2)] + rings(0, 12, 13.5, 0.6, 5) + [(118, 13.5), (118, 13.0), (119.5, 13.0), (119.5, 13.5),
+                                                       (127, 13.5), (129, 12.0), (129, 3.2)])
+    return cut(turned("Sparrow22_Suppressor", prof), cyl_cutter("b", -1.0, 130.0, 3.2))
+
+
+# GoM's Desert Eagle barrel in section at its muzzle (x, z in mm from the bore at GoM's 0.636 of real size; the hull
+# of the mesh's last 19 mm, its underlug left out): the brake carries the barrel's outline on
+DEAGLE_SECTION = [(-15.4, 11.8), (-9.5, -9.0), (-5.0, -13.0), (5.0, -13.0), (9.5, -9.0), (15.4, 11.8), (15.4, 28.6),
+                  (6.8, 32.5), (-6.8, 32.5), (-15.4, 28.6)]
+
+
+def deagle_brake():
+    """Magnum Research's Desert Eagle muzzle brake (the Mark XIX's integral-brake barrels, 2010s): the barrel carried
+    on 32 mm with three upright oval ports in each upper flank (Rock Island's .50 AE, references/muzzle/
+    deagle_brake/raw/ria_000.jpg, 0.319 mm a pixel over the pistol's 305 mm: ports 5 x 9 mm at 6, 16 and 26 mm from
+    the front). The real one is part of the barrel; here it is the barrel's front, fitted on the mount."""
+    ob = solid(lambda b: b.prism("y", DEAGLE_SECTION, 0.0, 32.0, mat="metal", bevel=0.8), "Deagle_Muzzle_Brake")
+    ports = [box_cutter("p%d%d" % (i, s), 5.0 * s, 22.0 * s, y - 2.5, y + 2.5, 15.5, 25.0)
+             for i, y in enumerate((6.0, 16.0, 26.0)) for s in (1, -1)]
+    return cut(ob, lathe_cutter("c", [(4, 0), (4, 9.5), (28, 9.5), (28, 0)], centre=(0, 0, 14.0)), *ports,
+               cyl_cutter("b", -1.0, 33.0, 6.6))
+
+
 # meshes of muzzle_devices.MODELS that are no device's own: node -> (builder, game units per mm)
 MESHES = {
     "AK74_Muzzle_Brake_762": (lambda: ak74_brake(4.3, "AK74_Muzzle_Brake_762"), 0.00064),
@@ -295,6 +463,16 @@ BUILDERS = {
     "SFMB_Muzzle_Brake": sfmb,
     "WarComp_Flash_Hider": warcomp,
     "Vector_Flash_Hider": lambda: vector_hider(22.2, "Vector_Flash_Hider"),
+    "PBS4_Suppressor": pbs4,
+    "Bramit_Suppressor": bramit,
+    "Maxim_Silencer": maxim15,
+    "M2_Flash_Hider": m2_flash_hider,
+    "Lyman_Cutts_Compensator": lyman_cutts,
+    "Salvo12_Suppressor": salvo12,
+    "TGPV_Suppressor": tgpv,
+    "KedrB_Suppressor": kedrb,
+    "Sparrow22_Suppressor": sparrow22,
+    "Deagle_Muzzle_Brake": deagle_brake,
 }
 
 
@@ -347,14 +525,14 @@ def main():
     scene.world.color = (0, 0, 0)
     for mod in ("main", "post93"):
         obs = []
-        jobs = [(d["node"], BUILDERS[d["node"]], d["scale"]) for d in MD.of_mod(mod)]
-        jobs += [(node, MESHES[node][0], MESHES[node][1]) for node, (m, mesh, _) in sorted(MD.MODELS.items())
+        jobs = [(d["node"], BUILDERS[d["node"]], d["scale"], d.get("tex", 128)) for d in MD.of_mod(mod)]
+        jobs += [(node, MESHES[node][0], MESHES[node][1], 128) for node, (m, mesh, _) in sorted(MD.MODELS.items())
                  if m == mod and mesh == node]
-        for node, build, scale in jobs:
+        for node, build, scale, size in jobs:
             ob = finish(build(), scale)
             kit.unwrap([ob], 0.012)
             os.makedirs(os.path.join(MEDIA[mod], TEX[mod]), exist_ok=True)
-            texture(ob, 128, os.path.join(MEDIA[mod], TEX[mod], node + ".png"))
+            texture(ob, size, os.path.join(MEDIA[mod], TEX[mod], node + ".png"))
             b = kit.bounds_of(ob)
             print("%-24s tris %5d  min %s  max %s" % (node, b["tris"], b["min"], b["max"]))
             obs.append(ob)

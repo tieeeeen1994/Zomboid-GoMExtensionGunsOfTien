@@ -86,6 +86,8 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = GunsOfTienPost93.KEDR_Integrated_Stock_Deployed GunsOfTienPost93.KEDR_STOCK_DEPLOYED stock stock,
         ModelWeaponPart              = GunsOfTienPost93.9x18Magazine20_KEDR GunsOfTienPost93.9x18Magazine20_KEDR magazine magazine,
         ModelWeaponPart              = GunsOfTienPost93.9x18Magazine30_KEDR GunsOfTienPost93.9x18Magazine30_KEDR magazine magazine,
+        ModelWeaponPart              = GunsOfTienPost93.KedrB_Suppressor GunsOfTienPost93.KedrB_Suppressor canon canon,
+        ModelWeaponPart              = GunsOfTien.9x18_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Short canon canon,
         KnockBackOnNoDeath           = true,
         KnockdownMod                 = 2.0,
         MultipleHitConditionAffected = false,

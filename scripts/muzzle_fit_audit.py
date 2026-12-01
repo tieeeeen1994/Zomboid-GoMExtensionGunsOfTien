@@ -2,7 +2,7 @@
 Is every muzzle part visible on every gun that takes it? (Blender 5.2, headless)
 
     py scripts/attachment_audit.py --muzzle-lines <lines.json> > <audit.md>
-    blender -b --factory-startup -P scripts/muzzle_fit_audit.py -- <lines.json> [<out.json>] [--render <dir> GUN:PART ...]
+    blender -b --factory-startup -P scripts/muzzle_fit_audit.py -- <lines.json> [<out.json>] [--wide] [--render <dir> GUN:PART ...]
 
 Found 2026-12-01 from a check render: a real-size muzzle device of ours (r ~0.006-0.009 game units, 0.026-0.053 long)
 fitted on a mount device drawn as a sleeve of the same size or bigger sits inside it: invisible. A muzzle part and its
@@ -39,6 +39,8 @@ import bpy  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:]
+WIDE = "--wide" in ARGS                 # check renders framed for a long can (0.42 across instead of 0.22)
+ARGS = [a for a in ARGS if a != "--wide"]
 RENDER = ARGS[ARGS.index("--render") + 1:] if "--render" in ARGS else []
 if RENDER:
     ARGS = ARGS[:ARGS.index("--render")]
@@ -175,11 +177,11 @@ def render(out, gun, part):
         mesh_object("o%d" % i, m, x, c)
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     cam.data.type = 'ORTHO'
-    cam.data.ortho_scale = 0.22
+    cam.data.ortho_scale = 0.42 if WIDE else 0.22
     cam.data.clip_end = 10.0
     sc.collection.objects.link(cam)
     sc.camera = cam
-    centre = canon @ Vector((0.0, 0.03, 0.0))
+    centre = canon @ Vector((0.0, 0.09 if WIDE else 0.03, 0.0))
     name = "%s__%s" % (gun.split(".", 1)[1], part.split(".", 1)[1])
     for tag, view in (("side", (1.0, 0.0, 0.0)), ("quarter", (0.6, -0.65, -0.45))):
         d = Vector(view).normalized()

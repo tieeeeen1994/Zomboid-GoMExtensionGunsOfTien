@@ -1,0 +1,22 @@
+module Base {
+    fixing Fix Salvo12_Suppressor {
+        Require = GunsOfTienPost93.Salvo12_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTienPost93.Salvo12_Suppressor; MetalWelding=2,
+    }
+    fixing Fix TGPV_Suppressor {
+        Require = GunsOfTienPost93.TGPV_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTienPost93.TGPV_Suppressor; MetalWelding=2,
+    }
+    fixing Fix KedrB_Suppressor {
+        Require = GunsOfTienPost93.KedrB_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTienPost93.KedrB_Suppressor; MetalWelding=2,
+    }
+    fixing Fix Sparrow22_Suppressor {
+        Require = GunsOfTienPost93.Sparrow22_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTienPost93.Sparrow22_Suppressor; MetalWelding=2,
+    }
+}

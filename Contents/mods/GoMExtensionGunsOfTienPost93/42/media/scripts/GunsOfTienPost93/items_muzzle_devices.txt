@@ -51,4 +51,77 @@ module GunsOfTienPost93 {
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
         CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }
+
+    item Salvo12_Suppressor {
+        ConditionMax              = 60,
+        ConditionLowerChanceOneIn = 15,
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTienPost93_Salvo12_Suppressor,
+        Weight           = 1.5,
+        WeightModifier   = 1.5,
+        MountOn          = MarzGuns.REMINGTON_870;MarzGuns.MOSSBERG_590;MarzGuns.BENELLI_M4,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTienPost93.Salvo12_Suppressor,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item TGPV_Suppressor {
+        ConditionMax              = 60,
+        ConditionLowerChanceOneIn = 15,
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTienPost93_TGPV_Suppressor,
+        Weight           = 1.2,
+        WeightModifier   = 1.2,
+        MountOn          = GunsOfTienPost93.SV98,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTienPost93.TGPV_Suppressor,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item KedrB_Suppressor {
+        ConditionMax              = 100,
+        ConditionLowerChanceOneIn = 15,
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTienPost93_KedrB_Suppressor,
+        Weight           = 0.8,
+        WeightModifier   = 0.8,
+        MountOn          = GunsOfTienPost93.KEDR,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTienPost93.KedrB_Suppressor,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item Sparrow22_Suppressor {
+        ConditionMax              = 100,
+        ConditionLowerChanceOneIn = 15,
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTienPost93_Sparrow22_Suppressor,
+        Weight           = 0.5,
+        WeightModifier   = 0.5,
+        MountOn          = GunsOfTienPost93.HK416QR22,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTienPost93.Sparrow22_Suppressor,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item Deagle_Muzzle_Brake {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTienPost93_Deagle_Muzzle_Brake,
+        Weight           = 1.2,
+        WeightModifier   = 1.2,
+        MountOn          = MarzGuns.DEAGLE,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTienPost93.Deagle_Muzzle_Brake,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
 }

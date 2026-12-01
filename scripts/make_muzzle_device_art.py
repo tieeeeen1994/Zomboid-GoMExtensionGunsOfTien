@@ -30,9 +30,10 @@ def main():
     fitted = json.load(open(A.CAMERAS_JSON))
     for d in MD.DEVICES:
         mod, node = d["mod"], d["node"]
+        view = fitted["suppressor" if d["kind"] == "can" else "mount"]      # cans as our other cans' icons
         icon = A.shade([(A.load_game(os.path.join(MEDIA[mod], FBX[mod]), node), 0)],
                        [A.img(os.path.join(MEDIA[mod], TEX[mod], node + ".png"))],
-                       dict(fitted["mount"]["camera"]), fitted["mount"]["light"])
+                       dict(view["camera"]), view["light"])
         path = os.path.join(MEDIA[mod], "textures", "item_%s_%s.png" % (MD.MODULES[mod], node))
         icon.save(path)
         print("wrote", os.path.relpath(path, A.ROOT))

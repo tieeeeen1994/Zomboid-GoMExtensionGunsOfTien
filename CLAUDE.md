@@ -492,6 +492,44 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
     fitted AK-74 brake or booster (built-in devices stay cosmetic), and parts 60% clear of a collar or the barrel's
     threaded end pass. Run it for every new muzzle part or mount.
   Main Loot.lua pairs a device with each of its mounts but a merged-away mount; Post-93 Loot.lua PART_ALTERNATIVES.
+- **Real parts for the calibres that had none** (2026-12-01; user: "Let's start with the real devices to build";
+  built, audited, not played; sheet `docs/muzzle_real_parts_review.jpg`: photo, model, icon). Ten parts and six
+  family mounts, all in `scripts/muzzle_devices.py`:
+  - **Mounts** (`MOUNTS`, main mod items so either mod's parts can name them; GoM's mount as icon and floor model):
+    `762x54R_` (Mosin, SV-98), `3006_` (M1903, M1 Garand), `12G_` (Remington 870, Mossberg 590, Benelli M4),
+    `9x18_` (Kedr), `50AE_` (Desert Eagle), `22LR_Muzzle_Mount_Device` (HK416 .22). Only guns a real part of the
+    family fits. Drawn as `Muzzle_Mount_Device_Short` (GoM's mount mesh at 0.45: r 0.0036 x 0.0185, shorter than
+    the Desert Eagle brake). The 9x18mm, .50 AE and .22 LR mounts fit only Post-93's parts today, so only Post-93's
+    Loot.lua spawns them.
+  - **`canon`** on GoM's Mosin, M1903, M1 Garand, 870, 590, M4 and Desert Eagle: the bore's front (muzzle_audit.py),
+    `CANON`, written into MuzzleDeviceKinds.lua and added by MuzzleFamilies.lua. Our guns: SV-98 at the front sight
+    band's front (30 mm behind the muzzle: the thread protector sleeve's rear), Kedr at the muzzle, HK416 .22 at
+    the shroud's front (its points file's own `canon` is the rail's end, unused), our three sawn Mosin models at
+    their bore fronts (gen_scripts.py `mosin_scripts`).
+  - **Suppressors are table entries now** (`kind='can'`, `cls`, `weight`, `cut`): GoM's can stats on every one
+    (sound and volume x0.3, damage x0.9, no flash), wear and shot sound by class (`CAN_CLASS`: `ak` 75 / 10 as its
+    PBS-1, `rifle` 60 / 15 as its MKI, `pistol` 100 / 15 as its M&P, `wipe` 40 / 8 for the Bramit's rubber wipes),
+    repairs in each mod's `fixing_muzzle_devices.txt`, tooltip numbers (`cut`) GoM's way from the can's own gun.
+    MuzzleFamilies.lua registers stats and durability; Tooltips.lua writes the lines; the main Loot.lua puts table
+    cans in GoM's suppressor spawner. The older cans (Mk9, MP7, P90, SCAR-H, 9A-91) stay where they were.
+  - **Parts** (sources and measures in each builder's docstring, build_muzzle_devices.py; photos in
+    `references/muzzle/<part>/`): PBS-4 (5.45 AKs on the AK mount; 243 x 47.6 mm off modernfirearms' AKS-74UB),
+    Bramit (Mosin; 5.0 lengths to a diameter on a museum rifle, 32 mm), Maxim Model 15 (M1903; tube 176 x 24 mm
+    and the coupling round the front sight off a Rock Island rifle), M2 flash hider (Garand; cone 94 x 58 mm with
+    the arm to the bayonet lug), Lyman Cutts (870, 590; 30 x 150 mm, four rows of slanted slots); Post-93: TGP-V
+    (SV-98; 250 x 40 mm), Salvo 12 (870, 590, M4; SilencerCo's 310 x 56 x 75 mm, bore near the top, twelve
+    sections), Kedr-B (Kedr; the expansion chamber and the detachable can as one model reaching 61 mm back over
+    the barrel), Sparrow 22 (HK416 .22; SilencerCo's 129 x 27 mm), Desert Eagle brake (GoM's barrel section carried
+    on 32 mm, `DEAGLE_SECTION`, three ports a flank). Scales per gun: model length over real length (Mosin 0.612,
+    M1903 0.634, Garand 0.607, Desert Eagle 0.636; shotguns 0.64, the Salvo 0.62 for the M4's 0.577).
+  - **Left out**: an SV-98 brake (its muzzle sleeve is the thread protector, part of our model), a can for the
+    SV-99 (its factory can is part of the model). The PBS-4 hangs on GoM's AK-74 / AKS-74U `canon`, behind their
+    modelled brake / booster, which shows as a collar at its rear.
+  - **Tools**: `ref_hunt.py ria` (Rock Island's CDN) gave the US parts; Commons had only the Bramit; the Russian
+    ones came from modernfirearms and gunrf image URLs found through the web-fetch agent. `muzzle_fit_audit.py
+    --wide` frames a long can. Fit audit 360 cases, 0 reported; attachment audit 0 issues; check_refs 0 errors.
+  - **Found on the way**: our sawn Mosin models are GoM's Mosin of before its November 2026 update (full barrel to
+    0.6073, GoM's now 0.5729): TODO.md.
 - **M249 Light Machine Gun** (user, 2026-10-22; building): the main mod's first gun (adopted 1982, so it is 1993
   material). The PIP gun ("M249E2", the user's word for it), its own 200-round box plus every GoM STANAG in one
   profile (STANAG jam x2), two Auto rates 750 / 1000 (the original gas regulator, the user's choice over the PIP's one

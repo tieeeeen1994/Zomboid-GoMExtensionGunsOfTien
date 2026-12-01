@@ -24,6 +24,36 @@ module GunsOfTienPost93 {
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 
+    model Salvo12_Suppressor {
+        mesh     = weapons/parts/GunsOfTienPost93_muzzle_devices|Salvo12_Suppressor,
+        texture  = weapons/GunsOfTienPost93/Salvo12_Suppressor,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TGPV_Suppressor {
+        mesh     = weapons/parts/GunsOfTienPost93_muzzle_devices|TGPV_Suppressor,
+        texture  = weapons/GunsOfTienPost93/TGPV_Suppressor,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model KedrB_Suppressor {
+        mesh     = weapons/parts/GunsOfTienPost93_muzzle_devices|KedrB_Suppressor,
+        texture  = weapons/GunsOfTienPost93/KedrB_Suppressor,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model Sparrow22_Suppressor {
+        mesh     = weapons/parts/GunsOfTienPost93_muzzle_devices|Sparrow22_Suppressor,
+        texture  = weapons/GunsOfTienPost93/Sparrow22_Suppressor,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model Deagle_Muzzle_Brake {
+        mesh     = weapons/parts/GunsOfTienPost93_muzzle_devices|Deagle_Muzzle_Brake,
+        texture  = weapons/GunsOfTienPost93/Deagle_Muzzle_Brake,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
     model Vector_Flash_Hider_9mm {
         mesh     = weapons/parts/GunsOfTienPost93_muzzle_devices|Vector_Flash_Hider,
         texture  = weapons/GunsOfTienPost93/Vector_Flash_Hider,

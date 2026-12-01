@@ -100,18 +100,20 @@ end (CLAUDE.md "Muzzle parts must show"; scripts/muzzle_fit_audit.py: 0 reported
 mount (AK-47 + slant, M1911 + Clark, Vector .45 + hider, SCAR-H + SF3P), the mount alone, and the PBS-1 on a Groza-1.
 Every new muzzle part or mount below: run the fit audit before calling it done.
 
-### Real devices still to build (needs a new family mount where noted, and `canon` on GoM's guns)
+### Real devices: built 2026-12-01 (CLAUDE.md "Real parts for the calibres that had none"; not played)
 
-- [ ] PBS-4 suppressor (5.45 AKs, about 1979, main mod): the real 5.45 can (the PBS-1 is the AKM's). No published
-      dimensions found (airsoft copies 222-260 x 45 mm); find a real photo first.
-- [ ] 7.62x54R family mount (new): Bramit suppressor (Mosin only, 1940, main), SV-98 muzzle brake and TGP-V
-      suppressor (SV-98 only, Post-93).
-- [ ] .30-06 family mount (new): Maxim Model 15 silencer (M1903, 1910s, main), M2 flash hider (M1 Garand, WWII, main).
-- [ ] 12-gauge family mount (new): Lyman Cutts Compensator (pump shotguns: 870, maybe 590; 1926 on, main),
-      SilencerCo Salvo 12 (Post-93; which guns take its choke-thread mount to check).
-- [ ] 9x18 family mount (new): Kedr-B suppressor (Kedr, 1994, Post-93).
-- [ ] .50 AE mount (new): Magnum Research Desert Eagle muzzle brake (Post-93).
-- [ ] .22 LR: a real .22 can for the HK416 .22 and SV-99 (both threaded, Post-93); which can to check.
+Ten parts and six family mounts (7.62x54mmR, .30-06, 12 gauge, 9x18mm, .50 AE, .22 LR): PBS-4, Bramit, Maxim Model
+15, M2 flash hider, Lyman Cutts (main); TGP-V, Salvo 12, Kedr-B, Sparrow 22, Desert Eagle brake (Post-93). To see in
+game: each on its gun (the M2's arm under the Garand's gas cylinder, the Maxim's coupling round the M1903's front
+sight, the Kedr-B can over the barrel, the Desert Eagle brake's outline against the barrel), the mount alone, a
+suppressor wearing out and being repaired, both spawners. Left out, and why:
+
+- SV-98 muzzle brake: the rifle's conical muzzle sleeve is its thread protector and is part of our model (built-in
+  devices stay cosmetic); no separate brake is documented for the plywood rifle.
+- SV-99: its factory suppressor is part of the model (never seen without it), so the Sparrow 22 is the HK416 .22's only.
+- [ ] Our sawn Mosin models (MOSIN_SAWNSTOCK and the two sawn barrels) are GoM's Mosin of before its November 2026
+      update: the full barrel ends at 0.6073, GoM's now at 0.5729. Rebuild them from GoM's current mesh
+      (build_sawn_stocks.py lost its Mosin part: gen_scripts.py's note).
 
 ### To invent (no real device; make it game-y, each needs its family mount)
 

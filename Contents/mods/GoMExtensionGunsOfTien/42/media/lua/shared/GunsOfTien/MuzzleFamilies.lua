@@ -151,13 +151,47 @@ local function slimMounts(gun, mounts)
     end
 end
 
+-- The calibres that had no family (2026-12-01; scripts/muzzle_devices.py MOUNTS, CANON): a mount device each
+-- (7.62x54mmR, .30-06, 12 gauge, 9x18mm, .50 AE, .22 LR; the main mod's items, their MountOn in their scripts) for
+-- the guns a real part of the family fits, drawn as a short thread collar, and `canon` at the bore's front on GoM's
+-- models that have none. Our own guns (SV-98, Kedr, HK416 .22) carry the point and the lines in their scripts.
+for gun, offset in pairs(KINDS.canon) do
+    GoMAttachments.POINTS[gun] = GoMAttachments.POINTS[gun] or {}
+    GoMAttachments.POINTS[gun].canon = offset
+end
 local stats = {}
+for mount, m in pairs(KINDS.mounts) do
+    stats[mount] = {}
+    for _, gun in ipairs(m.guns) do
+        if string.sub(gun, 1, 9) == "MarzGuns." then
+            GoMAttachments.LINES[gun] = GoMAttachments.LINES[gun] or {}
+            table.insert(GoMAttachments.LINES[gun], { mount, KINDS.shortMount, "canon" })
+        end
+    end
+end
+
+-- A suppressor in the table (`can`: PBS-4, Bramit, Maxim, and Post-93's TGP-V, Salvo 12, Kedr-B, Sparrow 22) has
+-- GoM's can stats, the same on every one of its cans, and wears as they do (ConditionMax and its chance per shot in
+-- the item's script by class, repairs in fixing_muzzle_devices.txt).
+local cans = {}
 for device, d in pairs(DEVICES) do
-    stats[device] = addBonus(device, d.kind, {
-        SF.Adjust("SoundRadius", d.radius),
-        SF.Adjust("SoundVolume", d.volume),
-        SF.Set("MuzzleFlashModelKey", nil),
-    })
+    if d.can then
+        stats[device] = {
+            SF.Multiply("SoundRadius", 0.3),
+            SF.Multiply("SoundVolume", 0.3),
+            SF.Multiply("MaxDamage", 0.9),
+            SF.Multiply("MinDamage", 0.9),
+            SF.Set("SwingSound", d.shot),
+            SF.Set("MuzzleFlashModelKey", nil),
+        }
+        cans[#cans + 1] = device
+    else
+        stats[device] = addBonus(device, d.kind, {
+            SF.Adjust("SoundRadius", d.radius),
+            SF.Adjust("SoundVolume", d.volume),
+            SF.Set("MuzzleFlashModelKey", nil),
+        })
+    end
     RequiredAttachment.RegisterRequired({ device }, d.mounts)
     if d.replacedBy then
         -- merged into one item (2026-12-01): swapped on saved guns and loose by server/GunsOfTien/RemovedParts.lua
@@ -187,3 +221,4 @@ for device, kind in pairs(KINDS.gom) do
     stats[device] = addBonus(device, kind, mods)
 end
 CSA.RegisterMultipleParts(stats)
+require("WeaponSystems/Utils/AttachmentsDurability").RegisterAttachment(cans)

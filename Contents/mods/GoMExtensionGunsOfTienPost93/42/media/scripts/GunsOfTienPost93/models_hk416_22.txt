@@ -15,6 +15,7 @@ module GunsOfTienPost93 {
         attachment laser_right { offset = 0.0199 0.1809 -0.0217, rotate = -180.0000 0.0000 -180.0000, }
         attachment rifle_back { offset = 0.0000 0.0000 0.0000, rotate = -180.0000 0.0000 -180.0000, }
         attachment rifle_back_bag { offset = 0.0000 0.0000 0.0000, rotate = -180.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.2678 -0.0258, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model HK416QR22_RD {
@@ -32,6 +33,7 @@ module GunsOfTienPost93 {
         attachment laser_right { offset = 0.0199 0.1809 -0.0217, rotate = -180.0000 0.0000 -180.0000, }
         attachment rifle_back { offset = 0.0000 0.0000 0.0000, rotate = -180.0000 0.0000 -180.0000, }
         attachment rifle_back_bag { offset = 0.0000 0.0000 0.0000, rotate = -180.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.2678 -0.0258, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model HK416QR22_FD {
@@ -49,6 +51,7 @@ module GunsOfTienPost93 {
         attachment laser_right { offset = 0.0199 0.1809 -0.0217, rotate = -180.0000 0.0000 -180.0000, }
         attachment rifle_back { offset = 0.0000 0.0000 0.0000, rotate = -180.0000 0.0000 -180.0000, }
         attachment rifle_back_bag { offset = 0.0000 0.0000 0.0000, rotate = -180.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.2678 -0.0258, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model HK416QR22_MARKINGS {

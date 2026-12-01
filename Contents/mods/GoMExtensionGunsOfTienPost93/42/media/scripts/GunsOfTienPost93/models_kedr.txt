@@ -8,6 +8,7 @@ module GunsOfTienPost93 {
         attachment world { offset = -0.0209 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment magazine { offset = 0.0000 0.0765 -0.0121, rotate = -180.0000 0.0000 -180.0000, }
         attachment bolt_fired { offset = 0.0000 -0.0142 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1608 -0.0249, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model KEDR_BOLT {

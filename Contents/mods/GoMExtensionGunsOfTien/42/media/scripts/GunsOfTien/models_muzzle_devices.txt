@@ -49,11 +49,48 @@ module GunsOfTien {
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 
+    model PBS4_Suppressor {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|PBS4_Suppressor,
+        texture  = weapons/GunsOfTien/PBS4_Suppressor,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model Bramit_Suppressor {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|Bramit_Suppressor,
+        texture  = weapons/GunsOfTien/Bramit_Suppressor,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model Maxim_Silencer {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|Maxim_Silencer,
+        texture  = weapons/GunsOfTien/Maxim_Silencer,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model M2_Flash_Hider {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|M2_Flash_Hider,
+        texture  = weapons/GunsOfTien/M2_Flash_Hider,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model Lyman_Cutts_Compensator {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|Lyman_Cutts_Compensator,
+        texture  = weapons/GunsOfTien/Lyman_Cutts_Compensator,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
     model Muzzle_Mount_Device_Slim {
         mesh     = weapons/parts/muzzles|Muzzle_Mount_Device,
         texture  = weapons/parts/muzzles/Muzzle_Mount_Device,
         cullFace = None,
         scale    = 0.5500,
+    }
+
+    model Muzzle_Mount_Device_Short {
+        mesh     = weapons/parts/muzzles|Muzzle_Mount_Device,
+        texture  = weapons/parts/muzzles/Muzzle_Mount_Device,
+        cullFace = None,
+        scale    = 0.4500,
     }
 
     model AK74_Muzzle_Brake_762 {

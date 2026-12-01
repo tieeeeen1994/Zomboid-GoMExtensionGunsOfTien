@@ -2672,6 +2672,9 @@ def hk416qr22():
         for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'charging_handle_open', 'scope', 'foregrip',
                      'light_left', 'laser_right', 'rifle_back', 'rifle_back_bag'):
             out.append(attachment(name, pts[name]))
+        # the .22 LR mount and the Sparrow 22 (muzzle_devices.py): the shroud's front on the bore, where the real
+        # barrel's thread sits under the end cap (the points file's own `canon` is the rail's end, unused)
+        out.append(attachment('canon', pts['muzzle']['offset'], [0, 0, 0]))
         out.append("    }\n")
     out.append(f"""
     model HK416QR22_MARKINGS {{
@@ -2709,6 +2712,7 @@ def hk416qr22():
              f"charging_handle_open,",
              f"{w}{M}.HK416QR22_Integrated_Rail_Left {M}.HK416QR22_MARKINGS markings markings,"]
     lines += [f"{w}{M}.{m} {M}.{m} magazine magazine," for m, _, _ in HK416QR22_MAGS]
+    lines += MD.model_lines(w, f"{M}.HK416QR22")
     lines += [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
     lines += [f"{w}MarzGuns.{g} MarzGuns.{g} foregrip foregrip," for g in FOREGRIPS]
     lines += [f"{w}MarzGuns.{o} MarzGuns.{o} laser_right laser_right," for o in LASERS]
@@ -3277,6 +3281,10 @@ def sv98():
 """]
     for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'scope'):
         out.append(attachment(name, pts[name]))
+    # the 7.62x54mmR mount and the TGP-V (muzzle_devices.py): where the can screws on in place of the thread
+    # protector sleeve, the front sight band's front, 30 mm (build_sv98.py SLEEVE) behind the muzzle
+    o = pts['muzzle']['offset']
+    out.append(attachment('canon', [o[0], round(o[1] - 30.0 * 0.000603, 4), o[2]], [0, 0, 0]))
     out.append("    }\n")
     for node in ('BOLT', 'BIPOD_FOLDED', 'BIPOD_DEPLOYED'):
         out.append(f"""
@@ -3304,6 +3312,7 @@ def sv98():
              f"{w}{M}.SV98_Integrated_Bipod_Folded {M}.SV98_BIPOD_FOLDED integrated_bipod integrated_bipod,",
              f"{w}{M}.SV98_Integrated_Bipod_Deployed {M}.SV98_BIPOD_DEPLOYED integrated_bipod integrated_bipod,",
              ] + [f"{w}{M}.{mag} {M}.{mag} magazine magazine," for mag in SV98_MAGS]
+    lines += MD.model_lines(w, f"{M}.SV98")
     lines += [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
     items = [f"module {M} {{\n", f"""
     item SV98 {{
@@ -4190,7 +4199,7 @@ def muzzle_devices():
     names = json.load(open(path)) if os.path.exists(path) else {}
     for d in MD.of_mod('post93'):
         node = d['node']
-        weight = MD.KINDS[d['kind']][0]
+        weight = MD.weight_of(d)
         models.append(f"""
     model {node} {{
         mesh     = weapons/parts/GunsOfTienPost93_muzzle_devices|{node},
@@ -4199,7 +4208,7 @@ def muzzle_devices():
     }}
 """)
         items.append(f"""
-    item {node} {{
+    item {node} {{{MD.durability_of(d)}
         DisplayCategory  = WeaponPart,
         ItemType         = base:weaponpart,
         Icon             = GunsOfTienPost93_{node},
@@ -4216,6 +4225,7 @@ def muzzle_devices():
     models += MD.models_of('post93')
     models.append("}\n")
     items.append("}\n")
+    write(f'scripts/{M}/fixing_muzzle_devices.txt', "module Base {\n" + MD.fixing_of('post93') + "}\n")
     write(f'scripts/{M}/models_muzzle_devices.txt', ''.join(models))
     write(f'scripts/{M}/items_muzzle_devices.txt', ''.join(items))
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
@@ -4380,6 +4390,9 @@ def kedr():
 """]
     for name in ('muzzle', 'world', 'magazine', 'bolt_fired'):
         models.append(attachment(name, pts[name]))
+    # the 9x18mm mount and the Kedr-B can (muzzle_devices.py): the muzzle; the can's model reaches back over the
+    # barrel to the receiver's front, as the Kedr-B's expansion chamber does
+    models.append(attachment('canon', pts['muzzle']['offset'], [0, 0, 0]))
     models.append("    }\n")
     for node in ('BOLT', 'STOCK_FOLDED', 'STOCK_DEPLOYED'):
         models.append(f"""
@@ -4406,6 +4419,7 @@ def kedr():
              f"{w}{M}.KEDR_Integrated_Stock_Folded {M}.KEDR_STOCK_FOLDED stock stock,",
              f"{w}{M}.KEDR_Integrated_Stock_Deployed {M}.KEDR_STOCK_DEPLOYED stock stock,"]
     parts += [f"{w}{M}.{kedr_mag(r)} {M}.{kedr_mag(r)} magazine magazine," for r, _ in KEDR_MAGS]
+    parts += MD.model_lines(w, f"{M}.KEDR")
     items = [f"module {M} {{\n", f"""
     item KEDR {{
         MinDamage                    = {s['min']},

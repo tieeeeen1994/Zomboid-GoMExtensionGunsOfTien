@@ -111,26 +111,30 @@ local LISTS = {
 -- of them but an old merged mount (GunsOfTien_ReplacedParts, Suppressors.lua).
 local DEVICE_ALTERNATIVES = {}
 do
+    -- the table's suppressors (`can`, 2026-12-01) the same way in GoM's suppressor spawner
     local byMount, order = {}, {}
     for device, d in pairs(require("GunsOfTien/MuzzleDevicesTable")) do
         if device:sub(1, 11) == "GunsOfTien." and not d.replacedBy then
             for _, mount in ipairs(d.mounts) do
                 if not (GunsOfTien_ReplacedParts and GunsOfTien_ReplacedParts[mount]) then
-                    if not byMount[mount] then
-                        byMount[mount] = {}
-                        order[#order + 1] = mount
+                    local key = (d.can and "can " or "device ") .. mount
+                    if not byMount[key] then
+                        byMount[key] = { mount = mount, items = {}, spawner = d.can
+                            and "MarzGuns.World_Suppressor_Spawner" or "MarzGuns.World_Muzzle_Device_Spawner" }
+                        order[#order + 1] = key
                     end
-                    table.insert(byMount[mount], device)
+                    table.insert(byMount[key].items, device)
                 end
             end
         end
     end
     table.sort(order)
-    for _, mount in ipairs(order) do
-        table.sort(byMount[mount])
-        DEVICE_ALTERNATIVES[#DEVICE_ALTERNATIVES + 1] = { "MarzGuns.World_Muzzle_Device_Spawner", {
-            { items = byMount[mount], maxAmountChance = 1 },
-            { items = { mount }, maxAmountChance = 1 },
+    for _, key in ipairs(order) do
+        local group = byMount[key]
+        table.sort(group.items)
+        DEVICE_ALTERNATIVES[#DEVICE_ALTERNATIVES + 1] = { group.spawner, {
+            { items = group.items, maxAmountChance = 1 },
+            { items = { group.mount }, maxAmountChance = 1 },
         } }
     end
 end

@@ -6,4 +6,22 @@ return {
     gom = { ["MarzGuns.LR2_Compensator"] = "comp", ["MarzGuns.LX_Flashhider"] = "hider", ["MarzGuns.Trix42_Muzzlebreak"] = "brake" },
     slimMount = "GunsOfTien.Muzzle_Mount_Device_Slim",
     slimMounts = { ["MarzGuns.AK_Muzzle_Mount_Device"] = true, ["MarzGuns.45_Muzzle_Mount_Device"] = true, ["MarzGuns.Pistol_Muzzle_Mount_Device"] = true, ["GunsOfTien.SMG9_Muzzle_Mount_Device"] = true, ["GunsOfTienPost93.SCARH_Muzzle_Mount_Device"] = true },
+    shortMount = "GunsOfTien.Muzzle_Mount_Device_Short",
+    mounts = {
+        ["GunsOfTien.762x54R_Muzzle_Mount_Device"] = { family = "7.62x54mmR", guns = { "MarzGuns.MOSIN", "GunsOfTienPost93.SV98" } },
+        ["GunsOfTien.3006_Muzzle_Mount_Device"] = { family = ".30-06", guns = { "MarzGuns.M1903", "MarzGuns.M1_GARAND" } },
+        ["GunsOfTien.12G_Muzzle_Mount_Device"] = { family = "12 Gauge", guns = { "MarzGuns.REMINGTON_870", "MarzGuns.MOSSBERG_590", "MarzGuns.BENELLI_M4" } },
+        ["GunsOfTien.9x18_Muzzle_Mount_Device"] = { family = "9x18mm", guns = { "GunsOfTienPost93.KEDR" } },
+        ["GunsOfTien.50AE_Muzzle_Mount_Device"] = { family = ".50 AE", guns = { "MarzGuns.DEAGLE" } },
+        ["GunsOfTien.22LR_Muzzle_Mount_Device"] = { family = ".22 LR", guns = { "GunsOfTienPost93.HK416QR22" } },
+    },
+    canon = {
+        ["MarzGuns.MOSIN"] = { 0.0000, 0.5729, 0.0217 },
+        ["MarzGuns.M1903"] = { 0.0000, 0.5271, 0.0111 },
+        ["MarzGuns.M1_GARAND"] = { 0.0000, 0.5255, 0.0278 },
+        ["MarzGuns.REMINGTON_870"] = { 0.0000, 0.4996, 0.0365 },
+        ["MarzGuns.MOSSBERG_590"] = { 0.0000, 0.4824, 0.0379 },
+        ["MarzGuns.BENELLI_M4"] = { 0.0000, 0.4347, 0.0298 },
+        ["MarzGuns.DEAGLE"] = { 0.0000, 0.1573, -0.0342 },
+    },
 }

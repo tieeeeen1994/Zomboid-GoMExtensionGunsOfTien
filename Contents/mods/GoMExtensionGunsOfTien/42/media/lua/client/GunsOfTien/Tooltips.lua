@@ -121,7 +121,20 @@ local function deviceLines(family, effect, kind)
     return out
 end
 for device, d in pairs(require("GunsOfTien/MuzzleDevicesTable")) do
-    lines[device] = deviceLines(d.family, d.effect, d.kind)
+    if d.can then               -- a suppressor of the table (2026-12-01): GoM's can wording, its own gun's numbers
+        lines[device] = { "Requires " .. d.family .. " Muzzle Mount", d.effect, d.damage, "Removes Muzzle Flash",
+            "Can be mounted on" }
+    else
+        lines[device] = deviceLines(d.family, d.effect, d.kind)
+    end
+end
+-- the family mounts of the calibres that had none (MuzzleFamilies.lua), in GoM's mount wording
+for mount, m in pairs(KINDS.mounts) do
+    lines[mount] = {
+        "No Direct Stat Changes",
+        "Enables " .. m.family .. " Muzzle Attachments",
+        "Needs Wrench to install or remove.",
+    }
 end
 for device, effect in pairs({ ["MarzGuns.LR2_Compensator"] = "Sound Radius reduced by 15 and Volume by 4",
     ["MarzGuns.LX_Flashhider"] = "Sound Radius reduced by 10 and Volume by 2",

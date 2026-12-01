@@ -49,6 +49,44 @@ ACP45_MOUNT = 'MarzGuns.45_Muzzle_Mount_Device'
 NATO762_MOUNT = 'GunsOfTienPost93.SCARH_Muzzle_Mount_Device'
 MP7_MOUNT = 'GunsOfTienPost93.MP7_Muzzle_Mount_Device'
 
+# Family mounts for the calibres that had none (2026-12-01, TODO.md "Muzzle devices for every calibre"), one per
+# calibre as GoM's, all in the main mod so that either mod's parts can name them (a gun of the other mod in `guns`
+# is only a string without it). Only guns that take a real part of the family get the mount ("no mount where nothing
+# of the family fits"). Drawn as SHORT_MOUNT on every gun; item icon and floor model are GoM's mount.
+MOUNTS = [
+    dict(node='762x54R_Muzzle_Mount_Device', name='7.62x54mmR Family Muzzle Mounting Device', family='7.62x54mmR',
+         guns=['MarzGuns.MOSIN', 'GunsOfTienPost93.SV98']),
+    dict(node='3006_Muzzle_Mount_Device', name='.30-06 Family Muzzle Mounting Device', family='.30-06',
+         guns=['MarzGuns.M1903', 'MarzGuns.M1_GARAND']),
+    dict(node='12G_Muzzle_Mount_Device', name='12 Gauge Family Muzzle Mounting Device', family='12 Gauge',
+         guns=['MarzGuns.REMINGTON_870', 'MarzGuns.MOSSBERG_590', 'MarzGuns.BENELLI_M4']),
+    dict(node='9x18_Muzzle_Mount_Device', name='9x18mm Family Muzzle Mounting Device', family='9x18mm',
+         guns=['GunsOfTienPost93.KEDR']),
+    dict(node='50AE_Muzzle_Mount_Device', name='.50 AE Family Muzzle Mounting Device', family='.50 AE',
+         guns=['MarzGuns.DEAGLE']),
+    dict(node='22LR_Muzzle_Mount_Device', name='.22 LR Family Muzzle Mounting Device', family='.22 LR',
+         guns=['GunsOfTienPost93.HK416QR22']),
+]
+MOUNT_WEIGHT = 0.5                                   # GoM's mounts
+R54_MOUNT, M3006_MOUNT, G12_MOUNT, MAK_MOUNT, AE50_MOUNT, LR22_MOUNT = ('GunsOfTien.' + m['node'] for m in MOUNTS)
+# `canon` on GoM's models that have none: the bore's front on its axis (muzzle_audit.py, 2026-12-01), added to the
+# loaded model scripts by MuzzleFamilies.lua. Our own guns carry the point in their scripts.
+CANON = {
+    'MarzGuns.MOSIN': (0.0, 0.5729, 0.0217), 'MarzGuns.M1903': (0.0, 0.5271, 0.0111),
+    'MarzGuns.M1_GARAND': (0.0, 0.5255, 0.0278), 'MarzGuns.REMINGTON_870': (0.0, 0.4996, 0.0365),
+    'MarzGuns.MOSSBERG_590': (0.0, 0.4824, 0.0379), 'MarzGuns.BENELLI_M4': (0.0, 0.4347, 0.0298),
+    'MarzGuns.DEAGLE': (0.0, 0.1573, -0.0342),
+}
+# Suppressors (kind 'can'): GoM's stats for every can (sound and volume x0.3, damage x0.9, no flash), and by class
+# GoM's wear (ConditionMax, 1 in N a shot) and shot sound: its PBS-1, its MKI, its M&P; the Bramit's rubber wipes
+# wear out fastest (the real ones lasted a few dozen shots).
+CAN_CLASS = {
+    'ak': dict(durability=(75, 10), shot='CapGunRevolverShoot'),
+    'rifle': dict(durability=(60, 15), shot='CapGunRevolverShoot'),
+    'pistol': dict(durability=(100, 15), shot='CapGunRifleShoot'),
+    'wipe': dict(durability=(40, 8), shot='CapGunRevolverShoot'),
+}
+
 AK762 = ['MarzGuns.AK47', 'GunsOfTien.RPK', 'MarzGuns.SKS', 'GunsOfTienPost93.GROZA1', 'GunsOfTienPost93.GROZAGL',
          'GunsOfTienPost93.A91M']
 AK545 = ['MarzGuns.AK74', 'MarzGuns.AKS74U', 'GunsOfTien.RPK74', 'GunsOfTienPost93.GROZA2']
@@ -109,6 +147,42 @@ DEVICES = [
          mounts=[ACP45_MOUNT, NINE_MOUNT, OLD_NINE_MOUNT], family='.45 ACP or 9x19mm',
          guns=['GunsOfTienPost93.VECTOR45', 'GunsOfTienPost93.VECTORCRB', 'GunsOfTienPost93.VECTOR9',
                'GunsOfTienPost93.VECTORSDP'], scale=0.000603, drawn_as={'GunsOfTienPost93.VECTOR9': 'Vector_Flash_Hider_9mm', 'GunsOfTienPost93.VECTORSDP': 'Vector_Flash_Hider_9mm'}),
+    # ---- the real parts still missing per calibre (2026-12-01; build_muzzle_devices.py has each one's source) ----
+    # `cut` = the tooltip's numbers, GoM's way: ~70% of its own gun's sound radius (to 5) and volume, 10% of its
+    # damage (to 0.05): AKS-74U 200 / 40, 1.0-1.6; Mosin and M1903 220 / 250, 1.9-2.2; Remington 870 200 / 200,
+    # 1.5-2.2; SV-98 220 / 63, 1.75-2.05; Kedr 66 / 19, 0.5-0.9; HK416 .22 71 / 20, 0.3-0.6.
+    # 5.45 AKs: the AKS-74UB's can, on the booster's 24x1.5 thread (the PBS-1 is the AKM's)
+    dict(node='PBS4_Suppressor', mod='main', kind='can', cls='ak', name='PBS-4 Suppressor (5.45x39mm AKs)',
+         mounts=[AK_MOUNT], family='AK', guns=AK545, scale=0.00064, weight=1.0, tex=256, cut=(140, 28, 0.1, 0.15)),
+    # Mosin 91/30 only: it locks on the front sight like the bayonet
+    dict(node='Bramit_Suppressor', mod='main', kind='can', cls='wipe', name='Bramit Suppressor (Mosin-Nagant)',
+         mounts=[R54_MOUNT], family='7.62x54mmR', guns=['MarzGuns.MOSIN'], scale=0.000612, weight=0.9, tex=256,
+         cut=(155, 175, 0.2, 0.2)),
+    dict(node='Maxim_Silencer', mod='main', kind='can', cls='rifle', name='Maxim Model 15 Silencer (M1903)',
+         mounts=[M3006_MOUNT], family='.30-06', guns=['MarzGuns.M1903'], scale=0.000634, weight=0.8, tex=256,
+         cut=(155, 175, 0.2, 0.2)),
+    dict(node='M2_Flash_Hider', mod='main', kind='hider', name='M2 Flash Hider (M1 Garand)',
+         mounts=[M3006_MOUNT], family='.30-06', guns=['MarzGuns.M1_GARAND'], scale=0.000607, tex=256),
+    # the pump guns a gunsmith fitted one to (single barrel, no heat shield)
+    dict(node='Lyman_Cutts_Compensator', mod='main', kind='comp', name='Lyman Cutts Compensator (12 Gauge Pump Shotguns)',
+         mounts=[G12_MOUNT], family='12 Gauge', guns=['MarzGuns.REMINGTON_870', 'MarzGuns.MOSSBERG_590'],
+         scale=0.00064, tex=256),
+    # Post-93: SilencerCo's choke adapters cover Remington, Mossberg and Benelli threads
+    dict(node='Salvo12_Suppressor', mod='post93', kind='can', cls='rifle', name='Salvo 12 Suppressor (12 Gauge Shotguns)',
+         mounts=[G12_MOUNT], family='12 Gauge',
+         guns=['MarzGuns.REMINGTON_870', 'MarzGuns.MOSSBERG_590', 'MarzGuns.BENELLI_M4'], scale=0.00062, weight=1.5,
+         tex=256, cut=(140, 140, 0.15, 0.2)),
+    dict(node='TGPV_Suppressor', mod='post93', kind='can', cls='rifle', name='TGP-V Suppressor (SV-98)',
+         mounts=[R54_MOUNT], family='7.62x54mmR', guns=['GunsOfTienPost93.SV98'], scale=0.000603, weight=1.2, tex=256,
+         cut=(155, 44, 0.2, 0.2)),
+    dict(node='KedrB_Suppressor', mod='post93', kind='can', cls='pistol', name='Kedr-B Suppressor (PP-91 Kedr)',
+         mounts=[MAK_MOUNT], family='9x18mm', guns=['GunsOfTienPost93.KEDR'], scale=0.000603, weight=0.8, tex=256,
+         cut=(45, 13, 0.05, 0.1)),
+    dict(node='Sparrow22_Suppressor', mod='post93', kind='can', cls='pistol', name='Sparrow 22 Suppressor (HK416 .22)',
+         mounts=[LR22_MOUNT], family='.22 LR', guns=['GunsOfTienPost93.HK416QR22'], scale=0.000603, weight=0.5,
+         tex=256, cut=(50, 14, 0.05, 0.05)),
+    dict(node='Deagle_Muzzle_Brake', mod='post93', kind='brake', name='Desert Eagle Muzzle Brake (.50 AE)',
+         mounts=[AE50_MOUNT], family='.50 AE', guns=['MarzGuns.DEAGLE'], scale=0.000636, tex=256),
 ]
 
 # A device merged into another (`replaced_by`) looks and works as the one it became until
@@ -130,6 +204,29 @@ def full_type(d):
 
 def of_mod(mod):
     return [d for d in DEVICES if d['mod'] == mod]
+
+
+def weight_of(d):
+    return d['weight'] if d['kind'] == 'can' else KINDS[d['kind']][0]
+
+
+def durability_of(d):
+    """The wear lines of a suppressor's item ("" for a device: GoM's devices do not wear)."""
+    if d['kind'] != 'can':
+        return ''
+    cmax, chance = CAN_CLASS[d['cls']]['durability']
+    return (f"\n        ConditionMax              = {cmax},"
+            f"\n        ConditionLowerChanceOneIn = {chance},")
+
+
+def fixing_of(mod):
+    """GoM's suppressor repairs (its fixing.txt: the Repair Pack, or a second can) for the cans of `mod`."""
+    return ''.join(f"""    fixing Fix {d['node']} {{
+        Require = {full_type(d)},
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = {full_type(d)}; MetalWelding=2,
+    }}
+""" for d in of_mod(mod) if d['kind'] == 'can')
 
 
 # A merged device (one item for several calibres) is drawn on each gun as that calibre's real part (user, 2026-12-01:
@@ -155,6 +252,10 @@ MODELS = {
 SLIM_MOUNT = 'GunsOfTien.Muzzle_Mount_Device_Slim'
 SLIM_MOUNT_SCALE = 0.55
 SLIM_MOUNTS = [AK_MOUNT, ACP45_MOUNT, NINE_MOUNT, OLD_NINE_MOUNT, NATO762_MOUNT]
+# the new family mounts (MOUNTS): a thread collar shorter than the shortest part on them (the Desert Eagle brake,
+# 0.0204 long): r 0.0036 x 0.0185
+SHORT_MOUNT = 'GunsOfTien.Muzzle_Mount_Device_Short'
+SHORT_MOUNT_SCALE = 0.45
 
 
 def slim_mounts(gun):
@@ -181,6 +282,13 @@ def models_of(mod):
         cullFace = None,
         scale    = {SLIM_MOUNT_SCALE:.4f},
     }}
+
+    model {SHORT_MOUNT.split('.')[1]} {{
+        mesh     = weapons/parts/muzzles|Muzzle_Mount_Device,
+        texture  = weapons/parts/muzzles/Muzzle_Mount_Device,
+        cullFace = None,
+        scale    = {SHORT_MOUNT_SCALE:.4f},
+    }}
 """)
     for node, (m, mesh, scale) in sorted(MODELS.items()):
         if m != mod:
@@ -200,7 +308,8 @@ def model_lines(w, gun):
     """ModelWeaponPart lines of every device the gun takes, drawn at `canon`, and of the mounts drawn slim under
     them (after the gun's own mount lines, whose model they replace)."""
     return ([f"{w}{full_type(d)} {model_of(d, gun)} canon canon," for d in DEVICES if gun in d['guns']]
-            + [f"{w}{m} {SLIM_MOUNT} canon canon," for m in slim_mounts(gun)])
+            + [f"{w}{m} {SLIM_MOUNT} canon canon," for m in slim_mounts(gun)]
+            + [f"{w}GunsOfTien.{m['node']} {SHORT_MOUNT} canon canon," for m in MOUNTS if gun in m['guns']])
 
 
 def lua_table():
@@ -210,10 +319,18 @@ def lua_table():
     out = ["-- Generated by scripts/gen_scripts.py from scripts/muzzle_devices.py: do not edit.\n",
            "return {\n"]
     for d in DEVICES:
-        _, radius, volume, effect = KINDS[d['kind']]
+        if d['kind'] == 'can':
+            r, v, lo, hi = d['cut']
+            radius, volume, effect = 0, 0, f"Sound Radius reduced by {r} and Volume by {v}"
+            damage = (f"Damage reduced by {lo:g}" if lo == hi
+                      else f"Min Damage reduced by {lo:g} and Max Damage by {hi:g}")
+        else:
+            _, radius, volume, effect = KINDS[d['kind']]
         guns = ", ".join(f'"{g}"' for g in d['guns'])
         mounts = ", ".join(f'"{m}"' for m in d['mounts'])
         merged = (f'\n        replacedBy = "{MODULES[d["mod"]]}.{d["replaced_by"]}",' if d.get('replaced_by') else '')
+        if d['kind'] == 'can':
+            merged += f'\n        can = true, shot = "{CAN_CLASS[d["cls"]]["shot"]}", damage = "{damage}",'
         if d.get('drawn_as'):
             drawn = ", ".join(f'["{g}"] = "{model_of(d, g)}"' for g in sorted(d['drawn_as']))
             merged += f'\n        models = {{ {drawn} }},'
@@ -237,5 +354,13 @@ def lua_kinds():
     out.append(f"    gom = {{ {gom} }},\n")
     slim = ", ".join(f'["{m}"] = true' for m in SLIM_MOUNTS)
     out.append(f'    slimMount = "{SLIM_MOUNT}",\n    slimMounts = {{ {slim} }},\n')
+    out.append(f'    shortMount = "{SHORT_MOUNT}",\n    mounts = {{\n')
+    for m in MOUNTS:
+        guns = ", ".join(f'"{g}"' for g in m['guns'])
+        out.append(f'        ["GunsOfTien.{m["node"]}"] = {{ family = "{m["family"]}", guns = {{ {guns} }} }},\n')
+    out.append("    },\n    canon = {\n")
+    for gun, (x, y, z) in CANON.items():
+        out.append(f'        ["{gun}"] = {{ {x:.4f}, {y:.4f}, {z:.4f} }},\n')
+    out.append("    },\n")
     out.append("}\n")
     return ''.join(out)

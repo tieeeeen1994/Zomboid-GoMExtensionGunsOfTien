@@ -986,7 +986,7 @@ def muzzle_devices():
     names = json.load(open(names_path))
     for d in MD.of_mod('main'):
         node = d['node']
-        weight = MD.KINDS[d['kind']][0]
+        weight = MD.weight_of(d)
         # a device drawn at another proportion than it was built (`drawn`, game units per mm)
         scale = (f"\n        scale    = {round(d['drawn'] / d['scale'], 4):.4f}," if d.get('drawn') else '')
         models.append(f"""
@@ -997,7 +997,7 @@ def muzzle_devices():
     }}
 """)
         items.append(f"""
-    item {node} {{
+    item {node} {{{MD.durability_of(d)}
         DisplayCategory  = WeaponPart,
         ItemType         = base:weaponpart,
         Icon             = GunsOfTien_{d.get('looks_as', node)},
@@ -1011,9 +1011,27 @@ def muzzle_devices():
     }}
 """)
         names[MD.full_type(d)] = d['name']
+    # the family mounts of the calibres that had none (MD.MOUNTS): GoM's mount in the hand and on the floor
+    for m in MD.MOUNTS:
+        items.append(f"""
+    item {m['node']} {{
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = Muzzle_Mount_Device,
+        Weight           = {MD.MOUNT_WEIGHT},
+        WeightModifier   = {MD.MOUNT_WEIGHT},
+        MountOn          = {';'.join(m['guns'])},
+        PartType         = CanonMount,
+        WorldStaticModel = MarzGuns.Muzzle_Mount_Device,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }}
+""")
+        names[f"{MODULE}.{m['node']}"] = m['name']
     models += MD.models_of('main')
     models.append("}\n")
     items.append("}\n")
+    write('scripts/GunsOfTien/fixing_muzzle_devices.txt', "module Base {\n" + MD.fixing_of('main') + "}\n")
     write('scripts/GunsOfTien/models_muzzle_devices.txt', ''.join(models))
     write('scripts/GunsOfTien/items_muzzle_devices.txt', ''.join(items))
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
@@ -1091,6 +1109,9 @@ def mosin_scripts(holsters):
     models, items = [], []
     for kind in ('SAWNSTOCK', 'SAWNBARREL', 'OBREZ'):
         body = mosin_point('muzzle', (0.0, MOSIN_MUZZLE_Y[kind], MOSIN_MUZZLE_Z), (-90.0, 0.0, -180.0))
+        # the 7.62x54mmR mount and the Bramit (muzzle_devices.py): the bore's front on these meshes (measured
+        # 2026-12-01: 0.6073 / 0.3250, z 0.0217; GoM's own Mosin gets its point from MuzzleFamilies.lua)
+        body += mosin_point('canon', (0.0, MOSIN_MUZZLE_Y[kind] - 0.0003, 0.0217), (0.0, 0.0, 0.0))
         body += ''.join(mosin_point(*pt) for pt in MOSIN_POINTS)
         if kind == 'SAWNSTOCK':
             body += mosin_point('bayonet', MOSIN_BAYONET, (0.0, 0.0, 0.0))

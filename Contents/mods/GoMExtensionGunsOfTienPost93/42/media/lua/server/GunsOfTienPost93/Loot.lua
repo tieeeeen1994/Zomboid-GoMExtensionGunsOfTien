@@ -344,6 +344,12 @@ local PART_ALTERNATIVES = {
     { "MarzGuns.World_Muzzle_Device_Spawner", { M .. "SF3P_Flash_Hider" }, M .. "MP7_Muzzle_Mount_Device" },
     { "MarzGuns.World_Muzzle_Device_Spawner", { M .. "Vector_Flash_Hider" }, "MarzGuns.45_Muzzle_Mount_Device" },
     { "MarzGuns.World_Muzzle_Device_Spawner", { M .. "Vector_Flash_Hider" }, "MarzGuns.Pistol_Muzzle_Mount_Device" },
+    -- the calibres that had no family (2026-12-01): each with the main mod's mount for its calibre
+    { "MarzGuns.World_Suppressor_Spawner", { M .. "TGPV_Suppressor" }, "GunsOfTien.762x54R_Muzzle_Mount_Device" },
+    { "MarzGuns.World_Suppressor_Spawner", { M .. "Salvo12_Suppressor" }, "GunsOfTien.12G_Muzzle_Mount_Device" },
+    { "MarzGuns.World_Suppressor_Spawner", { M .. "KedrB_Suppressor" }, "GunsOfTien.9x18_Muzzle_Mount_Device" },
+    { "MarzGuns.World_Suppressor_Spawner", { M .. "Sparrow22_Suppressor" }, "GunsOfTien.22LR_Muzzle_Mount_Device" },
+    { "MarzGuns.World_Muzzle_Device_Spawner", { M .. "Deagle_Muzzle_Brake" }, "GunsOfTien.50AE_Muzzle_Mount_Device" },
 }
 
 -- Parts added to the item list of a GoM vanilla attachment replacement's first alternative.

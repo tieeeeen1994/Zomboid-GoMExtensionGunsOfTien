@@ -247,5 +247,10 @@
   "GunsOfTienPost93.VITYAZ_Integrated_Stock_Deployed": "Vityaz Integrated Stock (Deployed)",
   "GunsOfTienPost93.BIZON207_Integrated_Rail_Left": "Bizon-2-07 Integrated Rail (Left)",
   "GunsOfTienPost93.BIZON207_Integrated_Rail_Right": "Bizon-2-07 Integrated Rail (Right)",
-  "GunsOfTienPost93.Vector_Flash_Hider": "Vector Flash Hider (Vectors)"
+  "GunsOfTienPost93.Vector_Flash_Hider": "Vector Flash Hider (Vectors)",
+  "GunsOfTienPost93.Salvo12_Suppressor": "Salvo 12 Suppressor (12 Gauge Shotguns)",
+  "GunsOfTienPost93.TGPV_Suppressor": "TGP-V Suppressor (SV-98)",
+  "GunsOfTienPost93.KedrB_Suppressor": "Kedr-B Suppressor (PP-91 Kedr)",
+  "GunsOfTienPost93.Sparrow22_Suppressor": "Sparrow 22 Suppressor (HK416 .22)",
+  "GunsOfTienPost93.Deagle_Muzzle_Brake": "Desert Eagle Muzzle Brake (.50 AE)"
 }

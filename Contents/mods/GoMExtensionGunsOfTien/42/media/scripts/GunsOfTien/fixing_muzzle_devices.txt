@@ -1,0 +1,17 @@
+module Base {
+    fixing Fix PBS4_Suppressor {
+        Require = GunsOfTien.PBS4_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTien.PBS4_Suppressor; MetalWelding=2,
+    }
+    fixing Fix Bramit_Suppressor {
+        Require = GunsOfTien.Bramit_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTien.Bramit_Suppressor; MetalWelding=2,
+    }
+    fixing Fix Maxim_Silencer {
+        Require = GunsOfTien.Maxim_Silencer,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTien.Maxim_Silencer; MetalWelding=2,
+    }
+}

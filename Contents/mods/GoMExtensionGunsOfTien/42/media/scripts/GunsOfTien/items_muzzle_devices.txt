@@ -103,4 +103,153 @@ module GunsOfTien {
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
         CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }
+
+    item PBS4_Suppressor {
+        ConditionMax              = 75,
+        ConditionLowerChanceOneIn = 10,
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_PBS4_Suppressor,
+        Weight           = 1.0,
+        WeightModifier   = 1.0,
+        MountOn          = MarzGuns.AK74;MarzGuns.AKS74U;GunsOfTien.RPK74;GunsOfTienPost93.GROZA2,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTien.PBS4_Suppressor,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item Bramit_Suppressor {
+        ConditionMax              = 40,
+        ConditionLowerChanceOneIn = 8,
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_Bramit_Suppressor,
+        Weight           = 0.9,
+        WeightModifier   = 0.9,
+        MountOn          = MarzGuns.MOSIN,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTien.Bramit_Suppressor,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item Maxim_Silencer {
+        ConditionMax              = 60,
+        ConditionLowerChanceOneIn = 15,
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_Maxim_Silencer,
+        Weight           = 0.8,
+        WeightModifier   = 0.8,
+        MountOn          = MarzGuns.M1903,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTien.Maxim_Silencer,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item M2_Flash_Hider {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_M2_Flash_Hider,
+        Weight           = 0.9,
+        WeightModifier   = 0.9,
+        MountOn          = MarzGuns.M1_GARAND,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTien.M2_Flash_Hider,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item Lyman_Cutts_Compensator {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_Lyman_Cutts_Compensator,
+        Weight           = 1.0,
+        WeightModifier   = 1.0,
+        MountOn          = MarzGuns.REMINGTON_870;MarzGuns.MOSSBERG_590,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTien.Lyman_Cutts_Compensator,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item 762x54R_Muzzle_Mount_Device {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = Muzzle_Mount_Device,
+        Weight           = 0.5,
+        WeightModifier   = 0.5,
+        MountOn          = MarzGuns.MOSIN;GunsOfTienPost93.SV98,
+        PartType         = CanonMount,
+        WorldStaticModel = MarzGuns.Muzzle_Mount_Device,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item 3006_Muzzle_Mount_Device {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = Muzzle_Mount_Device,
+        Weight           = 0.5,
+        WeightModifier   = 0.5,
+        MountOn          = MarzGuns.M1903;MarzGuns.M1_GARAND,
+        PartType         = CanonMount,
+        WorldStaticModel = MarzGuns.Muzzle_Mount_Device,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item 12G_Muzzle_Mount_Device {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = Muzzle_Mount_Device,
+        Weight           = 0.5,
+        WeightModifier   = 0.5,
+        MountOn          = MarzGuns.REMINGTON_870;MarzGuns.MOSSBERG_590;MarzGuns.BENELLI_M4,
+        PartType         = CanonMount,
+        WorldStaticModel = MarzGuns.Muzzle_Mount_Device,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item 9x18_Muzzle_Mount_Device {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = Muzzle_Mount_Device,
+        Weight           = 0.5,
+        WeightModifier   = 0.5,
+        MountOn          = GunsOfTienPost93.KEDR,
+        PartType         = CanonMount,
+        WorldStaticModel = MarzGuns.Muzzle_Mount_Device,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item 50AE_Muzzle_Mount_Device {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = Muzzle_Mount_Device,
+        Weight           = 0.5,
+        WeightModifier   = 0.5,
+        MountOn          = MarzGuns.DEAGLE,
+        PartType         = CanonMount,
+        WorldStaticModel = MarzGuns.Muzzle_Mount_Device,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item 22LR_Muzzle_Mount_Device {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = Muzzle_Mount_Device,
+        Weight           = 0.5,
+        WeightModifier   = 0.5,
+        MountOn          = GunsOfTienPost93.HK416QR22,
+        PartType         = CanonMount,
+        WorldStaticModel = MarzGuns.Muzzle_Mount_Device,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
 }
