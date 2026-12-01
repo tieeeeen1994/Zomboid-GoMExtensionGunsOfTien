@@ -47,8 +47,6 @@ Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
       `scope` point, which sits 12 mm higher on the AK mount than it would on a top rail; both on one gun would leave
       optics floating or sunk on one of them. Kept the AK mount (the real guns' optics mount). A top rail would need a
       riser model of ours drawn for Picatinny_Rail_Up on these two guns (its top at the AK mount's height).
-- [ ] **Decide**: the Bizon-2-07 has no muzzle parts (TODO said "the 7.62x25 mount"): no 7.62x25mm muzzle family
-      exists in either mod (the PPSh-41 and TT-33 take none). Making one = a mount device and a can of ours.
 - [ ] Play it on a server: holding (rifle clips, all four upright), GoM's AK reload with each magazine in the off
       hand (the helicals are long; `_mag_prop2` puts their middle where GoM's AS VAL 20's is), the -2-07's box at
       `magazine_box` and helical at `magazine`, the Vityaz pair flipping sides (GoM's jungle animation; side 2 drawn
