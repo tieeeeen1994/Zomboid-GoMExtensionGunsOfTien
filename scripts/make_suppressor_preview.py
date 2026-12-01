@@ -40,17 +40,30 @@ def gun_name(g):
     return n
 P = "GunsOfTienPost93."
 # (title, cans, where, Post-93 line)
+T = "GunsOfTien."
+# One block per bore class since 2026-12-01 (the made-up TS line gives every calibre a can; real ones where the real
+# gun takes one): the class's cans, which goes on what, what Post-93 adds.
 FAMILIES = [
-    ("9X19MM", ["MarzGuns.M&P_Suppressor", "MarzGuns.Shh9_Suppressor", "GunsOfTien.Mk9_Suppressor"],
-     "M&P, Shh9 or AWC Mk9 on the 9x19mm muzzle mount", "the AUG Para, UMP9, 9mm Vectors, Bizon-2-01 and Vityaz"),
+    ("9MM  ·  .38 / .357", ["MarzGuns.M&P_Suppressor", "MarzGuns.Shh9_Suppressor", T + "Mk9_Suppressor",
+                             T + "TS9_Suppressor", P + "KedrB_Suppressor", P + "9A91_Suppressor"],
+     "M&P, Shh9 or AWC Mk9 on 9x19mm guns, the TS-9 on every gun of the class",
+     "the Kedr-B on the Kedr, the 9A-91's can on the 9x39mm guns"),
+    ("AKs  ·  .30 AND 7.62MM", ["MarzGuns.PBS-1_Suppressor", T + "Bramit_Suppressor", T + "Maxim_Silencer",
+                        T + "TS30_Suppressor", P + "TGPV_Suppressor", P + "SCARH_Suppressor"],
+     "PBS-1 on the AK mount, the Bramit on the Mosin-Nagant, the Maxim on the M1903, the TS-30 on every gun "
+     "of the class", "SOCOM762-RC on the 7.62x51mm guns, the TGP-V on the SV-98"),
     ("5.56MM", ["MarzGuns.MKI_Suppressor", "MarzGuns.NDR_Suppressor"],
      "MKI or NDR on the AR muzzle mount", "the SCAR-L, HK416, AUG A3 and MDRx .223"),
-    ("AK", ["MarzGuns.PBS-1_Suppressor"], "PBS-1 on the AK muzzle mount", "the Groza-1 and Groza-2"),
-    (".45 ACP", ["MarzGuns.P45_Suppressor"], "P45 on the .45 muzzle mount", "the UMP45 and Vector .45s"),
-    ("7.62X51MM", [P + "SCARH_Suppressor"], "", "SOCOM762-RC on the SCAR-H's muzzle mount"),
-    ("9X39MM", [P + "9A91_Suppressor"], "", "the 9A-91's can on the 9x39mm muzzle mount"),
-    ("4.6X30MM AND 5.7X28MM", [P + "MP7_Suppressor", P + "P90_Suppressor", P + "FIVESEVEN_Suppressor"], "",
-     "Rotex-II, SP90 and SFN-57 on their muzzle mounts"),
+    ("SMALL BORES", [T + "PBS4_Suppressor", T + "TS6_Suppressor", P + "Sparrow22_Suppressor",
+                                             P + "MP7_Suppressor", P + "P90_Suppressor",
+                                             P + "FIVESEVEN_Suppressor"],
+     ".22 LR, 4.6x30mm, 5.45x39mm, 5.7x28mm: PBS-4 on the 5.45mm AKs, the TS-6 on every gun of the class",
+     "Rotex-II, SP90, SFN-57 and Sparrow 22 on their own guns"),
+    (".44  ·  .45  ·  .50", ["MarzGuns.P45_Suppressor", T + "TS45_Suppressor"],
+     "P45 on the .45 muzzle mount, the TS-45 on every gun of the class", "the UMP45 and Vector .45s"),
+    ("LIGHT MACHINE GUNS", [T + "TSLMG_Suppressor"], "TS-LMG, built for sustained fire, on each gun's usual mount",
+     "the AUG HBAR"),
+    ("12 GAUGE", [P + "Salvo12_Suppressor"], "", "SilencerCo's Salvo 12 on the 12 gauge muzzle mount"),
 ]
 
 
@@ -106,7 +119,8 @@ def main():
         % (len(main_taking), len(main_guns), len(taking), len(guns)), font(BOLD, 20, b"Bold"), GREY + (255,),
         anchor="mm", spacing=3))
     legend(d, 104, font(BOLD, 13, b"Bold"))
-    y = one_line(d, 146, "Only where the real gun takes one  ·  each needs its calibre's muzzle mount first") + 12
+    y = one_line(d, 146, "Real suppressors where the real gun takes one, the TS line for the rest  ·  "
+                 "each needs its calibre's muzzle mount first  ·  revolvers take none") + 12
 
     blocks = []
     for title, family, where, post in FAMILIES:

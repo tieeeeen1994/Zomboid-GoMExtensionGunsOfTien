@@ -88,7 +88,7 @@ in todo the ones that we need to invent." Post-93 items are fine where the real 
 Built 2026-12-01 (not played): KRISS Vector flash hider (Post-93, every Vector); merged across calibres: the AK-74
 brake on every AK, the SF3P on the MP7s too, one Clark Compensator for 9mm and .45 (old ones swapped under sandbox
 option MigrateSavedParts2, a new key: test the swap on a saved world with old Clarks fitted and loose). Preview pages 39-41
-not redone yet. Same day: mounts drawn slim under our devices and the Grozas' / A-91M's AK canon moved to the barrel's
+redone 2026-12-01 with new pages 50-53 (CLAUDE.md "Muzzle pages redone"); add 50-53 on the Steam page by hand. Same day: mounts drawn slim under our devices and the Grozas' / A-91M's AK canon moved to the barrel's
 end (CLAUDE.md "Muzzle parts must show"; scripts/muzzle_fit_audit.py: 0 reported). To see in game: a device on a slim
 mount (AK-47 + slant, M1911 + Clark, Vector .45 + hider, SCAR-H + SF3P), the mount alone, and the PBS-1 on a Groza-1.
 Every new muzzle part or mount below: run the fit audit before calling it done.

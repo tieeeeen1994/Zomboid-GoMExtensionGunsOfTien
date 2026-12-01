@@ -21,6 +21,8 @@ preview44.png (1024x1024, the Tokarev TT-33 and the PPSh-41, the same),
 preview45.png (1024x1024, the Skorpion vz. 82, the same), preview46.png (Post-93's PP-91 Kedr), preview47.png
 (the main mod's ammunition of 3.25.0: two calibres and eleven special loads), preview48.png (Post-93's thirteen
 later loads); the main mod and the add-on each get pages of their own (user, 2026-11-26),
+preview39 / 40 (the real muzzle devices, one page per mod), preview50 / 51 (the real suppressors, one per mod),
+preview52 (the made-up TS / TB / TC / TF line), preview53 (the shotgun chokes),
 preview38.png (1024x1024, the Ammo Maker part cartons and crates,
 the same; previews 33-37 are scripts/make_loot_previews.py's)
 and, for each mod's 42/ folder, poster.png (512x512) and icon.png (128x128) for the in-game mod list; NAME (preview,
@@ -1908,56 +1910,170 @@ def device_cells(page, cells, top, cell_w, scale, img_h):
                                             spacing=u(0.5)))
             y += 14
         y += 2
-        for text in wrapped(guns, small, u(cell_w - 8), spacing=u(0.5)) + [effect]:
-            page.alpha_composite(text_layer(page.size, (u(cx), u(y)), text, small,
-                                            soft if text is not effect else ink, anchor="ma", spacing=u(0.5)))
+        lines = [(t, soft) for t in wrapped(guns, small, u(cell_w - 8), spacing=u(0.5)) if t]
+        lines += [(t, ink) for t in wrapped(effect.split("  ·  "), small, u(cell_w - 8), spacing=u(0.5))]
+        for text, colour in lines:                      # the effect breaks at its dots when the cell is narrow
+            page.alpha_composite(text_layer(page.size, (u(cx), u(y)), text, small, colour, anchor="ma",
+                                            spacing=u(0.5)))
             y += 12
 
 
+# what each kind does in play (muzzle_devices.py BONUS; all three also remove the flash and quieten the shot a little)
+COMP, BRAKE, HIDER = "AIMING TIME -3  ·  AUTO SPREAD -10%", "AIMING TIME -5  ·  AUTO SPREAD -5%", "HIT CHANCE +2%"
+CAN = "SOUND TO 30%  ·  DAMAGE TO 90%"
+
+
 def preview39(path, W=1024):
-    """The main mod's real muzzle devices (3.20.0): the seven devices at their real sizes (render_ad_guns.py
-    `dev_<node>`), each with the guns it fits and what it does, four over three; then what plays."""
+    """The main mod's real muzzle devices (3.20.0; redone 2026-12-01 with the M2 hider, the Lyman Cutts and the one
+    Clark): the eight at their real sizes (render_ad_guns.py `dev_<node>`), each with the guns it fits and what it
+    does, four over four; then what plays."""
     page = background((W, W)).convert("RGBA")
     title(page, "MUZZLE DEVICES", 40, "GUNS OF MARZ EXTENSION")
     caption(page, 92, "REAL FLASH HIDERS, COMPENSATORS AND BRAKES", big=True)
-    comp, hider, brake = "NO FLASH  ·  10% QUIETER", "NO FLASH  ·  5% QUIETER", "NO FLASH  ·  5% QUIETER"
-    scale = device_scale(["AKM_Slant_Compensator", "AK74_Muzzle_Brake", "AKS74U_Muzzle_Booster", "MP5_Flash_Hider",
-                          "Clark_Compensator_9mm", "Cutts_Compensator", "Clark_Compensator_45"], round(W * 100 / 512))
+    # one scale: the Lyman Cutts (150 mm) 96 units wide, so the M2 with its arm (184 mm) fills its cell
+    scale = device_scale(["Lyman_Cutts_Compensator"], round(W * 96 / 512))
     device_cells(page, [
-        ("AKM_Slant_Compensator", "AKM SLANT COMPENSATOR", ["AK-47", "RPK", "SKS"], comp),
-        ("AK74_Muzzle_Brake", "AK-74 MUZZLE BRAKE", ["AK-74", "AKS-74U", "RPK-74"], brake),
-        ("AKS74U_Muzzle_Booster", "AKS-74U MUZZLE BOOSTER", ["AK-74", "AKS-74U", "RPK-74"], hider),
-        ("MP5_Flash_Hider", "H&K THREE-LUG FLASH HIDER", ["MP5A3", "MP5A2"], hider),
-    ], 112, 124, scale, 60)
+        ("AKM_Slant_Compensator", "AKM SLANT COMPENSATOR", ["AK-47", "RPK", "SKS"], COMP),
+        ("AK74_Muzzle_Brake", "AK-74 MUZZLE BRAKE", ["AK-47", "AK-74", "AKS-74U", "RPK", "RPK-74", "SKS"], BRAKE),
+        ("AKS74U_Muzzle_Booster", "AKS-74U MUZZLE BOOSTER", ["AK-74", "AKS-74U", "RPK-74"], HIDER),
+        ("MP5_Flash_Hider", "H&K THREE-LUG FLASH HIDER", ["MP5A3", "MP5A2", "MP5K"], HIDER),
+    ], 104, 124, scale, 40)
     device_cells(page, [
-        ("Clark_Compensator_9mm", "CLARK COMPENSATOR 9MM", ["BERETTA 92FS", "HI-POWER", "P226"], comp),
-        ("Cutts_Compensator", "CUTTS COMPENSATOR", ["THOMPSON"], comp),
-        ("Clark_Compensator_45", "CLARK COMPENSATOR .45", ["M1911"], comp),
-    ], 254, 150, scale, 60)
+        ("Clark_Compensator", "CLARK COMPENSATOR", ["BERETTA 92FS", "HI-POWER", "P226", "M1911"], COMP),
+        ("Cutts_Compensator", "CUTTS COMPENSATOR", ["THOMPSON"], COMP),
+        ("M2_Flash_Hider", "M2 FLASH HIDER", ["M1 GARAND"], HIDER),
+        ("Lyman_Cutts_Compensator", "LYMAN CUTTS COMPENSATOR", ["REMINGTON 870", "MOSSBERG 590"], COMP),
+    ], 246, 128, scale, 56)
     caption(page, 410, "EACH FITS ONLY THE GUNS THE REAL ONE WAS MADE FOR", big=True)
-    caption(page, 432, "ON ITS CALIBRE'S MUZZLE MOUNT, AS GUNS OF MARZ'S OWN")
-    caption(page, 450, "FOUND WHERE GUNS OF MARZ'S MUZZLE DEVICES ARE")
-    caption(page, 468, "POST-93 ADD-ON: THE GROZAS TAKE THE AK ONES")
+    caption(page, 431, "ALL REMOVE THE MUZZLE FLASH AND QUIETEN THE SHOT A LITTLE")
+    caption(page, 447, "ON ITS CALIBRE'S MUZZLE MOUNT")
+    caption(page, 463, "FOUND WHERE GUNS OF MARZ'S MUZZLE DEVICES ARE")
+    caption(page, 479, "POST-93 ADD-ON: THE GROZAS AND THE A-91M TAKE THE AK ONES")
     save_under(page.convert("RGB"), path)
 
 
 def preview40(path, W=1024):
-    """Post-93's SureFire muzzle devices (3.20.0): the three at their real sizes, each with the guns it fits."""
+    """Post-93's real muzzle devices (3.20.0; redone 2026-12-01 with the Vector hider and the Desert Eagle brake):
+    SureFire's three over the other two, at their real sizes, each with the guns it fits."""
     page = background((W, W)).convert("RGBA")
-    title(page, "SUREFIRE MUZZLE DEVICES", 34, "OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION")
-    caption(page, 86, "7.62X51MM  ·  ON THE SCAR-H'S MUZZLE MOUNT", big=True)
-    nato = ["FN SCAR-H", "G3", "HK417 BATTLE", "HK417 MARKSMAN", "M24", "MDRX .308", "MK 11", "PSG-1",
-            "REMINGTON 700", "SR-25"]
-    scale = device_scale(["SF3P_Flash_Hider", "SFMB_Muzzle_Brake", "WarComp_Flash_Hider"], round(W * 150 / 512))
+    title(page, "MUZZLE DEVICES", 34, "OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION")
+    caption(page, 86, "REAL FLASH HIDERS, COMPENSATORS AND BRAKES", big=True)
+    caption(page, 104, "7.62X51MM GUNS:  FN SCAR-H  ·  G3  ·  HK417 BATTLE  ·  HK417 MARKSMAN  ·  M24")
+    caption(page, 120, "MDRX .308  ·  MK 11  ·  PSG-1  ·  REMINGTON 700  ·  SR-25")
+    scale = device_scale(["SF3P_Flash_Hider", "SFMB_Muzzle_Brake", "WarComp_Flash_Hider", "Vector_Flash_Hider",
+                          "Deagle_Muzzle_Brake"], round(W * 110 / 512))
     device_cells(page, [
-        ("SF3P_Flash_Hider", "SF3P FLASH HIDER", ["FN FAL"] + nato[:2] + nato[2:4] + ["M14"] + nato[4:],
-         "NO FLASH  ·  5% QUIETER"),
-        ("SFMB_Muzzle_Brake", "SFMB MUZZLE BRAKE", nato, "NO FLASH  ·  5% QUIETER"),
-        ("WarComp_Flash_Hider", "WARCOMP FLASH HIDER", nato, "NO FLASH  ·  10% QUIETER"),
-    ], 128, 164, scale, 126)
-    caption(page, 392, "EACH FITS ONLY THE GUNS THE REAL ONE WAS MADE FOR", big=True)
-    caption(page, 414, "ON THE MUZZLE MOUNT THE SOCOM762-RC SUPPRESSOR USES")
-    caption(page, 432, "FOUND WHERE GUNS OF MARZ'S MUZZLE DEVICES ARE")
+        ("SF3P_Flash_Hider", "SUREFIRE SF3P FLASH HIDER", ["7.62X51MM GUNS", "FN FAL", "M14", "MP7A1", "MP7A2"],
+         HIDER),
+        ("SFMB_Muzzle_Brake", "SUREFIRE SFMB MUZZLE BRAKE", ["7.62X51MM GUNS"], BRAKE),
+        ("WarComp_Flash_Hider", "SUREFIRE WARCOMP", ["7.62X51MM GUNS"], COMP),
+    ], 138, 164, scale, 56)
+    device_cells(page, [
+        ("Vector_Flash_Hider", "KRISS VECTOR FLASH HIDER", ["VECTOR .45", "VECTOR .45 CARBINE", "VECTOR 9MM",
+                                                             "VECTOR 9MM PISTOL"], HIDER),
+        ("Deagle_Muzzle_Brake", "DESERT EAGLE MUZZLE BRAKE", ["DESERT EAGLE"], BRAKE),
+    ], 276, 190, scale, 62)
+    caption(page, 428, "EACH FITS ONLY THE GUNS THE REAL ONE WAS MADE FOR", big=True)
+    caption(page, 450, "ALL REMOVE THE MUZZLE FLASH AND QUIETEN THE SHOT A LITTLE")
+    caption(page, 467, "ON ITS CALIBRE'S MUZZLE MOUNT")
+    caption(page, 484, "FOUND WHERE GUNS OF MARZ'S MUZZLE DEVICES ARE")
+    save_under(page.convert("RGB"), path)
+
+
+def preview50(path, W=1024):
+    """The main mod's real suppressors of 2026-12-01 (PBS-4, Bramit, Maxim Model 15), at their real sizes."""
+    page = background((W, W)).convert("RGBA")
+    title(page, "SUPPRESSORS", 40, "GUNS OF MARZ EXTENSION")
+    caption(page, 92, "REAL SUPPRESSORS FOR THE CALIBRES THAT HAD NONE", big=True)
+    scale = device_scale(["PBS4_Suppressor", "Bramit_Suppressor", "Maxim_Silencer"], round(W * 140 / 512))
+    device_cells(page, [
+        ("PBS4_Suppressor", "PBS-4 SUPPRESSOR", ["AK-74", "AKS-74U", "RPK-74"], CAN),
+        ("Bramit_Suppressor", "BRAMIT SUPPRESSOR", ["MOSIN-NAGANT", "RUBBER WIPES:", "WEARS OUT FASTEST"], CAN),
+        ("Maxim_Silencer", "MAXIM MODEL 15 SILENCER", ["M1903"], CAN),
+    ], 130, 160, scale, 110)
+    caption(page, 380, "NO MUZZLE FLASH", big=True)
+    caption(page, 402, "WEAR AND ARE REPAIRED AS GUNS OF MARZ'S SUPPRESSORS")
+    caption(page, 419, "ON ITS CALIBRE'S MUZZLE MOUNT")
+    caption(page, 436, "FOUND WHERE GUNS OF MARZ'S SUPPRESSORS ARE")
+    caption(page, 453, "POST-93 ADD-ON: THE GROZA-2 TAKES THE PBS-4")
+    save_under(page.convert("RGB"), path)
+
+
+def preview51(path, W=1024):
+    """Post-93's real suppressors of 2026-12-01 (TGP-V, Salvo 12, Kedr-B, Sparrow 22), at their real sizes."""
+    page = background((W, W)).convert("RGBA")
+    title(page, "SUPPRESSORS", 34, "OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION")
+    caption(page, 86, "REAL SUPPRESSORS FOR THE CALIBRES THAT HAD NONE", big=True)
+    scale = device_scale(["TGPV_Suppressor", "Salvo12_Suppressor", "KedrB_Suppressor", "Sparrow22_Suppressor"],
+                         round(W * 150 / 512))
+    device_cells(page, [
+        ("Salvo12_Suppressor", "SILENCERCO SALVO 12", ["REMINGTON 870", "MOSSBERG 590", "BENELLI M4"], CAN),
+        ("TGPV_Suppressor", "TGP-V SUPPRESSOR", ["SV-98"], CAN),
+    ], 110, 200, scale, 100)
+    device_cells(page, [
+        ("KedrB_Suppressor", "KEDR-B SUPPRESSOR", ["PP-91 KEDR"], CAN),
+        ("Sparrow22_Suppressor", "SILENCERCO SPARROW 22", ["HK416 .22"], CAN),
+    ], 268, 200, scale, 60)
+    caption(page, 410, "NO MUZZLE FLASH", big=True)
+    caption(page, 432, "WEAR AND ARE REPAIRED AS GUNS OF MARZ'S SUPPRESSORS")
+    caption(page, 449, "ON ITS CALIBRE'S MUZZLE MOUNT")
+    caption(page, 466, "FOUND WHERE GUNS OF MARZ'S SUPPRESSORS ARE")
+    save_under(page.convert("RGB"), path)
+
+
+def preview52(path, W=1024):
+    """The made-up line that gives every calibre all four kinds (2026-12-01): the four shapes at the 9mm size, then
+    one line per bore class."""
+    page = background((W, W)).convert("RGBA")
+    title(page, "A PART FOR EVERY CALIBRE", 40, "GUNS OF MARZ EXTENSION")
+    caption(page, 92, "WHERE NO REAL PART EXISTS, A PLAIN LINE FILLS THE GAP", big=True)
+    flash = ["NO MUZZLE FLASH"]
+    scale = device_scale(["TS9_Suppressor"], round(W * 180 / 512))      # one scale: the can under the three devices
+    device_cells(page, [
+        ("TB9_Muzzle_Brake", "TB  ·  MUZZLE BRAKE", flash, BRAKE),
+        ("TC9_Compensator", "TC  ·  COMPENSATOR", flash, COMP),
+        ("TF9_Flash_Hider", "TF  ·  FLASH HIDER", flash, HIDER),
+    ], 106, 160, scale, 46)
+    device_cells(page, [("TS9_Suppressor", "TS  ·  SUPPRESSOR", [], CAN + "  ·  NO MUZZLE FLASH")], 212, 300, scale, 86)
+    k = W / 512
+    name_f, small = font(BOLD, round(11 * k), b"Bold"), font(BOLD, round(10 * k), b"Bold")
+    rows = [("-6", ".22 LR  ·  4.6X30MM  ·  5.45X39MM  ·  5.7X28MM"),
+            ("-9", "9X19MM  ·  9X18MM  ·  9X39MM  ·  .38 / .357"),
+            ("-30", "7.62X39MM  ·  7.62X25MM  ·  7.62X54MMR  ·  .30-06  ·  .30-30  ·  7.62X51MM"),
+            ("-45", ".45 ACP  ·  .44  ·  .45-70  ·  .50 AE"),
+            ("-12", "12 GAUGE  ·  NO SUPPRESSOR"),
+            ("-LMG", "LIGHT MACHINE GUNS  ·  A SUPPRESSOR FOR SUSTAINED FIRE")]
+    for n, (tag, text) in enumerate(rows):
+        y = round((346 + n * 14) * k)
+        page.alpha_composite(text_layer(page.size, (round(74 * k), y), tag, name_f, (28, 30, 34, 255), anchor="ra",
+                                        spacing=round(0.5 * k)))
+        page.alpha_composite(text_layer(page.size, (round(84 * k), y), text, small, (60, 64, 70, 255),
+                                        spacing=round(0.5 * k)))
+    caption(page, 436, "NAMED BY KIND AND BORE: \"TB-9\" IS THE 9MM MUZZLE BRAKE", big=True)
+    caption(page, 457, "FITS EVERY GUN OF ITS CALIBRES THAT TAKES A MUZZLE MOUNT")
+    caption(page, 473, "REVOLVERS TAKE NO SUPPRESSOR")
+    caption(page, 489, "FOUND WHERE GUNS OF MARZ'S MUZZLE DEVICES AND SUPPRESSORS ARE")
+    save_under(page.convert("RGB"), path)
+
+
+def preview53(path, W=1024):
+    """The shotgun chokes (2026-12-01): the three tubes, what each does, the guns, the one-slot rule."""
+    page = background((W, W)).convert("RGBA")
+    title(page, "SHOTGUN CHOKES", 40, "GUNS OF MARZ EXTENSION")
+    caption(page, 92, "TIGHTEN THE PATTERN, OR SPREAD IT", big=True)
+    scale = device_scale(["Full_Choke", "Improved_Choke", "Spreader_Choke"], round(W * 70 / 512))
+    device_cells(page, [
+        ("Full_Choke", "FULL CHOKE", ["TIGHTEST PATTERN"], "PELLET SPREAD -0.4  ·  RANGE +2"),
+        ("Improved_Choke", "IMPROVED CYLINDER CHOKE", ["A LITTLE TIGHTER"], "PELLET SPREAD -0.2  ·  RANGE +1"),
+        ("Spreader_Choke", "SPREADER CHOKE", ["WIDER PATTERN UP CLOSE"], "PELLET SPREAD +0.4  ·  RANGE -2"),
+    ], 130, 160, scale, 90)
+    caption(page, 318, "REMINGTON 870  ·  MOSSBERG 590  ·  BENELLI M4  ·  AA-12", big=True)
+    caption(page, 338, "SPAS-12  ·  TRENCH GUN  ·  MODEL 1887", big=True)
+    caption(page, 372, "ON THE 12 GAUGE MUZZLE MOUNT, IN THE MUZZLE PARTS' SLOT:")
+    caption(page, 389, "A CHOKE, OR A BRAKE, COMPENSATOR, FLASH HIDER OR SUPPRESSOR")
+    caption(page, 414, "ALSO FOR 12 GAUGE: THE TB-12 BRAKE, TC-12 COMPENSATOR")
+    caption(page, 431, "AND TF-12 FLASH HIDER")
+    caption(page, 456, "FOUND WHERE GUNS OF MARZ'S MUZZLE DEVICES ARE")
     save_under(page.convert("RGB"), path)
 
 
@@ -2033,6 +2149,9 @@ if __name__ == "__main__":
         preview39(os.path.join(ROOT, "preview39.png"))   # the real muzzle devices (3.20.0), added the same way
     if want("preview40"):
         preview40(os.path.join(ROOT, "preview40.png"))   # Post-93's SureFire devices (3.20.0), added the same way
+    for _n, _f in ((50, preview50), (51, preview51), (52, preview52), (53, preview53)):
+        if want("preview%d" % _n):                       # the muzzle parts of 2026-12-01: real cans, the made-up
+            _f(os.path.join(ROOT, "preview%d.png" % _n))  # line, the chokes
     if want("preview32"):
         preview32(os.path.join(ROOT, "preview32.png"))   # Post-93's SV-98 and SV-99 (3.17.0), added the same way
     if want("preview42"):

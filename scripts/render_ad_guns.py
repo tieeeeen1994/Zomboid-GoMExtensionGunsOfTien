@@ -862,7 +862,8 @@ GUNS = {
 # the real muzzle devices alone (preview39 / preview40): `dev_<node>`, one view and scale (metres), real sizes
 # (seen so the rear face, the end that screws on, is on the right: make_workshop_art.py mirrors it back to the game's
 # view, front to the right as on the guns)
-DEVICE_VIEW, DEVICE_SCALE, DEVICE_SIZE = (0.75, -0.45, -0.5), 0.11, (1100, 700)
+# 10 px per mm; the frame holds the longest part (the Salvo 12, 310 mm; it was 110 mm wide until 2026-12-01)
+DEVICE_VIEW, DEVICE_SCALE, DEVICE_SIZE = (0.75, -0.45, -0.5), 0.40, (4000, 2545)
 for _d in MD.DEVICES:
     GUNS["dev_" + _d["node"]] = {"device": (_d["mod"], _d["node"]), "view": DEVICE_VIEW, "scale": DEVICE_SCALE,
                                  "size": DEVICE_SIZE}

@@ -546,7 +546,7 @@ if "--suppressors" in sys.argv:
     cans = defaultdict(list)
     for gun in guns:
         for p in report[gun]["fittable"]:
-            if "suppressor" in p.lower():
+            if "suppressor" in p.lower() or "silencer" in p.lower():      # the Maxim
                 cans[p].append(gun)
     integrated = {g: sorted(lua_list(v)) for g, v in lua_table(G.GunsOfTien_GunLines.INTEGRATED).items()}
     json.dump({"cans": cans, "names": {g: name(g) for g in guns}, "guns": guns,
