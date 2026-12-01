@@ -133,6 +133,8 @@ own line (TS / TB / TC / TF-LMG: M249, AUG HBAR, RPD, RPK, RPK-74, M60, BAR) on 
 Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and parts (docs/muzzle_leftout_review.jpg).
 - Revolvers take no suppressor (user, 2026-12-01); the Colt Single Action Army has GoM's .45 mount and the
   TB / TC / TF-45. The MP5K takes the MP5s' parts (user: "mp5k should get from the mp5 family").
+- Shotgun chokes (2026-12-01; CLAUDE.md "Shotgun chokes"): Full, Improved Cylinder, Spreader on the 12 gauge
+  mount, one slot with the other parts. To see in game: the pattern tighter / wider at 5-15 tiles, the range change.
 - [ ] **Durability for muzzle devices** (user, 2026-12-01: "In the future the compensator, muzzle break and flash
       hider may also have durability"): today only suppressors wear (GoM's AttachmentsDurability).
 - [ ] GoM's muzzle device spawner picks one family at a time, and there are many more families now, so each part
