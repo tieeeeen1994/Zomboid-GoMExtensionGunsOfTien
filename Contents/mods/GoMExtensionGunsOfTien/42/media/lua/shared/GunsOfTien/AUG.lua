@@ -41,7 +41,8 @@ end
 
 local M = "GunsOfTien."
 local AUG = M .. "AUG"
-local MAGS = { M .. "556x45Magazine30_AUG", M .. "556x45Magazine42_AUG" }
+-- Steyr's 30 and 42 and Beta's 100-round C-Mag (2026-12-02, the drum audit: Beta's list includes the AUG)
+local MAGS = { M .. "556x45Magazine30_AUG", M .. "556x45Magazine42_AUG", M .. "556x45Magazine100_AUG" }
 local FOLDED = M .. "AUG_Integrated_Foregrip_Folded"
 local DEPLOYED = M .. "AUG_Integrated_Foregrip_Deployed"
 local SCOPE = M .. "AUG_Integrated_Scope"
@@ -110,7 +111,7 @@ local spawnTable = ok and type(points) == "table" and points.weaponAttachmentTab
 if spawnTable then
     spawnTable[AUG] = {
         required = { "MarzGuns.Bolt_Lock", ChargingHandle.FORWARD, SCOPE, FOLDED },
-        optionals = { MAGS[1] .. ":30", MAGS[2] .. ":5",
+        optionals = { MAGS[1] .. ":30", MAGS[2] .. ":5", MAGS[3] .. ":1",
             "MarzGuns.AimRight_Laser:2:PRR", "MarzGuns.LRX-7_Laser:2:PRR",
             "MarzGuns.BrightPoint-5_Light:2:PRL", "MarzGuns.SR7_Light:2:PRL" },
     }

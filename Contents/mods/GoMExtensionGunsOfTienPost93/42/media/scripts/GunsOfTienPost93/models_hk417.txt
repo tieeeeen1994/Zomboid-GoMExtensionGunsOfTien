@@ -143,4 +143,10 @@ module GunsOfTienPost93 {
         texture  = weapons/GunsOfTienPost93/HK417_MAG,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
+
+    model 762x51Magazine50_HK417 {
+        mesh     = weapons/magazines/GunsOfTienPost93_HK417_drum|762x51Magazine50_HK417,
+        texture  = weapons/GunsOfTienPost93/762x51Magazine50_HK417,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
 }

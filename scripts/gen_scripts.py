@@ -1836,7 +1836,8 @@ def belt_links():
 UZI_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uzi_points.json')
 UZIS = ['UZI', 'MINIUZI', 'MICROUZI', 'UZI_2H']
 UZI_RAILS = {'UZI': ('Up', 'Down', 'Left'), 'MINIUZI': ('Up', 'Down', 'Left')}   # none on the Micro (user, 2026-10-30)
-UZI_MAGS = [(20, 0.08), (25, 0.12), (32, 0.15), (40, 0.2), (50, 0.22)]   # GoM's MP5 20 / 30 / 60: 0.08 / 0.18 / 0.22
+UZI_MAGS = [(20, 0.08), (25, 0.12), (32, 0.15), (40, 0.2), (50, 0.22),   # GoM's MP5 20 / 30 / 60: 0.08 / 0.18 / 0.22
+            (100, 0.33)]     # Beta's 9mm C-Mag (2026-12-02, scripts/drums.py): GoM's MP5 100 drum 0.33
 UZI_NAMES = {'UZI': 'Uzi Submachine Gun', 'MINIUZI': 'Mini Uzi Submachine Gun',
              'MICROUZI': 'Micro Uzi Submachine Gun', 'UZI_2H': 'Uzi Submachine Gun (Two-Handed)'}
 # Real: 260 / 197 / 117 mm barrels, 3.5 / 2.7 / 1.95 kg, 600 / 950 / 1200 rpm. Damage and handling between GoM's MP5
@@ -2090,7 +2091,8 @@ def uzi():
     for gun in UZIS:
         names[f'{MODULE}.{gun}'] = UZI_NAMES[gun]
     for r, _ in UZI_MAGS:      # GoM's names ("MP5 30Rds 9x19mm Magazine", "MAC-10 40Rds .45 ACP Extended Magazine")
-        names[f'{MODULE}.{uzi_mag(r)}'] = f"Uzi {r}Rds 9x19mm {'Extended ' if r >= 40 else ''}Magazine"
+        names[f'{MODULE}.{uzi_mag(r)}'] = (f"Uzi BETA CMAG {r}Rds 9x19mm Magazine" if r == 100 else
+                                           f"Uzi {r}Rds 9x19mm {'Extended ' if r >= 40 else ''}Magazine")
     for part, _, _, name in UZI_PARTS:
         names[f'{MODULE}.{part}'] = name
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
@@ -2705,7 +2707,8 @@ def sr25():
 # optional left and right rails (user, 2026-10-30) drawn as our short AUG_RAIL_LEFT / _RIGHT (build_rails.py), its
 # lights and lasers on them; no top rail (an optic over the integral scope would add its stats to the scope's).
 AUG_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'aug_points.json')
-AUG_MAGS = [(30, 0.2), (42, 0.25)]       # GoM's STANAG 30 weighs 0.2; Steyr's polymer 42 is a little heavier
+AUG_MAGS = [(30, 0.2), (42, 0.25),      # GoM's STANAG 30 weighs 0.2; Steyr's polymer 42 is a little heavier
+            (100, 0.55)]                # Beta's C-Mag (2026-12-02, scripts/drums.py): GoM's C-Mag 0.55
 AUG_PARTS = [  # hidden integrated parts: (item, part type, English name)
     ('AUG_Integrated_Foregrip_Folded', 'ForegripIntegrated', 'AUG Integrated Foregrip (Folded)'),
     ('AUG_Integrated_Foregrip_Deployed', 'ForegripIntegrated', 'AUG Integrated Foregrip (Deployed)'),
@@ -2936,7 +2939,8 @@ def aug():
     names = json.load(open(names_path))
     names[f'{MODULE}.AUG'] = 'AUG A1 Assault Rifle'                # GoM's "G36 Assault Rifle"; no maker names
     for r, _ in AUG_MAGS:      # GoM's names ("STANAG 30Rds 5.56x45mm Magazine", "MAC-10 40Rds .45 ACP Extended Magazine")
-        names[f'{MODULE}.{aug_mag(r)}'] = f"AUG {r}Rds 5.56x45mm {'Extended ' if r > 30 else ''}Magazine"
+        names[f'{MODULE}.{aug_mag(r)}'] = (f"AUG BETA CMAG {r}Rds 5.56x45mm Magazine" if r == 100 else
+                                           f"AUG {r}Rds 5.56x45mm {'Extended ' if r > 30 else ''}Magazine")
     for part, _, name in AUG_PARTS:
         names[f'{MODULE}.{part}'] = name
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
@@ -5050,6 +5054,52 @@ def fixed_bayonets():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# A drum for GoM's Mini-14 (2026-12-02, the drum audit; meshes: scripts/build_mini14_drums.py, registries:
+# shared/GunsOfTien/Mini14.lua): Beta's 100-round C-Mag (Beta's list includes the Mini-14; the C-Mag dates from
+# 1987). Drawn at the gun's `magazine` point with GoM's 30's floor pose
+# and hand point (its longer magazines share the short one's). Weight GoM's: its C-Mag 0.55.
+MINI14_PROP2 = {'offset': [0.0259, 0.0852, -0.0075], 'rotate': [-87.6135, 14.7051, -90.4939]}   # GoM's 30's
+
+
+def mini14_drum():
+    name, mag = '223Magazine100_Mini14', MODULE
+    o, r = MINI14_PROP2['offset'], MINI14_PROP2['rotate']
+    write('scripts/GunsOfTien/models_mini14.txt', f"""module {mag} {{
+    model {name} {{
+        mesh     = weapons/magazines/GunsOfTien_MINI14_drum|{name},
+        texture  = weapons/GunsOfTien/{name},
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+        attachment Bip01_Prop2 {{ offset = {o[0]:.4f} {o[1]:.4f} {o[2]:.4f}, rotate = {r[0]:.4f} {r[1]:.4f} {r[2]:.4f}, }}
+    }}
+}}
+""")
+    write('scripts/GunsOfTien/items_mini14.txt', f"""module {mag} {{
+    item {name} {{
+        AmmoType         = swmg:bullet_556x45,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTien_{name},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = 100,
+        MountOn          = MarzGuns.MINI_14,
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:riflemagazine,
+        Weight           = 0.55,
+        WeightModifier   = 0.55,
+        StaticModel      = {mag}.{name},
+        WorldStaticModel = {mag}.{name},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+}}
+""")
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    names[f'{mag}.{name}'] = 'Mini-14 BETA CMAG 100Rds 5.56x45mm Magazine'
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 if __name__ == '__main__':
     items()
     models()
@@ -5084,4 +5134,5 @@ if __name__ == '__main__':
     gom_name_overrides()
     one_hand()
     fixed_bayonets()
+    mini14_drum()
     print('written under', os.path.normpath(ROOT))

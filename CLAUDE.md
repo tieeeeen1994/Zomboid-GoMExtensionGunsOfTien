@@ -4265,6 +4265,56 @@ the aluminium SV-98.
   Areas; the 45 helical and the pair in GoM's Russian high-capacity magazine spawner. preview34-36 and preview41
   regenerated.
 
+## Drum audit and drums (both mods, 2026-12-02; built, not played)
+
+- **The audit** (user: "audit each gun if they can take drum mags ... e.g. vector accepts c mag"): every magazine-fed
+  gun's final profile read by running GoM's, the main mod's and Post-93's shared Lua in lupa against Gunworks' real
+  `Magazine.lua` (scratch script; 85 guns, 46 profiles). Guns with no drum that take a real one got one ("All
+  identified"); searched and none exists: UMP45 (only a film prop C-Mag), MAC-10, Vityaz, the AUG HBAR's 7.62x39
+  (real kits take AR-pattern 7.62x39 magazines, not AK). Beta's own compatibility list (Wikipedia "Beta C-Mag") adds
+  the Uzi and Mini-14 (both built). KCI's 100-round Mini-14 twin drum is a Beta C-Mag clone: not a third Mini-14 item.
+- **Items**: main mod `556x45Magazine100_AUG` (AUG A1, and the Post-93 A3 through AUG3_MAGS / A1_MAGS),
+  `9x19Magazine100_UZI` (all four Uzis, one mesh), `223Magazine100_Mini14` (GoM's MINI_14); Post-93
+  `45Magazine40_DRUM` (ProMag: Glock 21, Vector .45, CRB), `9x19Magazine50_D50` (Magpul D-50 GL9) and
+  `9x19Magazine100_CMAG` (Beta) (GoM's Glock 17, Vector 9mm, SDP), `762x51Magazine50_HK417` (H&K's own, 2025: HK417,
+  HK417S; the D-50 does not fit an HK417), `223Magazine65_Mini14` (ProMag). Weights GoM's: its C-Mag 0.55, MP5 100
+  0.33, M92FS 50 drum 0.25; HK417 0.5 (our D-50 / SCAR-H drum), ProMag 65 0.45 (GoM's PMAG 60). Names in GoM's style
+  ("AUG BETA CMAG 100Rds 5.56x45mm Magazine", "Glock-17 PMAG 50Rds 9x19mm Drum Magazine").
+- **Shapes** (`scripts/drums.py`, shared by every builder): `cmag` = two 12-sided drums with sunken end panels and a
+  hub, either side of a straight feed clip, joined by a bridge (GoM's `556x45Magazine100_CMAG` rendered first, faces
+  front/back; Commons "Beta C Mag 001/002.jpg" for the layout); `single` = one 32-sided drum under a feed tower, an
+  optional winding lever on the front face. Every drum faces front and back. Sizes: 5.56 C-Mag drums r 52 x 80 deep
+  (Beta's 7.62 one is 333 x 142 x 97 mm), 9mm C-Mag r 57 x 44 (Beta's MP5 one 284 x 120 x 44), D-50 GL9 r 50 x 46,
+  ProMag G21 r 54 x 52, HK r 64.25 x 90 (H&K: 128.5 across, 206 tall: our feed tower came out 72 against its 77.5),
+  ProMag Mini-14 r 56 x 76. Colour: GoM's black (60, 59, 58, its C-Mag / M92FS drum textures' median), not the guns'
+  ~34 `magpoly`; no capacity numbers (blurred to smudges at 128 px).
+- **Frames**: built in a magazine-local frame (mm, origin at the feed lips' top centre, axis down -z) and mapped by a
+  matrix: `drums.raked(rake, shift)` for the Vectors (their well's 0.342 rake) and the AUG (`-MAG_RAKE`: its lips
+  lean forward), identity for the Uzi; `drums.fit_to(ref, k_ref, k)` for magazines modelled in another space: GoM's
+  Glock 17 and our Glock 21 (pistol space, upside down: lips at game -z), the HK417's 20 and GoM's Mini-14 30 (rifle
+  space, lips up). It takes the ref's PCA long axis and the middle of its top 30 mm; the HK417's squat 10 gave PCA its
+  depth as the long axis, and its level-cut lips on a raked body put a 2 mm top slice on a corner (half depth 61
+  instead of 43) before the 30 mm rule. Drops (lips to the drums' top): Vectors 100 (the housing's foot is 96 down the
+  axis), Glock 17 129, Glock 21 119, AUG 24 (well mouth 13 under the lips, the release lever at H 66), Uzi 100 (the
+  full Uzi's grip; the Mini's and Micro's show more clip), HK417 72.4 (the 20 shows 140 below the well), Mini-14 41.4
+  (GoM's stock underside at the magazine point, read from its body mesh; GoM's scale for the gun 0.000653 / mm from
+  its length against Ruger's 946 mm Ranch).
+- **Files**: build_vector.py (`DRUM_SPECS`, `VECTOR_DRUMS`, `PISTOL_DRUMS`; Vector and pistol meshes in the Vector
+  magazines FBX, each its own texture), build_aug.py (`CMAG`), build_uzi.py (`CMAG`), build_hk417.py (`build_drum`,
+  its own `GunsOfTienPost93_HK417_drum.fbx`: the 10 / 20 share an atlas painted elsewhere; `drums.texture_one` bakes
+  it), build_mini14_drums.py (both Mini-14 drums, one FBX per mod), make_drum_art.py (all eight icons: front
+  three-quarter, pitch 16, the MP7 drum's light; `--sheet` beside GoM's drum icons). Review renders:
+  render_vector.py `--drums`, render_aug.py / render_uzi.py / render_hk417.py (their drum views). Registries:
+  Vector.lua (profiles, families, PISTOL_PARTS model lines on the Glock 17 / 21, spawn chances), AUG.lua (both
+  mods), Uzi.lua, HK417.lua, new Mini14.lua in both mods (RPK.lua's way: GoM's "Mini14" profile appended, a
+  ModelWeaponPart line by DoParam, GoM's spawn table entry appended); loot with the high-capacity magazines (main
+  mod's C-Mags in GoM's AR high-cap spawner, the Uzi's with its long magazines; Post-93's in the tactical one);
+  "Uses ... rounds" lines (AUGTooltips, UziTooltips, Mini14Tooltips.lua, Post-93 Tooltips.lua). Rebuilding
+  build_uzi.py rewrites the Uzi magazines' textures off by 1 in a few pixels, and build_hk417.py rewrites its gun and
+  magazine FBX bytes: restore them from git when only the drums changed.
+- Not yet checked in game: the off-hand prop during reloads (every drum takes its gun's short magazine's Bip01_Prop2,
+  as GoM's long magazines do), the drums against the body in the hold animations.
+
 ## Fixed bayonets (2026-11-19; built, not played)
 
 User, 2026-11-19: bayonet stabs never raised Spear; asked for a rework "using the underbarrel design" (a mode the gun

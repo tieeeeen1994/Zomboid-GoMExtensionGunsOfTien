@@ -14,7 +14,7 @@ local lines = tooltips.tooltipsPergun
 for _, gun in ipairs({ "UZI", "MINIUZI", "MICROUZI", "UZI_2H" }) do
     lines["GunsOfTien." .. gun] = { "Uses 9x19mm rounds" }
 end
-for _, n in ipairs({ 20, 25, 32, 40, 50 }) do
+for _, n in ipairs({ 20, 25, 32, 40, 50, 100 }) do
     lines["GunsOfTien.9x19Magazine" .. n .. "_UZI"] = { "Uses 9x19mm rounds." }
 end
 

@@ -100,6 +100,8 @@ def main():
     marks = load(FBX, os.path.join(TEX, "HK416_MARKINGS.png"), keep=["HK417_MARKINGS"])["HK417_MARKINGS"]
     mags = load(os.path.join(P93, "models_X/weapons/magazines/GunsOfTienPost93_HK417_magazines.fbx"),
                 os.path.join(TEX, "HK417_MAG.png"))
+    mags.update(load(os.path.join(P93, "models_X/weapons/magazines/GunsOfTienPost93_HK417_drum.fbx"),
+                     os.path.join(TEX, "762x51Magazine50_HK417.png")))          # H&K's drum (2026-12-02)
     bolt, handle, stock = gun["HK417_BOLT"], gun["HK417_CHARGING_HANDLE"], gun["HK417_STOCK"]
     parts = {}
     for cat, name in (("scopes", "Aimpoint_Sight"), ("scopes", "LR4X_Scope"), ("scopes", "LR10X_Scope"),
@@ -150,9 +152,11 @@ def main():
         for key in ("_BODY", "_BODY_RD", "_BODY_FD"):
             state(g, mag=None, body_key=key)
             render(g + "_sights" + key, right, Vector((0.0, cy + 0.04, 0.02)), size * 0.75, 1800, 500)
-    for n in (10, 20):
+    for n in (10, 20, 50):
         state("HK417", mag=n)
         render("HK417_mag%d" % n, right, Vector((0.0, 0.1, -0.02)), 0.3, 1200, 1000)
+    render("HK417_mag50_q", (0.55, 0.6, -0.4), Vector((0.0, 0.1, -0.02)), 0.32, 1200, 1000)
+    render("HK417_mag50_front", (0, -1, 0), Vector((0.0, 0.1, -0.02)), 0.3, 1000, 1000)
     # the measuring photo's framing (its left side; the render is mirrored back in the preview)
     ph = PHOTO
     B = PTS["HK417"]["_extras"]["bore_mm"]

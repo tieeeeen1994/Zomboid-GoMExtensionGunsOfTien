@@ -393,6 +393,7 @@
   "GunsOfTien.9x19Magazine32_UZI": "Uzi 32Rds 9x19mm Magazine",
   "GunsOfTien.9x19Magazine40_UZI": "Uzi 40Rds 9x19mm Extended Magazine",
   "GunsOfTien.9x19Magazine50_UZI": "Uzi 50Rds 9x19mm Extended Magazine",
+  "GunsOfTien.9x19Magazine100_UZI": "Uzi BETA CMAG 100Rds 9x19mm Magazine",
   "GunsOfTien.UZI_Integrated_Stock_Folded": "Uzi Integrated Stock (Folded)",
   "GunsOfTien.UZI_Integrated_Stock_Deployed": "Uzi Integrated Stock (Deployed)",
   "GunsOfTien.MINIUZI_Integrated_Stock_Folded": "Mini Uzi Integrated Stock (Folded)",
@@ -416,6 +417,7 @@
   "GunsOfTien.AUG": "AUG A1 Assault Rifle",
   "GunsOfTien.556x45Magazine30_AUG": "AUG 30Rds 5.56x45mm Magazine",
   "GunsOfTien.556x45Magazine42_AUG": "AUG 42Rds 5.56x45mm Extended Magazine",
+  "GunsOfTien.556x45Magazine100_AUG": "AUG BETA CMAG 100Rds 5.56x45mm Magazine",
   "GunsOfTien.AUG_Integrated_Foregrip_Folded": "AUG Integrated Foregrip (Folded)",
   "GunsOfTien.AUG_Integrated_Foregrip_Deployed": "AUG Integrated Foregrip (Deployed)",
   "GunsOfTien.AUG_Integrated_Scope": "AUG A1 Integrated 1.5x Scope",
@@ -501,5 +503,6 @@
   "GunsOfTien.FixedBayonet_TRENCHGUN": "Trench Shotgun (Bayonet Fixed)",
   "GunsOfTien.FixedBayonet_REMINGTON_870": "Model 870 Shotgun (Bayonet Fixed)",
   "GunsOfTien.FixedBayonet_SKS": "SKS Carbine (Bayonet Fixed)",
-  "GunsOfTien.FixedBayonet": "Rifle (Bayonet Fixed)"
+  "GunsOfTien.FixedBayonet": "Rifle (Bayonet Fixed)",
+  "GunsOfTien.223Magazine100_Mini14": "Mini-14 BETA CMAG 100Rds 5.56x45mm Magazine"
 }

@@ -55,7 +55,7 @@ local GUNS = { UZI, MINIUZI, MICROUZI }
 local UZI_2H = M .. "UZI_2H"
 local ALL = { UZI, MINIUZI, MICROUZI, UZI_2H }
 local MAGS = {}
-for _, n in ipairs({ 20, 25, 32, 40, 50 }) do
+for _, n in ipairs({ 20, 25, 32, 40, 50, 100 }) do      -- 100: Beta's 9mm C-Mag (2026-12-02, the drum audit)
     MAGS[#MAGS + 1] = M .. "9x19Magazine" .. n .. "_UZI"
 end
 
@@ -167,8 +167,8 @@ if spawnTable then
             optionals = optionals,
         }
     end
-    spawnTable[UZI] = entry(UZI, { MAGS[3] .. ":30", MAGS[2] .. ":20", MAGS[1] .. ":5" }, railParts(Rails.RED_DOTS))
-    spawnTable[UZI_2H] = entry(UZI, { MAGS[3] .. ":30", MAGS[2] .. ":20", MAGS[1] .. ":5" }, railParts(Rails.RED_DOTS))
+    spawnTable[UZI] = entry(UZI, { MAGS[3] .. ":30", MAGS[2] .. ":20", MAGS[1] .. ":5", MAGS[6] .. ":1" }, railParts(Rails.RED_DOTS))
+    spawnTable[UZI_2H] = entry(UZI, { MAGS[3] .. ":30", MAGS[2] .. ":20", MAGS[1] .. ":5", MAGS[6] .. ":1" }, railParts(Rails.RED_DOTS))
     spawnTable[MINIUZI] = entry(MINIUZI, { MAGS[1] .. ":30", MAGS[2] .. ":20", MAGS[3] .. ":5" },
         railParts(Rails.MINIUZI_OPTICS))
     spawnTable[MICROUZI] = entry(MICROUZI, { MAGS[1] .. ":30", MAGS[2] .. ":20", MAGS[3] .. ":5" })

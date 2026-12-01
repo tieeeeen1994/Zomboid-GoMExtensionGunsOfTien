@@ -366,6 +366,24 @@ module GunsOfTienPost93 {
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 
+    model 45Magazine40_VECTOR {
+        mesh     = weapons/magazines/GunsOfTienPost93_VECTOR_magazines|45Magazine40_VECTOR,
+        texture  = weapons/GunsOfTienPost93/45Magazine40_VECTOR,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model 9x19Magazine50_VECTOR {
+        mesh     = weapons/magazines/GunsOfTienPost93_VECTOR_magazines|9x19Magazine50_VECTOR,
+        texture  = weapons/GunsOfTienPost93/9x19Magazine50_VECTOR,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model 9x19Magazine100_VECTOR {
+        mesh     = weapons/magazines/GunsOfTienPost93_VECTOR_magazines|9x19Magazine100_VECTOR,
+        texture  = weapons/GunsOfTienPost93/9x19Magazine100_VECTOR,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
     model 45Magazine30_GLOCK21 {
         mesh     = weapons/magazines/GunsOfTienPost93_VECTOR_magazines|45Magazine30_GLOCK21,
         texture  = weapons/GunsOfTien/45Magazine13_GLOCK21,
@@ -383,6 +401,27 @@ module GunsOfTienPost93 {
     model 9x19Magazine40_GLOCK17 {
         mesh     = weapons/magazines/GunsOfTienPost93_VECTOR_magazines|9x19Magazine40_GLOCK17,
         texture  = weapons/magazines/pistols/9x19Magazine17_Glock,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = -0.0107 0.0022 -0.0624, rotate = 7.4929 -4.9199 -40.7737, }
+    }
+
+    model 45Magazine40_GLOCK21 {
+        mesh     = weapons/magazines/GunsOfTienPost93_VECTOR_magazines|45Magazine40_GLOCK21,
+        texture  = weapons/GunsOfTienPost93/45Magazine40_GLOCK21,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = -0.0148 -0.0029 -0.0516, rotate = 7.4929 -4.9199 -40.7737, }
+    }
+
+    model 9x19Magazine50_GLOCK17 {
+        mesh     = weapons/magazines/GunsOfTienPost93_VECTOR_magazines|9x19Magazine50_GLOCK17,
+        texture  = weapons/GunsOfTienPost93/9x19Magazine50_GLOCK17,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = -0.0107 0.0022 -0.0624, rotate = 7.4929 -4.9199 -40.7737, }
+    }
+
+    model 9x19Magazine100_GLOCK17 {
+        mesh     = weapons/magazines/GunsOfTienPost93_VECTOR_magazines|9x19Magazine100_GLOCK17,
+        texture  = weapons/GunsOfTienPost93/9x19Magazine100_GLOCK17,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
         attachment Bip01_Prop2 { offset = -0.0107 0.0022 -0.0624, rotate = 7.4929 -4.9199 -40.7737, }
     }

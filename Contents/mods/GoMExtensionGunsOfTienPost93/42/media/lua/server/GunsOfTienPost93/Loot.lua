@@ -243,6 +243,12 @@ local GUNS = {
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "9x19Magazine33_GLOCK", "MarzGuns.9x19_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "9x19Magazine40_GLOCK", "MarzGuns.9x19_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "762x51Magazine50_PMAG", "MarzGuns.762x51_Box"), nil, 2 },
+    -- the drums of the 2026-12-02 drum audit (the main mod's C-Mags go with GoM's long STANAGs)
+    { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "45Magazine40_DRUM", "MarzGuns.45_Box"), nil, 2 },
+    { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "9x19Magazine50_D50", "MarzGuns.9x19_Box"), nil, 2 },
+    { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "9x19Magazine100_CMAG", "MarzGuns.9x19_Box"), nil, 2 },
+    { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "762x51Magazine50_HK417", "MarzGuns.762x51_Box"), nil, 2 },
+    { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "223Magazine65_Mini14", "MarzGuns.556x45_Box"), nil, 2 },
     -- the HBAR's 50 beside GoM's own 7.62x39 75 (its high-capacity Russian-calibre magazine spawner)
     { G .. "World_HighCap_Russian_Magazine_Spawner", highCap(M .. "762x39Magazine50_AUG", "MarzGuns.762x39_Box"), nil, 2 },
     -- the 20-round 7.62x54R magazine (the SV-98's and the A-91M Prototype's) there too

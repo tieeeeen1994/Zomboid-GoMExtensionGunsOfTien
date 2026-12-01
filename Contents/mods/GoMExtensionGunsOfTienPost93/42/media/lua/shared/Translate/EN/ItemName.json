@@ -252,5 +252,10 @@
   "GunsOfTienPost93.TGPV_Suppressor": "TGP-V Suppressor (SV-98)",
   "GunsOfTienPost93.KedrB_Suppressor": "Kedr-B Suppressor (PP-91 Kedr)",
   "GunsOfTienPost93.Sparrow22_Suppressor": "Sparrow 22 Suppressor (HK416 .22)",
-  "GunsOfTienPost93.Deagle_Muzzle_Brake": "Desert Eagle Muzzle Brake (.50 AE)"
+  "GunsOfTienPost93.Deagle_Muzzle_Brake": "Desert Eagle Muzzle Brake (.50 AE)",
+  "GunsOfTienPost93.762x51Magazine50_HK417": "HK417 50Rds Drum 7.62x51mm Magazine",
+  "GunsOfTienPost93.223Magazine65_Mini14": "Mini-14 65Rds 5.56x45mm Drum Magazine",
+  "GunsOfTienPost93.45Magazine40_DRUM": "Glock-21 40Rds .45 ACP Drum Magazine",
+  "GunsOfTienPost93.9x19Magazine50_D50": "Glock-17 PMAG 50Rds 9x19mm Drum Magazine",
+  "GunsOfTienPost93.9x19Magazine100_CMAG": "Glock-17 BETA CMAG 100Rds 9x19mm Magazine"
 }

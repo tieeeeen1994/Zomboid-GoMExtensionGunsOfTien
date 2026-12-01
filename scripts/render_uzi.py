@@ -102,7 +102,7 @@ def main():
     sc.collection.objects.link(cam)
     sc.camera = cam
 
-    mag_names = ["9x19Magazine%d_UZI" % r for r in (20, 25, 32, 40, 50)]
+    mag_names = ["9x19Magazine%d_UZI" % r for r in (20, 25, 32, 40, 50, 100)]
     mags = {n: load(MAGS, os.path.join(TEX, n + ".png"), keep=[n])[n] for n in mag_names}
     supp = load(SMG9, os.path.join(TEX, "Mk9_Suppressor.png"), keep=["Mk9_Suppressor"])["Mk9_Suppressor"]
     mount = load(SMG9, os.path.join(TEX, "SMG9_Muzzle_Mount_Device.png"),
@@ -166,6 +166,11 @@ def main():
             state(True, magname=m)
             render(kind + "_" + m.split("_")[0][-2:] + "_left", left, centre + Vector((0, 0, -0.04)), span, w,
                    int((tall + 110) * PX_PER_MM))
+        state(True, magname="9x19Magazine100_UZI")              # Beta's C-Mag (2026-12-02)
+        render(kind + "_cmag_left", left, centre + Vector((0, 0, -0.04)), span, w, int((tall + 110) * PX_PER_MM))
+        render(kind + "_cmag_q", (0.55, 0.75, -0.35), centre + Vector((0, 0, -0.04)), span, w,
+               int((tall + 110) * PX_PER_MM))
+        render(kind + "_cmag_front", (0, -1, 0), centre + Vector((0, 0, -0.04)), 320, 640, 640)
         for o in objs.values():
             o.hide_render = True
             o.name = o.name + "_done"

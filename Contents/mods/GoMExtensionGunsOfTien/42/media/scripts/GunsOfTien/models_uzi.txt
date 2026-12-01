@@ -241,4 +241,10 @@ module GunsOfTien {
         texture  = weapons/GunsOfTien/9x19Magazine50_UZI,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
+
+    model 9x19Magazine100_UZI {
+        mesh     = weapons/magazines/GunsOfTien_UZI_magazines|9x19Magazine100_UZI,
+        texture  = weapons/GunsOfTien/9x19Magazine100_UZI,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
 }

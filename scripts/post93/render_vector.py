@@ -31,6 +31,7 @@ GOM = next((p for p in (os.path.expanduser("~/Library/Application Support/Steam/
                         "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/"
                         "42.16/media") if os.path.isdir(p)), None)
 OUT = sys.argv[sys.argv.index("--") + 1]
+DRUMS_ONLY = "--drums" in sys.argv     # only the drum magazines' views (drum_*)
 PTS = json.load(open(os.path.join(HERE, "vector_points.json")))
 FIRE = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTienPost93_VECTOR.fbx")
 FIRE_CRB = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTienPost93_VECTORCRB.fbx")
@@ -40,7 +41,7 @@ PTS_SDP = json.load(open(os.path.join(HERE, "vectorsdp_points.json")))
 PARTS = os.path.join(MEDIA, "models_X/weapons/parts/GunsOfTienPost93_VECTOR_parts.fbx")
 MAGS = os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_VECTOR_magazines.fbx")
 MAG_NAMES = ["45Magazine13_VECTOR", "45Magazine30_VECTOR", "9x19Magazine17_VECTOR", "9x19Magazine33_VECTOR",
-             "9x19Magazine40_VECTOR"]
+             "9x19Magazine40_VECTOR", "45Magazine40_VECTOR", "9x19Magazine50_VECTOR", "9x19Magazine100_VECTOR"]
 
 
 # load / place / render: render_ump.py's (rifles are upright, nothing is turned)
@@ -97,6 +98,8 @@ def render(name, direction, centre, scale, w, h):
     if abs(d.z) > 0.99:                                   # top / bottom view: muzzle to the right (after the flip)
         cam.rotation_euler = (0.0 if d.z < 0 else math.pi, 0.0, math.radians(-90.0))
     cam.data.ortho_scale = scale
+    if DRUMS_ONLY and not name.startswith("drum_"):
+        return
     sc = bpy.context.scene
     sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.filepath = os.path.join(OUT, name + ".png")
@@ -343,6 +346,37 @@ def main():
         ys = [(o.matrix_world @ Vector(c)).y for o in objs.values() for c in o.bound_box]
         render("gom_MP5", left, Vector((0.0, (min(ys) + max(ys)) / 2.0, -0.01)), length * k * 1.25, int(w * 1.25),
                700)
+
+    # the drums (2026-12-02): on each gun that takes them, from the side, the front quarter and the front
+    q_front = (0.55, 0.75, -0.35)
+    for gun, n in (("VECTOR45", "45Magazine40_VECTOR"), ("VECTORCRB", "45Magazine40_VECTOR"),
+                   ("VECTOR9", "9x19Magazine50_VECTOR"), ("VECTOR9", "9x19Magazine100_VECTOR")):
+        state(gun, n)
+        c = cc if gun == "VECTORCRB" else centre
+        ln = clen if gun == "VECTORCRB" else length
+        tag = "drum_%s_%s" % (gun, n.split("_")[0])
+        render(tag + "_left", left, c, ln * k, w, 800)
+        render(tag + "_q", q_front, c, ln * k, w, 900)
+        render(tag + "_front", (0, -1, 0), Vector((0.0, 0.0, -0.05)), 0.26, 700, 700)
+    p = PTS
+    for n in ("9x19Magazine50_VECTOR", "9x19Magazine100_VECTOR"):
+        pistol(n)
+        render("drum_V9pistol_%s_left" % n.split("_")[0], left, centre, length * k, w, 800)
+        sdp_state(n)
+        render("drum_SDP_%s_left" % n.split("_")[0], left, centre, length * k, w, 800)
+        render("drum_SDP_%s_q" % n.split("_")[0], q_front, centre, length * k, w, 900)
+    dmags = {}
+    for n in ("45Magazine40_GLOCK21", "9x19Magazine50_GLOCK17", "9x19Magazine100_GLOCK17"):
+        dmags[n] = load(MAGS, os.path.join(TEX, n + ".png"), keep=n)[n]
+        place(dmags[n])
+    show_only(list(g21.values()) + [dmags["45Magazine40_GLOCK21"]])
+    for v, d in (("left", left), ("q", q_front), ("front", (0, -1, 0))):
+        render("drum_G21_45Magazine40_" + v, d, Vector((0.0, 0.04, 0.06)), 0.3, 700, 900)
+    if GOM:
+        for n in ("9x19Magazine50_GLOCK17", "9x19Magazine100_GLOCK17"):
+            show_only(list(g17.values()) + [dmags[n]])
+            for v, d in (("left", left), ("q", q_front), ("front", (0, -1, 0))):
+                render("drum_G17_%s_%s" % (n.split("_")[0], v), d, Vector((0.0, 0.04, 0.07)), 0.32, 700, 900)
     json.dump(cams, open(os.path.join(OUT, "cameras.json"), "w"), indent=1)
 
 

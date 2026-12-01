@@ -1,0 +1,8 @@
+module GunsOfTien {
+    model 223Magazine100_Mini14 {
+        mesh     = weapons/magazines/GunsOfTien_MINI14_drum|223Magazine100_Mini14,
+        texture  = weapons/GunsOfTien/223Magazine100_Mini14,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0259 0.0852 -0.0075, rotate = -87.6135 14.7051 -90.4939, }
+    }
+}

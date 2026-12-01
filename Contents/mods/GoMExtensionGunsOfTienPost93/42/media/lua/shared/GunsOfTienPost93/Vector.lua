@@ -6,6 +6,9 @@
       KRISS's MagEx2 40 (a "9x19mm Glock" profile of our own, for GoM's Glock 17 too, which has none). Our three fit
       the pistols as well: they join the profiles, and the pistols draw them through ModelWeaponPart lines added here
       (pistol-space copies of the pistols' own magazine meshes, build_vector.py);
+    - drums for both (2026-12-02, the drum audit: scripts/drums.py): ProMag's 40-round Glock 21 drum on the .45s and
+      the Glock 21, Magpul's D-50 GL9 and Beta's 100-round 9mm C-Mag on the 9mms and GoM's Glock 17, each drawn by
+      its own mesh on the Vectors and on the pistols;
     - about 1200 rpm, select fire with KRISS's two-round burst, spreading less than any other SMG here (the Super V
       recoil system);
     - the .45 held as a rifle with GoM's MP5 reload (the well ahead of the trigger, the handle front left, as on the
@@ -59,7 +62,10 @@ local GLOCK17_17 = "MarzGuns.9x19Magazine17_GLOCK"
 local MAG45_30 = M .. "45Magazine30_GLOCK21"
 local MAG9_33 = M .. "9x19Magazine33_GLOCK"
 local MAG9_40 = M .. "9x19Magazine40_GLOCK"
-local OWN_MAGS = { MAG45_30, MAG9_33, MAG9_40 }
+local MAG45_40 = M .. "45Magazine40_DRUM"
+local MAG9_50 = M .. "9x19Magazine50_D50"
+local MAG9_100 = M .. "9x19Magazine100_CMAG"
+local OWN_MAGS = { MAG45_30, MAG9_33, MAG9_40, MAG45_40, MAG9_50, MAG9_100 }
 local STOCK_FOLDED = M .. "VECTOR_Integrated_Stock_Folded"
 local STOCK_DEPLOYED = M .. "VECTOR_Integrated_Stock_Deployed"
 local RAIL_UP = M .. "VECTOR_Integrated_Rail_Up"
@@ -68,14 +74,15 @@ local RAIL_DOWN = M .. "VECTOR_Integrated_Rail_Down"
 -------------------------------------------------
 -- Magazines: Glock's, shared with the pistols
 -------------------------------------------------
-Magazine.RegisterMagazineProfile(".45 ACP Glock 21", { MAG45_30 })        -- appended to the main mod's
+Magazine.RegisterMagazineProfile(".45 ACP Glock 21", { MAG45_30, MAG45_40 })     -- appended to the main mod's
 Magazine.RegisterWeaponWithProfile(".45 ACP Glock 21", VECTOR45)
 Magazine.RegisterWeaponWithProfile(".45 ACP Glock 21", VECTORCRB)
-Magazine.RegisterMagazineProfile("9x19mm Glock", { GLOCK17_17, MAG9_33, MAG9_40 })
+Magazine.RegisterMagazineProfile("9x19mm Glock", { GLOCK17_17, MAG9_33, MAG9_40, MAG9_50, MAG9_100 })
 Magazine.RegisterWeaponWithProfile("9x19mm Glock", GLOCK17)
 Magazine.RegisterWeaponWithProfile("9x19mm Glock", VECTOR9)
 Magazine.RegisterWeaponWithProfile("9x19mm Glock", VECTORSDP)
-Ammo.RegisterMultipleItemsWithFamilies({ [".45 ACP"] = { MAG45_30 }, ["9x19mm"] = { MAG9_33, MAG9_40 } })
+Ammo.RegisterMultipleItemsWithFamilies({ [".45 ACP"] = { MAG45_30, MAG45_40 },
+    ["9x19mm"] = { MAG9_33, MAG9_40, MAG9_50, MAG9_100 } })
 
 -------------------------------------------------
 -- Rate of fire: 1200 rpm with KRISS's two-round burst (GoM's MAC-10 1000); the Super V keeps the muzzle down, so
@@ -138,7 +145,7 @@ end
 -------------------------------------------------
 -- Parts that cannot be taken off through the vanilla upgrade menu (magazines go with the reload)
 -------------------------------------------------
-PreventRemoval.Register({ RAIL_UP, RAIL_DOWN, MAG45_30, MAG9_33, MAG9_40 })
+PreventRemoval.Register({ RAIL_UP, RAIL_DOWN, MAG45_30, MAG9_33, MAG9_40, MAG45_40, MAG9_50, MAG9_100 })
 
 -------------------------------------------------
 -- A found gun (GoM's MarzGuns_OnCreate.AttachParts reads this table), as the UMPs come: the stock folded, the
@@ -163,10 +170,12 @@ if spawnTable then
         if not noStock then required[#required + 1] = STOCK_FOLDED end
         return { required = required, optionals = optionals }
     end
-    spawnTable[VECTOR45] = entry({ GLOCK21_13 .. ":50", MAG45_30 .. ":5" })
-    spawnTable[VECTORCRB] = entry({ GLOCK21_13 .. ":50", MAG45_30 .. ":5" })
-    spawnTable[VECTOR9] = entry({ GLOCK17_17 .. ":50", MAG9_33 .. ":5", MAG9_40 .. ":2" })
-    spawnTable[VECTORSDP] = entry({ GLOCK17_17 .. ":50", MAG9_33 .. ":5", MAG9_40 .. ":2" }, true)
+    spawnTable[VECTOR45] = entry({ GLOCK21_13 .. ":50", MAG45_30 .. ":5", MAG45_40 .. ":2" })
+    spawnTable[VECTORCRB] = entry({ GLOCK21_13 .. ":50", MAG45_30 .. ":5", MAG45_40 .. ":2" })
+    spawnTable[VECTOR9] = entry({ GLOCK17_17 .. ":50", MAG9_33 .. ":5", MAG9_40 .. ":2", MAG9_50 .. ":2",
+        MAG9_100 .. ":1" })
+    spawnTable[VECTORSDP] = entry({ GLOCK17_17 .. ":50", MAG9_33 .. ":5", MAG9_40 .. ":2", MAG9_50 .. ":2",
+        MAG9_100 .. ":1" }, true)
 end
 
 -------------------------------------------------
@@ -201,9 +210,12 @@ local function appendMountOn(partType, guns)
 end
 
 local PISTOL_PARTS = {
-    [GLOCK21] = { M .. "45Magazine30_GLOCK21 " .. M .. "45Magazine30_GLOCK21 magazine magazine" },
+    [GLOCK21] = { M .. "45Magazine30_GLOCK21 " .. M .. "45Magazine30_GLOCK21 magazine magazine",
+        M .. "45Magazine40_DRUM " .. M .. "45Magazine40_GLOCK21 magazine magazine" },
     [GLOCK17] = { M .. "9x19Magazine33_GLOCK " .. M .. "9x19Magazine33_GLOCK17 magazine magazine",
-        M .. "9x19Magazine40_GLOCK " .. M .. "9x19Magazine40_GLOCK17 magazine magazine" },
+        M .. "9x19Magazine40_GLOCK " .. M .. "9x19Magazine40_GLOCK17 magazine magazine",
+        M .. "9x19Magazine50_D50 " .. M .. "9x19Magazine50_GLOCK17 magazine magazine",
+        M .. "9x19Magazine100_CMAG " .. M .. "9x19Magazine100_GLOCK17 magazine magazine" },
 }
 local partsAddedTo = {}             -- item script -> true
 

@@ -53,7 +53,8 @@ local A3 = M .. "AUGA3"
 local PARA = M .. "AUGPARA"
 local HBAR = M .. "AUGHBAR"
 local GUNS = { A3, PARA, HBAR }
-local A1_MAGS = { "GunsOfTien.556x45Magazine30_AUG", "GunsOfTien.556x45Magazine42_AUG" }
+local A1_MAGS = { "GunsOfTien.556x45Magazine30_AUG", "GunsOfTien.556x45Magazine42_AUG",
+    "GunsOfTien.556x45Magazine100_AUG" }                -- the A1's Beta C-Mag too (2026-12-02)
 local PARA_MAGS = { M .. "9x19Magazine25_AUG", M .. "9x19Magazine32_AUG" }
 local HBAR_MAGS = { M .. "762x39Magazine30_AUG", M .. "762x39Magazine50_AUG" }
 local GRIP_FOLDED = "GunsOfTien.AUG_Integrated_Foregrip_Folded"
@@ -161,7 +162,7 @@ if spawnTable then
         for _, e in ipairs(required or {}) do req[#req + 1] = e end
         return { required = req, optionals = optionals }
     end
-    spawnTable[A3] = entry({ A1_MAGS[1] .. ":30", A1_MAGS[2] .. ":5" }, {})
+    spawnTable[A3] = entry({ A1_MAGS[1] .. ":30", A1_MAGS[2] .. ":5", A1_MAGS[3] .. ":1" }, {})
     spawnTable[PARA] = entry({ PARA_MAGS[1] .. ":30", PARA_MAGS[2] .. ":20" }, {})
     spawnTable[HBAR] = entry({ HBAR_MAGS[1] .. ":50", HBAR_MAGS[2] .. ":5" }, {}, { BIPOD_FOLDED })
 end

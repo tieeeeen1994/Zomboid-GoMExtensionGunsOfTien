@@ -1248,10 +1248,13 @@ VECTOR_NO_STOCK = {'VECTORSDP'}
 # Glock 17 too). (item, the model drawn on the Vector at `magazine`)
 VECTOR_MAGS = {
     'VECTOR45': [('GunsOfTien.45Magazine13_GLOCK21', '45Magazine13_VECTOR'),
-                 (f'{M}.45Magazine30_GLOCK21', '45Magazine30_VECTOR')],
+                 (f'{M}.45Magazine30_GLOCK21', '45Magazine30_VECTOR'),
+                 (f'{M}.45Magazine40_DRUM', '45Magazine40_VECTOR')],
     'VECTOR9': [('MarzGuns.9x19Magazine17_GLOCK', '9x19Magazine17_VECTOR'),
                 (f'{M}.9x19Magazine33_GLOCK', '9x19Magazine33_VECTOR'),
-                (f'{M}.9x19Magazine40_GLOCK', '9x19Magazine40_VECTOR')],
+                (f'{M}.9x19Magazine40_GLOCK', '9x19Magazine40_VECTOR'),
+                (f'{M}.9x19Magazine50_D50', '9x19Magazine50_VECTOR'),
+                (f'{M}.9x19Magazine100_CMAG', '9x19Magazine100_VECTOR')],
 }
 VECTOR_MAGS['VECTORCRB'] = VECTOR_MAGS['VECTOR45']
 VECTOR_MAGS['VECTORSDP'] = VECTOR_MAGS['VECTOR9']
@@ -1265,9 +1268,18 @@ VECTOR_OWN_MAGS = [
      'weapons/magazines/pistols/9x19Magazine17_Glock', 'glock17_prop2'),
     ('9x19Magazine40_GLOCK', 40, 0.12, 'swmg:bullet_9x19', 'MarzGuns.GLOCK17', 'VECTOR9', '9x19Magazine40_GLOCK17',
      'weapons/magazines/pistols/9x19Magazine17_Glock', 'glock17_prop2'),
+    # the drums (2026-12-02, scripts/drums.py), each its own mesh and texture in the pistol's space, the hand's point
+    # of the pistol's own magazine (same top): ProMag's Glock 21 drum, Magpul's D-50 GL9, Beta's 9mm C-Mag. Weights
+    # GoM's: its M92FS 50 drum 0.25, its MP5 100 drum 0.33.
+    ('45Magazine40_DRUM', 40, 0.25, 'swmg:bullet_45', 'GunsOfTien.GLOCK21', 'VECTOR45', '45Magazine40_GLOCK21',
+     f'{TEX}/45Magazine40_GLOCK21', 'glock21_45Magazine13_prop2'),
+    ('9x19Magazine50_D50', 50, 0.25, 'swmg:bullet_9x19', 'MarzGuns.GLOCK17', 'VECTOR9', '9x19Magazine50_GLOCK17',
+     f'{TEX}/9x19Magazine50_GLOCK17', 'glock17_prop2'),
+    ('9x19Magazine100_CMAG', 100, 0.33, 'swmg:bullet_9x19', 'MarzGuns.GLOCK17', 'VECTOR9', '9x19Magazine100_GLOCK17',
+     f'{TEX}/9x19Magazine100_GLOCK17', 'glock17_prop2'),
 ]
 VECTOR_MAG_MODELS = ['45Magazine13_VECTOR', '45Magazine30_VECTOR', '9x19Magazine17_VECTOR', '9x19Magazine33_VECTOR',
-                     '9x19Magazine40_VECTOR']
+                     '9x19Magazine40_VECTOR', '45Magazine40_VECTOR', '9x19Magazine50_VECTOR', '9x19Magazine100_VECTOR']
 # Stats (docs/post93_design.md): GoM's MAC-10 (its other 1000+ rpm SMG) and our UMPs; a 5.5" barrel, under the UMPs'
 # 7.9": the .45 a little under the UMP45, the 9mm a little under the UMP9; KRISS's Super V recoil system keeps both
 # steadier than any other SMG here (recoil 12 / 11 against the UMPs' 17 / 15; aiming 35 against 40). 2.7 kg x GoM's
@@ -1415,7 +1427,8 @@ def vectors():
     }}
 """)
     # our magazines in the pistol's own space (drawn on the Glock 21 / GoM's Glock 17, and the item's model): the
-    # pistol's magazine stretched below its middle, with its texture, GoM's floor pose and the hand's point
+    # pistol's magazine stretched below its middle (or a drum fitted to it), with its texture, GoM's floor pose and the
+    # hand's point
     for item, *_, model, tex, p in VECTOR_OWN_MAGS:
         o, r = prop2[p]['offset'], prop2[p]['rotate']
         out.append(f"""
@@ -1481,7 +1494,8 @@ def vectors():
 
 AUG3 = ['AUGA3', 'AUGPARA', 'AUGHBAR']
 AUG3_MAGS = {
-    'AUGA3': ['GunsOfTien.556x45Magazine30_AUG', 'GunsOfTien.556x45Magazine42_AUG'],   # the A1's (main mod)
+    'AUGA3': ['GunsOfTien.556x45Magazine30_AUG', 'GunsOfTien.556x45Magazine42_AUG',    # the A1's (main mod), its
+              'GunsOfTien.556x45Magazine100_AUG'],                                         # C-Mag too (2026-12-02)
     'AUGPARA': [f'{M}.9x19Magazine25_AUG', f'{M}.9x19Magazine32_AUG'],
     'AUGHBAR': [f'{M}.762x39Magazine30_AUG', f'{M}.762x39Magazine50_AUG'],
 }
@@ -2423,7 +2437,9 @@ HK417_GUNS = {
                    range=65.0, sight=SIGHT['HK417S'], cond=260, weight=4.3, radius=216, volume=62),
 }
 HK417_STATES = ['', '_RD', '_FD']
-HK417_MAGS = [('762x51Magazine20_HK417', 20, 0.15), ('762x51Magazine10_HK417', 10, 0.1)]
+HK417_MAGS = [('762x51Magazine20_HK417', 20, 0.15), ('762x51Magazine10_HK417', 10, 0.1),
+              ('762x51Magazine50_HK417', 50, 0.5)]        # H&K's 50-round drum (2026-12-02; the D-50 / SCAR-H drum's 0.5)
+HK417_DRUM = '762x51Magazine50_HK417'                     # its own mesh file and texture (build_hk417.py build_drum)
 HK417_PARTS = [('HK417_Integrated_Stock_Folded', 'StockIntegrated', None),
                ('HK417_Integrated_Stock_Deployed', 'StockIntegrated', 0.2),
                ('HK417_Integrated_Rail_Up', 'RailUp', None), ('HK417_Integrated_Rail_Down', 'RailDown', None),
@@ -2463,10 +2479,12 @@ def hk417():
 """)
     # the magazines in GoM's STANAG frame at the gun's `magazine` point, GoM's floor pose
     for mag, _, _ in HK417_MAGS:
+        fbx, tex = (('GunsOfTienPost93_HK417_drum', mag) if mag == HK417_DRUM
+                    else ('GunsOfTienPost93_HK417_magazines', 'HK417_MAG'))
         out.append(f"""
     model {mag} {{
-        mesh     = weapons/magazines/GunsOfTienPost93_HK417_magazines|{mag},
-        texture  = {TEX}/HK417_MAG,
+        mesh     = weapons/magazines/{fbx}|{mag},
+        texture  = {TEX}/{tex},
         attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
     }}
 """)
@@ -2629,6 +2647,7 @@ def hk417():
         names[f'{M}.{gun}'] = s['name']                 # GoM's "G3 Battle Rifle", "M24 Sniper Rifle"
     names[f'{M}.762x51Magazine20_HK417'] = 'HK417 20Rds 7.62x51mm Magazine'
     names[f'{M}.762x51Magazine10_HK417'] = 'HK417 10Rds 7.62x51mm Magazine'
+    names[f'{M}.762x51Magazine50_HK417'] = 'HK417 50Rds Drum 7.62x51mm Magazine'     # as "SCAR-H 50Rds Drum ..."
     names[f'{M}.HK417_Integrated_Stock_Folded'] = 'HK417 Integrated Stock (Folded)'
     names[f'{M}.HK417_Integrated_Stock_Deployed'] = 'HK417 Integrated Stock (Deployed)'
     for part, ptype, _ in HK417_PARTS[2:]:
@@ -4327,6 +4346,11 @@ def translations():
         f'{M}.45Magazine30_GLOCK21': 'Glock-21 30Rds .45 ACP Extended Magazine',
         f'{M}.9x19Magazine33_GLOCK': 'Glock-17 33Rds 9x19mm Extended Magazine',
         f'{M}.9x19Magazine40_GLOCK': 'Glock-17 40Rds 9x19mm Extended Magazine',
+        # the drums (2026-12-02): GoM's "M92FS 50Rds 9x19mm Drum Magazine", "BETA CMAG 100Rds 5.56x45mm Magazine",
+        # our "PMAG 50Rds Drum 7.62x51mm Magazine"
+        f'{M}.45Magazine40_DRUM': 'Glock-21 40Rds .45 ACP Drum Magazine',
+        f'{M}.9x19Magazine50_D50': 'Glock-17 PMAG 50Rds 9x19mm Drum Magazine',
+        f'{M}.9x19Magazine100_CMAG': 'Glock-17 BETA CMAG 100Rds 9x19mm Magazine',
         f'{M}.VECTOR_Integrated_Stock_Folded': 'Vector Integrated Stock (Folded)',
         f'{M}.VECTOR_Integrated_Stock_Deployed': 'Vector Integrated Stock (Deployed)',
         f'{M}.VECTOR_Integrated_Rail_Up': 'Vector Integrated Rail (Up)',
@@ -4928,6 +4952,52 @@ def bizon():
     write('lua/shared/Translate/EN/Recipes.json', json.dumps(recs, indent=2, ensure_ascii=False) + '\n')
 
 
+# A drum for GoM's Mini-14 (2026-12-02, the drum audit; meshes: scripts/build_mini14_drums.py, registries:
+# shared/GunsOfTienPost93/Mini14.lua): ProMag's 65-round drum (modern; KCI's 100-round twin drum is a clone
+# of the main mod's Beta C-Mag, not made again). Drawn at the gun's `magazine` point with GoM's 30's floor pose
+# and hand point (its longer magazines share the short one's). Weight GoM's: its PMAG 60 drum 0.45.
+MINI14_PROP2 = {'offset': [0.0259, 0.0852, -0.0075], 'rotate': [-87.6135, 14.7051, -90.4939]}   # GoM's 30's
+
+
+def mini14_drum():
+    name, mag = '223Magazine65_Mini14', M
+    o, r = MINI14_PROP2['offset'], MINI14_PROP2['rotate']
+    write('scripts/GunsOfTienPost93/models_mini14.txt', f"""module {mag} {{
+    model {name} {{
+        mesh     = weapons/magazines/GunsOfTienPost93_MINI14_drum|{name},
+        texture  = weapons/GunsOfTienPost93/{name},
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+        attachment Bip01_Prop2 {{ offset = {o[0]:.4f} {o[1]:.4f} {o[2]:.4f}, rotate = {r[0]:.4f} {r[1]:.4f} {r[2]:.4f}, }}
+    }}
+}}
+""")
+    write('scripts/GunsOfTienPost93/items_mini14.txt', f"""module {mag} {{
+    item {name} {{
+        AmmoType         = swmg:bullet_556x45,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTienPost93_{name},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = 65,
+        MountOn          = MarzGuns.MINI_14,
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:riflemagazine,
+        Weight           = 0.45,
+        WeightModifier   = 0.45,
+        StaticModel      = {mag}.{name},
+        WorldStaticModel = {mag}.{name},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+}}
+""")
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    names[f'{mag}.{name}'] = 'Mini-14 65Rds 5.56x45mm Drum Magazine'
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 if __name__ == '__main__':
     mp7 = load_points('mp7_points.json')
     mp7a2 = load_points('mp7a2_points.json')
@@ -4956,5 +5026,6 @@ if __name__ == '__main__':
     kedr()
     bizon()
     muzzle_devices()
+    mini14_drum()
     translations()
     print('written under', os.path.normpath(ROOT))

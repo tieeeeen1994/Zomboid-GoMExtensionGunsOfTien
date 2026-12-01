@@ -13,7 +13,7 @@ local lines = tooltips.tooltipsPergun
 local M = "GunsOfTien."
 
 lines[M .. "AUG"] = { "Uses .223/5.56x45mm NATO rounds" }
-for _, n in ipairs({ 30, 42 }) do
+for _, n in ipairs({ 30, 42, 100 }) do
     lines[M .. "556x45Magazine" .. n .. "_AUG"] = { "Uses .223/5.56x45mm NATO rounds." }
 end
 

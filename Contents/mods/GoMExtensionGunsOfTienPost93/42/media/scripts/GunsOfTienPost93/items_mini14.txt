@@ -1,0 +1,20 @@
+module GunsOfTienPost93 {
+    item 223Magazine65_Mini14 {
+        AmmoType         = swmg:bullet_556x45,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTienPost93_223Magazine65_Mini14,
+        ItemType         = base:weaponpart,
+        MaxAmmo          = 65,
+        MountOn          = MarzGuns.MINI_14,
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:riflemagazine,
+        Weight           = 0.45,
+        WeightModifier   = 0.45,
+        StaticModel      = GunsOfTienPost93.223Magazine65_Mini14,
+        WorldStaticModel = GunsOfTienPost93.223Magazine65_Mini14,
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }
+}

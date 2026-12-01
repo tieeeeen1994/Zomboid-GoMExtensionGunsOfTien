@@ -62,7 +62,9 @@ for gun, uses in pairs({ VECTOR45 = "Uses .45 rounds", VECTORCRB = "Uses .45 rou
     lines[M .. gun] = { uses }
 end
 lines[M .. "45Magazine30_GLOCK21"] = { "Uses .45 rounds" }
-for _, mag in ipairs({ "9x19Magazine33_GLOCK", "9x19Magazine40_GLOCK" }) do
+lines[M .. "45Magazine40_DRUM"] = { "Uses .45 rounds" }
+lines[M .. "223Magazine65_Mini14"] = { "Uses .223/5.56x45mm NATO rounds." }      -- GoM's Mini-14 magazines' line
+for _, mag in ipairs({ "9x19Magazine33_GLOCK", "9x19Magazine40_GLOCK", "9x19Magazine50_D50", "9x19Magazine100_CMAG" }) do
     lines[M .. mag] = { "Uses 9x19mm rounds" }
 end
 
@@ -104,7 +106,7 @@ GunsOfTien_TooltipStates[M .. "HK416_Integrated_Stock_Deployed"] = {
 for _, gun in ipairs({ "HK417", "HK417S" }) do
     lines[M .. gun] = { "Uses .308/7.62x51mm NATO rounds" }
 end
-for _, n in ipairs({ 10, 20 }) do
+for _, n in ipairs({ 10, 20, 50 }) do
     lines[M .. "762x51Magazine" .. n .. "_HK417"] = { "Uses .308/7.62x51mm NATO rounds." }
 end
 GunsOfTien_TooltipStates[M .. "HK417_Integrated_Stock_Deployed"] = {

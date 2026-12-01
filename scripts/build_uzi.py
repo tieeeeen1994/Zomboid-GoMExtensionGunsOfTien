@@ -66,6 +66,8 @@ from mathutils import Matrix
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "post93"))
 import build_mp7 as kit  # noqa: E402
+sys.path.insert(0, HERE)
+import drums  # noqa: E402
 
 MEDIA = os.path.join(kit.ROOT, "Contents/mods/GoMExtensionGunsOfTien/42/media")
 TEX_DIR = os.path.join(MEDIA, "textures/weapons/GunsOfTien")
@@ -394,6 +396,13 @@ def mag_name(r):
     return "9x19Magazine%d_UZI" % r
 
 
+# Beta's 9mm C-Mag (2026-12-02, scripts/drums.py; Beta lists an Uzi feed clip, main mod: the C-Mag dates from 1987):
+# one mesh for all three Uzis like the magazines, the drums' tops 100 mm down the clip, under the full Uzi's grip (the
+# 20-round's base is 22 mm under it: 96 mm below the lips); the Mini's and Micro's shorter grips show more clip.
+CMAG = drums.spec(drums.CMAG_9, tw=MAG_W, td=MAG_D, drop=100.0, mat="dark")
+CMAG_XF = Matrix.Identity(4)
+
+
 def build_magazine(r):
     """Origin at the feed lips (top centre); the body straight down along -Z, a narrower lip section at the top, a
     stamped rib down each side, the base plate, the top round with its bullet forward (+Y)."""
@@ -636,6 +645,8 @@ def paint(maps, kind):
         paint_knob(maps, gun, col)
     elif part == "carrier":
         paint_carrier(maps, gun, col)
+    elif part == "cmag":
+        drums.paint(maps, CMAG, CMAG_XF, col, kit)
     elif part == "mag":
         n = maps["nrm"]
         x, z = p[..., 0], p[..., 2]
@@ -819,6 +830,10 @@ def main():
         kit.export(objs, os.path.join(FBX_DIR, "GunsOfTien_%s.fbx" % kind))
     for r, m in zip(MAG_LEN, mags):
         texture([bake(m, [m], 128)], [(r, "mag")], 128, os.path.join(TEX_DIR, m.name + ".png"))
+    cmag = drums.build(CMAG, CMAG_XF, "9x19Magazine100_UZI", kit.Builder)
+    kit.unwrap([cmag], 0.012)
+    texture([bake(cmag, [cmag], 128)], [(100, "cmag")], 128, os.path.join(TEX_DIR, cmag.name + ".png"))
+    mags.append(cmag)
     all_points["_mags"] = {m.name: kit.bounds_of(m) for m in mags}
     kit.export(mags, FBX_MAGS)
     with open(POINTS_JSON, "w") as fh:

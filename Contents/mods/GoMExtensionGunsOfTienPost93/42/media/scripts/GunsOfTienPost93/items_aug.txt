@@ -90,6 +90,7 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = GunsOfTien.AUG_Integrated_Foregrip_Deployed GunsOfTien.AUG_FOREGRIP foregrip_deployed foregrip_deployed,
         ModelWeaponPart              = GunsOfTien.556x45Magazine30_AUG GunsOfTien.556x45Magazine30_AUG magazine magazine,
         ModelWeaponPart              = GunsOfTien.556x45Magazine42_AUG GunsOfTien.556x45Magazine42_AUG magazine magazine,
+        ModelWeaponPart              = GunsOfTien.556x45Magazine100_AUG GunsOfTien.556x45Magazine100_AUG magazine magazine,
         ModelWeaponPart              = MarzGuns.AR_Muzzle_Mount_Device MarzGuns.Muzzle_Mount_Device canon canon,
         ModelWeaponPart              = MarzGuns.MKI_Suppressor MarzGuns.MKI_Suppressor canon canon,
         ModelWeaponPart              = MarzGuns.NDR_Suppressor MarzGuns.NDR_Suppressor canon canon,

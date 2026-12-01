@@ -43,7 +43,8 @@ local M = "GunsOfTienPost93."
 local HK417 = M .. "HK417"
 local HK417S = M .. "HK417S"
 local GUNS = { HK417, HK417S }
-local MAGS = { M .. "762x51Magazine20_HK417", M .. "762x51Magazine10_HK417" }
+-- the 20, the 10 and H&K's 50-round drum (2026-12-02, the drum audit; build_hk417.py build_drum)
+local MAGS = { M .. "762x51Magazine20_HK417", M .. "762x51Magazine10_HK417", M .. "762x51Magazine50_HK417" }
 local RAIL_UP = M .. "HK417_Integrated_Rail_Up"
 local RAIL_DOWN = M .. "HK417_Integrated_Rail_Down"
 local RAIL_LEFT = M .. "HK417_Integrated_Rail_Left"
@@ -113,7 +114,7 @@ RequiredAttachment.RegisterRequired(BIPODS, { RAIL_DOWN })
 RequiredAttachment.RegisterRequired(LIGHTS, { RAIL_LEFT })
 RequiredAttachment.RegisterRequired(LASERS, { RAIL_RIGHT })
 CSA.RegisterMultipleParts({ [RAIL_UP] = {}, [RAIL_DOWN] = {}, [RAIL_LEFT] = {}, [RAIL_RIGHT] = {} })
-PreventRemoval.Register({ RAIL_UP, RAIL_DOWN, RAIL_LEFT, RAIL_RIGHT, MAGS[1], MAGS[2] })
+PreventRemoval.Register({ RAIL_UP, RAIL_DOWN, RAIL_LEFT, RAIL_RIGHT, MAGS[1], MAGS[2], MAGS[3] })
 
 -------------------------------------------------
 -- A found gun (GoM's MarzGuns_OnCreate.AttachParts reads this table): GoM's AR15 bolt and handle, the stock in,
@@ -128,7 +129,7 @@ if spawnTable then
     spawnTable[HK417] = {
         required = required,
         optionals = {
-            MAGS[1] .. ":50", MAGS[2] .. ":15",
+            MAGS[1] .. ":50", MAGS[2] .. ":15", MAGS[3] .. ":2",
             "MarzGuns.EXPS3_Sight:5", "MarzGuns.Aimpoint_Sight:5", "MarzGuns.ElcanX2_Scope:3",
             "MarzGuns.LR4X_Scope:3", "MarzGuns.TA28_Scope:3",
             "MarzGuns.MKC_Foregrip:3", "MarzGuns.Bipod_Folded:3",
@@ -138,7 +139,7 @@ if spawnTable then
     spawnTable[HK417S] = {
         required = required,
         optionals = {
-            MAGS[1] .. ":50", MAGS[2] .. ":15",
+            MAGS[1] .. ":50", MAGS[2] .. ":15", MAGS[3] .. ":2",
             "MarzGuns.LR4X_Scope:5", "MarzGuns.TR06X_Scope:3", "MarzGuns.LR10X_Scope:3", "MarzGuns.ElcanX2_Scope:3",
             "MarzGuns.Bipod_Folded:10", "MarzGuns.MKC_Foregrip:3",
             "MarzGuns.AimRight_Laser:2", "MarzGuns.SR7_Light:2",

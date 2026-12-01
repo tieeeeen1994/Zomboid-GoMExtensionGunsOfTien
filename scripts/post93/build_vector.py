@@ -52,7 +52,9 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
 import build_mp7 as kit  # noqa: E402
+import drums  # noqa: E402
 
 MEDIA = kit.MEDIA
 TEX_DIR = kit.TEX_DIR
@@ -321,6 +323,42 @@ def build_magazine(name):
     return b.to_object(name)
 
 
+# Drums (2026-12-02, scripts/drums.py): Beta's 9mm C-Mag and Magpul's D-50 GL9 on every Glock 17 magazine gun
+# (the Vector 9mm, Vector SDP, GoM's Glock 17), ProMag's 40-round Glock 21 drum on the .45s (Vector .45, CRB, the
+# main mod's Glock 21). The drums' tops 4 mm under the housing's foot (H 9: 96 mm down the raked axis from the lips)
+# on the Vectors, just under the base plate's place (the 17's 128, the 13's 118 mm) on the pistols.
+DRUM_SPECS = {
+    "9x19Magazine100_CMAG": drums.CMAG_9, "9x19Magazine50_D50": drums.D50_GL9, "45Magazine40_DRUM": drums.PROMAG_G21,
+}
+VECTOR_DRUMS = {  # model: (item, half width, half depth, shift)
+    "9x19Magazine100_VECTOR": ("9x19Magazine100_CMAG", 11.2, 16.0, -2.5),
+    "9x19Magazine50_VECTOR": ("9x19Magazine50_D50", 11.2, 16.0, -2.5),
+    "45Magazine40_VECTOR": ("45Magazine40_DRUM", 12.3, 18.5, 0.0),
+}
+PISTOL_DRUMS = {  # model: (item, reference magazine, its K, drop)
+    "9x19Magazine100_GLOCK17": ("9x19Magazine100_CMAG", "gom", K_GOM, 129.0),
+    "9x19Magazine50_GLOCK17": ("9x19Magazine50_D50", "gom", K_GOM, 129.0),
+    "45Magazine40_GLOCK21": ("45Magazine40_DRUM", "g21", K, 119.0),
+}
+DRUM_XF = {}                       # model: (spec, local -> Builder matrix), for painting
+
+
+def build_drums(refs):
+    out = []
+    for name, (item, tw, td, shift) in VECTOR_DRUMS.items():
+        s = drums.spec(DRUM_SPECS[item], tw=tw, td=td, drop=100.0)
+        xf = drums.raked(MAG_RAKE, shift)
+        DRUM_XF[name] = (s, xf)
+        out.append(drums.build(s, xf, name, kit.Builder))
+    for name, (item, ref, k_ref, drop) in PISTOL_DRUMS.items():
+        xf, (tw, td) = drums.fit_to(refs[ref], k_ref, K)
+        s = drums.spec(DRUM_SPECS[item], tw=tw, td=td, drop=drop)
+        DRUM_XF[name] = (s, xf)
+        print("DRUM %s fitted: half width %.1f, half depth %.1f mm" % (name, tw, td))
+        out.append(drums.build(s, xf, name, kit.Builder))
+    return out
+
+
 # ==================================================================================================
 # Pistol copies: GoM's Glock 17 magazine and the main mod's Glock 21 magazine stretched below a cut
 # ==================================================================================================
@@ -510,6 +548,8 @@ def paint(maps, kind):
         if ext:
             col[mp & side & (s > ext - 2.0) & (s < ext + 2.0)] += 10                         # the extension's collar
         col[mp & (back < BASE_T + 0.5) & side] += 18
+    elif part in DRUM_XF:
+        drums.paint(maps, *DRUM_XF[part], col, kit)
     col = common(maps, col, mat)
     return np.clip(col, 0, 255)
 
@@ -666,6 +706,12 @@ def main():
     rails = [build_side_rail("VECTOR_RAIL_LEFT", 1), build_side_rail("VECTOR_RAIL_RIGHT", -1)]
     stock = build_stock()
     mags = [build_magazine(name) for name in MAGS]
+    # the pistols' own magazine meshes: stretched copies below, and the frames the pistol drums are fitted to
+    g21 = kit.import_mesh(os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_GLOCK21_magazines.fbx"),
+                          "45Magazine13_GLOCK21")
+    gom = kit.gom_glock17_magazine()
+    drum_objs = build_drums({"g21": g21, "gom": gom})
+    mags += drum_objs
     kit.unwrap([body, bolt, handle] + rails, 0.005)
     for o in [stock] + mags:
         kit.unwrap([o], 0.012)
@@ -684,9 +730,6 @@ def main():
 
     # the pistols' own magazine meshes, stretched (their textures are theirs: the main mod's and GoM's)
     copies, extras = [], {}
-    g21 = kit.import_mesh(os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_GLOCK21_magazines.fbx"),
-                          "45Magazine13_GLOCK21")
-    gom = kit.gom_glock17_magazine()
     ob, _, _ = stretch_copy(g21, "45Magazine30_GLOCK21", 17 * EXTRA_MM["45"] * K)
     copies.append(ob)
     for rounds in (33, 40):

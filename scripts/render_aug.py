@@ -107,7 +107,7 @@ def main():
     objs = load(GUN, os.path.join(TEX, "AUG.png"))
     body, bolt, handle, fg = objs["AUG_BODY"], objs["AUG_BOLT"], objs["AUG_HANDLE"], objs["AUG_FOREGRIP"]
     mags = {r: load(MAGS, os.path.join(TEX, "556x45Magazine%d_AUG.png" % r), keep=["556x45Magazine%d_AUG" % r])
-            ["556x45Magazine%d_AUG" % r] for r in (30, 42)}
+            ["556x45Magazine%d_AUG" % r] for r in (30, 42, 100)}
 
     def state(folded=False, mag=30, fired=False, racked=False):
         """fired: the bolt carrier back (each shot, held open when empty); racked: the handle back as well."""
@@ -147,6 +147,11 @@ def main():
     state(folded=True, mag=42, fired=True)
     render("AUG_folded_42_fired", left, low, span, w, int((tall + 160) * PX_PER_MM))
     render("AUG_folded_q", q_right, low, span, w, int((tall + 160) * PX_PER_MM))
+    state(mag=100)                                        # Beta's C-Mag (2026-12-02)
+    render("AUG_cmag_left", left, low, span, w, int((tall + 100) * PX_PER_MM))
+    render("AUG_cmag_q_right", q_right, low, span, w, int((tall + 140) * PX_PER_MM))
+    render("AUG_cmag_front", (0, -1, 0), low, 300, 600, 700)
+    render("AUG_cmag_under", (0.2, 0.1, 1.0), low, span, w, int((tall + 100) * PX_PER_MM))
     for r, m in mags.items():
         place(m)
         show_only([m])

@@ -46,6 +46,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "post93"))
 import build_mp7 as kit  # noqa: E402
+sys.path.insert(0, HERE)
+import drums  # noqa: E402
 
 MEDIA = os.path.join(kit.ROOT, "Contents/mods/GoMExtensionGunsOfTien/42/media")
 TEX_DIR = os.path.join(MEDIA, "textures/weapons/GunsOfTien")
@@ -312,6 +314,18 @@ def build_magazine(rounds):
     return b.to_object("556x45Magazine%d_AUG" % rounds)
 
 
+# Beta's C-Mag for the AUG (2026-12-02, scripts/drums.py; main mod: Beta's twin drum dates from 1987 and its list
+# includes the AUG): the 5.56 housing on a straight AUG-shaped feed clip leaning as the magazines do at their lips,
+# the drums' tops 24 mm down the clip (the well's mouth is 13 mm under the lips; the release lever behind it reaches
+# H 66), black.
+CMAG = drums.spec(drums.CMAG_556, tw=MAG_W, td=MAG_D, drop=24.0, mat="dark")
+CMAG_XF = drums.raked(-MAG_RAKE)
+
+
+def build_cmag():
+    return drums.build(CMAG, CMAG_XF, "556x45Magazine100_AUG", kit.Builder)
+
+
 # ==================================================================================================
 # Painting
 # ==================================================================================================
@@ -457,6 +471,8 @@ def paint(maps, kind):
         face = (n[..., 0] < -0.7) & (np.abs(p[..., 0]) > W_STOCK + 0.2)
         col[face & ((np.abs(H - 118.5) < 0.5) | (np.abs(H - 122.5) < 0.5))] *= 0.6
         col[face & (L < PORT[0] + 2.0)] *= 0.55
+    elif kind == "cmag":
+        drums.paint(maps, CMAG, CMAG_XF, col, kit)
     elif isinstance(kind, int):
         paint_mag(maps, col, kind)
     col = common(maps, col, mat)
@@ -563,6 +579,10 @@ def main():
     texture(maps, ["body", "carrier", "bolt", "foregrip"], 256, os.path.join(TEX_DIR, "AUG.png"))
     for r, m in zip(MAG_LEN, mags):
         texture([bake(m, [m], 128)], [r], 128, os.path.join(TEX_DIR, m.name + ".png"))
+    cmag = build_cmag()
+    kit.unwrap([cmag], 0.012)
+    texture([bake(cmag, [cmag], 128)], ["cmag"], 128, os.path.join(TEX_DIR, cmag.name + ".png"))
+    mags.append(cmag)
 
     bounds = {o.name: kit.bounds_of(o) for o in (body, bolt, handle, fg)}
     bounds["AUG_BOLT_fired"] = kit.bounds_of(bolt, (0, -CARRIER_TRAVEL * K, 0))

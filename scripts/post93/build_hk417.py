@@ -61,6 +61,8 @@ R = sr.R
 P93 = hk.P93
 OUT_GUN = os.path.join(P93, "models_X/weapons/firearms/GunsOfTienPost93_HK417.fbx")
 OUT_MAGS = os.path.join(P93, "models_X/weapons/magazines/GunsOfTienPost93_HK417_magazines.fbx")
+OUT_DRUM = os.path.join(P93, "models_X/weapons/magazines/GunsOfTienPost93_HK417_drum.fbx")
+DRUM_TEX = os.path.join(P93, "textures/weapons/GunsOfTienPost93/762x51Magazine50_HK417.png")
 POINTS = os.path.join(HERE, "hk417_points.json")
 
 # the photo (b_028.jpg, px) to gun mm: along the bore from the trigger guard opening's centre, heights from the bore
@@ -398,6 +400,29 @@ def build_magazines(B, mag_point):
     return mags
 
 
+def build_drum(mag20):
+    """H&K's 50-round 7.62 drum (2026-12-02, scripts/drums.py; H&K: 206 mm tall, 128.5 across) on a feed tower fitted
+    to the 20-round magazine (straight, raked as it is; the squat 10 gives PCA no clear long axis), the drum's top 4 mm
+    under the well (the 20 shows 140 mm below it). Its own FBX and texture: the 10 / 20 share the HK417_MAG atlas, painted by make_hk417_art.py."""
+    import numpy as np
+    import build_mp7 as kit
+    import drums
+    co = np.array([v.co[:] for v in mag20.data.vertices]) / R
+    c = co.mean(axis=0)
+    a = np.linalg.svd(co - c)[2][0]
+    length = float(np.ptp(co @ a))
+    drop = length - 140.0 + 4.0
+    print("HK417 drum: the 20 is %.1f mm long, drum top %.1f mm under the lips (H&K's own: %.1f)"
+          % (length, drop, 206.0 - 2 * drums.HK_DRUM["r"]))
+    xf, (tw, td) = drums.fit_to(mag20, R, kit.K, up_game=(0.0, 0.0, 1.0))
+    s = drums.spec(drums.HK_DRUM, tw=tw, td=td, drop=drop)
+    drums.cycles_scene(bpy)
+    drum = drums.build(s, xf, "762x51Magazine50_HK417", kit.Builder)
+    drums.texture_one(drum, s, xf, kit, DRUM_TEX)
+    kit.export([drum], OUT_DRUM)
+    print("wrote", OUT_DRUM, "tw %.1f td %.1f" % (tw, td))
+
+
 def g(v):
     return round(v * R, 4) + 0.0
 
@@ -455,6 +480,7 @@ def main():
     os.makedirs(os.path.dirname(OUT_MAGS), exist_ok=True)
     bpy.ops.export_scene.fbx(filepath=OUT_MAGS, use_selection=True, object_types={'MESH'})
     print("wrote", OUT_MAGS, [o.name for o in mags])
+    build_drum(mags[1])
     with open(POINTS, "w") as fh:
         json.dump(allpts, fh, indent=2)
         fh.write("\n")

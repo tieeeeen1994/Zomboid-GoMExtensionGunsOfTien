@@ -78,6 +78,8 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
   every gun's lines, Guns of Marz's included, follow one format written from what the gun really takes (calibre,
   built-in parts, integrated rails, rail slots, optic limits, mounting and muzzle devices, bayonet), so none of them
   can promise a rail the gun does not have; every magazine lists the guns it fits
+- Guns of Marz's Mini-14 takes Beta's 100-round C-Mag twin drum (it had only its own magazines), found with Guns of
+  Marz's high-capacity AR magazines; with the Post-93 add-on also ProMag's 65-round drum
 - AWC Mk9 suppressor, with the stats of Guns of Marz's 9mm suppressors, found where Guns of Marz's suppressors are. Every 9mm suppressor fits every 9mm pistol and submachine gun
   that takes the mount. All 9mm guns share one muzzle mount,
   Guns of Marz's pistol mount renamed "9x19mm Family Muzzle Mounting Device"; mounts of the old 9mm SMG kind in a
@@ -192,14 +194,15 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
 - IMI's Uzi, Mini Uzi and Micro Uzi, all held one-handed like the MP5K and MAC-10; the Uzi is carried on the back, its
   metal stock folding under the receiver, the Mini and Micro fit a holster (the Micro also an ankle holster), their
   stocks folding along the right side: automatic at 600, 950 and 1200 rounds a minute, or single shots
-- One set of IMI magazines fits all three: 20, 25 and 32 rounds, and long 40 and 50-round magazines
+- One set of IMI magazines fits all three: 20, 25 and 32 rounds, long 40 and 50-round magazines and Beta's 100-round
+  C-Mag twin drum
 - Every 9mm suppressor (the AWC Mk9, Guns of Marz's M&P and Shh9) fits all three on the 9x19mm muzzle mount
 - Guns of Marz's Picatinny rails fit the Uzi and Mini Uzi as short clamp-on rails: on the top cover for red dots (the
   Mini Uzi only the Reflex S2, the others reach its cocking knob), under the handguard for foregrips and on its left
   for lights; none on the Micro Uzi
 - Found with Guns of Marz's short SMGs (gun stores, pawn shops, survivalists, bandits); the Uzi also with its police
   SMGs and on SWAT zombies, and with its criminals' guns (criminal zombies, bandit bags, pawn shops, stashes); the long
-  magazines with its high-capacity magazines
+  magazines and the C-Mag with its high-capacity magazines
 
 ## Steyr TMP
 
@@ -225,12 +228,12 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
 - Steyr AUG A1, the green Austrian bullpup of 1977 (imported to the US until 1989): automatic at 700 rounds a minute
   or single shots, its integral 1.5x scope, and a front grip that folds forward under the barrel (Gunworks' Swap in
   the gun's menu and the firearm radial; unfolded, it steadies aim and automatic fire)
-- Its own translucent 30 and 42-round magazines
+- Its own translucent 30 and 42-round magazines and Beta's 100-round C-Mag twin drum
 - Guns of Marz's Picatinny Rail fits as a short rail on either side of the receiver: lights on the left, lasers on the
   right (no top rail: the integral scope is the optic)
 - Guns of Marz's AR muzzle parts: its muzzle mount, flash hider, compensator, muzzle brake and 5.56mm suppressors
 - Found with Guns of Marz's imported rifles (gun stores, pawn shops, police evidence, survivalists, rifle cases), with
-  .223 boxes; the 42-round magazine with its high-capacity magazines
+  .223 boxes; the 42-round magazine and the C-Mag with its high-capacity magazines
 
 ## Glock 21
 
@@ -349,14 +352,14 @@ Enable *GoM Extension: Guns of Tien - Post-93* as well.
   suppressor and Guns of Marz's pistol sights, pistol lasers and pistol lights
 - FN SCAR-L (Mk 16) and SCAR-H (Mk 17, long barrel) in flat dark earth: side-folding stock, rails all round for Guns of Marz optics, foregrips, bipods, lights and lasers; the SCAR-L takes Guns of Marz's STANAG magazines and AR muzzle parts, the SCAR-H its own 20 and 10-round magazines, a 50-round drum and an SOCOM762-RC suppressor
 - H&K UMP45 and UMP9: one polymer body with each gun's own magazines (UMP45 25, 20 and 10-round translucent .45 ACP magazines; UMP9 30-round 9mm), side-folding stock, two-round burst, rails all round for Guns of Marz optics, foregrips, lights and lasers; the UMP45 takes Guns of Marz's .45 muzzle mount and P45 suppressor, the UMP9 the AWC Mk9
-- Steyr AUG A3, AUG Para and AUG HBAR on the A3 receiver: a short top rail and a right-side rail for Guns of Marz optics and lasers, Guns of Marz's Picatinny Rail on the left for its lights, the AUG's folding front grip; the A3 (green) takes the AUG A1's 30 and 42-round magazines and Guns of Marz's AR muzzle parts, the 9mm Para (sand) Steyr's 25 and 32-round magazines and the AWC Mk9, the 7.62x39mm HBAR (green) a heavy barrel, a folding bipod, Steyr's 30-round magazine and a 50-round one
-- KRISS Vector .45 (flat dark earth, held two-handed) and 9mm (sand, held one-handed like Guns of Marz's MP5K), the Super V submachine guns: Glock magazines (the .45 the Glock 21's 13 and KRISS's 30-round extended magazine, the 9mm Guns of Marz's Glock 17 17, Glock's 33 and KRISS's 40-round extended magazine; the long ones fit the Glock 21 and Guns of Marz's Glock 17 too), side-folding stock, two-round burst at about 1200 rounds a minute with little recoil, top and bottom rails for Guns of Marz optics and foregrips, Guns of Marz's Picatinny Rails on both sides for its lights and lasers; the .45 takes Guns of Marz's .45 muzzle mount and P45 suppressor, the 9mm the AWC Mk9
+- Steyr AUG A3, AUG Para and AUG HBAR on the A3 receiver: a short top rail and a right-side rail for Guns of Marz optics and lasers, Guns of Marz's Picatinny Rail on the left for its lights, the AUG's folding front grip; the A3 (green) takes the AUG A1's 30 and 42-round magazines and C-Mag and Guns of Marz's AR muzzle parts, the 9mm Para (sand) Steyr's 25 and 32-round magazines and the AWC Mk9, the 7.62x39mm HBAR (green) a heavy barrel, a folding bipod, Steyr's 30-round magazine and a 50-round one
+- KRISS Vector .45 (flat dark earth, held two-handed) and 9mm (sand, held one-handed like Guns of Marz's MP5K), the Super V submachine guns: Glock magazines (the .45 the Glock 21's 13 and KRISS's 30-round extended magazine, the 9mm Guns of Marz's Glock 17 17, Glock's 33 and KRISS's 40-round extended magazine; the long ones fit the Glock 21 and Guns of Marz's Glock 17 too; drums for both: ProMag's 40-round drum for the .45s and the Glock 21, Magpul's 50-round D-50 and Beta's 100-round C-Mag twin drum for the 9mms and Guns of Marz's Glock 17), side-folding stock, two-round burst at about 1200 rounds a minute with little recoil, top and bottom rails for Guns of Marz optics and foregrips, Guns of Marz's Picatinny Rails on both sides for its lights and lasers; the .45 takes Guns of Marz's .45 muzzle mount and P45 suppressor, the 9mm the AWC Mk9
 - KRISS Vector .45 Carbine (the Vector CRB Enhanced): the Vector .45 with an M-LOK handguard, a 16-inch barrel in a long shroud and an M4-type stock on a folding adapter, held two-handed; the same magazines, rails and muzzle parts, Guns of Marz foregrips under the handguard, harder-hitting, steadier, longer-ranged and quieter
 - KRISS Vector 9mm Pistol (the Vector SDP): the Vector 9mm without its stock, with an end cap and sling swivel and a thread protector, held one-handed like Guns of Marz's MP5K; the same magazines, rails and AWC Mk9, less steady and shorter-ranged, quicker to bring up
 - Desert Tech MDRx .223 and .308, semi-automatic bullpup rifles: the .223 (black, 16-inch barrel, ejects to the right) takes Guns of Marz's STANAG magazines and AR muzzle parts, the .308 (flat dark earth, 20-inch barrel, ejects forward) Magpul's 10, 20 and 25-round PMAG magazines and its 50-round D-50 drum, and the SCAR-H's SOCOM762-RC suppressor; a top rail for Guns of Marz optics, its optional left and right Picatinny rails (short M-LOK sections) for lights and lasers, foregrips under the .223's handguard, and on the .308 BLK LBL's ALX handguard with a built-in folding bipod (Guns of Marz's bipods do not fit the MDRx); the .308 also takes the SR-25's 20-round magazine
 - H&K HK416 D14.5RS, the piston-driven M4 of 2004: a 14.5-inch barrel, H&K's free-floating rail system with rails on all four sides for Guns of Marz optics, foregrips, bipods, lights and lasers, H&K's six-position stock and grip, automatic at 850 rounds a minute; its flip-up iron sights fold away under an optic (the rear under a red dot, both under a magnified scope); takes Guns of Marz's STANAG magazines and AR muzzle parts
 - Walther's HK416 .22 Tactical Pistol (about 2009 to 2018), the HK416 as a .22 LR pistol, shown as "HK416 .22 Quad Rail Pistol": held one-handed like Guns of Marz's MP5K, no stock, a short quad rail for Guns of Marz optics, foregrips, lights and lasers, H&K-style sights that come off under an optic, and a long round barrel shroud; semi-automatic with almost no recoil; H&K's 10, 20 and 30-round .22 LR magazines; .22 LR boxes turn up wherever 9mm boxes do
-- H&K HK417, the HK416's 7.62x51mm big brother of 2006, as the 16-inch "HK417 Battle Rifle" (Recce) and the 20-inch "HK417 Marksman Rifle" with a longer rail system: H&K's free-floating rails on all four sides for Guns of Marz optics, foregrips, bipods, lights and lasers, H&K's six-position stock and grip, automatic or single shots at 600 rounds a minute; H&K's own translucent 10 and 20-round magazines; the SCAR-H's 7.62x51mm muzzle mount and SOCOM762-RC suppressor; flip-up iron sights that fold under an optic
+- H&K HK417, the HK416's 7.62x51mm big brother of 2006, as the 16-inch "HK417 Battle Rifle" (Recce) and the 20-inch "HK417 Marksman Rifle" with a longer rail system: H&K's free-floating rails on all four sides for Guns of Marz optics, foregrips, bipods, lights and lasers, H&K's six-position stock and grip, automatic or single shots at 600 rounds a minute; H&K's own translucent 10 and 20-round magazines and its 50-round drum; the SCAR-H's 7.62x51mm muzzle mount and SOCOM762-RC suppressor; flip-up iron sights that fold under an optic
 - Flip-up iron sights follow the optic on the MP7s, the SCARs and the Vectors too, as on the HK416: up with no optic, the rear folded under a red dot or holographic sight, both folded under a magnified scope (the rear taken off where an optic's mount needs its spot on the rail)
 - Knight's Mk 11 Mod 0, the SR-25 as US special forces adopted it in 2000: a 20-inch barrel, Knight's rail handguard with rails on all four sides for Guns of Marz optics (its sniper scopes need no mount), foregrips, bipods, lights and lasers, semi-automatic; takes the SR-25's 20-round magazine, Magpul's PMAGs and D-50 drum and the SOCOM762-RC suppressor
 - TsKIB SOO's OTs-14 Groza bullpups of 1994, on the AKS-74U's mechanism, automatic: the Groza-1 (7.62x39mm, long barrel; Guns of Marz's AK-47 magazines and the RPK's 40 and drum; its AK muzzle mount and PBS-1, with which 7.62x39 US Subsonic cycles it; also with a GP-25 grenade launcher, switched to from Gunworks' radial menu like Guns of Marz's M16A2 with M203, firing its 40mm grenades), the compact Groza-2 Prototype (5.45x39mm, held like a pistol, Guns of Marz's AK-74 magazines, its AK muzzle mount and PBS-1) and the Groza-4 (9x39mm, Guns of Marz's AS VAL magazines, a built-in suppressor as on Guns of Marz's AS VAL); Guns of Marz's Picatinny rail fits on the carrying handle for its optics

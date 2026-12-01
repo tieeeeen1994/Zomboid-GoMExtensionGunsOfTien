@@ -102,7 +102,8 @@ local LISTS = {
     { "MarzWeapons/OnCreate/ItemSpawnerTable", "ItemSpawnerMap", "MarzGuns.World_Suppressor_Spawner",
         { "GunsOfTien.Mk9_Suppressor" }, "MarzGuns.M&P_Suppressor" },
     { "MarzWeapons/OnCreate/ItemSpawnerTable", "ItemSpawnerMap", "MarzGuns.World_HighCap_AR_Magazine_Spawner",
-        { "GunsOfTien.556x45Magazine42_AUG" } },
+        { "GunsOfTien.556x45Magazine42_AUG", "GunsOfTien.556x45Magazine100_AUG",       -- the C-Mags (2026-12-02),
+          "GunsOfTien.223Magazine100_Mini14" } },                                       -- beside GoM's own
 }
 
 -- the real muzzle devices (MuzzleFamilies.lua): one alternative per family in GoM's muzzle device spawner, the
@@ -182,7 +183,8 @@ local UZI_ALTERNATIVES = {
     { "MarzGuns.Zombie_Crime_Rifle_Spawner", uziAlternative(
         { "GunsOfTien.UZI" }, { "GunsOfTien.9x19Magazine32_UZI" }, 4) },
 }
-for _, mag in ipairs({ "GunsOfTien.9x19Magazine40_UZI", "GunsOfTien.9x19Magazine50_UZI" }) do
+for _, mag in ipairs({ "GunsOfTien.9x19Magazine40_UZI", "GunsOfTien.9x19Magazine50_UZI",
+    "GunsOfTien.9x19Magazine100_UZI" }) do                                -- its Beta C-Mag too (2026-12-02)
     UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_HighCap_Tactical_Magazine_Spawner", {
         { items = { mag }, maxAmountChance = 1 },
         { items = { "MarzGuns.9x19_Box" }, maxAmountChance = 2 },

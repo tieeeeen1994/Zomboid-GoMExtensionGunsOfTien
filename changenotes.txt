@@ -1,0 +1,16 @@
+3.28.0
+Drum magazines for every gun that had none and takes a real one, after an audit of all 85 magazine-fed guns.
+
+Main mod
+- Steyr AUG A1: Beta's 100-round C-Mag twin drum (Beta made one for the AUG; the C-Mag dates from 1987). It fits the Post-93 AUG A3 too.
+- Uzi, Mini Uzi and Micro Uzi: Beta's 100-round 9mm C-Mag.
+- Guns of Marz's Mini-14, which had only its own magazines: Beta's 100-round C-Mag.
+- Found with the high-capacity magazines (Guns of Marz's sandbox option Spawn High Cap Mags), and now and then fitted to a gun found in the world.
+
+Post-93 add-on
+- KRISS Vector .45, Vector .45 Carbine and the main mod's Glock 21: ProMag's 40-round drum.
+- KRISS Vector 9mm, Vector 9mm Pistol and Guns of Marz's Glock 17: Magpul's 50-round D-50 and Beta's 100-round 9mm C-Mag.
+- HK417 Battle Rifle and Marksman Rifle: H&K's 50-round drum.
+- Guns of Marz's Mini-14: ProMag's 65-round drum.
+
+Every drum faces forward like the other drums in the mod, and weighs what Guns of Marz's drums of the same size weigh.
