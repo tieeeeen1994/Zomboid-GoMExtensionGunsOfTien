@@ -87,6 +87,13 @@ module GunsOfTien {
         ModelWeaponPart              = GunsOfTien.RPD_Integrated_Bipod_Folded GunsOfTien.RPD_BIPOD_FOLDED integrated_bipod integrated_bipod,
         ModelWeaponPart              = GunsOfTien.RPD_Integrated_Bipod_Deployed GunsOfTien.RPD_BIPOD_DEPLOYED integrated_bipod integrated_bipod,
         ModelWeaponPart              = GunsOfTien.762x39Drum100_RPD GunsOfTien.762x39Drum100_RPD magazine magazine,
+        ModelWeaponPart              = GunsOfTien.TSLMG_Suppressor GunsOfTien.TSLMG_Suppressor_LK canon canon,
+        ModelWeaponPart              = GunsOfTien.TBLMG_Muzzle_Brake GunsOfTien.TBLMG_Muzzle_Brake_LK canon canon,
+        ModelWeaponPart              = GunsOfTien.TCLMG_Compensator GunsOfTien.TCLMG_Compensator_LK canon canon,
+        ModelWeaponPart              = GunsOfTien.TFLMG_Flash_Hider GunsOfTien.TFLMG_Flash_Hider_LK canon canon,
+        ModelWeaponPart              = MarzGuns.AK_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.SCARH_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = MarzGuns.AR_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
         KnockBackOnNoDeath           = true,
     }
 

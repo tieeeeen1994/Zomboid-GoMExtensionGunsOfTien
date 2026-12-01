@@ -399,7 +399,9 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   as our adapter at the shroud's front), every 9mm can (the Mk9 on the MAC's 3/4x10 thread); SR-25, FAL, G3, M14,
   M24, PSG-1 and Remington 700 Post-93's 7.62x51mm mount and SOCOM762-RC (lines and MountOn are no-ops without
   Post-93). **No mount where nothing of the family fits** (a mount that enables nothing): RPD and M60 (belt fed, no
-  machine-gun can in either family), AUG HBAR (an AUG, not an AK: no AK thread; first given the AK family by mistake), Colt SAA (cylinder gap), MP5K (flush barrel, only the K-N had threads), MP5SD
+  machine-gun can in either family; since 2026-12-01 they have their own LMG line, see "Invented parts"), AUG HBAR
+  (Steyr's 7.62x39mm AUG, an AUG and never an AK part, user 2026-12-01: "AUG HBAR is part of the AUG family which is
+  not russian"; it takes the AUGs' AR mount since then), Colt SAA (cylinder gap), MP5K (flush barrel, only the K-N had threads), MP5SD
   (integral). **9mm cans unified** (user: "opening the pistol suppressors to SMGs can introduce a bad balance", then "change the
   9mm suppressor to also take into pistols and SMGs... make the Mk9 the same as the others", then "make it the
   same"): every GoM can has the same stats (sound and volume x0.3, damage x0.9, no flash; only the
@@ -581,6 +583,20 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   - Loot: main Loot.lua from the table (one alternative per mount and kind group; a mount of the other mod only
     while its item exists). Post-93 has no invented items of its own.
   - Gaps left on purpose, per gun: TODO.md. The spawner is thinner per part with this many families.
+  - **Left-out guns** (user's answers, 2026-12-01): built-in suppressors and double barrels stay without parts;
+    **LMGs have their own line** (user: "LMGs get their own more durable suppressors ... also their own muzzle
+    devices, but the mount should be the same"): class `LMG`, families `LA` (M249, AUG HBAR: AR mount), `LK` (RPD:
+    AK), `LR` (RPK, RPK-74: AK), `LM` (M60: 7.62x51mm), `LB` (BAR: .30-06); D 30 mm, lengths 70-80, can 50 x 250;
+    can wear class `lmg` 150 / 1 in 30 (GoM's MKI 60 / 15). The AR mount joined `SLIM_MOUNTS` (only the M249 and
+    HBAR draw it slim: no other gun takes our parts on it). `canon`: M60 at its own hider's rear (43 mm, it screws
+    off), HBAR at its brake's rear (`CANON_AT_MUZZLE` takes a distance back now), the A-91M Prototype at its own
+    device's rear (as built; family `54P` at 34 mm so the parts cover it), the rest at the bore's front. SVD / SVU /
+    A-91M Prototype on the 7.62x54mmR mount, AA-12 / SPAS-12 / Trench Gun / Model 1887 on the 12 gauge one.
+  - **The AUG HBAR is an AUG** (user: "AUG HBAR is part of the AUG family which is not russian"): never AK parts or
+    the AK mount; it takes the AUGs' AR mount.
+  - **GoMAttachments.lua's model lines are kept per line, not per gun** (found the same day): its `apply()` also runs
+    at file load, before MuzzleFamilies.lua adds lines, and the AA-12 (rail lines there) was marked done then and
+    never got its muzzle lines (attachment_audit: "fittable but no ModelWeaponPart line").
 - **M249 Light Machine Gun** (user, 2026-10-22; building): the main mod's first gun (adopted 1982, so it is 1993
   material). The PIP gun ("M249E2", the user's word for it), its own 200-round box plus every GoM STANAG in one
   profile (STANAG jam x2), two Auto rates 750 / 1000 (the original gas regulator, the user's choice over the PIP's one

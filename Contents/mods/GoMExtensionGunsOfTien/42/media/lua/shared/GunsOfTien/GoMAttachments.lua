@@ -157,15 +157,23 @@ local function addPoints()
     end
 end
 
-local patched = {}       -- gun item scripts given their lines (scripts are new objects after a reload)
+-- gun item script -> the lines it was given (scripts are new objects after a reload). Kept per line, not per gun:
+-- apply() also runs at file load, before MuzzleFamilies.lua adds its lines, and a gun that already had lines here
+-- (the AA-12's rails) was marked done then and never got its muzzle lines (found 2026-12-01)
+local patched = {}
 
 local function addLines()
     for gun, lines in pairs(LINES) do
         local script = ScriptManager.instance:getItem(gun)
-        if script and not patched[script] then
-            patched[script] = true
+        if script then
+            local done = patched[script] or {}
+            patched[script] = done
             for _, line in ipairs(lines) do
-                script:DoParam("ModelWeaponPart = " .. line[1] .. " " .. line[2] .. " " .. line[3] .. " " .. line[3])
+                local text = line[1] .. " " .. line[2] .. " " .. line[3] .. " " .. line[3]
+                if not done[text] then
+                    done[text] = true
+                    script:DoParam("ModelWeaponPart = " .. text)
+                end
             end
         end
     end

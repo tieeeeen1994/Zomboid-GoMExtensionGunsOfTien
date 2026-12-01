@@ -342,6 +342,13 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = MarzGuns.TR06X_Scope MarzGuns.TR06X_Scope scope scope,
         ModelWeaponPart              = MarzGuns.PSO1_Scope MarzGuns.PSO1_Scope scope scope,
         ModelWeaponPart              = MarzGuns.LRX12X_Scope MarzGuns.LRX12X_Scope scope scope,
+        ModelWeaponPart              = GunsOfTien.TS30_Suppressor GunsOfTien.TS30_Suppressor_54P canon canon,
+        ModelWeaponPart              = GunsOfTien.TB30_Muzzle_Brake GunsOfTien.TB30_Muzzle_Brake_54P canon canon,
+        ModelWeaponPart              = GunsOfTien.TC30_Compensator GunsOfTien.TC30_Compensator_54P canon canon,
+        ModelWeaponPart              = GunsOfTien.TF30_Flash_Hider GunsOfTien.TF30_Flash_Hider_54P canon canon,
+        ModelWeaponPart              = MarzGuns.AK_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.SCARH_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTien.762x54R_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Short canon canon,
         KnockBackOnNoDeath           = true,
     }
 

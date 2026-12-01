@@ -87,7 +87,7 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
   M249 too), and suppressors only where the real gun takes one: the 5.56mm suppressors on the Model 70, XM177 and AUG
   A1 (not the M249: real ones are machine-gun suppressors), the PBS-1 on the SKS, the P45 on the Thompson and Camp
   Carbine, every 9mm suppressor on the TEC-9, and with the Post-93 add-on the SOCOM762-RC on
-  the SR-25, FN FAL, G3, M14, M24, PSG-1 and Remington 700. No mount on the RPD, M60, AUG HBAR, Colt Single Action Army, MP5K or
+  the SR-25, FN FAL, G3, M14, M24, PSG-1 and Remington 700. No mount on the Colt Single Action Army, MP5K or
   MP5SD, where nothing would fit
 - Real muzzle devices, each fitting only the guns the real one was made for, on its calibre's muzzle mount: the AKM
   slant compensator (AK-47, RPK, SKS), the AK-74 muzzle brake (every AK: AK-74, AKS-74U, RPK-74, AK-47, RPK, SKS) and
@@ -120,6 +120,11 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
   mounts for 7.62x25mm (TT-33, PPSh-41, Bizon-2-07), .30-30 (Model 1894), .45-70 (Model 1895), .38 / .357 (Python,
   Rhino, Detective .38, MP-412, both Model 1873s) and .44 (Model 629); the .22 LR mount also fits the PPK, the 9x18mm
   one the Skorpion and Bizon
+- Light machine guns have a line of their own ("TS-LMG", "TB-LMG", "TC-LMG", "TF-LMG"): bigger parts, and a suppressor
+  built for sustained fire (it lasts two and a half times as long as Guns of Marz's rifle suppressors and wears half
+  as often), on each gun's usual muzzle mount: M249 and AUG HBAR on the AR mount, RPD, RPK and RPK-74 on the AK mount,
+  M60 on the 7.62x51mm mount, BAR on the .30-06 mount. The SVD, SVU and A-91M Prototype take the 7.62x54mmR mount and
+  the .30 class parts, the AA-12, SPAS-12, Trench Gun and Model 1887 the 12 gauge mount and its parts
 - Guns of Marz's MP5 is named for what it is, the MP5A3 (retractable stock). In game no gun name carries its maker, Guns of Marz's included, and every pistol's ends in "Pistol": the Remington 870 shows as "Model 870 Shotgun", the Colt M1911 as "M1911 Pistol", the Steyr AUG A1 as "AUG A1 Assault Rifle"; this list gives the full names
 - Follows Guns of Marz's November 2026 update on every gun of this mod and the Post-93 add-on: each gun has its
   class's optimal range (submachine guns 3-11 tiles, machine pistols 2-10, carbines 4-13 or 5-14, assault rifles 7-17,

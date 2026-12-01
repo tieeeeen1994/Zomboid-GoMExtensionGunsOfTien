@@ -47,6 +47,7 @@ NINE_MOUNT = 'MarzGuns.Pistol_Muzzle_Mount_Device'
 OLD_NINE_MOUNT = 'GunsOfTien.SMG9_Muzzle_Mount_Device'
 ACP45_MOUNT = 'MarzGuns.45_Muzzle_Mount_Device'
 NATO762_MOUNT = 'GunsOfTienPost93.SCARH_Muzzle_Mount_Device'
+AR_MOUNT = 'MarzGuns.AR_Muzzle_Mount_Device'          # slim only where our parts need it: the M249, the AUG HBAR
 MP7_MOUNT = 'GunsOfTienPost93.MP7_Muzzle_Mount_Device'
 
 # Family mounts for the calibres that had none (2026-12-01, TODO.md "Muzzle devices for every calibre"), one per
@@ -85,6 +86,9 @@ CAN_CLASS = {
     'rifle': dict(durability=(60, 15), shot='CapGunRevolverShoot'),
     'pistol': dict(durability=(100, 15), shot='CapGunRifleShoot'),
     'wipe': dict(durability=(40, 8), shot='CapGunRevolverShoot'),
+    # machine-gun cans are built for sustained fire (user, 2026-12-01: "LMGs get their own more durable
+    # suppressors"): two and a half times GoM's MKI's condition, wearing half as often
+    'lmg': dict(durability=(150, 30), shot='CapGunRevolverShoot'),
 }
 
 AK762 = ['MarzGuns.AK47', 'GunsOfTien.RPK', 'MarzGuns.SKS', 'GunsOfTienPost93.GROZA1', 'GunsOfTienPost93.GROZAGL',
@@ -256,11 +260,17 @@ FAMILIES = {f['tag']: f for f in [
     dict(tag='725', mounts=['GunsOfTien.762x25_Muzzle_Mount_Device'], family='7.62x25mm',
          guns=['GunsOfTien.PPSH41', 'GunsOfTien.TT33', P93 + 'BIZON207'], bore=8.0, scale=0.000603,
          size=(21,) + PISTOL, can=(35, 180)),
-    dict(tag='54R', mounts=[R54_MOUNT], family='7.62x54mmR', guns=['MarzGuns.MOSIN'], bore=8.0,
+    dict(tag='54R', mounts=[R54_MOUNT], family='7.62x54mmR', guns=['MarzGuns.MOSIN', 'MarzGuns.SVD'], bore=8.0,
          scale=0.00061, size=(23,) + RIFLE, can=(40, 200)),
     # the SV-98 at its own size: a part there goes over the thread protector sleeve our model carries (r 0.0082)
-    dict(tag='54S', mounts=[R54_MOUNT], family='7.62x54mmR', guns=[P93 + 'SV98'], bore=8.0,
+    # also the SVU (its muzzle unit is part of the model: a part goes on ahead of it)
+    dict(tag='54S', mounts=[R54_MOUNT], family='7.62x54mmR',
+         guns=[P93 + 'SV98', 'GunsOfTien.SVU'], bore=8.0,
          scale=0.000603, size=(29,) + RIFLE, can=(40, 200)),
+    # the A-91M Prototype: its own muzzle device (r 0.0082 x 0.030, it screws off) sits round the part's rear from
+    # `canon`, so the parts are wider there (a hider's slotted body showed it through its slots at 29 mm)
+    dict(tag='54P', mounts=[R54_MOUNT], family='7.62x54mmR', guns=[P93 + 'A91MPROTO'], bore=8.0,
+         scale=0.000603, size=(34,) + RIFLE, can=(42, 200)),
     dict(tag='3006', mounts=[M3006_MOUNT], family='.30-06', guns=['MarzGuns.M1903', 'MarzGuns.M1_GARAND'], bore=8.0,
          scale=0.00062, size=(23,) + RIFLE, can=(40, 200)),
     dict(tag='3030', mounts=['GunsOfTien.3030_Muzzle_Mount_Device'], family='.30-30', guns=['MarzGuns.W1894'],
@@ -277,8 +287,22 @@ FAMILIES = {f['tag']: f for f in [
     dict(tag='50AE', mounts=[AE50_MOUNT], family='.50 AE', guns=['MarzGuns.DEAGLE'], bore=13.0, scale=0.000636,
          size=(26,) + PISTOL, can=(40, 185)),
     dict(tag='12G', mounts=[G12_MOUNT], family='12 Gauge',
-         guns=['MarzGuns.REMINGTON_870', 'MarzGuns.MOSSBERG_590', 'MarzGuns.BENELLI_M4'], bore=18.6, scale=0.00063,
+         guns=['MarzGuns.REMINGTON_870', 'MarzGuns.MOSSBERG_590', 'MarzGuns.BENELLI_M4', 'MarzGuns.AA12',
+               'MarzGuns.SPAS12', 'MarzGuns.TRENCHGUN', 'MarzGuns.W1887'], bore=18.6, scale=0.00063,
          size=(32, 70, 64, 72), can=None),
+    # Light machine guns (user, 2026-12-01: "LMGs get their own more durable suppressors ... also their own muzzle
+    # devices, but the mount should be the same"): bigger parts on each gun's usual mount, by the gun's proportion.
+    # The AUG HBAR is Steyr's (user: "part of the AUG family which is not russian"): the AUGs' AR mount.
+    dict(tag='LA', mounts=[AR_MOUNT], family='AR', guns=['GunsOfTien.M249', P93 + 'AUGHBAR'], bore=7.9,
+         scale=0.000603, size=(30, 76, 70, 80), can=(50, 250)),
+    dict(tag='LK', mounts=[AK_MOUNT], family='AK', guns=['GunsOfTien.RPD'], bore=7.9, scale=0.000603,
+         size=(30, 76, 70, 80), can=(50, 250)),
+    dict(tag='LR', mounts=[AK_MOUNT], family='AK', guns=['GunsOfTien.RPK', 'GunsOfTien.RPK74'], bore=7.9,
+         scale=0.00064, size=(30, 76, 70, 80), can=(50, 250)),
+    dict(tag='LM', mounts=[NATO762_MOUNT], family='7.62x51mm', guns=['MarzGuns.M60'], bore=7.9, scale=0.00062,
+         size=(30, 76, 70, 80), can=(50, 250)),
+    dict(tag='LB', mounts=[M3006_MOUNT], family='.30-06', guns=['MarzGuns.BAR'], bore=7.9, scale=0.00062,
+         size=(30, 76, 70, 80), can=(50, 250)),
 ]}
 # class: its families (the first is the item's own size: floor model, icon), kinds, label, and for the suppressor
 # GoM's wear class, the tooltip's cut (GoM's way, from the class's usual gun: the HK416 .22, GoM's own 9mm and .45
@@ -288,11 +312,14 @@ CLASSES = [
          can=('pistol', (50, 14, 0.05, 0.05), 0.6)),
     dict(tag='9', families=['919', '918', '939', '357'], kinds='SBCH', label='9mm, .38 and .357 Weapons',
          can=('pistol', (70, 20, 0.05, 0.1), 0.8)),
-    dict(tag='30', families=['739', '725', '54R', '54S', '3006', '3030', '751'], kinds='SBCH',
+    dict(tag='30', families=['739', '725', '54R', '54S', '54P', '3006', '3030', '751'], kinds='SBCH',
          label='.30 Calibre and 7.62mm Weapons', can=('rifle', (105, 126, 0.1, 0.15), 1.0)),
     dict(tag='45', families=['45A', '44M', '4570', '50AE'], kinds='SBCH', label='.44, .45 and .50 Weapons',
          can=('pistol', (80, 25, 0.1, 0.1), 1.0)),
     dict(tag='12', families=['12G'], kinds='BCH', label='12 Gauge Shotguns', can=None),
+    # the tooltip's cut from the M249 (180 / 51, 1.0-1.8)
+    dict(tag='LMG', families=['LA', 'LK', 'LR', 'LM', 'LB'], kinds='SBCH', label='Light Machine Guns',
+         can=('lmg', (125, 36, 0.1, 0.2), 1.4)),
 ]
 MOUNTS += [
     dict(node='762x25_Muzzle_Mount_Device', name='7.62x25mm Family Muzzle Mounting Device', family='7.62x25mm',
@@ -307,6 +334,14 @@ MOUNTS += [
     dict(node='44_Muzzle_Mount_Device', name='.44 Family Muzzle Mounting Device', family='.44',
          guns=['MarzGuns.SW629']),
 ]
+# the guns left out until 2026-12-01 join the mounts of their calibres (user: "let's handle the left out guns";
+# still out: built-in suppressors and the double barrels, by the user's choice, and the MP5K and Colt SAA)
+for _m in MOUNTS:
+    _m['guns'] = _m['guns'] + {
+        '762x54R_Muzzle_Mount_Device': ['MarzGuns.SVD', 'GunsOfTien.SVU', P93 + 'A91MPROTO'],
+        '3006_Muzzle_Mount_Device': ['MarzGuns.BAR'],
+        '12G_Muzzle_Mount_Device': ['MarzGuns.AA12', 'MarzGuns.SPAS12', 'MarzGuns.TRENCHGUN', 'MarzGuns.W1887'],
+    }.get(_m['node'], [])
 for _m in MOUNTS:                                   # the guns the invented parts bring to the older new mounts
     if _m['node'] == '22LR_Muzzle_Mount_Device':
         _m['guns'] = ['GunsOfTien.PPK'] + _m['guns']
@@ -320,10 +355,19 @@ CANON.update({
     'MarzGuns.PYTHON': (0.0, 0.2004, -0.0455), 'MarzGuns.RHINO': (0.0, 0.1861, -0.0240),
     'MarzGuns.DETECTIVE_38': (0.0, 0.1491, -0.0385), 'MarzGuns.MP412': (0.0, 0.1924, -0.0385),
     'MarzGuns.SW629': (0.0, 0.2359, -0.0470),
+    # the guns left out until then: the bore's front; the M60's at the rear of its own flash hider (43 mm long,
+    # r 0.0064; it screws off), which an LMG part covers
+    'MarzGuns.SVD': (0.0, 0.6615, 0.0262), 'MarzGuns.BAR': (0.0, 0.5330, 0.0276),
+    'MarzGuns.M60': (0.0, 0.4701, 0.0398), 'MarzGuns.AA12': (0.0, 0.4136, 0.0277),
+    'MarzGuns.SPAS12': (0.0, 0.4577, 0.0376), 'MarzGuns.TRENCHGUN': (0.0, 0.4216, 0.0249),
+    'MarzGuns.W1887': (0.0, 0.5015, 0.0384),
 })
-# our own models that get `canon` at their `muzzle` point (patch_models: the generators' model files)
-CANON_AT_MUZZLE = {'GunsOfTien.PPK', 'GunsOfTien.SKORPION', 'GunsOfTien.PPSH41', 'GunsOfTien.TT33',
-                   P93 + 'BIZON', P93 + 'BIZON207'}
+# our own models that get `canon` this far (game units) behind their `muzzle` point, where they have none
+# (patch_models: the generators' model files): the AUG HBAR's at the rear of its ported brake (30 mm game; it
+# screws off, an LMG part covers it)
+CANON_AT_MUZZLE = {'GunsOfTien.PPK': 0.0, 'GunsOfTien.SKORPION': 0.0, 'GunsOfTien.PPSH41': 0.0,
+                   'GunsOfTien.TT33': 0.0, P93 + 'BIZON': 0.0, P93 + 'BIZON207': 0.0, 'GunsOfTien.RPD': 0.0,
+                   'GunsOfTien.SVU': 0.0, P93 + 'AUGHBAR': 0.0300}
 _KIND = {'B': ('brake', 'TB', 'Muzzle_Brake', 'Muzzle Brake'), 'C': ('comp', 'TC', 'Compensator', 'Compensator'),
          'H': ('hider', 'TF', 'Flash_Hider', 'Flash Hider'), 'S': ('can', 'TS', 'Suppressor', 'Suppressor')}
 INVENTED_MODELS = {}                                # mesh node -> (mod, mesh, scale) for MODELS
@@ -442,7 +486,7 @@ MODELS.update(INVENTED_MODELS)        # the invented parts' meshes at each famil
 # gun's own flash hider, and the SF3P covers it.
 SLIM_MOUNT = 'GunsOfTien.Muzzle_Mount_Device_Slim'
 SLIM_MOUNT_SCALE = 0.55
-SLIM_MOUNTS = [AK_MOUNT, ACP45_MOUNT, NINE_MOUNT, OLD_NINE_MOUNT, NATO762_MOUNT] + SLIM_MOUNTS_MORE
+SLIM_MOUNTS = [AK_MOUNT, ACP45_MOUNT, NINE_MOUNT, OLD_NINE_MOUNT, NATO762_MOUNT] + SLIM_MOUNTS_MORE + [AR_MOUNT]
 # the new family mounts (MOUNTS): a thread collar shorter than the shortest part on them (the Desert Eagle brake,
 # 0.0204 long): r 0.0036 x 0.0185
 SHORT_MOUNT = 'GunsOfTien.Muzzle_Mount_Device_Short'
@@ -593,7 +637,9 @@ def patch_models(text, module):
         muzzle = re.search(r'([ \t]*)attachment\s+muzzle\s*\{\s*offset\s*=\s*([-\d. ]+),[^}]*\}[ \t]*\n', m.group(2))
         if not muzzle:
             return m.group(0)
-        line = (f"{muzzle.group(1)}attachment canon {{ offset = {muzzle.group(2).strip()}, "
+        x, y, z = (float(c) for c in muzzle.group(2).split())
+        y -= CANON_AT_MUZZLE[f"{module}.{m.group(1)}"]
+        line = (f"{muzzle.group(1)}attachment canon {{ offset = {x:.4f} {y:.4f} {z:.4f}, "
                 f"rotate = 0.0000 0.0000 0.0000, }}\n")
         at = m.start(2) - m.start(0) + muzzle.end()
         return m.group(0)[:at] + line + m.group(0)[at:]

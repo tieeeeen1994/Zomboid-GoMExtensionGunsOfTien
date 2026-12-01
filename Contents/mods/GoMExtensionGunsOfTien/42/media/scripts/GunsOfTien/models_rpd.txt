@@ -5,6 +5,7 @@ module GunsOfTien {
         texture  = weapons/GunsOfTien/RPD,
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.4721 0.0223, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.4721 0.0223, rotate = 0.0000 0.0000 0.0000, }
         attachment magazine { offset = 0.0000 0.1266 0.0012, rotate = 0.0000 0.0000 0.0000, }
         attachment bolt_fired { offset = 0.0000 -0.0603 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }

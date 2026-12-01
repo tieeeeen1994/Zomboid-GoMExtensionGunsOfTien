@@ -45,6 +45,7 @@ module GunsOfTienPost93 {
         texture  = weapons/GunsOfTienPost93/AUGHBAR,
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.3407 0.0262, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.3107 0.0262, rotate = 0.0000 0.0000 0.0000, }
         attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
         attachment magazine { offset = 0.0000 -0.0736 -0.0060, rotate = 0.0000 0.0000 0.0000, }
         attachment scope { offset = 0.0000 0.0332 0.0487, rotate = 0.0000 0.0000 0.0000, }

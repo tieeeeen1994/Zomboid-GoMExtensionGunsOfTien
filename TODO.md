@@ -127,11 +127,15 @@ and TB / TC / TF -12, each drawn on a gun at its calibre family's size; five mor
   TEC-9, Glock 17). Also fixed there: parts with a top were upside down on pistol-held guns (the Clark compensator
   since 3.20.0, the Desert Eagle brake's ports and the Kedr-B can's lug of the same day).
 
-Still without a mount, by choice (a gun, not a calibre):
-- [ ] SVD, SVU, A-91M Prototype (7.62x54mmR; the SVD's hider and the SVU's muzzle unit are part of the models),
-      BAR (.30-06, its own flash hider), Colt Single Action Army (.45), AA-12, SPAS-12, Trench Gun, Model 1887 and
-      the double barrels (12 gauge), and those left out before (RPD, M60, AUG HBAR, MP5K, MP5SD, Groza-4, AS VAL,
-      SV-99). Give them a mount if the user wants every gun covered, not every calibre.
+Left-out guns handled the same day (user's answers, 2026-12-01): built-in suppressors (MP5SD, Groza-4, AS VAL,
+SV-99) and the double barrels (Double Barrel, Model 555, TOZ-34, sawn or not) stay without parts; the LMGs got their
+own line (TS / TB / TC / TF-LMG: M249, AUG HBAR, RPD, RPK, RPK-74, M60, BAR) on their usual mounts; SVD, SVU, A-91M
+Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and parts (docs/muzzle_leftout_review.jpg).
+- [ ] MP5K and Colt Single Action Army: asked, no answer yet (left out under the real-fit rule: flush barrel end,
+      cylinder gap).
+- [ ] The RPK, RPK-74 and BAR were counted as LMGs by Claude (not asked): confirm.
+- [ ] **Durability for muzzle devices** (user, 2026-12-01: "In the future the compensator, muzzle break and flash
+      hider may also have durability"): today only suppressors wear (GoM's AttachmentsDurability).
 - [ ] GoM's muzzle device spawner picks one family at a time, and there are many more families now, so each part
       is rarer than before. Weigh the spawner if parts turn out too hard to find.
 

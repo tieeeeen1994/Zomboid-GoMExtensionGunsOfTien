@@ -20,10 +20,11 @@
       apart).
     - SR-25, FAL, G3, M14 (SureFire SF3P-762 / SFMB-762 devices for each), Remington 700, M24 and PSG-1 (threaded by
       a gunsmith, as the Model 70): the SOCOM762-RC (Post-93; every line and MountOn here is a no-op without it).
-    No mount at all where nothing of the family would fit: the RPD (belt fed, the PBS-1 is a rifle can), M60 (the
-    SOCOM762-RC is not SureFire's belt-fed can), AUG HBAR (a Steyr AUG, not an AK: the AK family is the AK's 14x1 LH
-    thread, which no AUG has), Colt Single Action Army (the cylinder gap), MP5K (its barrel ends
-    flush, only the MP5K-N had threads) and MP5SD (integral can).
+    No mount at all where nothing would fit: Colt Single Action Army (the cylinder gap), MP5K (its barrel ends
+    flush, only the MP5K-N had threads) and MP5SD (integral can). The light machine guns (RPD, M60, M249, AUG HBAR,
+    RPK, RPK-74, BAR) take no rifle can, but have their own line since 2026-12-01 (scripts/muzzle_devices.py
+    FAMILIES 'L*'): the RPD the AK mount, the M60 the 7.62x51mm one, and the AUG HBAR, a Steyr AUG (user: "part of
+    the AUG family which is not russian"), the AUGs' AR mount.
 
     `canon` sits where the real device would screw on: the rear of the gun's own flash hider (G3, M14 ahead of
     its front sight, XM177's moderator, M249, as GoM's AR-15 birdcage and our HK417) or the TEC-9's barrel
@@ -77,6 +78,10 @@ local GUNS = {
     ["MarzGuns.CAMP_CARBINE"] = { parts = ACP45, canon = { 0.0, 0.4466, 0.0151 } },
     ["MarzGuns.TEC9"] = { parts = join(NINE_MOUNTS, NINE_CANS), canon = { 0.0, 0.2088, -0.0405 } },  -- shroud's front
     ["GunsOfTien.SR25"] = { parts = NATO762 },
+    -- light machine guns: the mount only (their parts are the table's LMG line, muzzle_devices.py)
+    ["GunsOfTien.RPD"] = { parts = { AK[1] } },
+    ["GunsOfTienPost93.AUGHBAR"] = { parts = { AR_MOUNT } },
+    ["MarzGuns.M60"] = { parts = { NATO762[1] } },
     -- the FAL's own hider is 9 cm long: from its rear a 4 cm SureFire device left 5 cm of it sticking out ahead, so
     -- `canon` sits 3.98 cm (the SF3P's length) behind the bore's front and the devices cover its front instead
     ["MarzGuns.FAL"] = { parts = NATO762, canon = { 0.0, 0.5114, 0.0259 } },

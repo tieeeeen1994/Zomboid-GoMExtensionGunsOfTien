@@ -5,6 +5,7 @@ module GunsOfTien {
         texture  = weapons/GunsOfTien/SVU,
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.3567 0.0238, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.3567 0.0238, rotate = 0.0000 0.0000 0.0000, }
         attachment bolt_fired { offset = 0.0000 -0.0447 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment magazine { offset = 0.0000 -0.0316 0.0165, rotate = 0.0000 0.0000 0.0000, }
         attachment world { offset = 0.0182 -0.0299 0.0000, rotate = 180.0000 0.0000 180.0000, }

@@ -34,4 +34,9 @@ module Base {
         Fixer   = MarzGuns.RepairPack; Aiming=5,
         Fixer   = GunsOfTien.TS45_Suppressor; MetalWelding=2,
     }
+    fixing Fix TSLMG_Suppressor {
+        Require = GunsOfTien.TSLMG_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTien.TSLMG_Suppressor; MetalWelding=2,
+    }
 }
