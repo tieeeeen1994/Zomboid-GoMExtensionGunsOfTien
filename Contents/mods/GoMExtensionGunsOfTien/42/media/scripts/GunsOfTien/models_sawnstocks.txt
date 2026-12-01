@@ -258,12 +258,12 @@ module GunsOfTien {
         cullFace = None,
 
         attachment muzzle {
-            offset = 0.0000 0.6076 0.0223,
+            offset = 0.0000 0.5732 0.0214,
             rotate = -90.0000 0.0000 -180.0000,
         }
 
         attachment canon {
-            offset = 0.0000 0.6073 0.0217,
+            offset = 0.0000 0.5729 0.0217,
             rotate = 0.0000 0.0000 0.0000,
         }
 
@@ -278,17 +278,17 @@ module GunsOfTien {
         }
 
         attachment scope {
-            offset = 0.0000 0.1611 0.0521,
+            offset = 0.0000 0.0762 0.0395,
             rotate = 0.0000 0.0000 0.0000,
         }
 
         attachment rail_up {
-            offset = 0.0000 0.1262 0.0286,
+            offset = 0.0000 0.0883 0.0172,
             rotate = 0.0000 0.0000 0.0000,
         }
 
         attachment bayonet {
-            offset = 0.0000 0.5270 0.0006,
+            offset = 0.0000 0.5040 0.0006,
             rotate = 0.0000 0.0000 0.0000,
         }
     }
@@ -299,12 +299,12 @@ module GunsOfTien {
         cullFace = None,
 
         attachment muzzle {
-            offset = 0.0000 0.3250 0.0223,
+            offset = 0.0000 0.2906 0.0214,
             rotate = -90.0000 0.0000 -180.0000,
         }
 
         attachment canon {
-            offset = 0.0000 0.3247 0.0217,
+            offset = 0.0000 0.2903 0.0217,
             rotate = 0.0000 0.0000 0.0000,
         }
 
@@ -319,12 +319,12 @@ module GunsOfTien {
         }
 
         attachment scope {
-            offset = 0.0000 0.1611 0.0521,
+            offset = 0.0000 0.0762 0.0395,
             rotate = 0.0000 0.0000 0.0000,
         }
 
         attachment rail_up {
-            offset = 0.0000 0.1262 0.0286,
+            offset = 0.0000 0.0883 0.0172,
             rotate = 0.0000 0.0000 0.0000,
         }
     }
@@ -335,12 +335,12 @@ module GunsOfTien {
         cullFace = None,
 
         attachment muzzle {
-            offset = 0.0000 0.3250 0.0223,
+            offset = 0.0000 0.2906 0.0214,
             rotate = -90.0000 0.0000 -180.0000,
         }
 
         attachment canon {
-            offset = 0.0000 0.3247 0.0217,
+            offset = 0.0000 0.2903 0.0217,
             rotate = 0.0000 0.0000 0.0000,
         }
 
@@ -355,12 +355,12 @@ module GunsOfTien {
         }
 
         attachment scope {
-            offset = 0.0000 0.1611 0.0521,
+            offset = 0.0000 0.0762 0.0395,
             rotate = 0.0000 0.0000 0.0000,
         }
 
         attachment rail_up {
-            offset = 0.0000 0.1262 0.0286,
+            offset = 0.0000 0.0883 0.0172,
             rotate = 0.0000 0.0000 0.0000,
         }
 

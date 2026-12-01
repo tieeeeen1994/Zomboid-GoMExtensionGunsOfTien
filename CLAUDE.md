@@ -532,7 +532,11 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
     MOSIN.fbx is dated 2026-10-30, the same mesh (length 0.7544 both) 0.0344 further back (y -0.1815 .. 0.5729; our
     sawn copies keep the old place: stock end -0.1471, full barrel to 0.6073), and its `scope` point went from
     (0.1611, 0.0521) to (0.0762, 0.0395). So a Mosin jumps 0.0344 forward when its stock or barrel is sawn, and the
-    sawn models keep the old scope point. Not resized (first noted here as "shortened": wrong). TODO.md.
+    sawn models keep the old scope point. Not resized (first noted here as "shortened": wrong). **Fixed the same
+    day**: `scripts/move_nodes.py -- <fbx> <dy> <ref node> <ref front y> NODE...` moved the three MOSIN_BODY_*
+    nodes of GunsOfTien_SawnStocks.fbx by -0.0344 (the other twelve nodes compared equal before and after: counts,
+    UVs, bounds), and gen_scripts.py MOSIN_* now holds GoM's current muzzle, scope, rail_up and bayonet points.
+    The file's meshes are in game units (node scale 0.01, as every FBX of ours).
   - **After every GoM update: `blender -b --factory-startup -P scripts/gom_drift.py`** (user, 2026-12-01: "Can we
     not add a script to adjust it instead?"). It compares every GoM weapon model (213: bounds, vertex count, GoM's
     own points) with `scripts/gom_snapshot.json` and our mesh copies (`COPIES`) with the guns they were cut from;

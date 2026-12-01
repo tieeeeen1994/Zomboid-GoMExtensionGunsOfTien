@@ -1071,16 +1071,23 @@ OFFCUT_BOUNDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sawn_o
 # points and the offcuts' floor points are kept here as written then (not measured from sawn_offcuts.json, which has
 # no Mosin entry), and the FBX / icons must not be rebuilt by build_sawn_stocks.py / make_offcut_art.py until they
 # know the Mosin again (they would drop its nodes and icons).
+# 2026-12-01: GoM moved its Mosin 0.0344 back in the hands (the same mesh; its MOSIN.fbx of 2026-10-30, the day after
+# 3.5.0) and re-placed its scope, rail and bayonet points, and our copies kept the old place for a month: a Mosin
+# jumped forward when sawn (found by scripts/gom_drift.py's COPY check). The three body nodes were moved by
+# scripts/move_nodes.py (-0.0344; 96% of their vertices lie on GoM's mesh again, the rest are our cuts), and the
+# points below are GoM's current ones for its own model (muzzle 0.5732, scope, rail_up, bayonet; bolt_fired and
+# world it never changed), the sawn barrel's muzzle the old one less 0.0344. Until then: muzzle 0.6076 / 0.3250,
+# z 0.0223, scope (0.1611, 0.0521), rail_up (0.1262, 0.0286), bayonet 0.5270.
 MOSIN_TEX = 'weapons/firearms/bolt_rifles/MOSIN'
-MOSIN_MUZZLE_Z = 0.0223
-MOSIN_MUZZLE_Y = {'SAWNSTOCK': 0.6076, 'SAWNBARREL': 0.3250, 'OBREZ': 0.3250}   # GoM's full barrel, the sawn-off one
+MOSIN_MUZZLE_Z = 0.0214
+MOSIN_MUZZLE_Y = {'SAWNSTOCK': 0.5732, 'SAWNBARREL': 0.2906, 'OBREZ': 0.2906}   # GoM's full barrel, the sawn-off one
 MOSIN_POINTS = [                          # name, offset, rotate (every model; bayonet only with the full barrel)
     ('bolt_fired', (-0.0207, -0.0458, 0.0199), (180.0, 89.6841, 180.0)),
     ('world', (0.0200, 0.1300, 0.0000), (180.0, 0.0, 180.0)),
-    ('scope', (0.0000, 0.1611, 0.0521), (0.0, 0.0, 0.0)),
-    ('rail_up', (0.0000, 0.1262, 0.0286), (0.0, 0.0, 0.0)),
+    ('scope', (0.0000, 0.0762, 0.0395), (0.0, 0.0, 0.0)),
+    ('rail_up', (0.0000, 0.0883, 0.0172), (0.0, 0.0, 0.0)),
 ]
-MOSIN_BAYONET = (0.0000, 0.5270, 0.0006)
+MOSIN_BAYONET = (0.0000, 0.5040, 0.0006)
 # offcut: (item, node, weight, floor point, tooltip, tags, display category)
 MOSIN_OFFCUTS = [
     ('StockOffcut', 'STOCK_OFFCUT', 0.5, (-0.0100, -0.0879, -0.0352), 'Tooltip_GunsOfTien_StockOffcut',
@@ -1109,9 +1116,8 @@ def mosin_scripts(holsters):
     models, items = [], []
     for kind in ('SAWNSTOCK', 'SAWNBARREL', 'OBREZ'):
         body = mosin_point('muzzle', (0.0, MOSIN_MUZZLE_Y[kind], MOSIN_MUZZLE_Z), (-90.0, 0.0, -180.0))
-        # the 7.62x54mmR mount and the Bramit (muzzle_devices.py): the bore's front on these meshes (measured
-        # 2026-12-01: 0.6073 / 0.3250, z 0.0217; GoM's own Mosin gets its point from MuzzleFamilies.lua, 0.0344
-        # further back: GoM moved its mesh on 2026-10-30, these copies have not followed, TODO.md)
+        # the 7.62x54mmR mount and the Bramit (muzzle_devices.py): the bore's front on these meshes (0.5729 /
+        # 0.2903, z 0.0217: GoM's own Mosin gets the same point from MuzzleFamilies.lua)
         body += mosin_point('canon', (0.0, MOSIN_MUZZLE_Y[kind] - 0.0003, 0.0217), (0.0, 0.0, 0.0))
         body += ''.join(mosin_point(*pt) for pt in MOSIN_POINTS)
         if kind == 'SAWNSTOCK':
