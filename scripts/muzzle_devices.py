@@ -109,9 +109,11 @@ DEVICES = [
          drawn_as={g: 'AK74_Muzzle_Brake_762' for g in AK762}),
     dict(node='AKS74U_Muzzle_Booster', mod='main', kind='hider', name='AKS-74U Muzzle Booster (5.45x39mm AKs)',
          mounts=[AK_MOUNT], family='AK', guns=AK545, scale=0.00064),
-    # H&K's three lugs: the MP5 and MP5A2 only (the MP5K's barrel ends flush)
+    # H&K's three lugs: the MP5s (the MP5K too since 2026-12-01, user: "mp5k should get from the mp5 family"; its
+    # plain barrel ends flush, the MP5K-N's had the lugs)
     dict(node='MP5_Flash_Hider', mod='main', kind='hider', name='Three-Lug Flash Hider (MP5s)',
-         mounts=[NINE_MOUNT, OLD_NINE_MOUNT], family='9x19mm', guns=['MarzGuns.MP5', 'MarzGuns.MP5A2'], scale=0.000603,
+         mounts=[NINE_MOUNT, OLD_NINE_MOUNT], family='9x19mm', guns=['MarzGuns.MP5', 'MarzGuns.MP5A2', 'MarzGuns.MP5K'],
+         scale=0.000603,
          drawn=0.00072 * 0.779),  # GoM's MP5s since its November 2026 update (gen_scripts.py GOM_MP5_K)
     # IPSC race compensators on a custom threaded barrel (Clark Custom, 1980s): the 9mm pistols such guns were built
     # on by 1993, and the 1911
@@ -225,7 +227,7 @@ P93 = 'GunsOfTienPost93.'
 NINE_GUNS = ['GunsOfTien.MICROUZI', 'GunsOfTien.MINIUZI', 'GunsOfTien.TMP', 'GunsOfTien.UZI', 'GunsOfTien.UZI_2H',
              P93 + 'AUGPARA', P93 + 'BIZON201', P93 + 'UMP9', P93 + 'VECTOR9', P93 + 'VECTORSDP', P93 + 'VITYAZ',
              'MarzGuns.GLOCK17', 'MarzGuns.HIPOWER', 'MarzGuns.M92FS', 'MarzGuns.M93R', 'MarzGuns.MP5',
-             'MarzGuns.MP5A2', 'MarzGuns.P226', 'MarzGuns.TEC9', 'MarzGuns.VP70M']
+             'MarzGuns.MP5A2', 'MarzGuns.MP5K', 'MarzGuns.P226', 'MarzGuns.TEC9', 'MarzGuns.VP70M']
 ACP45_GUNS = ['GunsOfTien.GLOCK21', P93 + 'UMP45', P93 + 'VECTOR45', P93 + 'VECTORCRB', 'MarzGuns.CAMP_CARBINE',
               'MarzGuns.M1911', 'MarzGuns.MAC10', 'MarzGuns.THOMPSON', 'MarzGuns.USP']
 A91_MOUNT = P93 + '9A91_Muzzle_Mount_Device'
@@ -335,7 +337,8 @@ MOUNTS += [
          guns=['MarzGuns.SW629']),
 ]
 # the guns left out until 2026-12-01 join the mounts of their calibres (user: "let's handle the left out guns";
-# still out: built-in suppressors and the double barrels, by the user's choice, and the MP5K and Colt SAA)
+# still out: built-in suppressors and the double barrels, by the user's choice, and the Colt SAA; the MP5K takes the
+# MP5s' parts, user: "mp5k should get from the mp5 family")
 for _m in MOUNTS:
     _m['guns'] = _m['guns'] + {
         '762x54R_Muzzle_Mount_Device': ['MarzGuns.SVD', 'GunsOfTien.SVU', P93 + 'A91MPROTO'],

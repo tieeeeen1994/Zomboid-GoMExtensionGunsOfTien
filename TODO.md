@@ -131,8 +131,8 @@ Left-out guns handled the same day (user's answers, 2026-12-01): built-in suppre
 SV-99) and the double barrels (Double Barrel, Model 555, TOZ-34, sawn or not) stay without parts; the LMGs got their
 own line (TS / TB / TC / TF-LMG: M249, AUG HBAR, RPD, RPK, RPK-74, M60, BAR) on their usual mounts; SVD, SVU, A-91M
 Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and parts (docs/muzzle_leftout_review.jpg).
-- [ ] MP5K and Colt Single Action Army: asked, no answer yet (left out under the real-fit rule: flush barrel end,
-      cylinder gap).
+- [ ] Colt Single Action Army: asked, no answer yet (left out under the real-fit rule: the cylinder gap). The
+      MP5K takes the MP5s' parts (user, 2026-12-01: "mp5k should get from the mp5 family").
 - [ ] The RPK, RPK-74 and BAR were counted as LMGs by Claude (not asked): confirm.
 - [ ] **Durability for muzzle devices** (user, 2026-12-01: "In the future the compensator, muzzle break and flash
       hider may also have durability"): today only suppressors wear (GoM's AttachmentsDurability).

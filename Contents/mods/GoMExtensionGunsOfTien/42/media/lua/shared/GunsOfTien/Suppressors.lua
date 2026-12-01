@@ -6,7 +6,8 @@
     GoM's 9mm cans (M&P, Shh9) fit its pistols only. The Mk9 (items_suppressors.txt) needs a mount device first, GoM's
     rule for every can, and fits the 9mm SMGs whose real barrels take one: the MP5 and MP5A2 (H&K's three-lug barrel),
     and Post-93's UMP9 (threaded; Post-93's Guns.lua adds it to the parts' MountOn and lists the parts in the UMP9's
-    own script). Not the MP5K (a flush end cap, no lugs or threads: only the MP5K-N had them), the MP5SD (integral
+    own script). The MP5K too since 2026-12-01 (user: "mp5k should get from the mp5 family"; its flush end cap
+    had no lugs, the MP5K-N's barrel did). Not the MP5SD (integral
     can) or the TEC-9 (its threaded barrel would take one; the user left it out). The main mod's Uzi, Mini Uzi and
     Micro Uzi take it too (user, 2026-10-23; the real Mk9 took the place of the Uzi's barrel nut), and the Steyr TMP
     (user, 2026-11-11; its barrel is threaded for a can): the parts' MountOn and the guns' lines are in their own
@@ -60,13 +61,13 @@ GunsOfTien_ReplacedParts[OLD_MOUNT] = MOUNT
 
 -- the main mod's SMGs and GoM's MP5s: on GoM's mount's and pistol cans' MountOn (the Mk9's and the old mount's are
 -- in their scripts)
-local SMGS = { "MarzGuns.MP5", "MarzGuns.MP5A2", "GunsOfTien.UZI", "GunsOfTien.MINIUZI", "GunsOfTien.MICROUZI",
+local SMGS = { "MarzGuns.MP5", "MarzGuns.MP5A2", "MarzGuns.MP5K", "GunsOfTien.UZI", "GunsOfTien.MINIUZI", "GunsOfTien.MICROUZI",
     "GunsOfTien.UZI_2H", "GunsOfTien.TMP" }
 -- gun -> { part, the model it is drawn with }: GoM's MP5s (their `canon` point from GoMAttachments.lua; the parts at
 -- the guns' size), and GoM's 9mm pistols for the old mount (GoM's own mount model, as on its pistols) and
 -- the Mk9 (at GoM's size, as built)
 local LINES = {}
-for _, gun in ipairs({ "MarzGuns.MP5", "MarzGuns.MP5A2" }) do
+for _, gun in ipairs({ "MarzGuns.MP5", "MarzGuns.MP5A2", "MarzGuns.MP5K" }) do
     LINES[gun] = {
         { OLD_MOUNT, "GunsOfTien.SMG9_Muzzle_Mount_Device_MP5" },
         { MOUNT, "GunsOfTien.SMG9_Muzzle_Mount_Device_MP5" },

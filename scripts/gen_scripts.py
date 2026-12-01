@@ -818,8 +818,8 @@ def lasers():
 # The 9x19mm SMG suppressor (user, 2026-10-22): GoM's 9mm cans (M&P, Shh9 on its Pistol mount) fit its pistols only.
 # AWC's Mk9 (12.0" x 2.0", AWC's can for the Uzi, MAC and MP5) on its own mount device (Tim Bixler's three-lug adapter),
 # for the 9mm SMGs whose real barrels take a can: GoM's MP5 and MP5A2 (three-lug barrel) here, the UMP9 (threaded)
-# appended by Post-93 (and every 9mm pistol since 2026-11-23, below). Not the MP5K (flush end cap) or the MP5SD
-# (integral can); the TEC-9 since 2026-11-23 (MuzzleFamilies.lua). Mesh and textures:
+# appended by Post-93 (and every 9mm pistol since 2026-11-23, below), the MP5K since 2026-12-01 (user: "mp5k should
+# get from the mp5 family"; as the MP5K-N). Not the MP5SD (integral can); the TEC-9 since 2026-11-23 (MuzzleFamilies.lua). Mesh and textures:
 # scripts/build_mk9.py; icons: scripts/make_mk9_art.py; GoM's guns get the `canon` point and their ModelWeaponPart
 # lines at run time (shared/GunsOfTien/Suppressors.lua). Weights as GoM's: its biggest cans 1.2, every mount 0.5.
 # The main mod's Uzis take it too (user, 2026-10-23: the real Mk9 took the Uzi barrel nut's place), listed in their
@@ -830,7 +830,7 @@ def lasers():
 # one: same name, GoM's icon and floor model, every 9mm gun in its MountOn, accepted by all three cans, never spawned.
 NINE_MOUNT = 'MarzGuns.Pistol_Muzzle_Mount_Device'
 NINE_MOUNT_NAME = '9x19mm Family Muzzle Mounting Device'
-SMG9_GUNS = ('MarzGuns.MP5;MarzGuns.MP5A2;GunsOfTien.UZI;GunsOfTien.MINIUZI;GunsOfTien.MICROUZI;GunsOfTien.UZI_2H;'
+SMG9_GUNS = ('MarzGuns.MP5;MarzGuns.MP5A2;MarzGuns.MP5K;GunsOfTien.UZI;GunsOfTien.MINIUZI;GunsOfTien.MICROUZI;GunsOfTien.UZI_2H;'
              'GunsOfTien.TMP')
 GOM_9MM_PISTOLS = ('MarzGuns.M92FS;MarzGuns.M93R;MarzGuns.HIPOWER;MarzGuns.P226;MarzGuns.GLOCK17;MarzGuns.VP70M')
 # Every 9mm can on every 9mm gun (user, 2026-11-23: "change the 9mm suppressor to also take into pistols and SMGs"): the

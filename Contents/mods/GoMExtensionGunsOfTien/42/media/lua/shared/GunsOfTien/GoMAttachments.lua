@@ -76,7 +76,7 @@ local POINTS = {
     ["MarzGuns.PSG1"] = {
         foregrip = { 0.0000, 0.2282, 0.0053 },
     },
-    -- where a three-lug can or flash hider stops on GoM's MP5 and MP5A2 (Suppressors.lua, MuzzleFamilies.lua): the
+    -- where a three-lug can or flash hider stops on GoM's MP5, MP5A2 and MP5K (Suppressors.lua, MuzzleFamilies.lua): the
     -- front face of the front sight housing on the bore axis, measured on GoM's meshes of its November 2026 update
     -- (build_mk9.py's rule; until then our own MP5 models carried it)
     ["MarzGuns.MP5"] = {
@@ -84,6 +84,11 @@ local POINTS = {
     },
     ["MarzGuns.MP5A2"] = {
         canon = { 0.0000, 0.2190, 0.0325 },
+    },
+    -- the MP5K's flush front face on the bore axis (modelled upside down: the bore at -z); GoM's own `canon` there
+    -- sits 48 mm ahead, at the front sight's height
+    ["MarzGuns.MP5K"] = {
+        canon = { 0.0000, 0.1775, -0.0293 },
     },
 }
 

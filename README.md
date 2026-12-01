@@ -87,7 +87,7 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
   M249 too), and suppressors only where the real gun takes one: the 5.56mm suppressors on the Model 70, XM177 and AUG
   A1 (not the M249: real ones are machine-gun suppressors), the PBS-1 on the SKS, the P45 on the Thompson and Camp
   Carbine, every 9mm suppressor on the TEC-9, and with the Post-93 add-on the SOCOM762-RC on
-  the SR-25, FN FAL, G3, M14, M24, PSG-1 and Remington 700. No mount on the Colt Single Action Army, MP5K or
+  the SR-25, FN FAL, G3, M14, M24, PSG-1 and Remington 700. No mount on the Colt Single Action Army or
   MP5SD, where nothing would fit
 - Real muzzle devices, each fitting only the guns the real one was made for, on its calibre's muzzle mount: the AKM
   slant compensator (AK-47, RPK, SKS), the AK-74 muzzle brake (every AK: AK-74, AKS-74U, RPK-74, AK-47, RPK, SKS) and

@@ -20,8 +20,8 @@
       apart).
     - SR-25, FAL, G3, M14 (SureFire SF3P-762 / SFMB-762 devices for each), Remington 700, M24 and PSG-1 (threaded by
       a gunsmith, as the Model 70): the SOCOM762-RC (Post-93; every line and MountOn here is a no-op without it).
-    No mount at all where nothing would fit: Colt Single Action Army (the cylinder gap), MP5K (its barrel ends
-    flush, only the MP5K-N had threads) and MP5SD (integral can). The light machine guns (RPD, M60, M249, AUG HBAR,
+    No mount at all where nothing would fit: Colt Single Action Army (the cylinder gap) and MP5SD (integral can).
+    The MP5K takes the MP5s' parts since 2026-12-01 (user: "mp5k should get from the mp5 family"; as the MP5K-N). The light machine guns (RPD, M60, M249, AUG HBAR,
     RPK, RPK-74, BAR) take no rifle can, but have their own line since 2026-12-01 (scripts/muzzle_devices.py
     FAMILIES 'L*'): the RPD the AK mount, the M60 the 7.62x51mm one, and the AUG HBAR, a Steyr AUG (user: "part of
     the AUG family which is not russian"), the AUGs' AR mount.

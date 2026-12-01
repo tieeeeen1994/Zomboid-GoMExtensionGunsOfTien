@@ -401,8 +401,9 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   Post-93). **No mount where nothing of the family fits** (a mount that enables nothing): RPD and M60 (belt fed, no
   machine-gun can in either family; since 2026-12-01 they have their own LMG line, see "Invented parts"), AUG HBAR
   (Steyr's 7.62x39mm AUG, an AUG and never an AK part, user 2026-12-01: "AUG HBAR is part of the AUG family which is
-  not russian"; it takes the AUGs' AR mount since then), Colt SAA (cylinder gap), MP5K (flush barrel, only the K-N had threads), MP5SD
-  (integral). **9mm cans unified** (user: "opening the pistol suppressors to SMGs can introduce a bad balance", then "change the
+  not russian"; it takes the AUGs' AR mount since then), Colt SAA (cylinder gap), MP5SD (integral); the MP5K (flush barrel, only the K-N had lugs) takes the MP5s' parts
+  since 2026-12-01 (user: "mp5k should get from the mp5 family": mount, three-lug hider, 9mm cans, -9 parts; `canon`
+  on its front face from GoMAttachments.lua, GoM's own sits 48 mm ahead). **9mm cans unified** (user: "opening the pistol suppressors to SMGs can introduce a bad balance", then "change the
   9mm suppressor to also take into pistols and SMGs... make the Mk9 the same as the others", then "make it the
   same"): every GoM can has the same stats (sound and volume x0.3, damage x0.9, no flash; only the
   shot sound and weight differ); the Mk9 lost its Aiming Time x1.1 and has them too; the MP5SD (25 / 6) stays
