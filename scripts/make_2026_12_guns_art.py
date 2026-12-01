@@ -6,7 +6,7 @@ main mod (Python 3 + Pillow).
 
 32x32 RGBA icons (M/textures/item_GunsOfTien_<name>.png) drawn with make_mp7_art.py's renderer from the exported FBX
 files and textures, with the cameras and lights fitted on GoM's own icons: the pistol and its magazine as the TT-33's
-(fiveseven_icon_cameras.json "pistol" / "pistol_magazine"). --sheet writes them at 8x beside GoM's closest icons.
+(fiveseven_icon_cameras.json "pistol" / "pistol_magazine"), the rifles with the SCARs' camera (scar_icon_cameras.json "rifle"). --sheet writes them at 8x beside GoM's closest icons.
 """
 
 import json
@@ -41,6 +41,19 @@ def scenes():
     out["MAKAROV"] = (pistol, "pistol", [(A.load_game(gun, "MAKAROV_BODY"), 0), (A.load_game(gun, "MAKAROV_SLIDE"), 0),
                                          (A.load_game(mags, mag), 1)], [tex("MAKAROV"), tex(mag)])
     out[mag] = (pistol, "pistol_magazine", [(A.load_game(mags, mag), 0)], [tex(mag)])
+    # the Colt 635: GoM's XM177 parts at its points, the Uzi 32, the SCARs' rifle camera (fitted on GoM's M4A1)
+    rifle = json.load(open(os.path.join(HERE, "post93/scar_icon_cameras.json")))
+    pts = json.load(open(os.path.join(HERE, "colt635_points.json")))
+    xm = os.path.join(A.G, "models_X/weapons/firearms/XM177.fbx")
+    ar = os.path.join(A.G, "models_X/weapons/firearms/AR15.fbx")
+    xtex = A.img(os.path.join(A.G, "textures/weapons/firearms/assault_rifles/XM177.png"))
+    artex = A.img(os.path.join(A.G, "textures/weapons/firearms/assault_rifles/AR15.png"))
+    uzi = os.path.join(MAGS, "GunsOfTien_UZI_magazines.fbx")
+    out["COLT635"] = (rifle, "rifle", [(A.load_game(os.path.join(FIRE, "GunsOfTien_COLT635.fbx"), "COLT635_BODY"), 0),
+                                       (A.load_game(xm, "XM177_BOLT"), 0), (A.load_game(xm, "XM177_STOCK"), 0),
+                                       (A.load_game(ar, "AR15_CHARGING_HANDLE"), 1),
+                                       (A.attach(A.load_game(uzi, "9x19Magazine32_UZI"), pts["magazine"]), 2)],
+                      [xtex, artex, tex("9x19Magazine32_UZI")])
     return out
 
 

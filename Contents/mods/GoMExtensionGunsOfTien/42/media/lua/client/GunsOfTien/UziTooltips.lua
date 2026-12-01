@@ -11,7 +11,7 @@ if not ok or type(tooltips) ~= "table" or type(tooltips.tooltipsPergun) ~= "tabl
 
 local lines = tooltips.tooltipsPergun
 
-for _, gun in ipairs({ "UZI", "MINIUZI", "MICROUZI", "UZI_2H" }) do
+for _, gun in ipairs({ "UZI", "MINIUZI", "MICROUZI", "UZI_2H", "COLT635" }) do     -- the Colt 635 takes them too
     lines["GunsOfTien." .. gun] = { "Uses 9x19mm rounds" }
 end
 for _, n in ipairs({ 20, 25, 32, 40, 50, 100 }) do

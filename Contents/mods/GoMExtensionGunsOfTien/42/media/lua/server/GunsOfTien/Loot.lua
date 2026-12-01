@@ -73,6 +73,9 @@
     the Glock 21's kits there (the gun, up to 4 or 6 of its magazines, as many .22 LR boxes): one more alternative in
     MarzGuns.Zombie_Civilian_Handgun_Spawner and MarzGuns.World_Import_Pistol_Spawner (gun stores, an import); not the
     police spawner (no US police force carried it).
+    The Colt 635 (shared/GunsOfTien/Colt635.lua; user, 2026-12-02), Colt's 9mm AR submachine gun of US police, the
+    DEA and the Marshals: one more kit in MarzGuns.Zombie_Police_SMG_Spawner beside the Uzi's (its Uzi-type
+    magazines and 9mm boxes).
     The Makarov PM (shared/GunsOfTien/Makarov.lua; user, 2026-12-02) was a legal import (East German and Bulgarian
     surplus from 1991): packed as the PPK's kits, with 9x18mm boxes, in MarzGuns.Zombie_Civilian_Handgun_Spawner and
     MarzGuns.World_Import_Pistol_Spawner.
@@ -183,6 +186,10 @@ local UZI_ALTERNATIVES = {
     { "MarzGuns.Zombie_Police_SMG_Spawner", uziAlternative(
         { "GunsOfTien.UZI" },
         { "GunsOfTien.9x19Magazine25_UZI", "GunsOfTien.9x19Magazine32_UZI" }, 4) },
+    -- the Colt 635 (2026-12-02): US police, DEA and Marshals SMG, with its Uzi-type magazines, beside the Uzi
+    { "MarzGuns.Zombie_Police_SMG_Spawner", uziAlternative(
+        { "GunsOfTien.COLT635" },
+        { "GunsOfTien.9x19Magazine20_UZI", "GunsOfTien.9x19Magazine32_UZI" }, 4) },
     { "MarzGuns.Zombie_Crime_Rifle_Spawner", uziAlternative(
         { "GunsOfTien.UZI" }, { "GunsOfTien.9x19Magazine32_UZI" }, 4) },
 }

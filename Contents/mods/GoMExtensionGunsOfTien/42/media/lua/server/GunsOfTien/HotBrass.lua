@@ -266,6 +266,16 @@ SpentCasingPhysics.RegisterWeaponParams({
     },
     -- The Tokarev TT-33: the Glock 21's throw from a port further ahead of the hand (its centre 83 mm ahead of the
     -- grip's web against the Glock 21's 70).
+    -- The Colt 635 (2026-12-02): GoM's AR port, 9mm cases a little lighter than 5.56 ones
+    ["GunsOfTien.COLT635"] = {
+        forwardOffset = 0.20,
+        sideOffset    = -0.03,
+        heightOffset  = 0.55,
+        shellForce    = 0.60,
+        sideSpread    = 40,
+        heightSpread  = 80,
+        spinForce     = { 14, 20 },
+    },
     -- The Makarov PM (2026-12-02): a compact blowback pistol, the TT-33's throw a little shorter and lighter.
     ["GunsOfTien.MAKAROV"] = {
         forwardOffset = 0.40,

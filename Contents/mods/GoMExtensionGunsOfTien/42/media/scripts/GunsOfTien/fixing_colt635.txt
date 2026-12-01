@@ -1,0 +1,6 @@
+module Base {
+    fixing Fix COLT635 {
+        Require = GunsOfTien.COLT635,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

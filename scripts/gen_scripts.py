@@ -5277,6 +5277,75 @@ def mini14_drum():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# Colt 9mm SMG, Model 635 (user, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635"; meshes and points:
+# scripts/build_colt635.py on GoM's XM177, icons: scripts/make_2026_12_guns_art.py, registries:
+# shared/GunsOfTien/Colt635.lua). GoM's XM177 item copied from GoM's own script at every run (its bolt, AR15 charging
+# handle, sliding stock, rails, optics, foregrips, lights and lasers, sounds), with the 635's body, 9x19mm, the main mod's
+# Uzi magazines (Colt's 9mm magazines are modified Uzi magazines: the "9x19mm Uzi" profile, Beta's 9mm C-Mag included),
+# no bayonet (the 635's front sight base has no lug), the 9x19mm muzzle parts (muzzle_devices.py NINE_GUNS).
+# Stats: GoM's MP5 (8.9": 1.0-1.6, crit 20, hit 50, aim 40, recoil 15, range 30) with a 10.5" barrel and the AR's
+# straight-line stock and sights: hit 52, aim 36, recoil 12, range 32; 2.6 kg x GoM's SMG ratio (~0.8) = 2.1; Auto /
+# Single at 900 rpm (Colt); sound from sound_model.py's 9mm from 10.5" as the Uzi's (89 / 25), GoM's MP5 shot (M9Shoot)
+# and its M16 handling sounds.
+COLT635_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'colt635_points.json')
+
+
+def colt635():
+    import re
+    pts = json.load(open(COLT635_POINTS))
+    rel = 'scripts/MarzWeapons/items/weapons/assault_rifles.txt'
+    path = next(os.path.join(r, rel) for r in gom_data.GOM if os.path.isfile(os.path.join(r, rel)))
+    gom = open(path, encoding='utf-8').read().replace('\r\n', '\n')
+    a = gom.index('    item XM177 {')
+    b = gom.index('\n    }\n', a) + 7
+    item = gom[a:b]
+    rep = {
+        'MinDamage': '1.0', 'MaxDamage': '1.6', 'CriticalChance': '20.0', 'CritDmgMultiplier': '4.0',
+        'HitChance': '52', 'Aimingtime': '36', 'RecoilDelay': '12', 'MaxRange': '32.0',
+        'MinSightRange': str(SIGHT['COLT635'][0]), 'MaxSightRange': str(SIGHT['COLT635'][1]),
+        'StopPower': '2.0', 'Weight': '2.1', 'AmmoType': 'swmg:bullet_9x19', 'AmmoBox': 'MarzGuns.9x19_Box',
+        'MagazineType': f'{MODULE}.9x19Magazine32_UZI', 'MaxAmmo': '32', 'Icon': f'{MODULE}_COLT635',
+        'WeaponSprite': f'{MODULE}.COLT635', 'SwingSound': 'M9Shoot', 'SoundRadius': '89', 'SoundVolume': '25',
+        'SoundGain': '2.0',
+    }
+    for k, v in rep.items():
+        item, n = re.subn(r'(\n        %s\s*=\s*)[^,\n]+,' % re.escape(k), r'\g<1>%s,' % v, item)
+        assert n == 1, k
+    item = item.replace('    item XM177 {', '    item COLT635 {')
+    keep = []
+    for line in item.split('\n'):
+        if 'ModelWeaponPart' in line and ('Magazine' in line or 'Bayonet' in line or 'BAYONET' in line):
+            continue
+        keep.append(line)
+    item = '\n'.join(keep)
+    w = "        ModelWeaponPart             = "
+    mags = [f"{w}{MODULE}.{uzi_mag(r)} {MODULE}.{uzi_mag(r)} magazine magazine," for r, _ in UZI_MAGS]
+    item = item.replace('        KnockBackOnNoDeath', '\n'.join(mags) + '\n        KnockBackOnNoDeath')
+    write('scripts/GunsOfTien/items_colt635.txt', f"module {MODULE} {{\n\n{item}}}\n")
+    att = ''.join(m249_attachment(name, pt) for name, pt in pts.items() if not name.startswith('_'))
+    write('scripts/GunsOfTien/models_colt635.txt', f"""module {MODULE} {{
+
+    model COLT635 {{
+        mesh     = weapons/firearms/GunsOfTien_COLT635|COLT635_BODY,
+        texture  = weapons/firearms/assault_rifles/XM177,
+        cullFace = None,
+{att}    }}
+}}
+""")
+    # GoM repairs its SMGs with Aiming=3
+    write('scripts/GunsOfTien/fixing_colt635.txt', f"""module Base {{
+    fixing Fix COLT635 {{
+        Require = {MODULE}.COLT635,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    names[f'{MODULE}.COLT635'] = 'Model 635 Submachine Gun'      # no maker names: GoM's "Model 870 Shotgun"
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 if __name__ == '__main__':
     items()
     models()
@@ -5304,6 +5373,7 @@ if __name__ == '__main__':
     ppk()
     tt33()
     makarov()
+    colt635()
     ppsh41()
     rpk()
     rpd()
