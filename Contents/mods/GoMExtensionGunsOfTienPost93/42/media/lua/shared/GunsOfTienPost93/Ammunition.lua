@@ -56,6 +56,9 @@ Ammo.RegisterMultipleAmmoFamilies({
     ["4.6x30mm"] = {
         { type = M .. "46x30_Bullet", enum = T.BULLET_46x30, profile = "GunsOfTienPost93_46x30DM11" },
         { type = M .. "46x30_Bullet_Subsonic", enum = T.BULLET_46x30_Subsonic, profile = "GunsOfTienPost93_46x30Subsonic" },
+        -- here, not in an entry of its own further down: a second "4.6x30mm" key replaced this one, so from
+        -- 3.25.0 to 3.27.0 the DM11 and the subsonic were in no family (the main mod's Ammunition.lua has the story)
+        { type = M .. "46x30_Bullet_DM21", enum = T.BULLET_46x30_DM21, profile = "GunsOfTienPost93_46x30DM21" },
     },
     -- SS190 and its profile are the main mod's (moved 2026-11-03 for its P90); these two are added to its family
     ["5.7x28mm"] = {
@@ -67,9 +70,6 @@ Ammo.RegisterMultipleAmmoFamilies({
         { type = M .. "762x25_Bullet_HollowPoint", enum = T.BULLET_762x25_HollowPoint, profile = "GunsOfTienPost93_762x25HollowPoint" },
     },
     -- Special rounds audit (2026-11-25, TODO.md): later or undated loads, into the main mod's and GoM's families
-    ["4.6x30mm"] = {
-        { type = M .. "46x30_Bullet_DM21", enum = T.BULLET_46x30_DM21, profile = "GunsOfTienPost93_46x30DM21" },
-    },
     ["9x18mm"] = {
         { type = M .. "9x18_Bullet_PMM", enum = T.BULLET_9x18_PMM, profile = "GunsOfTienPost93_9x18PMM" },
         { type = M .. "9x18_Bullet_RG028", enum = T.BULLET_9x18_RG028, profile = "GunsOfTienPost93_PistolAP" },

@@ -65,14 +65,22 @@ Ammo.RegisterMultipleAmmoFamilies({
     ["9x39mm"] = {
         { type = "GunsOfTien.9x39_Bullet_SP6", enum = T.BULLET_9x39_SP6, profile = "GunsOfTien_9x39SP6" },
     },
+    -- One entry per family in this table: a key written twice is a Lua table key set twice, and the later one
+    -- replaces the earlier without a word. 3.25.0 (2026-11-26) added the special rounds audit's loads as second
+    -- ".30-06", "7.62x51mm" and "12Gauge" entries, so until 3.27.0 the two soft points and the birdshot were in no
+    -- family and no gun or magazine took them (reported 2026-12-01: "birdshot no longer works").
+    -- tests/duplicate_keys_test.py checks every Lua table of both mods for it.
     [".30-06"] = {
         { type = "GunsOfTien.3006_Bullet_SP", enum = T.BULLET_3006_SP, profile = "GunsOfTien_RifleSoftPoint" },
+        { type = "GunsOfTien.3006_Bullet_M2", enum = T.BULLET_3006_M2, profile = "GunsOfTien_RifleAP" },
     },
     ["7.62x51mm"] = {
         { type = "GunsOfTien.308_Bullet_SP", enum = T.BULLET_308_SP, profile = "GunsOfTien_RifleSoftPoint" },
+        { type = "GunsOfTien.762x51_Bullet_M61", enum = T.BULLET_762x51_M61, profile = "GunsOfTien_RifleAP" },
     },
     ["12Gauge"] = {
         { type = "GunsOfTien.12Gauge_Shell_Birdshot", enum = T.SHELL_12G_Birdshot, profile = "GunsOfTien_12GaugeBirdshot" },
+        { type = "GunsOfTien.12Gauge_Shell_Flechette", enum = T.SHELL_12G_Flechette, profile = "GunsOfTien_12GaugeFlechette" },
     },
     -- 5.7x28mm (moved from Post-93 on 2026-11-03 for the P90, under its released ids): SS190 here, Post-93 appends
     -- its SB193 and SS197SR to the same family (Gunworks adds to a family, it never replaces one)
@@ -97,13 +105,8 @@ Ammo.RegisterMultipleAmmoFamilies({
     ["9x18mm"] = {
         { type = "GunsOfTien.9x18_Bullet", enum = T.BULLET_9x18 },
     },
-    -- Special rounds audit (2026-11-25): loads before 1993 in Guns of Marz's families (TODO.md)
-    ["7.62x51mm"] = {
-        { type = "GunsOfTien.762x51_Bullet_M61", enum = T.BULLET_762x51_M61, profile = "GunsOfTien_RifleAP" },
-    },
-    [".30-06"] = {
-        { type = "GunsOfTien.3006_Bullet_M2", enum = T.BULLET_3006_M2, profile = "GunsOfTien_RifleAP" },
-    },
+    -- Special rounds audit (2026-11-25): loads before 1993 in Guns of Marz's families (TODO.md); the M61, the M2
+    -- and the flechettes are in their families' entries above
     ["5.45x39mm"] = {
         { type = "GunsOfTien.545x39_Bullet_7U1", enum = T.BULLET_545x39_7U1, profile = "GunsOfTien_545x39_7U1" },
         { type = "GunsOfTien.545x39_Bullet_7N10", enum = T.BULLET_545x39_7N10, profile = "GunsOfTien_545x39_7N10" },
@@ -116,9 +119,6 @@ Ammo.RegisterMultipleAmmoFamilies({
     [".44 Magnum"] = {
         { type = "GunsOfTien.44_Bullet_Special", enum = T.BULLET_44_Special, profile = "GunsOfTien_44Special" },
         { type = "GunsOfTien.44_Bullet_HollowPoint", enum = T.BULLET_44_HollowPoint, profile = "GunsOfTien_HandgunHollowPoint" },
-    },
-    ["12Gauge"] = {
-        { type = "GunsOfTien.12Gauge_Shell_Flechette", enum = T.SHELL_12G_Flechette, profile = "GunsOfTien_12GaugeFlechette" },
     },
     ["7.62x54mm"] = {
         { type = "GunsOfTien.762x54_Bullet_B32", enum = T.BULLET_762x54_B32, profile = "GunsOfTien_762x54B32" },

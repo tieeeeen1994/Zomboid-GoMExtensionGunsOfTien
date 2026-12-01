@@ -10,6 +10,13 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
 
 ## Working rules (the user's; kept here because Claude's memory stays on one computer)
 
+- **One entry per key in a Lua table** (found 2026-12-01, a player: "birdshot no longer works"): a key written
+  twice in one table constructor is set twice, the later value replacing the earlier with no error. 3.25.0 added
+  the special rounds as second `["12Gauge"]`, `[".30-06"]`, `["7.62x51mm"]` entries in the main mod's
+  `Ammunition.lua` families table and a second `["4.6x30mm"]` in Post-93's, so from 3.25.0 to 3.26.1 the
+  birdshot, both rifle soft points, and the 4.6x30mm DM11 and subsonic were in no Gunworks family: no gun or
+  magazine took them. Add a round to its family's existing entry. `py tests/duplicate_keys_test.py` scans every
+  Lua table of both mods; run it with the other tests before a release.
 - **Muzzle device wear follows GoM** (2026-12-01: "Durability for other canon attachments will rely on GoM if theirs
   start to have condition"): our brakes, compensators, flash hiders and chokes get condition only once GoM's own
   devices do, then with GoM's numbers and repairs. Suppressors already wear as GoM's.
