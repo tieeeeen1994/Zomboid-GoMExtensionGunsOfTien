@@ -1110,7 +1110,8 @@ def mosin_scripts(holsters):
     for kind in ('SAWNSTOCK', 'SAWNBARREL', 'OBREZ'):
         body = mosin_point('muzzle', (0.0, MOSIN_MUZZLE_Y[kind], MOSIN_MUZZLE_Z), (-90.0, 0.0, -180.0))
         # the 7.62x54mmR mount and the Bramit (muzzle_devices.py): the bore's front on these meshes (measured
-        # 2026-12-01: 0.6073 / 0.3250, z 0.0217; GoM's own Mosin gets its point from MuzzleFamilies.lua)
+        # 2026-12-01: 0.6073 / 0.3250, z 0.0217; GoM's own Mosin gets its point from MuzzleFamilies.lua, 0.0344
+        # further back: GoM moved its mesh on 2026-10-30, these copies have not followed, TODO.md)
         body += mosin_point('canon', (0.0, MOSIN_MUZZLE_Y[kind] - 0.0003, 0.0217), (0.0, 0.0, 0.0))
         body += ''.join(mosin_point(*pt) for pt in MOSIN_POINTS)
         if kind == 'SAWNSTOCK':

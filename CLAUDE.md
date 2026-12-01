@@ -528,8 +528,11 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   - **Tools**: `ref_hunt.py ria` (Rock Island's CDN) gave the US parts; Commons had only the Bramit; the Russian
     ones came from modernfirearms and gunrf image URLs found through the web-fetch agent. `muzzle_fit_audit.py
     --wide` frames a long can. Fit audit 360 cases, 0 reported; attachment audit 0 issues; check_refs 0 errors.
-  - **Found on the way**: our sawn Mosin models are GoM's Mosin of before its November 2026 update (full barrel to
-    0.6073, GoM's now 0.5729): TODO.md.
+  - **Found on the way**: GoM moved its Mosin back in the hands after our Obrez was made (3.5.0, 2026-10-29): its
+    MOSIN.fbx is dated 2026-10-30, the same mesh (length 0.7544 both) 0.0344 further back (y -0.1815 .. 0.5729; our
+    sawn copies keep the old place: stock end -0.1471, full barrel to 0.6073), and its `scope` point went from
+    (0.1611, 0.0521) to (0.0762, 0.0395). So a Mosin jumps 0.0344 forward when its stock or barrel is sawn, and the
+    sawn models keep the old scope point. Not resized (first noted here as "shortened": wrong). TODO.md.
 - **M249 Light Machine Gun** (user, 2026-10-22; building): the main mod's first gun (adopted 1982, so it is 1993
   material). The PIP gun ("M249E2", the user's word for it), its own 200-round box plus every GoM STANAG in one
   profile (STANAG jam x2), two Auto rates 750 / 1000 (the original gas regulator, the user's choice over the PIP's one

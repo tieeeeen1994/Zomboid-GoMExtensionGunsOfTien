@@ -111,9 +111,11 @@ suppressor wearing out and being repaired, both spawners. Left out, and why:
 - SV-98 muzzle brake: the rifle's conical muzzle sleeve is its thread protector and is part of our model (built-in
   devices stay cosmetic); no separate brake is documented for the plywood rifle.
 - SV-99: its factory suppressor is part of the model (never seen without it), so the Sparrow 22 is the HK416 .22's only.
-- [ ] Our sawn Mosin models (MOSIN_SAWNSTOCK and the two sawn barrels) are GoM's Mosin of before its November 2026
-      update: the full barrel ends at 0.6073, GoM's now at 0.5729. Rebuild them from GoM's current mesh
-      (build_sawn_stocks.py lost its Mosin part: gen_scripts.py's note).
+- [ ] Our sawn Mosin models (MOSIN_SAWNSTOCK and the two sawn barrels) sit where GoM's Mosin sat before 2026-10-30:
+      GoM moved its mesh 0.0344 back in the hands (same length) and its `scope` point to (0.0762, 0.0395). Move our
+      three meshes and their points (gen_scripts.py MOSIN_*: muzzle, canon, scope, rail_up, bayonet, the offcuts'
+      floor points) the same way; the FBX is a kept asset (build_sawn_stocks.py lost its Mosin part), so shift its
+      nodes in Blender.
 
 ### To invent (no real device; make it game-y, each needs its family mount)
 
