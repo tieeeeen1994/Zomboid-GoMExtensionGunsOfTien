@@ -20,6 +20,7 @@ KINDS = {                      # kind: (weight, Sound Radius change, Sound Volum
     'hider': (0.9, -10, -2, "Sound Radius reduced by 10 and Volume by 2"),
     'brake': (1.2, -10, -2, "Sound Radius reduced by 10 and Volume by 2"),
     'comp': (1.0, -15, -4, "Sound Radius reduced by 15 and Volume by 4"),
+    'choke': (0.1, 0, 0, None),     # vanilla's choke tubes' weight; no sound change, the flash stays (CHOKES)
 }
 # What each kind does beyond GoM's sound cut and flash removal (user, 2026-11-24: "can we also buff these? Like they
 # provide other stats bonuses?", the real roles, on GoM's three AR devices too). Each kind does its real job, and each
@@ -428,6 +429,27 @@ for _c in CLASSES:
             _d.update(cls=_c['can'][0], cut=_c['can'][1], weight=_c['can'][2], tex=256)
         DEVICES.append(_d)
 
+# Shotgun chokes (user, 2026-12-01: "shotgun chokes, one that make pellets tighter and spreadier"; "we have chokes
+# and compensator etc on canon. U only get to choose one"): extended choke tubes on the 12 gauge mount, PartType Canon
+# as vanilla's ChokeTubeFull / ChokeTubeImproved (which GoM's VanillaReplacerTable swaps for its AR parts), so a
+# shotgun takes one choke or one other muzzle part. Stats are the script's ProjectileSpreadModifier and
+# MaxRangeModifier: HandWeapon.attachWeaponPart adds both on attach (42.22), Gunworks' base copy attaches the parts
+# too (StatsFactory.GetBaseStatsWithAttachments), and every GoM shotgun has its RateOfFire spread off (RPM.lua), so
+# nothing overwrites them (GoM's shotguns: spread 1.0, the W1887 1.4, range 20). Full and Improved Cylinder take
+# vanilla's numbers, the spreader (Briley's and Carlson's "spreader" tubes) the full choke's turned round. Marked as
+# Briley marks its tubes, notches in the front rim (full 1, improved cylinder 4); the spreader's front is flared.
+# node, name, spread, range, notches, flared
+CHOKES = [('Full_Choke', 'Full Choke', -0.4, 2, 1, False),
+          ('Improved_Choke', 'Improved Cylinder Choke', -0.2, 1, 4, False),
+          ('Spreader_Choke', 'Spreader Choke', 0.4, -2, 0, True)]
+CHOKE_SIZE = (25.0, 34.0)       # mm: an extended tube's knurled part past the muzzle, over the 12 gauge mount
+for _node, _word, _spread, _range, _n, _flare in CHOKES:
+    _f = FAMILIES['12G']
+    DEVICES.append(dict(node=_node, mod='main', kind='choke', name=f"{_word} (12 Gauge Shotguns)",
+                        mounts=_f['mounts'], family=_f['family'], guns=list(_f['guns']), scale=_f['scale'],
+                        invented=True, shape=('choke', _f['bore']) + CHOKE_SIZE + (_n, _flare),
+                        spread=_spread, range=_range))
+
 # A device merged into another (`replaced_by`) looks and works as the one it became until
 # server/GunsOfTien/RemovedParts.lua swaps it, the way the old 9mm SMG mount was kept (CLAUDE.md "Migration"): same
 # name, icon and floor model (`looks_as`), mounts and guns, drawn as it on every gun, never spawned. Not
@@ -568,6 +590,10 @@ def lua_table():
             radius, volume, effect = 0, 0, f"Sound Radius reduced by {r} and Volume by {v}"
             damage = (f"Damage reduced by {lo:g}" if lo == hi
                       else f"Min Damage reduced by {lo:g} and Max Damage by {hi:g}")
+        elif d['kind'] == 'choke':
+            radius, volume = 0, 0
+            effect = (f"Pellet Spread {'reduced' if d['spread'] < 0 else 'increased'} by {abs(d['spread']):g} and "
+                      f"Range {'increased' if d['range'] > 0 else 'reduced'} by {abs(d['range']):g}")
         else:
             _, radius, volume, effect = KINDS[d['kind']]
         guns = ", ".join(f'"{g}"' for g in d['guns'])

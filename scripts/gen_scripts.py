@@ -992,6 +992,9 @@ def muzzle_devices():
     for d in MD.of_mod('main'):
         node = d['node']
         weight = MD.weight_of(d)
+        # a choke's stats are the engine's part modifiers (muzzle_devices.py CHOKES)
+        stats = (f"\n        ProjectileSpreadModifier = {d['spread']:g},\n        MaxRangeModifier = {d['range']:g},"
+                 if d['kind'] == 'choke' else '')
         # a device drawn at another proportion than it was built (`drawn`, game units per mm)
         scale = (f"\n        scale    = {round(d['drawn'] / d['scale'], 4):.4f}," if d.get('drawn') else '')
         models.append(f"""
@@ -1007,7 +1010,7 @@ def muzzle_devices():
         ItemType         = base:weaponpart,
         Icon             = GunsOfTien_{d.get('looks_as', node)},
         Weight           = {weight},
-        WeightModifier   = {weight},
+        WeightModifier   = {weight},{stats}
         MountOn          = {';'.join(d['guns'])},
         PartType         = Canon,
         WorldStaticModel = {MODULE}.{d.get('looks_as', node)},

@@ -217,6 +217,24 @@ module GunsOfTien {
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 
+    model Full_Choke {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|Full_Choke,
+        texture  = weapons/GunsOfTien/Full_Choke,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model Improved_Choke {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|Improved_Choke,
+        texture  = weapons/GunsOfTien/Improved_Choke,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model Spreader_Choke {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|Spreader_Choke,
+        texture  = weapons/GunsOfTien/Spreader_Choke,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
     model Muzzle_Mount_Device_Slim {
         mesh     = weapons/parts/muzzles|Muzzle_Mount_Device,
         texture  = weapons/parts/muzzles/Muzzle_Mount_Device,

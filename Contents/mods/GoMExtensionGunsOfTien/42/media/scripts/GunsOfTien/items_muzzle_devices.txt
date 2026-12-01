@@ -484,6 +484,51 @@ module GunsOfTien {
         CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }
 
+    item Full_Choke {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_Full_Choke,
+        Weight           = 0.1,
+        WeightModifier   = 0.1,
+        ProjectileSpreadModifier = -0.4,
+        MaxRangeModifier = 2,
+        MountOn          = MarzGuns.REMINGTON_870;MarzGuns.MOSSBERG_590;MarzGuns.BENELLI_M4;MarzGuns.AA12;MarzGuns.SPAS12;MarzGuns.TRENCHGUN;MarzGuns.W1887,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTien.Full_Choke,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item Improved_Choke {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_Improved_Choke,
+        Weight           = 0.1,
+        WeightModifier   = 0.1,
+        ProjectileSpreadModifier = -0.2,
+        MaxRangeModifier = 1,
+        MountOn          = MarzGuns.REMINGTON_870;MarzGuns.MOSSBERG_590;MarzGuns.BENELLI_M4;MarzGuns.AA12;MarzGuns.SPAS12;MarzGuns.TRENCHGUN;MarzGuns.W1887,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTien.Improved_Choke,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item Spreader_Choke {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_Spreader_Choke,
+        Weight           = 0.1,
+        WeightModifier   = 0.1,
+        ProjectileSpreadModifier = 0.4,
+        MaxRangeModifier = -2,
+        MountOn          = MarzGuns.REMINGTON_870;MarzGuns.MOSSBERG_590;MarzGuns.BENELLI_M4;MarzGuns.AA12;MarzGuns.SPAS12;MarzGuns.TRENCHGUN;MarzGuns.W1887,
+        PartType         = Canon,
+        WorldStaticModel = GunsOfTien.Spreader_Choke,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
     item 762x54R_Muzzle_Mount_Device {
         DisplayCategory  = WeaponPart,
         ItemType         = base:weaponpart,

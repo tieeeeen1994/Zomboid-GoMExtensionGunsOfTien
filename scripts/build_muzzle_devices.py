@@ -501,7 +501,27 @@ def inv_can(name, bore, D, L):
     return cut(turned(name, prof), cyl_cutter("b", -1.0, L + 1.0, rb))
 
 
-INVENTED = {"brake": inv_brake, "comp": inv_comp, "hider": inv_hider, "can": inv_can}
+def inv_choke(name, bore, D, L, notches, flared):
+    """An extended choke tube's part past the muzzle (muzzle_devices.py CHOKES): a knurled band behind a plain
+    body, `notches` cut in the front rim (Briley's marks), or a flared mouth for the spreader."""
+    R, rb = D / 2, bore / 2 + 0.3
+    body = [(0, rb), (0, R)] + rings(0.06 * L, 0.42 * L, R, 0.6, 7) + [(0.48 * L, R - 0.8)]
+    if flared:                                                  # the mouth opens out over its last 30%
+        body += [(0.7 * L, R - 0.8), (L, R + 0.6), (L, rb)]
+    else:
+        body += [(L - 1.0, R - 0.8), (L, R - 1.8), (L, rb)]
+    ob = turned(name, body)
+    cutters = [cyl_cutter("b", -1.0, L + 1.0, rb)]
+    if flared:                                                  # the mouth opens 2 mm over its last 30%
+        cutters.append(lathe_cutter("f", [(0.7 * L, 0), (0.7 * L, rb), (L + 0.01, rb + 2.0), (L + 1.0, rb + 2.0),
+                                          (L + 1.0, 0)]))
+    for i in range(notches):
+        cutters.append(box_cutter("n%d" % i, -0.9, 0.9, L - 2.0, L + 1.0, rb, D,
+                                  rot=Matrix.Rotation(math.radians(360.0 / max(notches, 1) * i), 4, 'Y')))
+    return cut(ob, *cutters)
+
+
+INVENTED = {"brake": inv_brake, "comp": inv_comp, "hider": inv_hider, "can": inv_can, "choke": inv_choke}
 
 
 def builder_of(d, name=None):

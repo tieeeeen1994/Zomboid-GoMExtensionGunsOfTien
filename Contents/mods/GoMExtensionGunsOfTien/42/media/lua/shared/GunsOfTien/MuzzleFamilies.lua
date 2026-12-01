@@ -193,6 +193,9 @@ for device, d in pairs(DEVICES) do
             SF.Set("MuzzleFlashModelKey", nil),
         }
         cans[#cans + 1] = device
+    elseif d.kind == "choke" then
+        -- a shotgun choke (2026-12-01): its spread and range are the item script's part modifiers, which the engine
+        -- adds on attach; no sound change, the flash stays
     else
         stats[device] = addBonus(device, d.kind, {
             SF.Adjust("SoundRadius", d.radius),

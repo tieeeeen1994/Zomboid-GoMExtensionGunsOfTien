@@ -124,6 +124,7 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
   as often), on each gun's usual muzzle mount: M249 and AUG HBAR on the AR mount, RPD, RPK and RPK-74 on the AK mount,
   M60 on the 7.62x51mm mount, BAR on the .30-06 mount. The SVD, SVU and A-91M Prototype take the 7.62x54mmR mount and
   the .30 class parts, the AA-12, SPAS-12, Trench Gun and Model 1887 the 12 gauge mount and its parts
+- Shotgun chokes on the 12 gauge muzzle mount, in the same slot as the other muzzle parts (one or the other): a full choke (pellet spread -0.4, range +2, vanilla's numbers), an improved cylinder choke (-0.2, +1) and a spreader choke (+0.4, range -2) for a wider pattern up close, on every shotgun that takes the mount. Found where the muzzle devices are
 - Guns of Marz's MP5 is named for what it is, the MP5A3 (retractable stock). In game no gun name carries its maker, Guns of Marz's included, and every pistol's ends in "Pistol": the Remington 870 shows as "Model 870 Shotgun", the Colt M1911 as "M1911 Pistol", the Steyr AUG A1 as "AUG A1 Assault Rifle"; this list gives the full names
 - Follows Guns of Marz's November 2026 update on every gun of this mod and the Post-93 add-on: each gun has its
   class's optimal range (submachine guns 3-11 tiles, machine pistols 2-10, carbines 4-13 or 5-14, assault rifles 7-17,

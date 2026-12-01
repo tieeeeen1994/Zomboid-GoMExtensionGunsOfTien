@@ -596,6 +596,14 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
     A-91M Prototype on the 7.62x54mmR mount, AA-12 / SPAS-12 / Trench Gun / Model 1887 on the 12 gauge one.
   - **The AUG HBAR is an AUG** (user: "AUG HBAR is part of the AUG family which is not russian"): never AK parts or
     the AK mount; it takes the AUGs' AR mount.
+  - **Shotgun chokes** (user, 2026-12-01: "shotgun chokes, one that make pellets tighter and spreadier"; "chokes
+    and compensator etc on canon. U only get to choose one"; built, not played): `muzzle_devices.py CHOKES`, kind
+    `choke`, PartType Canon on the 12 gauge mount, every 12G gun: Full (spread -0.4, range +2) and Improved Cylinder
+    (-0.2, +1) as vanilla's tubes, Spreader (+0.4, -2). Script `ProjectileSpreadModifier` / `MaxRangeModifier` do the
+    work: `HandWeapon.attachWeaponPart` adds both, Gunworks' `GetBaseStatsWithAttachments` attaches parts on its base
+    copy so a restore keeps them, and GoM's shotguns have RateOfFire spread off (a gun with `enableSpread` would have
+    its spread overwritten per shot). No sound or flash change (MuzzleFamilies.lua skips them). Mesh `inv_choke`:
+    knurled band, Briley notches (full 1, IC 4), spreader flared; 25 x 34 mm.
   - **GoMAttachments.lua's model lines are kept per line, not per gun** (found the same day): its `apply()` also runs
     at file load, before MuzzleFamilies.lua adds lines, and the AA-12 (rail lines there) was marked done then and
     never got its muzzle lines (attachment_audit: "fittable but no ModelWeaponPart line").

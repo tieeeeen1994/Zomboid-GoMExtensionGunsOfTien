@@ -174,4 +174,13 @@ return {
         models = { ["GunsOfTien.RPD"] = "GunsOfTien.TFLMG_Flash_Hider_LK", ["GunsOfTien.RPK"] = "GunsOfTien.TFLMG_Flash_Hider_LR", ["GunsOfTien.RPK74"] = "GunsOfTien.TFLMG_Flash_Hider_LR", ["MarzGuns.BAR"] = "GunsOfTien.TFLMG_Flash_Hider_LB", ["MarzGuns.M60"] = "GunsOfTien.TFLMG_Flash_Hider_LM" },
         mounts = { "MarzGuns.AR_Muzzle_Mount_Device", "MarzGuns.AK_Muzzle_Mount_Device", "GunsOfTienPost93.SCARH_Muzzle_Mount_Device", "GunsOfTien.3006_Muzzle_Mount_Device" },
         guns = { "GunsOfTien.M249", "GunsOfTienPost93.AUGHBAR", "GunsOfTien.RPD", "GunsOfTien.RPK", "GunsOfTien.RPK74", "MarzGuns.M60", "MarzGuns.BAR" } },
+    ["GunsOfTien.Full_Choke"] = { radius = 0, volume = 0, family = "12 Gauge", kind = "choke", effect = "Pellet Spread reduced by 0.4 and Range increased by 2",
+        mounts = { "GunsOfTien.12G_Muzzle_Mount_Device" },
+        guns = { "MarzGuns.REMINGTON_870", "MarzGuns.MOSSBERG_590", "MarzGuns.BENELLI_M4", "MarzGuns.AA12", "MarzGuns.SPAS12", "MarzGuns.TRENCHGUN", "MarzGuns.W1887" } },
+    ["GunsOfTien.Improved_Choke"] = { radius = 0, volume = 0, family = "12 Gauge", kind = "choke", effect = "Pellet Spread reduced by 0.2 and Range increased by 1",
+        mounts = { "GunsOfTien.12G_Muzzle_Mount_Device" },
+        guns = { "MarzGuns.REMINGTON_870", "MarzGuns.MOSSBERG_590", "MarzGuns.BENELLI_M4", "MarzGuns.AA12", "MarzGuns.SPAS12", "MarzGuns.TRENCHGUN", "MarzGuns.W1887" } },
+    ["GunsOfTien.Spreader_Choke"] = { radius = 0, volume = 0, family = "12 Gauge", kind = "choke", effect = "Pellet Spread increased by 0.4 and Range reduced by 2",
+        mounts = { "GunsOfTien.12G_Muzzle_Mount_Device" },
+        guns = { "MarzGuns.REMINGTON_870", "MarzGuns.MOSSBERG_590", "MarzGuns.BENELLI_M4", "MarzGuns.AA12", "MarzGuns.SPAS12", "MarzGuns.TRENCHGUN", "MarzGuns.W1887" } },
 }

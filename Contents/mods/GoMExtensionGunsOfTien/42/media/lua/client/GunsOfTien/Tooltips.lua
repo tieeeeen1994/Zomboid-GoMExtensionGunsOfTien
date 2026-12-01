@@ -124,6 +124,8 @@ for device, d in pairs(require("GunsOfTien/MuzzleDevicesTable")) do
     if d.can then               -- a suppressor of the table (2026-12-01): GoM's can wording, its own gun's numbers
         lines[device] = { "Requires " .. d.family .. " Muzzle Mount", d.effect, d.damage, "Removes Muzzle Flash",
             "Can be mounted on" }
+    elseif d.kind == "choke" then  -- a shotgun choke (2026-12-01): only its spread and range
+        lines[device] = { "Requires " .. d.family .. " Muzzle Mount", d.effect, "Can be mounted on" }
     else
         lines[device] = deviceLines(d.family, d.effect, d.kind)
     end
