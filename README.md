@@ -87,8 +87,7 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
   M249 too), and suppressors only where the real gun takes one: the 5.56mm suppressors on the Model 70, XM177 and AUG
   A1 (not the M249: real ones are machine-gun suppressors), the PBS-1 on the SKS, the P45 on the Thompson and Camp
   Carbine, every 9mm suppressor on the TEC-9, and with the Post-93 add-on the SOCOM762-RC on
-  the SR-25, FN FAL, G3, M14, M24, PSG-1 and Remington 700. No mount on the Colt Single Action Army or
-  MP5SD, where nothing would fit
+  the SR-25, FN FAL, G3, M14, M24, PSG-1 and Remington 700. No mount on the MP5SD, where nothing would fit; the Colt Single Action Army takes the .45 mount
 - Real muzzle devices, each fitting only the guns the real one was made for, on its calibre's muzzle mount: the AKM
   slant compensator (AK-47, RPK, SKS), the AK-74 muzzle brake (every AK: AK-74, AKS-74U, RPK-74, AK-47, RPK, SKS) and
   AKS-74U muzzle booster (AK-74, AKS-74U, RPK-74), H&K's three-lug flash hider (MP5A3, MP5A2), the Clark race
@@ -116,7 +115,7 @@ Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev a
   5.45x39mm, 5.7x28mm), the 9mm class ("TB-9": 9x19mm, 9x18mm, 9x39mm, .38 / .357), the .30 class ("TB-30": 7.62x39mm,
   7.62x25mm, 7.62x54mmR, .30-06, .30-30, 7.62x51mm) and the big bores ("TB-45": .45 ACP, .44, .45-70, .50 AE), and a
   brake, compensator and flash hider for 12 gauge ("TB-12"). Each fits every gun of those calibres that takes a muzzle
-  mount, on that calibre's mount, is drawn at that gun's size, and works as the real parts of its kind do. New muzzle
+  mount, on that calibre's mount (revolvers take no suppressor), is drawn at that gun's size, and works as the real parts of its kind do. New muzzle
   mounts for 7.62x25mm (TT-33, PPSh-41, Bizon-2-07), .30-30 (Model 1894), .45-70 (Model 1895), .38 / .357 (Python,
   Rhino, Detective .38, MP-412, both Model 1873s) and .44 (Model 629); the .22 LR mount also fits the PPK, the 9x18mm
   one the Skorpion and Bizon

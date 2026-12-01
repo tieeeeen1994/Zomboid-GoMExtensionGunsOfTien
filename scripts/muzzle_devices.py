@@ -280,7 +280,9 @@ FAMILIES = {f['tag']: f for f in [
     # wider and longer than the HK417's own flash hider (r 0.0071 x 0.0380 from `canon`), as SureFire's are
     dict(tag='751', mounts=[NATO762_MOUNT], family='7.62x51mm', guns=NATO762_THREADED + ['MarzGuns.FAL', 'MarzGuns.M14'],
          bore=8.0, scale=0.000603, size=(25, 66, 64, 68), can=(40, 200)),
-    dict(tag='45A', mounts=[ACP45_MOUNT], family='.45', guns=ACP45_GUNS, bore=11.7, scale=0.00068,
+    # the Colt SAA on GoM's .45 mount (user, 2026-12-01: "give the other devices on colt single"): no can, REVOLVERS
+    dict(tag='45A', mounts=[ACP45_MOUNT], family='.45', guns=ACP45_GUNS + ['MarzGuns.COLT_SINGLE'], bore=11.7,
+         scale=0.00068,
          size=(25,) + PISTOL, can=(38, 185)),
     dict(tag='44M', mounts=['GunsOfTien.44_Muzzle_Mount_Device'], family='.44', guns=['MarzGuns.SW629'], bore=11.2,
          scale=0.00068, size=(24,) + PISTOL, can=(38, 180)),
@@ -337,8 +339,8 @@ MOUNTS += [
          guns=['MarzGuns.SW629']),
 ]
 # the guns left out until 2026-12-01 join the mounts of their calibres (user: "let's handle the left out guns";
-# still out: built-in suppressors and the double barrels, by the user's choice, and the Colt SAA; the MP5K takes the
-# MP5s' parts, user: "mp5k should get from the mp5 family")
+# still out: built-in suppressors and the double barrels, by the user's choice; the MP5K takes the MP5s' parts,
+# user: "mp5k should get from the mp5 family"; the Colt SAA the .45 family's, no can)
 for _m in MOUNTS:
     _m['guns'] = _m['guns'] + {
         '762x54R_Muzzle_Mount_Device': ['MarzGuns.SVD', 'GunsOfTien.SVU', P93 + 'A91MPROTO'],
@@ -357,7 +359,7 @@ CANON.update({
     'MarzGuns.W1873': (0.0, 0.5054, 0.0296), 'MarzGuns.W1873_CARBINE': (0.0, 0.3373, 0.0297),
     'MarzGuns.PYTHON': (0.0, 0.2004, -0.0455), 'MarzGuns.RHINO': (0.0, 0.1861, -0.0240),
     'MarzGuns.DETECTIVE_38': (0.0, 0.1491, -0.0385), 'MarzGuns.MP412': (0.0, 0.1924, -0.0385),
-    'MarzGuns.SW629': (0.0, 0.2359, -0.0470),
+    'MarzGuns.SW629': (0.0, 0.2359, -0.0470), 'MarzGuns.COLT_SINGLE': (0.0, 0.2434, -0.0426),
     # the guns left out until then: the bore's front; the M60's at the rear of its own flash hider (43 mm long,
     # r 0.0064; it screws off), which an LMG part covers
     'MarzGuns.SVD': (0.0, 0.6615, 0.0262), 'MarzGuns.BAR': (0.0, 0.5330, 0.0276),
@@ -371,6 +373,10 @@ CANON.update({
 CANON_AT_MUZZLE = {'GunsOfTien.PPK': 0.0, 'GunsOfTien.SKORPION': 0.0, 'GunsOfTien.PPSH41': 0.0,
                    'GunsOfTien.TT33': 0.0, P93 + 'BIZON': 0.0, P93 + 'BIZON207': 0.0, 'GunsOfTien.RPD': 0.0,
                    'GunsOfTien.SVU': 0.0, P93 + 'AUGHBAR': 0.0300}
+# revolvers take no suppressor (the cylinder gap; user, 2026-12-01: drop the cans from the revolvers, keep the
+# brake, compensator and flash hider)
+REVOLVERS = {'MarzGuns.PYTHON', 'MarzGuns.RHINO', 'MarzGuns.DETECTIVE_38', 'MarzGuns.MP412', 'MarzGuns.SW629',
+             'MarzGuns.COLT_SINGLE'}
 _KIND = {'B': ('brake', 'TB', 'Muzzle_Brake', 'Muzzle Brake'), 'C': ('comp', 'TC', 'Compensator', 'Compensator'),
          'H': ('hider', 'TF', 'Flash_Hider', 'Flash Hider'), 'S': ('can', 'TS', 'Suppressor', 'Suppressor')}
 INVENTED_MODELS = {}                                # mesh node -> (mod, mesh, scale) for MODELS
@@ -399,7 +405,7 @@ for _c in CLASSES:
         _mounts, _guns, _drawn = [], [], {}
         for _i, _f in enumerate(_fams):
             _mounts += [m for m in _f['mounts'] if m not in _mounts]
-            _guns += _f['guns']
+            _guns += [g for g in _f['guns'] if not (_k == 'S' and g in REVOLVERS)]
             _mesh = _node if _i == 0 else f"{_node}_{_f['tag']}"
             _tex = 256 if _k == 'S' else 128
             if _i:                                  # another family's size: a mesh of its own
@@ -411,7 +417,7 @@ for _c in CLASSES:
                 INVENTED_MODELS[_mesh + '_Turned'] = ('main', _mesh + '_Turned', 1.0)
             for _g in _f['guns']:
                 _m = _mesh + '_Turned' if _up and _g in TURNED else _mesh
-                if _m != _node:
+                if _m != _node and _g in _guns:
                     _drawn[_g] = _m
         _d = dict(node=_node, mod='main', kind=_kind, name=f"{_pre}-{_c['tag']} {_word} ({_c['label']})",
                   mounts=_mounts, family=_family_names(_fams),

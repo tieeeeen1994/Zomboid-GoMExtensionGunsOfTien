@@ -20,7 +20,9 @@
       apart).
     - SR-25, FAL, G3, M14 (SureFire SF3P-762 / SFMB-762 devices for each), Remington 700, M24 and PSG-1 (threaded by
       a gunsmith, as the Model 70): the SOCOM762-RC (Post-93; every line and MountOn here is a no-op without it).
-    No mount at all where nothing would fit: Colt Single Action Army (the cylinder gap) and MP5SD (integral can).
+    No mount at all where nothing would fit: MP5SD (integral can). Revolvers take no suppressor (the cylinder gap):
+    the Colt Single Action Army has GoM's .45 mount for the TB / TC / TF-45 only since 2026-12-01 (user: "give the
+    other devices on colt single"), the other revolvers their own mounts and the -9 / -45 parts less the TS cans.
     The MP5K takes the MP5s' parts since 2026-12-01 (user: "mp5k should get from the mp5 family"; as the MP5K-N). The light machine guns (RPD, M60, M249, AUG HBAR,
     RPK, RPK-74, BAR) take no rifle can, but have their own line since 2026-12-01 (scripts/muzzle_devices.py
     FAMILIES 'L*'): the RPD the AK mount, the M60 the 7.62x51mm one, and the AUG HBAR, a Steyr AUG (user: "part of
@@ -82,6 +84,7 @@ local GUNS = {
     ["GunsOfTien.RPD"] = { parts = { AK[1] } },
     ["GunsOfTienPost93.AUGHBAR"] = { parts = { AR_MOUNT } },
     ["MarzGuns.M60"] = { parts = { NATO762[1] } },
+    ["MarzGuns.COLT_SINGLE"] = { parts = { ACP45[1] } },
     -- the FAL's own hider is 9 cm long: from its rear a 4 cm SureFire device left 5 cm of it sticking out ahead, so
     -- `canon` sits 3.98 cm (the SF3P's length) behind the bore's front and the devices cover its front instead
     ["MarzGuns.FAL"] = { parts = NATO762, canon = { 0.0, 0.5114, 0.0259 } },
