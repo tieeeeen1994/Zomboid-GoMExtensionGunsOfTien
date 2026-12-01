@@ -138,7 +138,7 @@ Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and 
 ## Smaller open items
 
 - [ ] Boxy cross-sections (user, 2026-11-27: "we can make them polygonal ... HK416, HK417 and Scars have this
-      problem too. Note them for now."): parts built as a side outline pushed out to a width read square in section in
+      problem too. Note them for now."; parked again 2026-12-01: not in the muzzle-devices release): parts built as a side outline pushed out to a width read square in section in
       3/4 views. Make them polygonal (rounded or stepped sections, lofted like build_bizon.py ak_stock): the Bizons and
       the Vityaz (receiver, Bizon handguard, Vityaz lower handguard, grips), the HK416, HK417s and SCARs.
 
