@@ -533,6 +533,15 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
     sawn copies keep the old place: stock end -0.1471, full barrel to 0.6073), and its `scope` point went from
     (0.1611, 0.0521) to (0.0762, 0.0395). So a Mosin jumps 0.0344 forward when its stock or barrel is sawn, and the
     sawn models keep the old scope point. Not resized (first noted here as "shortened": wrong). TODO.md.
+  - **After every GoM update: `blender -b --factory-startup -P scripts/gom_drift.py`** (user, 2026-12-01: "Can we
+    not add a script to adjust it instead?"). It compares every GoM weapon model (213: bounds, vertex count, GoM's
+    own points) with `scripts/gom_snapshot.json` and our mesh copies (`COPIES`) with the guns they were cut from;
+    a model that only moved is reported with its shift (what our points on it need), a reshaped one needs
+    measuring again, our files naming it are listed; `-- --update` rewrites the snapshot once followed. Not a
+    run-time adjustment: Lua cannot read a mesh, and GoM's own points are no guide (in November 2026 it moved four
+    `muzzle` points to the bore without touching the meshes, and the Mosin's mesh with its points). Checked the
+    same day against muzzle_audit.py: all 16 `muzzle` points of MuzzlePoints.lua and all 21 `canon` points we add
+    to GoM's guns sit where they were measured (to 0.0001); only the sawn Mosin copies are behind.
 - **M249 Light Machine Gun** (user, 2026-10-22; building): the main mod's first gun (adopted 1982, so it is 1993
   material). The PIP gun ("M249E2", the user's word for it), its own 200-round box plus every GoM STANAG in one
   profile (STANAG jam x2), two Auto rates 750 / 1000 (the original gas regulator, the user's choice over the PIP's one
