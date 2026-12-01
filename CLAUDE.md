@@ -892,7 +892,9 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   once (`checkDirty`, at the first zombie dressed) and again only after a Lua file loads (`LuaManager.RunLua` sets
   `dirty`), so edits at OnInitGlobalModData land before it. Extend Loot Areas (main mod's `server/GunsOfTien/ExtendLootAreas.lua` since the user asked to "expose ALL
   guns", 2026-11-21: zombie outfits, GoM's spawners in new places and on new slots, GoM's post-1993 kits copied into
-  spawners of their kind; Post-93's Loot.lua keeps its own guns' extras) sets the five police outfits' chance to
+  spawners of their kind; since 2026-12-01 GoM's attachment spawners in more places too, user: "In extend loot, can
+  we add more places where attachments can be looted?", the muzzle device spawner most, as it was in six places and
+  every muzzle family shares it; Post-93's Loot.lua keeps its own guns' extras) sets the five police outfits' chance to
   100 (88% / 65%), putting vanilla's back when off. Rare guns (2026-11-21, `scripts/loot/audit.py`, which runs
   vanilla's loot tables, GoM's ItemInsertion and both mods in lupa): ItemPickerJava rolls each item of a list on its
   own every roll (`Rand.Next(10000) < getActualSpawnChance`, which grows with its weight), so a gun's container

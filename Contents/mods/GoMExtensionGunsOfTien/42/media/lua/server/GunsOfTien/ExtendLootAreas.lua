@@ -42,6 +42,15 @@
       soldiers' backs and in the bunker and light army trucks; the Double Deuce (big game rifle) on hunters' backs;
       the cowboy rifles (Winchester 1894 / 1873, M1895, 1887; only pawn shops) in gun stores' rifles, hunting
       lockers, ranger stations and mid-game homes.
+    - GoM's attachment spawners in more places (EXTENDED_PLACES, user 2026-12-01: "In extend loot, can we add more
+      places where attachments can be looted?"): wherever guns are kept and someone would keep their parts too. GoM's
+      muzzle device spawner was in six places only, and both mods' muzzle families share it (one family per roll), so
+      it gains the most: pistol and shotgun counters (compensators, chokes), police armouries, pawn shops, hunting
+      lockers, the army bunker, home gun cabinets (mid / late), survivalists' and hunters' trucks. Optics, foregrips,
+      lights and lasers join pawn shops, the army bunker, late home gun cabinets and survivalists' trucks (reflex
+      sights also police and army armouries, scopes also hunters' trucks, lights and lasers also gun store counters);
+      suppressors the army bunker and mid-game gun cabinets; bayonets army surplus stores, the bunker and pawn shops;
+      the Russian parts pawn shops and gun store accessories (imports).
     Everything added to a vanilla or GoM table is taken out again (and vanilla's chances put back) before the next
     world adds it, so turning the option off restores vanilla at the next load. Post-93's own Loot.lua adds its guns
     to more GoM spawners under the same option.
@@ -123,6 +132,48 @@ local EXTENDED_PLACES = {
     { G .. "Zombie_Cowboy_Rifles_Spawner", "pd", "HuntingLockers", 4 },
     { G .. "Zombie_Cowboy_Rifles_Spawner", "pd", "RangerStorageGuns", 4 },
     { G .. "Zombie_Cowboy_Rifles_Spawner", "pd", "FirearmWeapons_Mid", 3 },
+    -- attachments (user, 2026-12-01): weights near GoM's own for each spawner
+    { G .. "World_Muzzle_Device_Spawner", "pd", "GunStorePistols", 6 },
+    { G .. "World_Muzzle_Device_Spawner", "pd", "GunStoreShotguns", 6 },
+    { G .. "World_Muzzle_Device_Spawner", "pd", "PoliceStorageGuns", 4 },
+    { G .. "World_Muzzle_Device_Spawner", "pd", "PawnShopGunsSpecial", 4 },
+    { G .. "World_Muzzle_Device_Spawner", "pd", "HuntingLockers", 4 },
+    { G .. "World_Muzzle_Device_Spawner", "pd", "ArmyBunkerStorage", 3 },
+    { G .. "World_Muzzle_Device_Spawner", "pd", "FirearmWeapons_Mid", 2 },
+    { G .. "World_Muzzle_Device_Spawner", "pd", "FirearmWeapons_Late", 3 },
+    { G .. "World_Muzzle_Device_Spawner", "vd", "SurvivalistTruckBed", 3 },
+    { G .. "World_Muzzle_Device_Spawner", "vd", "HunterTruckBed", 2 },
+    { G .. "World_Suppressor_Spawner", "pd", "ArmyBunkerStorage", 3 },
+    { G .. "World_Suppressor_Spawner", "pd", "FirearmWeapons_Mid", 1 },
+    { G .. "World_Optics_Pistol_Spawner", "pd", "PawnShopGunsSpecial", 4 },
+    { G .. "World_Optics_Pistol_Spawner", "pd", "FirearmWeapons_Late", 2 },
+    { G .. "World_Optics_Pistol_Spawner", "vd", "SurvivalistTruckBed", 2 },
+    { G .. "World_Optics_Reflex_Spawner", "pd", "PoliceStorageGuns", 6 },
+    { G .. "World_Optics_Reflex_Spawner", "pd", "ArmyStorageGuns", 6 },
+    { G .. "World_Optics_Reflex_Spawner", "pd", "ArmyBunkerStorage", 4 },
+    { G .. "World_Optics_Reflex_Spawner", "pd", "PawnShopGunsSpecial", 4 },
+    { G .. "World_Optics_Reflex_Spawner", "pd", "FirearmWeapons_Late", 3 },
+    { G .. "World_Optics_Reflex_Spawner", "vd", "SurvivalistTruckBed", 3 },
+    { G .. "World_Optics_Magnified_Spawner", "pd", "PawnShopGunsSpecial", 4 },
+    { G .. "World_Optics_Magnified_Spawner", "pd", "FirearmWeapons_Mid", 2 },
+    { G .. "World_Optics_Magnified_Spawner", "pd", "FirearmWeapons_Late", 3 },
+    { G .. "World_Optics_Magnified_Spawner", "vd", "HunterTruckBed", 3 },
+    { G .. "World_Optics_Magnified_Spawner", "vd", "SurvivalistTruckBed", 3 },
+    { G .. "World_Foregrip_Rail_Spawner", "pd", "PawnShopGunsSpecial", 4 },
+    { G .. "World_Foregrip_Rail_Spawner", "pd", "ArmyBunkerStorage", 3 },
+    { G .. "World_Foregrip_Rail_Spawner", "pd", "FirearmWeapons_Late", 2 },
+    { G .. "World_Foregrip_Rail_Spawner", "vd", "SurvivalistTruckBed", 2 },
+    { G .. "World_Tactical_Light_Laser_Spawner", "pd", "GunStoreGuns", 6 },
+    { G .. "World_Tactical_Light_Laser_Spawner", "pd", "GunStorePistols", 6 },
+    { G .. "World_Tactical_Light_Laser_Spawner", "pd", "PawnShopGunsSpecial", 3 },
+    { G .. "World_Tactical_Light_Laser_Spawner", "pd", "ArmyBunkerStorage", 3 },
+    { G .. "World_Tactical_Light_Laser_Spawner", "pd", "FirearmWeapons_Late", 2 },
+    { G .. "World_Tactical_Light_Laser_Spawner", "vd", "SurvivalistTruckBed", 2 },
+    { G .. "World_Bayonet_Spawner", "pd", "ArmySurplusMisc", 6 },
+    { G .. "World_Bayonet_Spawner", "pd", "ArmyBunkerStorage", 3 },
+    { G .. "World_Bayonet_Spawner", "pd", "PawnShopGunsSpecial", 3 },
+    { G .. "World_Russian_Attachment_Spawner", "pd", "PawnShopGunsSpecial", 3 },
+    { G .. "World_Russian_Attachment_Spawner", "pd", "GunStoreAccessories", 3 },
 }
 
 -- { slot, spawner }: holstered guns only in holster slots, long guns only on backs
