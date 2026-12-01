@@ -1,0 +1,30 @@
+3.27.0
+Every calibre now has a suppressor, a muzzle brake, a compensator and a flash hider, shotguns get chokes, and five rounds that stopped loading in 3.25.0 work again.
+
+Fixed
+- Birdshot works again, and so do the .30-06 and 7.62x51mm soft points and, in the Post-93 add-on, the 4.6x30mm DM11 (the MP7's standard round) and subsonic. Since 3.25.0 no gun or magazine took them: each calibre's new special loads had replaced them in its list.
+- The Clark compensator's ports faced down on every pistol (since 3.20.0); they face up now.
+- The sawn-off Mosin-Nagants follow Guns of Marz's current Mosin: the rifle no longer jumps in the hands when its stock or barrel is sawn off, and a scope sits on a sawn one as on the whole rifle.
+
+Muzzle parts for every calibre
+- New real parts for the calibres that had none, each on a new muzzle mount for its calibre (7.62x54mmR, .30-06, 12 gauge, 9x18mm, .50 AE, .22 LR): the PBS-4 suppressor (AK-74, AKS-74U, RPK-74), the Bramit suppressor (Mosin-Nagant; its rubber wipes wear out fastest), the Maxim Model 15 silencer (M1903), the M2 flash hider (M1 Garand) and the Lyman Cutts compensator (Remington 870, Mossberg 590).
+- Where no real part exists, a plain made-up line fills the gap, named by kind and bore (TS = suppressor, TB = muzzle brake, TC = compensator, TF = flash hider): "-6" for .22 LR, 4.6x30mm, 5.45x39mm and 5.7x28mm, "-9" for 9x19mm, 9x18mm, 9x39mm and .38 / .357, "-30" for 7.62x39mm, 7.62x25mm, 7.62x54mmR, .30-06, .30-30 and 7.62x51mm, "-45" for .45 ACP, .44, .45-70 and .50 AE, and a TB, TC and TF-12 for 12 gauge. Each fits every gun of those calibres that takes a muzzle mount and is drawn at that gun's size.
+- New muzzle mounts for 7.62x25mm (TT-33, PPSh-41, Bizon-2-07), .30-30 (Model 1894), .45-70 (Model 1895), .38 / .357 (Python, Rhino, Detective .38, MP-412, both Model 1873s) and .44 (Model 629); the .22 LR mount also fits the PPK, the 9x18mm one the Skorpion and Bizon.
+- Light machine guns have a line of their own (TS, TB, TC and TF-LMG): bigger parts and a suppressor built for sustained fire (it lasts two and a half times as long as Guns of Marz's rifle suppressors and wears half as often), on each gun's usual mount: M249 on the AR mount, RPD, RPK and RPK-74 on the AK mount, M60 on the 7.62x51mm mount, BAR on the .30-06 mount.
+- Guns that had no muzzle parts take their calibre's now: the SVD, SVU and A-91M 54 Prototype, the AA-12, SPAS-12, Trench Gun and Model 1887, the Colt Single Action Army (.45 brake, compensator and flash hider), and the MP5K (the MP5s' parts). Revolvers take no suppressor. Guns with a suppressor built in, and the double-barrel shotguns, still take none.
+- Merged parts: the AK-74 muzzle brake fits every AK, and the two Clark compensators are one item for 9mm and .45 pistols. Each gun still draws its own calibre's part. Old Clarks in saved worlds, fitted or loose, are swapped for the new one (sandbox option Update Parts on Saved Guns, on by default).
+- Muzzle mounts are drawn as a thin collar under a fitted part, so the part is no longer hidden inside its mount.
+
+Shotgun chokes
+- Full choke (pellet spread -0.4, range +2), Improved Cylinder choke (-0.2, +1) and Spreader choke (+0.4, range -2, a wider pattern up close), on the 12 gauge muzzle mount of the Remington 870, Mossberg 590, Benelli M4, AA-12, SPAS-12, Trench Gun and Model 1887. A choke takes the muzzle part slot, so a shotgun carries a choke or a brake, compensator, flash hider or suppressor. Found where muzzle devices are.
+
+Loot
+- With Extend Loot Areas on, attachments turn up in more places: muzzle devices and chokes in gun store pistol and shotgun racks, police gun storage, pawn shops, hunting lockers, the army bunker, home gun cabinets and survivalists' and hunters' trucks; optics, foregrips, lights and lasers in pawn shops, the army bunker, late home gun cabinets and survivalists' trucks (and more); suppressors also in the army bunker and mid-game gun cabinets; bayonets in army surplus stores, the bunker and pawn shops. With it off, attachments are found only where Guns of Marz puts them, as before.
+
+Post-93 add-on
+- New real parts: the TGP-V suppressor (SV-98), SilencerCo's Salvo 12 (Remington 870, Mossberg 590, Benelli M4), the Kedr-B suppressor (PP-91 Kedr), SilencerCo's Sparrow 22 (HK416 .22), the Desert Eagle muzzle brake and KRISS's Vector flash hider (every Vector).
+- SureFire's SF3P flash hider also fits the MP7A1 and MP7A2.
+- The Grozas and the A-91M draw their AK muzzle parts at the end of the barrel.
+
+For server admins
+- The sandbox option Update Parts on Saved Guns has a new key, so it is back at its default (on) on every server: it swaps the old Clark compensators once. Turn it off again afterwards if you had it off.
