@@ -11,5 +11,11 @@ module GunsOfTien {
         attachment rail_up { offset = 0.0000 0.1877 0.0405, rotate = 0.0000 0.0000 0.0000, }
         attachment scope { offset = 0.0000 0.1901 0.0439, rotate = 0.0000 0.0000 0.0000, }
         attachment canon { offset = 0.0000 0.4151 0.0304, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_down { offset = 0.0000 0.2642 0.0044, rotate = 2.7000 0.0000 0.0000, }
+        attachment rail_left { offset = 0.0086 0.2642 0.0145, rotate = 0.0000 0.0000 5.5000, }
+        attachment rail_right { offset = -0.0084 0.2642 0.0145, rotate = 0.0000 0.0000 -5.5000, }
+        attachment foregrip { offset = 0.0000 0.2770 0.0018, rotate = 2.7000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0144 0.2742 0.0143, rotate = 0.0000 0.0000 5.5000, }
+        attachment laser_right { offset = -0.0154 0.2735 0.0142, rotate = 0.0000 0.0000 -5.5000, }
     }
 }

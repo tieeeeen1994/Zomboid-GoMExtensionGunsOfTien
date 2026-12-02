@@ -4358,7 +4358,13 @@ after asking for guns "that ha[ve] existing stuff in our calibres". All four pre
   then `BURST_DELAY_MS` 500 before the next; GoM's M4A1 has the same line; an earlier note here that Gunworks has no
   burst mode was wrong), 2.9 kg; GoM's "Mini14" profile (so the main mod's C-Mag and
   Post-93's ProMag 65, whose DoParam line now names it too), the Mini-14 bolt and `mini14_marz` reload (GoMReloads),
-  750 rpm, top rail + optics, AR devices (MuzzleFamilies). Loot: police rifle spawner only (sold to police and
+  750 rpm, top rail + optics, AR devices (MuzzleFamilies). Optional rails (user, 2026-12-02: "add optional rails if
+  ours was a supposedly upgraded version"): GoM's own 125 mm Picatinny_Rail_Down / _Left / _Right models on the
+  forend at points build_ac556.py finds by ray casts (`rail_points`: back from the wood's front, y 0.306, by 4 mm;
+  the side rails at z 0.0145, under the op rod handle's slot, toed in 5.5 degrees with the wood, the bottom one
+  tilted 2.7), `foregrip` / `light_left` / `laser_right` at GoM's XM177 offsets from its rails; GoM's XM177 part
+  lines copied into the item by gen_scripts.py; XM177's `:PRD/PRL/PRR` spawn chances. fit_audit: foregrips and the
+  AimRight stand 0.4-1.7 mm off the wood (the rail is between). Review renders `ac556_rails_*`, `ac556_bare_rails_*`. Loot: police rifle spawner only (sold to police and
   government).
 - **Hot Brass sign** (found the same night): `sideOffset` positive = the gun's right in Hot Brass (GoM: M16A1 0.10,
   MINI_14 0.10, MP5 0.08). The AC-556 and Colt 635 entries were first written at -0.04 / -0.03 (left) and now copy

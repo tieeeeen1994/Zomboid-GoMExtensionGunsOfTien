@@ -66,7 +66,8 @@ pages preview55 / preview56. Models not yet seen by the user.
       wire stock in and out (Gunworks' stock key), 450 rpm, cases to the right; kits in army storage and the Oldies.
 - [ ] **Colt 635**: AR reload with the Uzi magazines in its well (all six), the XM177 stock, rails and parts, the brass deflector;
       police SMG kits.
-- [ ] **AC-556**: Mini-14 reload, Auto / Burst / Single (three rounds, Gunworks' 500 ms burst cooldown), the C-Mag and ProMag 65, the selector and lug seen in game; police
+- [ ] **AC-556**: Mini-14 reload, Auto / Burst / Single (three rounds, Gunworks' 500 ms burst cooldown), the C-Mag and ProMag 65, the selector and lug seen in game, the forend rails with a
+      foregrip, light and laser; police
       rifle kits.
 
 ## Release 3.25.0 (uploaded 2026-11-26, not played)

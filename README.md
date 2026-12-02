@@ -359,7 +359,8 @@ vz. 82 and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires th
   three-round bursts or single shots
 - Takes the Mini-14's magazines: Guns of Marz's 10, 20 and 30, Beta's 100-round C-Mag, with the Post-93 add-on
   ProMag's 65-round drum
-- Guns of Marz's top rail and optics, its AR muzzle mount and cans, and the real AR muzzle devices
+- Guns of Marz's top rail and optics, and its optional bottom, left and right rails on the forend for foregrips,
+  lights and lasers (the Mini-14 has only the top one); its AR muzzle mount and cans, and the real AR muzzle devices
 - Found with Guns of Marz's police rifles, with Mini-14 magazines and 5.56 boxes
 
 ## Ammo Maker (optional)

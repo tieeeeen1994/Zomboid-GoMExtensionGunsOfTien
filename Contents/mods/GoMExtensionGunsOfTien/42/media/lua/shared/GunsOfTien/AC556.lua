@@ -7,10 +7,12 @@
     - magazines: GoM's "Mini14" profile (its 10 / 20 / 30, the main mod's Beta C-Mag, Post-93's ProMag 65), the
       magazines' MountOn appended;
     - GoM's Mini-14 bolt (its `Bolt` entry) and reload ("mini14_marz");
-    - Auto / Single at 750 rpm (Ruger), spread as GoM's Mini-14's;
-    - GoM's top rail and optics as on its Mini-14 (Rails.Register), its AR mount and cans (MountOn appended) and the
-      main mod's real AR devices (MuzzleFamilies.lua);
-    - a found gun as GoM's Mini-14 is found.
+    - Auto / Burst / Single at 750 rpm (Ruger's selector; Gunworks' three-round burst), spread as GoM's Mini-14's;
+    - GoM's top rail and optics as on its Mini-14, and its bottom, left and right rails on the forend (user,
+      2026-12-02: optional rails for the "upgraded" Mini-14; GoM's own rail models at points build_ac556.py finds on
+      the wood) with the foregrips, lights and lasers GoM fits its XM177 (Rails.Register); its AR mount and cans
+      (MountOn appended) and the main mod's real AR devices (MuzzleFamilies.lua);
+    - a found gun as GoM's Mini-14 is found, plus GoM's XM177 chances of a foregrip, light or laser with its rail.
 --]]
 
 local Magazine = require("WeaponSystems/Utils/Magazine")
@@ -41,11 +43,12 @@ ReloadAnim.RegisterWeapon(AC556, GoMReloads.profile("mini14_marz"))
 RateOfFire.RegisterWeapon(AC556, { rpm = 750, enableSpread = true, sustainedSpread = 0.15, maxSpread = 3.0 })
 
 Rails.Register(AC556, {
-    sides = { "Up" },
+    sides = { "Up", "Down", "Left", "Right" },
     optics = { "MarzGuns.EXPS1_Sight", "MarzGuns.EXPS3_Sight", "MarzGuns.ElcanX2_Scope", "MarzGuns.LR10X_Scope",
         "MarzGuns.Aimpoint_Sight", "MarzGuns.TA28_Scope", "MarzGuns.LR4X_Scope", "MarzGuns.OKP3_Sight",
         "MarzGuns.ReflexS2_Sight", "MarzGuns.JS14_Sight", "MarzGuns.Kobra_Sight", "MarzGuns.TR06X_Scope",
         "MarzGuns.PSO1_Scope", "MarzGuns.LRX12X_Scope" },
+    foregrips = true, lights = true, lasers = true,
 })
 
 -- MountOn appended (DoParam replaces the list: read and written back whole, as Vector.lua does)
@@ -91,6 +94,11 @@ if mini then
     local optionals = {}
     for _, e in ipairs(mini.optionals or {}) do optionals[#optionals + 1] = e end
     optionals[#optionals + 1] = MAGS[4] .. ":1"
+    -- GoM's XM177 chances, each with its rail (":PRD" / ":PRL" / ":PRR")
+    local xm = spawnTable["MarzGuns.XM177"]
+    for _, e in ipairs(xm and xm.optionals or {}) do
+        if string.find(e, ":PR[DLR]$") then optionals[#optionals + 1] = e end
+    end
     spawnTable[AC556] = { required = { "MarzGuns.Bolt_Lock" }, optionals = optionals }
 end
 

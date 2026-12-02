@@ -14,6 +14,13 @@ both textured from a patch of GoM's own blued steel (the receiver's side), so th
 texture. GoM's Mini-14 bolt is drawn by the item's lines. The magazines are the Mini-14's (GoM's 10 / 20 / 30, the
 main mod's Beta C-Mag, Post-93's ProMag 65), hung from GoM's `magazine` point.
 
+GoM's optional rails on the forend (user, 2026-12-02: "We can also add optional rails if ours was a supposedly upgraded
+version", then yes for the AC-556; GoM's Mini-14 takes only its top rail): GoM's own 125 mm Picatinny_Rail_Down /
+_Left / _Right models at `rail_down` / `rail_left` / `rail_right` points found on the forend by ray casts (RAILS: the
+rails' back ends 4 mm short of the wood's front; the side rails low, under the operating rod handle's slot on the
+right, the left matching), each turned to the wood's slope; `foregrip`, `light_left`, `laser_right` at GoM's XM177
+offsets from its rails (ACCESSORY).
+
 Writes:
     media/models_X/weapons/firearms/GunsOfTien_AC556.fbx   AC556_BODY (GoM's MINI_14 texture)
     scripts/ac556_points.json                              GoM's MINI_14 points
@@ -23,9 +30,12 @@ import json
 import os
 import re
 
+import math
+
 import bmesh
 import bpy
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
@@ -37,6 +47,11 @@ GOM = next((p for p in (os.path.expanduser("~/Library/Application Support/Steam/
                         "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/"
                         "42.16/media") if os.path.isdir(p)), None)
 K = 0.000653                     # GoM's Mini-14: game units per real mm (its length against Ruger's 946 mm Ranch)
+RAIL_HALF = 0.0378               # GoM's Picatinny_Rail_* meshes: 0.0756 long, origin in the middle
+RAILS = dict(front_gap=0.0040, side_z=0.0145)    # side_z: rail top 0.0221, under the op rod slot (z 0.024)
+# GoM's XM177: foregrip - rail_down, light_left - rail_left, laser_right - rail_right
+ACCESSORY = {"foregrip": ("rail_down", (0.0, 0.0128, -0.0026)), "light_left": ("rail_left", (0.0058, 0.0100, -0.0002)),
+             "laser_right": ("rail_right", (-0.0070, 0.0093, -0.0003))}
 
 
 def gom_model_points(name):
@@ -66,6 +81,35 @@ def add_box(bm, uv, u0, mat, x0, x1, y0, y1, z0, z1):
             l[uv].uv = u0 + Vector(((k % 2) * 0.002, (k // 2) * 0.002))
         faces.append(f)
     bmesh.ops.recalc_face_normals(bm, faces=faces)
+
+
+def rail_points(bm):
+    """rail_down / _left / _right on the forend's surface (ray casts, game space; data z = -game z)."""
+    tree = BVHTree.FromBMesh(bm)
+
+    def bottom(y):                                  # the forend's underside: up from below
+        hit = tree.ray_cast(Vector((0.0, y, 0.05)), Vector((0.0, 0.0, -1.0)))[0]
+        return None if hit is None else -hit.z
+
+    def side(y, z, sign):                           # sign +1 the left face, -1 the right
+        hit = tree.ray_cast(Vector((sign * 0.05, y, -z)), Vector((-sign, 0.0, 0.0)))[0]
+        return None if hit is None else hit.x
+
+    front = max(y / 1000.0 for y in range(150, 360) if (bottom(y / 1000.0) or 1.0) < 0.02)
+    yc = front - RAILS["front_gap"] - RAIL_HALF
+    a, b = yc - RAIL_HALF + 0.004, yc + RAIL_HALF - 0.004
+    za, zb = bottom(a), bottom(b)
+    out = {"rail_down": {"offset": [0.0, round(yc, 4), round(bottom(yc), 4)],
+                         "rotate": [round(math.degrees(math.atan2(zb - za, b - a)), 2), 0.0, 0.0]}}
+    for name, sign in (("rail_left", 1), ("rail_right", -1)):
+        z = RAILS["side_z"]
+        xa, xb = side(a, z, sign), side(b, z, sign)
+        out[name] = {"offset": [round(side(yc, z, sign), 4), round(yc, 4), z],
+                     "rotate": [0.0, 0.0, round(-math.degrees(math.atan2(xb - xa, b - a)), 2)]}
+    for name, (rail, d) in ACCESSORY.items():
+        o = out[rail]["offset"]
+        out[name] = {"offset": [round(o[i] + d[i], 4) for i in range(3)], "rotate": list(out[rail]["rotate"])}
+    return out, front
 
 
 def main():
@@ -103,6 +147,8 @@ def main():
     canon = pts["canon"]["offset"][1]
     add_box(bm, uv, u0, best.material_index, -2.6 * K, 2.6 * K, canon - 22.0 * K, canon - 6.0 * K,
             muzzle_z - 4.0 * K - 7.0 * K, muzzle_z - 3.0 * K)
+    rails, front = rail_points(bm)
+    pts.update(rails)
     new = bpy.data.meshes.new("AC556_BODY")
     bm.to_mesh(new)
     bm.free()
@@ -114,8 +160,9 @@ def main():
     ob.select_set(True)
     os.makedirs(os.path.dirname(OUT_GUN), exist_ok=True)
     bpy.ops.export_scene.fbx(filepath=OUT_GUN, use_selection=True, object_types={'MESH'})
-    pts["_extras"] = {"k": K, "receiver_right_x": round(side, 4),
-                      "notes": "GoM's MINI_14 points unchanged; the selector and bayonet lug added to its mesh"}
+    pts["_extras"] = {"k": K, "receiver_right_x": round(side, 4), "forend_front_y": round(front, 4),
+                      "notes": "GoM's MINI_14 points unchanged; the selector and bayonet lug added to its mesh; "
+                               "rail_down / _left / _right, foregrip, light_left, laser_right on the forend"}
     with open(POINTS, "w") as fh:
         json.dump(pts, fh, indent=2)
         fh.write("\n")

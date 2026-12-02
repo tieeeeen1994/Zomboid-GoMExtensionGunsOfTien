@@ -5376,6 +5376,17 @@ def ac556():
     item = item.replace('    item MINI_14 {', '    item AC556 {')
     w = "        ModelWeaponPart             = "
     cmag = f"{w}{MODULE}.223Magazine100_Mini14 {MODULE}.223Magazine100_Mini14 magazine magazine,"
+    # GoM's optional rails on the forend (user, 2026-12-02: the select-fire "upgraded" Mini-14), with the foregrips,
+    # lights and lasers GoM draws on its XM177's rails, at the points build_ac556.py puts on the forend
+    xm_rel = 'scripts/MarzWeapons/items/weapons/assault_rifles.txt'
+    xm_path = next(os.path.join(r, xm_rel) for r in gom_data.GOM if os.path.isfile(os.path.join(r, xm_rel)))
+    xm = open(xm_path, encoding='utf-8').read().replace('\r\n', '\n')
+    xa = xm.index('    item XM177 {')
+    xm = xm[xa:xm.index('\n    }\n', xa)]
+    rails = [l for l in xm.split('\n') if 'ModelWeaponPart' in l and l.split()[-1].rstrip(',') in
+             ('rail_down', 'rail_left', 'rail_right', 'foregrip', 'light_left', 'laser_right')]
+    assert len(rails) >= 10, len(rails)
+    cmag = cmag + '\n' + '\n'.join(rails)
     item = item.replace('        KnockBackOnNoDeath', cmag + '\n        KnockBackOnNoDeath', 1)
     write('scripts/GunsOfTien/items_ac556.txt', f"module {MODULE} {{\n\n{item}}}\n")
     att = ''.join(m249_attachment(name, pt) for name, pt in pts.items() if not name.startswith('_'))

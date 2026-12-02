@@ -136,6 +136,28 @@ def ac556():
     show_only([body, bolt, mags["30"]])
     render("ac556_selector", (1, 0.1, -0.15), Vector((0.0, 0.08, 0.03)), 0.12, 900, 700)
     render("ac556_lug", (-1, 0, 0), Vector((0.0, 0.41, 0.02)), 0.1, 900, 600)
+    # GoM's optional rails on the forend with a foregrip, a light and a laser (2026-12-02)
+    parts = os.path.join(GOM, "models_X/weapons/parts")
+    ptex = os.path.join(GOM, "textures/weapons/parts")
+    extra = []
+    for side in ("Down", "Left", "Right"):
+        o = load(os.path.join(parts, "rails.fbx"), os.path.join(ptex, "rails/Picatinny_Rail.png"), "Picatinny_Rail_" + side)
+        place(o, pts["rail_" + side.lower()])
+        extra.append(o)
+    for fbx, node, point in (("foregrips", "Stub_Foregrip", "foregrip"), ("pointers", "SR7_Light", "light_left"),
+                             ("pointers", "LRX-7_Laser", "laser_right")):
+        o = load(os.path.join(parts, fbx + ".fbx"), os.path.join(ptex, "%s/%s.png" % (fbx, node)), node)
+        if o:
+            place(o, pts[point])
+            extra.append(o)
+    views("ac556_rails", [body, bolt, mags["30"]] + extra, centre, 0.72)
+    render("ac556_rails_close_right", (1, 0, 0), Vector((0.0, 0.25, 0.015)), 0.2, 1200, 700)
+    render("ac556_rails_close_left", (-1, 0, 0), Vector((0.0, 0.25, 0.015)), 0.2, 1200, 700)
+    render("ac556_rails_under", (0.2, 0.1, 0.97), Vector((0.0, 0.25, 0.015)), 0.2, 1200, 700)
+    show_only([body, bolt, mags["30"]] + extra[:3])
+    render("ac556_bare_rails_right", (1, 0, 0), Vector((0.0, 0.25, 0.015)), 0.2, 1200, 700)
+    render("ac556_bare_rails_left", (-1, 0, 0), Vector((0.0, 0.25, 0.015)), 0.2, 1200, 700)
+    render("ac556_bare_rails_front", (0.0, -1.0, 0.0), Vector((0.0, 0.25, 0.02)), 0.08, 800, 800)
 
 
 def m3():

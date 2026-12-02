@@ -116,6 +116,16 @@ module GunsOfTien {
         ModelWeaponPart             = MarzGuns.LRX12X_Scope MarzGuns.LRX12X_Scope scope scope,
         
         ModelWeaponPart             = GunsOfTien.223Magazine100_Mini14 GunsOfTien.223Magazine100_Mini14 magazine magazine,
+        ModelWeaponPart             = MarzGuns.Picatinny_Rail_Down MarzGuns.Picatinny_Rail_Down rail_down rail_down,
+        ModelWeaponPart             = MarzGuns.Picatinny_Rail_Right MarzGuns.Picatinny_Rail_Right rail_right rail_right,
+        ModelWeaponPart             = MarzGuns.Picatinny_Rail_Left MarzGuns.Picatinny_Rail_Left rail_left rail_left,
+        ModelWeaponPart             = MarzGuns.Stub_Foregrip MarzGuns.Stub_Foregrip foregrip foregrip,
+        ModelWeaponPart             = MarzGuns.MKC_Foregrip MarzGuns.MKC_Foregrip foregrip foregrip,
+        ModelWeaponPart             = MarzGuns.MK2_Foregrip MarzGuns.MK2_Foregrip foregrip foregrip,
+        ModelWeaponPart             = MarzGuns.AimRight_Laser MarzGuns.AimRight_Laser laser_right laser_right,
+        ModelWeaponPart             = MarzGuns.LRX-7_Laser MarzGuns.LRX-7_Laser laser_right laser_right,
+        ModelWeaponPart             = MarzGuns.BrightPoint-5_Light MarzGuns.BrightPoint-5_Light light_left light_left,
+        ModelWeaponPart             = MarzGuns.SR7_Light MarzGuns.SR7_Light light_left light_left,
         KnockBackOnNoDeath          = true,
     }
 }
