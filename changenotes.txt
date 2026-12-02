@@ -1,15 +1,7 @@
 3.29.0
-Four new guns in the main mod, and the four guns of 3.28.0 remodelled from better photos.
+Four new guns in the main mod.
 
 New guns (main mod)
 - Galil ARM and SAR (5.56x45mm): IMI's rifle, the ARM with its bipod and carrying handle, the short SAR. Their own 35 and 50-round magazines, the side-folding stock, Guns of Marz's top rail. Found with the imported rifles in gun stores.
 - PKM (7.62x54mmR): the Soviet general-purpose machine gun with its 100-round belt box (no links needed) and bipod, automatic only. Found with the Russian guns beside the RPD.
 - OTs-02 Kiparis (9x18mm Makarov): the Russian police submachine gun of 1991, its wire stock folding over the top, 20 and 30-round magazines, held like a pistol. Takes the 9x18mm muzzle parts. Found with the Russian guns.
-
-Remodelled
-- M3A1 "grease gun": rebuilt as the M3A1 it is named for, from a Rock Island Auction photo: no cocking crank, the long ejection cover, the checkered grip with its oiler cap, the wide flat trigger in its thin strip guard, and the wire stock's real loop butt (it was a stub).
-- Makarov PM: the trigger is the real curved blade with its tail, the trigger guard and its opening are the photo's (they sat 3 mm low with a square opening), the front strap leans as on the gun.
-- Colt Model 635: no forward assist, as on the real gun.
-- AC-556: the safety blade ahead of the trigger guard.
-
-New icons for those four.
