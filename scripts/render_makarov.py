@@ -128,7 +128,7 @@ def main():
     state()
     # left side at 10 px a mm for the photo overlays: 230 x 150 mm, centred on photo (81, 60)
     render("left_photo", left, c, 230 * K, 2300, 1500)
-    json.dump({"left_photo": {"centre_mm": [98.0, 64.0], "px_per_mm": 10.0, "size": [2300, 1500]}},
+    json.dump({"left_photo": {"centre_mm": [81.0, 60.0], "px_per_mm": 10.0, "size": [2300, 1500]}},
               open(os.path.join(OUT, "cameras.json"), "w"))
     render("right", right, c, 230 * K, 2300, 1500)
     render("q_left", q_left, c, 235 * K, 1400, 1050)

@@ -1,0 +1,9 @@
+3.28.1
+The four guns of 3.28.0 remodelled from better photos.
+
+- M3A1 "grease gun": rebuilt as the M3A1 it is named for, from a Rock Island Auction photo: no cocking crank, the long ejection cover, the checkered grip with its oiler cap, the wide flat trigger in its thin strip guard, and the wire stock's real loop butt (it was a stub).
+- Makarov PM: the trigger is the real curved blade with its tail, the trigger guard and its opening are the photo's (they sat 3 mm low with a square opening), the front strap leans as on the gun.
+- Colt Model 635: no forward assist, as on the real gun.
+- AC-556: the safety blade ahead of the trigger guard.
+
+New icons for all four.

@@ -4315,7 +4315,7 @@ the aluminium SV-98.
 - Not yet checked in game: the off-hand prop during reloads (every drum takes its gun's short magazine's Bip01_Prop2,
   as GoM's long magazines do), the drums against the body in the hold animations.
 
-## Makarov PM, M3, Colt 635 and AC-556 (main mod, 2026-12-02; built overnight on branch four-guns, not played, models for review)
+## Makarov PM, M3, Colt 635 and AC-556 (main mod, 2026-12-02; uploaded in 3.28.0, remodelled the same day for 3.28.1; not played)
 
 User: "m3 grease gun, ac-556, Makarov PM and Colt 635 ... finish everything and let me review the finished products",
 after asking for guns "that ha[ve] existing stuff in our calibres". All four pre-1993, all in the main mod.
@@ -4326,9 +4326,9 @@ after asking for guns "that ha[ve] existing stuff in our calibres". All four pre
   in RealSingleFire; HolsterSmall (user, 2026-12-02: the ankle holster, as GoM's Detective .38 and our PPK). The 9x18 muzzle mount (family 918) at the muzzle (CANON_AT_MUZZLE): its barrel is not threaded,
   as the TT-33's and Skorpion's take the mount the same way. Loot: a legal import from 1991 (East German / Bulgarian
   surplus), so the civilian handgun and imported pistol spawners, as the PPK's kits, with 9x18 boxes.
-- **M3A1** (.45 ACP; `build_m3.py`, photo `references/m3`, overlay checked in `render_2026_12_guns.py m3`): its own
-  mesh at our scale (0.000603), receiver tube, crank and cover on the right, the wire stock as `M3_STOCK` (points
-  `stock` / `stock_folded`, slid in 178 mm), two magazine meshes. Items (`gen_scripts.py m3()`): GoM's THOMPSON item
+- **M3A1** (.45 ACP; `build_m3.py`; rebuilt in the remodel below, this bullet's items and loot unchanged): its own
+  mesh at our scale (0.000603), receiver tube, the long ejection cover on the right, the wire stock as `M3_STOCK`
+  (points `stock` / `stock_folded`, slid in 178 mm), two magazine meshes. Items (`gen_scripts.py m3()`): GoM's THOMPSON item
   copied from GoM's script each run (sounds, handling), every GoM ModelWeaponPart line dropped (no bolt part: the
   bolt is only seen through the covered port), stats between GoM's MAC-10 and Thompson for its 8" barrel (0.9-1.4,
   hit 50, aim 38, recoil 14, range 28, 3.0, sound 70 / 20 from sound_model.py). Feed: its own `45Magazine30_M3` (its
@@ -4377,6 +4377,48 @@ after asking for guns "that ha[ve] existing stuff in our calibres". All four pre
   pages preview33-36 and the suppressor page preview41 regenerated. Not yet on the Steam page.
 - Not checked in game: everything (hold poses, reload props, the M3's stock states, the Makarov's slide, the
   Colt 635's Uzi magazines in its well, the AC-556 selector seen from the shooter).
+- **Remodel, 2026-12-02** (user, after 3.28.0 was uploaded: "for the four new guns can we do more remodel passes
+  there? The triggers and some stocks are terrible. Do it."; 3.28.1, changenotes.txt). What was wrong and why:
+  - **M3**: the first model was an M3 (crank) under the name M3A1, read off a 1.66 px a mm museum crop: a wire
+    outline for a trigger, a 10 mm stub for a butt, a boxy grip, the receiver 30 mm too long (scaled from the 579 mm
+    folded length with the butt taken as flush). Rebuilt from Rock Island lot 89/1363 (a Guide Lamp M3A1, right side
+    with the stock out, 4800 px: `references/m3/raw/ria_000.jpg`, its left ria_001): muzzle x 4799, bore y 295, 6.318
+    px a mm from 757 mm overall, every profile read off `scripts/photo_grid.py` 1 mm grids (tmp/review/m3a1/g_*).
+    Now: receiver cap at L 505, front ring, knurled nut, bushing, 19 mm barrel; the M3A1's long cover as a curved
+    shell with hinge and safety lug, no crank; lower receiver with the trigger housing's proud panels and ribs; the
+    stock's rear bracket, catch knobs and guide tubes; the leaning stamped grip with checkered panels (painted) and
+    the oiler cap; the trigger a wide flat blade (L 420.5-441, 10 mm across), the guard a 1.6 mm spring strip
+    (`band` + `Builder.strip`); the stock one rod through `tube()` along `stock_path()` (right rod, rear leg, loop
+    bottom at H -23, front leg 14 mm ahead, left rod; Catmull-Rom `smooth`). Texture 512. `TRIGGER_L` 424, origin by
+    the same rule (trigger + 57.5, bore - 16): the grip then sits on GoM's Thompson grip within 7 mm (overlay
+    tmp/review/m3a1/cmp.png), so the hold is unchanged. Magazine 38.5 deep, its top at H 80 (173 mm shows under the
+    housing, as the photo). The model sits on the photo part by part (`render_2026_12_guns.py m3` crops +
+    `scripts/photo_overlay.py`, tmp/review/m3a1/ov_*).
+  - **Makarov**: its first "overlay check" was laid 17 mm off: render_makarov.py wrote cameras.json with the TT's
+    centre (98, 64) while rendering at (81, 60), so the guard looked right when it was not. Registered properly:
+    the frame closed the guard's opening with a flat roof at H 81 and a square wall at L 89.5 across the frame's
+    full width, the guard hung 3 mm low, the trigger was a thin crescent 4 mm back, the front strap too upright
+    (0.073 against the photo's 0.136). Now the frame's own outline is the opening's roof (H 85-86) and curved rear
+    wall, its underside slants to the muzzle, the guard is a 9 mm band (`GUARD_OUT` / `GUARD_IN` through
+    `Builder.strip`, both ends in the frame, a fillet at its root, the pivot pin), the trigger the real blade with
+    its tail (26 points), the magazine and its base follow the new strap (`RAKE`, `mag_front`), Bip01_Prop2 moved
+    0.7 mm with it. Hammer, safety, sights and slide stop were re-checked on the right registration: on the photo.
+    **Lesson: after copying a render script, check its cameras.json centre against the render call's.**
+  - **Colt 635**: `scripts/photo_fit.py` (new: fits a GoM-mesh gun's side render on a studio photo by scale and
+    offset, FFT correlation of render-on-gun minus render-on-ground) lays it on Rock Island lot 1041/6578 at
+    0.9236: GoM's trigger is where Colt's is (within 3 mm), GoM's lower is about 8 mm shallower than a real AR's
+    and its blade thinner and shorter (every GoM AR; left as GoM's, as on our HK416s). The photo shows **no
+    forward assist** (the docs here said the 635 has a round one): GoM's plunger and housing are two loose shells
+    on the upper's right, deleted by `drop_forward_assist` (`shells`: union-find over edges and shared positions,
+    the box `FORWARD_ASSIST`; it asserts it found two).
+  - **AC-556**: the same fit on Rock Island lot 4094/3430 (a fixed-stock AC-556, 1.2647 -365 -466) puts GoM's
+    Mini-14 stock, guard and trigger on the real gun's: nothing to move (the guard is a thin strip on the real gun
+    too). Added the safety blade ahead of the guard (`add_plate`, an 8-point paddle from the photo's x 1803-1885,
+    y 462-548 through the fit). The first Rock Island lot fetched (4094/395, `ria_000`) is the folding-stock
+    AC-556F: not ours.
+  - Tools kept: `scripts/photo_grid.py` (gridded crops), `scripts/photo_overlay.py` (photo | render | outline for a
+    builder's own frame), `scripts/photo_fit.py` (GoM-mesh guns). Icons, preview55 and preview56 regenerated;
+    gen_scripts.py rerun (the M3's muzzle / canon / magazine points, the Makarov's Bip01_Prop2).
 
 ## Fixed bayonets (2026-11-19; built, not played)
 

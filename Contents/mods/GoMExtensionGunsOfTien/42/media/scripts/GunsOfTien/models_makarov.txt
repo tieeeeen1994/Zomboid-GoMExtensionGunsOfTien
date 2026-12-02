@@ -20,6 +20,6 @@ module GunsOfTien {
         mesh     = weapons/magazines/GunsOfTien_MAKAROV_magazines|9x18Magazine8_MAKAROV,
         texture  = weapons/GunsOfTien/9x18Magazine8_MAKAROV,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
-        attachment Bip01_Prop2 { offset = -0.0104 0.0021 -0.0499, rotate = 7.4929 -4.9199 -40.7737, }
+        attachment Bip01_Prop2 { offset = -0.0111 0.0014 -0.0501, rotate = 7.4929 -4.9199 -40.7737, }
     }
 }

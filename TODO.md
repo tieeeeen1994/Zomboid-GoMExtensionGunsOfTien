@@ -53,12 +53,15 @@ Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
 - Weak still (models, not blocking): the -2-07's AK-74 stock reads as a plank, the Vityaz's lower handguard is boxy,
   textures are plain (few markings), the selector / ejection side details are flat.
 
-### 3. Four guns of 1993, 3.28.0 (main mod; built overnight 2026-12-02 on branch four-guns, not played)
+### 3. Four guns of 1993 (main mod; uploaded in 3.28.0 on 2026-12-02, not played)
 
 User, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635". CLAUDE.md "Makarov PM, M3, Colt 635 and AC-556";
-pages preview55 / preview56. Models not yet seen by the user.
+pages preview55 / preview56.
 
-- [ ] **Review the models** (tmp/review renders, the workshop pages), then merge four-guns into main.
+- [ ] **3.28.1, not uploaded**: the remodel (user, 2026-12-02: "The triggers and some stocks are terrible"): the M3
+      rebuilt as an M3A1 from a Rock Island photo, the Makarov's trigger, guard and front strap, the Colt 635's
+      forward assist gone, the AC-556's safety blade; changenotes.txt, both mod.info at 3.28.1. Review
+      tmp/review/remodel_*.jpg, then upload with the new preview55 and preview56 on the Steam page.
 - [ ] **Makarov PM**: GoM's pistol reload, the slide back on each shot, the 8 in the off hand, Hot Brass, the ankle holster; its kits
       with the civilian and import pistols.
 - [ ] **M3**: Thompson reload and SMG stance, its 30 and GoM's MAC-10 30 / 40 on the gun and in the off hand, its 30 on GoM's MAC-10

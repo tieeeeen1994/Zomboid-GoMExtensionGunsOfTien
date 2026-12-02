@@ -18,8 +18,8 @@ of flash hider), where the XM177's 11.5" barrel carries its 4.2" moderator.
 - the A2 upper's brass deflector (user, 2026-12-02: the real 635 has Colt's A2 upper, GoM's XM177 the A1 one): a wedge
   on the right of the upper behind the ejection port, the port's height, ahead of the forward assist, its flat face forward, sloping back
   into the receiver (DEFLECTOR; GoM's XM177 upper read off its mesh and the review renders: the right wall at x
-  -0.0088, the port's rear edge at y 0.060, the bore at z 0.0258), textured from GoM's own upper beside it. GoM's
-  teardrop forward assist stays (the 635's is round);
+  -0.0088, the port's rear edge at y 0.060, the bore at z 0.0258), textured from GoM's own upper beside it;
+- GoM's forward assist is taken off (FORWARD_ASSIST: the 635 has none);
 - GoM's XM177 bolt, AR15 charging handle and XM177 stock are drawn by the item's lines, as on the XM177.
 The magazines are the main mod's Uzi magazines (the "9x19mm Uzi" profile, Beta's 9mm C-Mag included), hung from a
 `magazine` point at the well's front: the Uzi magazine is 33 mm deep against the STANAG's 63, so its middle is 15 mm
@@ -68,6 +68,49 @@ BLOCK = dict(x=10.6 * R, y0=MAG_Y + UZI_HALF + 0.3 * R, y1=GOM_MAG_Y + STANAG_HA
 # 36 mm, standing 11 mm off the wall at its face (the real one about 7 mm off an A2 upper's flat side, GoM's wall
 # being 2 mm further in), its inner edge 1 mm inside the wall
 DEFLECTOR = dict(wall=-0.0082, out=-0.0150, y_face=0.0594, y_back=0.0462, z0=0.0180, z1=0.0398)
+# GoM's forward assist (the plunger and its housing: two loose shells on the upper's right, game space): the 635 has
+# none (Rock Island lot 1041/6578, references/colt635/raw/ria_000.jpg: a blowback bolt has nothing to push), so both
+# go (remodel pass, 2026-12-02)
+FORWARD_ASSIST = dict(x=(-0.0206, -0.0085), y=(0.0100, 0.0505), z=(0.0195, 0.0312))
+
+
+def shells(bm):
+    """The mesh's loose shells as vertex lists (vertices joined by an edge or sharing a position)."""
+    parent = {v: v for v in bm.verts}
+
+    def find(v):
+        while parent[v] is not v:
+            parent[v] = parent[parent[v]]
+            v = parent[v]
+        return v
+
+    at = {}
+    for v in bm.verts:
+        k = (round(v.co.x, 5), round(v.co.y, 5), round(v.co.z, 5))
+        if k in at:
+            parent[find(v)] = find(at[k])
+        else:
+            at[k] = v
+    for e in bm.edges:
+        a, b = find(e.verts[0]), find(e.verts[1])
+        if a is not b:
+            parent[a] = b
+    out = {}
+    for v in bm.verts:
+        out.setdefault(find(v), []).append(v)
+    return list(out.values())
+
+
+def drop_forward_assist(bm):
+    box = FORWARD_ASSIST
+    gone = 0
+    for shell in shells(bm):
+        xs, ys, zs = [v.co.x for v in shell], [v.co.y for v in shell], [-v.co.z for v in shell]
+        if (box["x"][0] <= min(xs) and max(xs) <= box["x"][1] and box["y"][0] <= min(ys) and max(ys) <= box["y"][1]
+                and box["z"][0] <= min(zs) and max(zs) <= box["z"][1]):
+            bmesh.ops.delete(bm, geom=shell, context='VERTS')
+            gone += 1
+    assert gone == 2, "GoM's forward assist: %d shells found, 2 expected" % gone
 
 
 def ymap(y):
@@ -105,6 +148,7 @@ def main():
     bm = bmesh.new()
     bm.from_mesh(me)
     uv = bm.loops.layers.uv.active
+    drop_forward_assist(bm)
     # data space = game units with z negated
     moved = 0
     for v in bm.verts:
