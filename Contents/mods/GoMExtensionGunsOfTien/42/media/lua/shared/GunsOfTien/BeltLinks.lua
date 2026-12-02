@@ -200,6 +200,7 @@ local function onClientCommand(module, command, player, args)
 end
 
 local follow                          -- Hot Brass: the link of the casing or round it is placing right now
+local followGun                       -- and that shot's gun (Hot Brass's addCasing params carry no weapon)
 local wrapped = {}                    -- our wrappers, so a world reload does not wrap them again
 
 local function wrap(fn)
@@ -247,27 +248,29 @@ local function install()
     local spawnCasing = HB.spawnCasing
     if spawnCasing and not wrapped[spawnCasing] then
         HB.spawnCasing = wrap(function(player, weapon)
-            follow = BeltLinks.linkForGun(weapon)
+            follow, followGun = BeltLinks.linkForGun(weapon), weapon
             spawnCasing(player, weapon)
-            follow = nil
+            follow, followGun = nil, nil
         end)
     end
     local rackCasing = HB.rackCasing
     if rackCasing and not wrapped[rackCasing] then
         HB.rackCasing = wrap(function(player, weapon, racking)
-            follow = racking == true and BeltLinks.linkForGun(weapon) or nil
+            follow, followGun = racking == true and BeltLinks.linkForGun(weapon) or nil, weapon
             rackCasing(player, weapon, racking)
-            follow = nil
+            follow, followGun = nil, nil
         end)
     end
     local addCasing = HB.addCasing
     if addCasing and not wrapped[addCasing] then
         HB.addCasing = wrap(function(params)
             addCasing(params)
-            local link = follow
-            if link and params then
+            local link, gun = follow, followGun
+            if link and gun and params and params.player then
                 follow = nil
-                HB.doSpawnCasing(params.player, params.weapon, BeltLinks.EJECT[link], false, link, params.ignoreDespawn)
+                -- params has no weapon (Hot Brass builds it from the throw alone): the gun comes from spawnCasing /
+                -- rackCasing (reported 2026-12-02: a nil weapon threw in doSpawnCasing on every shot, link lost)
+                HB.doSpawnCasing(params.player, gun, BeltLinks.EJECT[link], false, link, params.ignoreDespawn)
             end
         end)
     end

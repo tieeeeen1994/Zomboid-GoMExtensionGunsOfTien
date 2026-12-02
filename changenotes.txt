@@ -23,3 +23,6 @@ Post-93 add-on
 - Guns of Marz's Mini-14: ProMag's 65-round drum.
 
 Every drum faces forward like the other drums in the mod, and weighs what Guns of Marz's drums of the same size weigh.
+
+Fix
+- Belt links with Hot Brass: a fired M249 or M60 belt's link was lost and logged an error on every shot (reported with Physical Bullets). The link now flies out beside its casing again.
