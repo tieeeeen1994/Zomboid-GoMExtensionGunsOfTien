@@ -87,6 +87,15 @@ def scenes():
     for mag in (m35, "556x45Magazine50_GALIL"):
         out[mag] = ({"m": {"camera": rifle["rifle_magazine"]["camera"], "light": rifle["rifle"]["light"]}}, "m",
                     [(A.load_game(gmags, mag), 0)], [tex(m35)])
+    # the PKM (2026-12-02): its box, the bipod folded, the M249's lmg camera; the box on the M249's box camera
+    lmg = json.load(open(os.path.join(HERE, "m249_icon_cameras.json")))
+    pts = json.load(open(os.path.join(HERE, "pkm_points.json")))
+    pfbx = os.path.join(FIRE, "GunsOfTien_PKM.fbx")
+    pbox = os.path.join(MAGS, "GunsOfTien_PKM_box.fbx")
+    box = "762x54Box100_PKM"
+    out["PKM"] = (lmg, "lmg", [(A.load_game(pfbx, "PKM_BODY"), 0), (A.load_game(pfbx, "PKM_BIPOD_FOLDED"), 0),
+                               (A.attach(A.load_game(pbox, box), pts["magazine"]), 1)], [tex("PKM"), tex(box)])
+    out[box] = (lmg, "box", [(A.load_game(pbox, box), 0)], [tex(box)])
     return out
 
 

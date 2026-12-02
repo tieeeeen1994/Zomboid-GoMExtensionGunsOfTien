@@ -27,6 +27,7 @@ GOM_EQUIVALENT = {
     'M3': 'THOMPSON', 'COLT635': 'MP5',                                                # 2026-12-02
     'AC556': 'MINI_14',
     'GALIL_ARM': 'FNC', 'GALIL_SAR': 'XM177',                                           # 2026-12-02
+    'PKM': 'M60',
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -5675,6 +5676,193 @@ def galil():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# PKM (user, 2026-12-02: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?"; meshes and points: scripts/build_pkm.py
+# from Rock Island's photo of a Wise Lite Arms PKM, icons: scripts/make_2026_12_guns_art.py, registries:
+# shared/GunsOfTien/PKM.lua). Kalashnikov's 1969 general-purpose machine gun on GoM's M60 pattern, as our RPD: the
+# body, two bipod parts drawn in the gun's space, the 100-round box as the Clip (its non-disintegrating belt inside: no
+# links). Stats: GoM's M60's (7.62x54mmR against 7.62x51: the same 1.6-2.0), its 658 mm barrel a little more range (62
+# against 60), a little steadier (Hit 22, the M60 20) and quicker up (Aim 68, the M60 70) for 7.5 kg against the M60's
+# 10.5 (drawn as GoM draws its M60, 7.5 for 10.5 kg: 5.4); famously reliable (jam 0.7, the M60 0.9; wear 1 in 260);
+# automatic only, 650 rpm. Sound from sound_model.py's model: 7.62x54R from 25.9": 220 / 63; GoM's 7.62x54R shot (its
+# SVD's MSR700Shoot at 2.0, the user's rule of 2026-11-02: the sounds of the round they fire).
+PKM_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pkm_points.json')
+PKM_BOX = '762x54Box100_PKM'
+PKM_PARTS = [('PKM_Integrated_Bipod_Folded', 'PKM Integrated Bipod (Folded)'),
+             ('PKM_Integrated_Bipod_Deployed', 'PKM Integrated Bipod (Deployed)')]
+
+
+def pkm():
+    pts = json.load(open(PKM_POINTS))
+    tex = 'weapons/GunsOfTien'
+    models = [f"module {MODULE} {{\n", f"""
+    model PKM {{
+        mesh     = weapons/firearms/GunsOfTien_PKM|PKM_BODY,
+        texture  = {tex}/PKM,
+        cullFace = None,
+"""]
+    for name in ('muzzle', 'canon', 'magazine', 'world'):
+        models.append(m249_attachment(name, pts[name]))
+    models.append("    }\n")
+    for node in ('BIPOD_FOLDED', 'BIPOD_DEPLOYED'):
+        models.append(f"""
+    model PKM_{node} {{
+        mesh     = weapons/firearms/GunsOfTien_PKM|PKM_{node},
+        texture  = {tex}/PKM,
+        cullFace = None,
+    }}
+""")
+    bd = pts['_bounds'][PKM_BOX]
+    models.append(f"""
+    model {PKM_BOX} {{
+        mesh     = weapons/magazines/GunsOfTien_PKM_box|{PKM_BOX},
+        texture  = {tex}/{PKM_BOX},
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+{m249_attachment('Bip01_Prop2', prop2_moved(GOM_M60_BOX_PROP2, GOM_M60_BOX_BOUNDS, (bd['min'], bd['max'])))}    }}
+""")
+    models.append("}\n")
+    write('scripts/GunsOfTien/models_pkm.txt', ''.join(models))
+
+    w = "        ModelWeaponPart              = "
+    parts = [f"{w}{MODULE}.PKM_Integrated_Bipod_Folded {MODULE}.PKM_BIPOD_FOLDED integrated_bipod integrated_bipod,",
+             f"{w}{MODULE}.PKM_Integrated_Bipod_Deployed {MODULE}.PKM_BIPOD_DEPLOYED integrated_bipod integrated_bipod,",
+             f"{w}{MODULE}.{PKM_BOX} {MODULE}.{PKM_BOX} magazine magazine,"]
+    items = [f"module {MODULE} {{\n", f"""
+    item PKM {{
+        MinDamage                    = 1.6,
+        MaxDamage                    = 2.0,
+        CriticalChance               = 25.0,
+        AimingPerkCritModifier       = 5,
+        CritDmgMultiplier            = 5.0,
+        HitChance                    = 22,
+        AimingPerkHitChanceModifier  = 4,
+        Aimingtime                   = 68,
+        RecoilDelay                  = 15,
+        MaxRange                     = 62.0,
+        AimingPerkRangeModifier      = 0,
+        MinSightRange                = {SIGHT['PKM'][0]},
+        MaxSightRange                = {SIGHT['PKM'][1]},
+        MinRange                     = 0.61,
+        MinAngle                     = 0.965,
+        AimingPerkMinAngleModifier   = 0.01,
+        JamGunChance                 = 0.7,
+        ConditionLowerChanceOneIn    = 260,
+        ConditionMax                 = 10,
+        PushBackMod                  = 0.3,
+        StopPower                    = 2.0,
+        DoorDamage                   = 7,
+        Projectilecount              = 1,
+        MaxHitCount                  = 1,
+        PiercingBullets              = false,
+        DisplayCategory              = Weapon,
+        ItemType                     = base:weapon,
+        SubCategory                  = Firearm,
+        AttachmentType               = Rifle,
+        Tags                         = base:hasmetal;base:firearm,
+        Weight                       = 5.4,
+        MetalValue                   = 80.0,
+        FireMode                     = Auto,
+        FireModePossibilities        = Auto,
+        CyclicRateMultiplier         = 1.0,
+        IsAimedFirearm               = true,
+        Ranged                       = true,
+        AmmoType                     = swmg:bullet_762x54,
+        AmmoBox                      = MarzGuns.762x54_Box,
+        MagazineType                 = {MODULE}.{PKM_BOX},
+        MaxAmmo                      = 100,
+        Reloadtime                   = 25,
+        WeaponReloadType             = boltaction,
+        TwoHandWeapon                = true,
+        RequiresEquippedBothHands    = true,
+        UseEndurance                 = false,
+        MinimumSwingtime             = 0.5,
+        Swingtime                    = 0.5,
+        SwingAmountBeforeImpact      = 0.0,
+        Icon                         = GunsOfTien_PKM,
+        IdleAnim                     = Idle_Weapon2,
+        RunAnim                      = Run_Weapon2,
+        SwingAnim                    = Rifle,
+        WeaponSprite                 = {MODULE}.PKM,
+        AimReleaseSound              = M16AimRelease,
+        BreakSound                   = M16Break,
+        BringToBearSound             = M16BringToBear,
+        ClickSound                   = M16Jam,
+        DropSound                    = M16Drop,
+        EjectAmmoStartSound          = M16EjectAmmoStart,
+        EjectAmmoSound               = M16EjectAmmo,
+        EjectAmmoStopSound           = M16EjectAmmoStop,
+        EquipSound                   = M16Equip,
+        HitSound                     = BulletImpact,
+        ImpactSound                  = null,
+        InsertAmmoStartSound         = M16InsertAmmoStart,
+        InsertAmmoSound              = M16InsertAmmo,
+        InsertAmmoStopSound          = M16InsertAmmoStop,
+        RackSound                    = M16Rack,
+        ShellFallSound               = M16CartridgeFall,
+        SwingSound                   = MSR700Shoot,
+        UnequipSound                 = M16UnEquip,
+        SoundGain                    = 2.0,
+        SoundRadius                  = 220,
+        SoundVolume                  = 63,
+        NPCSoundBoost                = 1.5,
+        MuzzleFlashModelKey          = muzzle_flash_shotgun,
+        SplatBloodOnNoDeath          = true,
+        SplatNumber                  = 3,
+        SplatSize                    = 3,
+        OnCreate                     = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(parts)}
+        KnockBackOnNoDeath           = true,
+    }}
+
+    item {PKM_BOX} {{
+        AmmoType         = swmg:bullet_762x54,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTien_{PKM_BOX},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = 100,
+        MountOn          = {MODULE}.PKM,
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:riflemagazine,
+        Weight           = 0.9,
+        WeightModifier   = 0.9,
+        StaticModel      = {MODULE}.{PKM_BOX},
+        WorldStaticModel = {MODULE}.{PKM_BOX},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+"""]
+    for part, _ in PKM_PARTS:
+        items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = BipodIntegrated,
+        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+    items.append("}\n")
+    write('scripts/GunsOfTien/items_pkm.txt', ''.join(items))
+    # GoM repairs both its machine guns with Aiming=6
+    write('scripts/GunsOfTien/fixing_pkm.txt', f"""module Base {{
+    fixing Fix PKM {{
+        Require = {MODULE}.PKM,
+        Fixer   = MarzGuns.RepairPack; Aiming=6,
+    }}
+}}
+""")
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    names[f'{MODULE}.PKM'] = 'PKM Machine Gun'
+    names[f'{MODULE}.{PKM_BOX}'] = 'PKM 100Rds 7.62x54mmR Belt Box'
+    for part, name in PKM_PARTS:
+        names[f'{MODULE}.{part}'] = name
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 if __name__ == '__main__':
     items()
     models()
@@ -5706,6 +5894,7 @@ if __name__ == '__main__':
     ac556()
     m3()
     galil()
+    pkm()
     ppsh41()
     rpk()
     rpd()

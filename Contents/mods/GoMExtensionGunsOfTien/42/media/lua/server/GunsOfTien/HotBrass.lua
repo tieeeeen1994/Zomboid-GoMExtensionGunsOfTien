@@ -298,6 +298,18 @@ SpentCasingPhysics.RegisterWeaponParams({
         ejectAngle    = 60,
         spinForce     = { 24, 34 },
     },
+    -- The PKM (2026-12-02): out of the left side of the receiver (its port is on the left: the belt feeds from the
+    -- right), GoM's M60's throw mirrored
+    ["GunsOfTien.PKM"] = {
+        forwardOffset = 0.28,
+        sideOffset    = -0.08,
+        heightOffset  = 0.49,
+        shellForce    = 0.90,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 75,
+        spinForce     = { 46, 64 },
+    },
     -- The Galil ARM and SAR (2026-12-02): GoM's FNC's throw (a 5.56 rifle ejecting from its right side ahead of the
     -- grip); the SAR's port sits where the ARM's does (the same receiver)
     ["GunsOfTien.GALIL_ARM"] = {

@@ -1,0 +1,6 @@
+module Base {
+    fixing Fix PKM {
+        Require = GunsOfTien.PKM,
+        Fixer   = MarzGuns.RepairPack; Aiming=6,
+    }
+}

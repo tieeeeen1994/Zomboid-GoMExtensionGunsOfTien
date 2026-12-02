@@ -25,7 +25,7 @@ GOM = next((p for p in (os.path.expanduser("~/Library/Application Support/Steam/
                         "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/"
                         "42.16/media") if os.path.isdir(p)), None)
 ARGS = sys.argv[sys.argv.index("--") + 1:]
-OUT, WANT = ARGS[0], set(ARGS[1:]) or {"colt635", "ac556", "m3", "galil"}
+OUT, WANT = ARGS[0], set(ARGS[1:]) or {"colt635", "ac556", "m3", "galil", "pkm"}
 
 
 def load(path, texture, keep):
@@ -227,6 +227,30 @@ def galil():
            1600, 483)
 
 
+def pkm():
+    """The PKM with its box, the bipod folded and down, and its right side framed as references/pkm/raw/ria_000.jpg
+    (4800 x 902 px, 3.98 px a mm, muzzle x 4792 on the right, bore row 254.5) for the overlay (mirror it left-right)."""
+    pts = json.load(open(os.path.join(HERE, "pkm_points.json")))
+    fbx = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTien_PKM.fbx")
+    tex = os.path.join(TEX, "PKM.png")
+    body, bf, bd = (load(fbx, tex, n) for n in ("PKM_BODY", "PKM_BIPOD_FOLDED", "PKM_BIPOD_DEPLOYED"))
+    box = load(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_PKM_box.fbx"),
+               os.path.join(TEX, "762x54Box100_PKM.png"), "762x54Box100_PKM")
+    for o in (body, bf, bd):
+        place(o)
+    place(box, pts["magazine"])
+    k = pts["_extras"]["k"]
+    L0, H0 = pts["_extras"]["photo_origin_mm"]
+    centre = Vector((0.0, (L0 - 600.0) * k, (40.0 - H0) * k))
+    views("pkm", [body, bf, box], centre, 1260 * k)
+    show_only([body, bd, box])
+    render("pkm_bipod_right", (1, 0, 0), centre, 1260 * k, 1600, 800)
+    render("pkm_bipod_q", (0.55, 0.75, -0.35), centre, 1400 * k, 1600, 900)
+    show_only([body, bf])
+    cL, cH = (4792.0 - 2400.0) / 3.98, 100.0 + (254.5 - 451.0) / 3.98
+    render("pkm_photo_right", (1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 4800 / 3.98 * k, 1600, 301)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -250,6 +274,8 @@ def main():
         m3()
     if "galil" in WANT:
         galil()
+    if "pkm" in WANT:
+        pkm()
 
 
 main()

@@ -53,6 +53,9 @@
     (the gun, up to 6 of its 30-round magazines, up to 6 boxes of .223: the AUG/SA was a civilian import). Its 42-round
     magazine comes loose only, one more choice in MarzGuns.World_HighCap_AR_Magazine_Spawner's list beside GoM's long
     STANAGs (placed while GoM's SpawnHighCapMags is on).
+    The PKM (shared/GunsOfTien/PKM.lua; user, 2026-12-02) is a third Soviet machine gun beside the RPKs and the RPD:
+    its kit (the gun, up to 3 of its 100-round belt boxes, up to 6 boxes of GoM's 7.62x54mmR) in
+    MarzGuns.World_Russian_Rifle_Spawner.
     The Galil ARM and SAR (shared/GunsOfTien/Galil.lua; user, 2026-12-02) are imports too (Action Arms brought both
     in as semi-automatics until the 1989 ban): two more alternatives in MarzGuns.World_Import_Rifle_Spawner packed as
     the AUG's (the gun, up to 6 of its 35-round magazines, up to 6 boxes of .223). The ARM's 50 comes loose only,
@@ -261,6 +264,13 @@ UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Import_Rifle_Spawner
     { items = { "GunsOfTien.AUG" }, maxAmountChance = 1 },
     { items = { "GunsOfTien.556x45Magazine30_AUG" }, maxAmountChance = 6 },
     { items = { "MarzGuns.223_Box" }, maxAmountChance = 6 },
+} }
+
+-- the PKM kit (2026-12-02) beside the RPD's: the gun, up to 3 of its 100-round boxes, up to 6 boxes of 7.62x54mmR
+UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Russian_Rifle_Spawner", {
+    { items = { "GunsOfTien.PKM" }, maxAmountChance = 1 },
+    { items = { "GunsOfTien.762x54Box100_PKM" }, maxAmountChance = 3 },
+    { items = { "MarzGuns.762x54_Box" }, maxAmountChance = 6 },
 } }
 
 -- the Galil ARM and SAR kits (2026-12-02), as the AUG A1's: Action Arms imported both as semi-automatics until 1989

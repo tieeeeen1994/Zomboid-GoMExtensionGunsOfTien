@@ -1,0 +1,117 @@
+{
+  "muzzle": {
+    "offset": [
+      0.0,
+      0.521,
+      0.0301
+    ],
+    "rotate": [
+      -90.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "canon": {
+    "offset": [
+      0.0,
+      0.492,
+      0.0301
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "magazine": {
+    "offset": [
+      -0.0036,
+      0.1275,
+      -0.0109
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "world": {
+    "offset": [
+      0.0186,
+      0.1206,
+      0.0
+    ],
+    "rotate": [
+      180.0,
+      0.0,
+      180.0
+    ]
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the pistol grip (photo L 864, H 50)",
+    "magazine": "762x54Box100_PKM, origin at the middle of its top, hung on the bracket under the feed",
+    "bipod": "PKM_BIPOD_FOLDED / _DEPLOYED in the gun's space, drawn at the origin (as the RPD's)"
+  },
+  "_extras": {
+    "photo_origin_mm": [
+      864.0,
+      50.0
+    ],
+    "bore_mm": 100.0,
+    "k": 0.000603
+  },
+  "_bounds": {
+    "PKM_BODY": {
+      "min": [
+        -0.0193,
+        -0.2014,
+        -0.0663
+      ],
+      "max": [
+        0.0133,
+        0.521,
+        0.0681
+      ],
+      "tris": 2800
+    },
+    "PKM_BIPOD_FOLDED": {
+      "min": [
+        -0.0133,
+        0.1773,
+        -0.0344
+      ],
+      "max": [
+        0.0133,
+        0.36,
+        0.0139
+      ],
+      "tris": 208
+    },
+    "PKM_BIPOD_DEPLOYED": {
+      "min": [
+        -0.0612,
+        0.3409,
+        -0.1838
+      ],
+      "max": [
+        0.0612,
+        0.4063,
+        0.0079
+      ],
+      "tris": 208
+    },
+    "762x54Box100_PKM": {
+      "min": [
+        -0.0182,
+        -0.0449,
+        -0.0724
+      ],
+      "max": [
+        0.0182,
+        0.0449,
+        0.0024
+      ],
+      "tris": 132
+    }
+  }
+}
