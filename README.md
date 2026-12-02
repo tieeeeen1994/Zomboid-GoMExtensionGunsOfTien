@@ -41,7 +41,7 @@ A new calibre, .22 Long Rifle, the small rimfire round of plinkers and small gam
 ## 7.62x25mm Tokarev and 9x18mm Makarov
 
 Two Soviet pistol calibres. The Tokarev TT-33 and the PPSh-41 (below) fire the first, the Makarov PM, the Skorpion
-vz. 82 and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev and the PP-19 Bizon the Makarov too.
+vz. 82, the Kiparis and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev and the PP-19 Bizon the Makarov too.
 
 - 7.62x25mm Tokarev, the fast, hard-hitting round of the Tokarev pistols and Soviet submachine guns, in boxes of 50, cartons and crates; with its Steel Core load (armour piercing, up to 5 targets) and a heavy Subsonic load (quieter, a little weaker)
 - 9x18mm Makarov, the Soviet police and army pistol round, in boxes of 50, cartons and crates
@@ -362,6 +362,36 @@ vz. 82 and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires th
 - Guns of Marz's top rail and optics, and its optional bottom, left and right rails on the forend for foregrips,
   lights and lasers (the Mini-14 has only the top one); its AR muzzle mount and cans, and the real AR muzzle devices
 - Found with Guns of Marz's police rifles, with Mini-14 magazines and 5.56 boxes
+
+## Galil ARM and SAR
+
+- IMI's Galil of 1972 in 5.56x45mm, both forms: the ARM (the squad rifle: long barrel, wooden handguard, folding bipod
+  with its wire cutter, folding carrying handle) and the short SAR
+- The milled receiver with the charging handle bent up beside the gas tube, the side-folding tubular stock (Guns of
+  Marz's FNC stock), the thumb selector over the grip
+- Their own 35-round magazine and the ARM's 50-round one; both fit both guns
+- Automatic at 650 rounds a minute or single shots; the ARM's bipod rests on walls and tables
+- Guns of Marz's optional top rail with the FNC's optics, its AR muzzle mount and cans, and the real AR muzzle devices
+- Action Arms imported both as semi-automatics until 1989: found with Guns of Marz's imported rifles in gun stores,
+  with their 35s and .223 boxes; the 50 comes loose beside the long STANAGs
+
+## PKM
+
+- Kalashnikov's general-purpose machine gun of 1969 in 7.62x54mmR: its 100-round belt box hung under the receiver, the
+  wooden carrying handle on the barrel, the folding bipod, the skeleton stock
+- Automatic only at 650 rounds a minute; hits like Guns of Marz's M60, a little steadier and famously reliable
+- Reloaded as Guns of Marz's M60; its belt does not come apart, so it needs no belt links
+- Found with Guns of Marz's Russian guns beside the RPKs and the RPD, with its boxes and 7.62x54mmR boxes
+
+## OTs-02 Kiparis
+
+- Tula's 9x18mm Makarov submachine gun, made for the Russian police from 1991: its wire stock folds up and over the
+  receiver, its magazine sits ahead of the trigger guard, the early orange grip
+- Its own 20 and 30-round magazines; automatic at 850 rounds a minute or single shots
+- Held like a pistol and holstered, as the Skorpion; reloaded as Guns of Marz's MP5K
+- Its threaded barrel takes the 9x18mm muzzle mount and the 9x18mm muzzle parts
+- A smuggled gun in 1993: found with Guns of Marz's Russian guns (with Extend Loot Areas, in the short SMG places
+  beside the Skorpion), with 9x18mm boxes
 
 ## Ammo Maker (optional)
 

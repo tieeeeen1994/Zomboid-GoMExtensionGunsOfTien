@@ -1626,6 +1626,38 @@ def preview56(path, W=1024):
              header="GUNS OF MARZ EXTENSION")
 
 
+def preview57(path, W=1024):
+    """The main mod's Galil ARM and SAR (2026-12-02), as gun_pair at one scale (render_ad_guns.py "galil_arm": bipod
+    down, "galil_sar"; both with their 35), the main mod's line on top."""
+    main = lambda n: os.path.join(MAIN, "item_GunsOfTien_%s.png" % n)
+    gom = lambda n: os.path.join(GOM, "item_%s.png" % n)
+    gun_pair(path, (("galil_arm", "GALIL ARM", "5.56X45MM  \u00b7  650 RPM  \u00b7  BIPOD"),
+                    ("galil_sar", "GALIL SAR", "5.56X45MM  \u00b7  650 RPM  \u00b7  SHORT")),
+             [main("GALIL_ARM"), main("GALIL_SAR"), main("556x45Magazine35_GALIL"), main("556x45Magazine50_GALIL"),
+              gom("223_Box")],
+             "35 AND 50-ROUND MAGAZINES",
+             ("SIDE-FOLDING STOCK  \u00b7  GUNS OF MARZ'S TOP RAIL  \u00b7  IMPORTS IN GUN STORES",), W, bottom=384,
+             slot_y=398, gap=14, header="GUNS OF MARZ EXTENSION")
+
+
+def preview58(path, W=1024):
+    """The main mod's PKM and Kiparis (2026-12-02), laid out as preview44 / 55: the PKM with its box and bipod down
+    across the top, the Kiparis open under it at their real sizes (render_ad_guns.py "pkm" and "kiparis")."""
+    main = lambda n: os.path.join(MAIN, "item_GunsOfTien_%s.png" % n)
+    gom = lambda n: os.path.join(GOM, "item_%s.png" % n)
+    long_over_pistol(path, "PKM  \u00b7  KIPARIS",
+                     ("pkm", round(0.78 * 1192 / 1040, 3), "PKM", "7.62X54MMR  \u00b7  650 RPM", LABEL_PKM),
+                     ("kiparis", round(0.56 * 590 / 517, 3), ("KIPARIS", "9X18MM MAKAROV", "850 RPM")),
+                     [main("PKM"), main("762x54Box100_PKM"), gom("762x54_Box"), main("KIPARIS"),
+                      main("9x18Magazine20_KIPARIS"), main("9x18Magazine30_KIPARIS"), main("9x18_Box")],
+                     "100-ROUND BELT BOX  \u00b7  20 AND 30-ROUND MAGAZINES",
+                     ("SOVIET GUNS WITH THE RUSSIAN LOOT",
+                      "THE KIPARIS TAKES THE 9X18 MUZZLE PARTS"), W)
+
+
+LABEL_PKM = 0.42         # the PKM's name under its box, clear of the bipod (mirrored: the muzzle on the right)
+
+
 def long_over_pistol(path, heading, long_spec, pistol_spec, slots, slot_label, lines, W=1024):
     """A long gun across the top and a pistol under it at their real sizes (preview44's layout). long_spec = (render,
     its camera's game units across the render, name, numbers, where its name stands across it); pistol_spec = (render,
@@ -2204,6 +2236,10 @@ if __name__ == "__main__":
         preview43(os.path.join(ROOT, "preview43.png"))   # Post-93's A-91M 39 and 54 Prototype (3.25.0), the same way
     if want("preview44"):
         preview44(os.path.join(ROOT, "preview44.png"))   # the Tokarev TT-33 and PPSh-41, added the same way
+    if want("preview57"):
+        preview57(os.path.join(ROOT, "preview57.png"))   # the main mod's Galil ARM and SAR (2026-12-02)
+    if want("preview58"):
+        preview58(os.path.join(ROOT, "preview58.png"))   # the main mod's PKM and Kiparis (2026-12-02)
     if want("preview55"):
         preview55(os.path.join(ROOT, "preview55.png"))   # the main mod's M3 and Makarov PM (2026-12-02)
     if want("preview56"):

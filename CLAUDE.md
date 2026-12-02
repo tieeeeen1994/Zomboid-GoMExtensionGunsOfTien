@@ -4378,6 +4378,64 @@ after asking for guns "that ha[ve] existing stuff in our calibres". All four pre
 - Not checked in game: everything (hold poses, reload props, the M3's stock states, the Makarov's slide, the
   Colt 635's Uzi magazines in its well, the AC-556 selector seen from the shooter).
 
+## Galil ARM and SAR, PKM, Kiparis (main mod, 2026-12-02; branch more-guns off four-guns, not played)
+
+User: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?" after the Steam "Gun Wishlist" thread was read (Galil asked
+four times, PKM three, Kiparis with the Makarov / APS requests). All four in the main mod: the Kiparis was made and
+issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into service until 1991"), so before July 1993.
+- **References** (references/<gun>/, SOURCES.tsv; Commons answered 429 on image downloads for a while, then worked):
+  Galil: Rock Island lot 79/794 (an Action Arms Model 392 = ARM, left side, 4798 px; the measuring photo,
+  `raw/ria_000.jpg`) and lots 4094/3614, 74/955, 73/1881; the Armemuseum's FFV 890 (the Swedish trial Galil SAR,
+  `raw/s_019` right side, `s_021` left, studio white) and FFV 890 C; PKM: Rock Island lot 4098/1513 (a Wise Lite Arms
+  PKM, right side, 4800 px, `raw/ria_000.jpg`) and lots 70/3390, 1041/2817; Kiparis: modernfirearms.net's three
+  photos (`raw/mf_000` open with its suppressor and laser, right side; `mf_001` folded, left side, 650 px: the
+  measuring photo; `mf_002` field-stripped) and Commons' Tula museum shots (angled, behind glass).
+- **scripts/photo_grid.py** (new): 5 mm grid crops of any level photo, `X0 Y0 S L_FROM L_TO H_FROM H_TO ZOOM OUT
+  [--flip]` in the M3's frame (L back from the muzzle, bore at --bore); every profile here was read off it.
+- **Galil** (`build_galil.py`; L from the ARM's brake tip, bore H 100, 4.839 px/mm from 979 mm): one receiver for both
+  guns; the SAR = the ARM's front 45 mm further back (`SAR_SHIFT`: sight block, gas block) with the FFV 890's flash
+  hider from L 101 and its handguard's lower front rounded; the ARM keeps the import's ported brake. Nodes
+  GALIL_ARM_BODY / GALIL_SAR_BODY / GALIL_BOLT (the charging handle's knurled knob above the receiver front, its
+  stem down the right; `bolt_fired` 80 mm) / GALIL_STOCK (origin at its hinge pin on the right, x -22; `stock_folded`
+  = rotate Z 180, it then lies forward along the right side) / GALIL_BIPOD_FOLDED / _DEPLOYED (in the gun's space,
+  drawn at the origin, the RPK's way; its yoke and wire-cutter jaws in the ARM's body). Magazines: the 35 traced off
+  the photo, the 50 = the 35's edges continued 52 mm along their curve from the slanted floor's corners; their
+  Bip01_Prop2 = GoM's AK 30's moved onto them (`GOM_AK_MAG30_BOUNDS`). Items (`gen_scripts.py galil()`): GoM's FNC
+  item copied (its canon / scope / rail_up lines kept, the rest replaced), ARM the FNC's stats at 4.4 kg, SAR a
+  carbine (1.0-1.6, hit 42, aim 40, range 40, 3.8), sounds 180 / 52 and 199 / 57 (sound_model.py's formula), Auto /
+  Single (the real S / A / R). Galil.lua: profile "5.56x45mm Galil", 650 rpm, GoM's "ak_rifle" reload, the FNC's
+  stock parts (FoldingStock), Rails.Register Up with the FNC's optics (the FNC pattern: GoM's optional top rail, here
+  on the dust cover L 497-622 between the charging knob and the rear sight), the RPK's bipod registration, joins
+  RPK.lua's CLOSES_ON_EMPTY at OnGameBoot / OnInitGlobalModData (no hold-open; RPK.lua sorts after Galil.lua and a
+  `require` of it could run it twice), FNC spawn chances. Loot: two kits in GoM's import rifle spawner as the AUG
+  A1's (Action Arms' imports), the 50 loose in the high-cap AR magazine spawner. Hot Brass: GoM's FNC's numbers.
+- **PKM** (`build_pkm.py`; L from the flash hider's tip, 3.98 px/mm from 1192 mm, `--flip` photo): PKM_BODY (barrel,
+  collar, gas regulator and port lug, gas cylinder, bipod yoke, the carrying handle with its grip rising to the rear
+  as on the photo, receiver, feed cover, rear sight, trigger group, the orange grip, the skeleton stock with the
+  spring tube, the box bracket), PKM_BIPOD_FOLDED / _DEPLOYED (legs level at H 33 from L 268 to spade feet at 568,
+  hinge at L 290 / H 40), its 100-round box (`762x54Box100_PKM`, origin at its top middle 6 mm right of centre, dark
+  green-grey). The charging handle is in the body (it does not move with the bolt): no Bolt part, as the M3. Items
+  (`pkm()`, the RPD's template): GoM's M60's numbers for 7.62x54R, Auto only, 650 rpm, the SVD's MSR700Shoot (the
+  round's sound), 220 / 63; GoM's "m60_lmg" reload with the box at GoM's M60 box's hand point; no belt links (its
+  belt is non-disintegrating). Loot beside the RPD in the Russian rifle spawner. Hot Brass: GoM's M60's mirrored
+  (the PKM ejects to the left). No muzzle parts and no optics (no mount modelled).
+- **Kiparis** (`build_kiparis.py`; 1.97 px/mm from 317 mm folded): the Skorpion's pattern throughout: built upright,
+  turned half a turn about the bore at export, origin in the hollow under the grip's tang (L 309 / H 74), the
+  magazine gets TURN. KIPARIS_STOCK_FOLDED is the photo's pose (wire arms along the top, the butt frame hanging in
+  front with the barrel through it); _DEPLOYED = that turned 189.8 degrees about the pin at L 310 / H 105 (the open
+  arm 16.6 degrees down, mf_000), 593 mm open against 590. Bolt part = the cocking knob on the top's front left
+  (55 mm). Items: `kiparis()` is `skorpion()` with names and numbers swapped (0.55-0.9, hit 48, range 24, 1.2 kg,
+  61 / 17, its 20 / 30 on one texture); muzzle_devices.py: in TURNED, the 918 family and mount, CANON_AT_MUZZLE.
+  Kiparis.lua from Skorpion.lua; loot by the Skorpion's Extend Loot Areas rule (KIPARIS_KIT).
+- Renders: render_2026_12_guns.py `galil` / `pkm` / `kiparis` (with `*_photo_*` views framed as the measuring photos;
+  overlays checked: they sit on the photos); icons in make_2026_12_guns_art.py (the PKM on the M249's cameras, the
+  Kiparis on the Skorpion's MP7 ones); Workshop pages preview57 (Galils, gun_pair) and preview58 (PKM over the
+  Kiparis, long_over_pistol); loot pages 33-36 and preview41 rebuilt (scripts/loot/build.py with lupa's site-packages
+  as its lupa dir).
+- Not done / for the user: playing all of it; the Galil's right-side AK lever and the SAR's polymer FFV 890 C
+  handguard are simplified; the PKM's feed and the Kiparis's ejection port are painted, not modelled; no 200 / 250
+  PKM boxes, no Kiparis 10-round magazine, suppressor or laser.
+
 ## Fixed bayonets (2026-11-19; built, not played)
 
 User, 2026-11-19: bayonet stabs never raised Spear; asked for a rework "using the underbarrel design" (a mode the gun

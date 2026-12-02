@@ -53,6 +53,19 @@ Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
 - Weak still (models, not blocking): the -2-07's AK-74 stock reads as a plank, the Vityaz's lower handguard is boxy,
   textures are plain (few markings), the selector / ejection side details are flat.
 
+### 4. Galil ARM and SAR, PKM, Kiparis, 3.28.0 (main mod; 2026-12-02 on branch more-guns, not played)
+
+User, 2026-12-02: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?". CLAUDE.md "Galil ARM and SAR, PKM, Kiparis";
+pages preview57 / preview58.
+
+- [ ] **Review the models** (tmp/review/galil, pkm, kiparis; the pages), then merge more-guns (it carries four-guns).
+- [ ] **Galils**: AK reload with the 35 and 50, the charging knob moving, the stock folding to the right, the ARM's
+      bipod down and resting, the top rail and optics, AR muzzle parts, cases to the right; import-spawner kits.
+- [ ] **PKM**: M60 reload with the box in the off hand, the bipod, automatic only, cases to the left, no link
+      prompts; Russian-spawner kit.
+- [ ] **Kiparis**: held and holstered as the Skorpion, MP5K reload with the 20 / 30, the stock folding over, the
+      9x18 mount and parts on its barrel; Russian / short-SMG kits by Extend Loot Areas.
+
 ### 3. Four guns of 1993, 3.28.0 (main mod; built overnight 2026-12-02 on branch four-guns, not played)
 
 User, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635". CLAUDE.md "Makarov PM, M3, Colt 635 and AC-556";
