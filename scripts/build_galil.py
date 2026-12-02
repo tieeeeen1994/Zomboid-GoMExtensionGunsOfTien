@@ -1,0 +1,424 @@
+"""Galil ARM and SAR models and textures for GoM Extension: Guns of Tien (Blender 5.2, headless).
+
+    blender -b --factory-startup -P scripts/build_galil.py -- [--size 512] [--samples 48] [--debug DIR]
+
+Writes (M = Contents/mods/GoMExtensionGunsOfTien/42/media):
+    M/models_X/weapons/firearms/GunsOfTien_GALIL.fbx         GALIL_ARM_BODY, GALIL_SAR_BODY, GALIL_BOLT (the
+                                                             charging handle), GALIL_STOCK, GALIL_BIPOD_FOLDED,
+                                                             GALIL_BIPOD_DEPLOYED
+    M/models_X/weapons/magazines/GunsOfTien_GALIL_magazines.fbx 556x45Magazine35_GALIL, 556x45Magazine50_GALIL
+    M/textures/weapons/GunsOfTien/GALIL.png                   512 (both guns, handle, stock, bipod)
+    M/textures/weapons/GunsOfTien/556x45Magazine35_GALIL.png  128 (both magazines)
+    scripts/galil_points.json                                 attachment points per gun (game space)
+
+Israel Military Industries' Galil of 1972 (user, 2026-12-02: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?"),
+main mod: the 5.56mm ARM (the squad gun: 460 mm barrel, wooden handguard, folding bipod with its wire cutter, folding
+carrying handle) and the short SAR (332 mm, no bipod or handle), both with the milled receiver, the charging handle
+bent up beside the rear of the gas tube, the side-folding tubular stock (to the right), the left thumb selector over
+the grip and the right AK-pattern lever. Action Arms imported both as semi-automatics (Models 392 / 386) until 1989.
+
+Measured on Rock Island Auction's photo of an Action Arms Model 392 (the ARM, its left side, 4798 px; lot 79/794,
+references/galil/raw/ria_000.jpg): level within a pixel, 4.839 px a mm from 979 mm muzzle to butt; frame (L, H) mm
+with L back from the brake's tip and the bore at H 100, read off 5 mm grid crops (scripts/photo_grid.py, e.g.
+`photo_grid.py references/galil/raw/ria_000.jpg 30 372.5 4.839 420 720 -125 170 0.95 OUT.png`). The SAR's front
+(Armemuseum's FFV 890, the Swedish trial Galil SAR, both sides: raw/s_019.jpg right, s_021 left) is placed against the
+same receiver: its flash hider from L 101, the front sight block 45 mm further back than the ARM's, its handguard's
+lower front rounded. The right side (charging handle, AK lever) is from s_019. Widths are the real gun's: receiver
+34, wooden handguard 50, gas tube 20, grip 30, magazine 25, stock tubes 19 / 17, butt plate 42.
+"""
+
+import sys as _sys
+_sys.dont_write_bytecode = True
+import json
+import math
+import os
+import sys
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "post93"))
+import build_mp7 as kit  # noqa: E402
+
+MEDIA = os.path.join(kit.ROOT, "Contents/mods/GoMExtensionGunsOfTien/42/media")
+TEX_DIR = os.path.join(MEDIA, "textures/weapons/GunsOfTien")
+FBX_GUN = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTien_GALIL.fbx")
+FBX_MAGS = os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_GALIL_magazines.fbx")
+POINTS_JSON = os.path.join(HERE, "galil_points.json")
+
+K = 0.000603
+K_OLD = 0.00065
+kit.K = K
+MATS = ["steel", "metal", "dark", "wood", "grip", "mag"]
+kit.MATS[:] = MATS
+
+BORE = 100.0
+L0, H0 = 678.0, 68.0                 # the grip's rear-top (the SCAR's and RPD's origin rule)
+SAR_SHIFT = 45.0                     # the SAR's front sight block and bipod-less gas block, back from the ARM's
+MAG_TOP = (517.5, 86.0)              # the middle of the magazine's top, up in the well
+STOCK_PIVOT = (736.0, 91.0)          # the hinge's pin, on the receiver's right
+HINGE_X = -22.0
+BOLT_TRAVEL = 80.0                   # the handle's slot (GoM's FNC moves its bolt 66 mm at 0.65)
+BIPOD_HINGE = (160.0, 66.0)        # in the yoke under the gas block; the legs fold back into the handguard
+BIPOD_LEG = 240.0
+
+
+def P(L, H):
+    return L0 - L, H - H0
+
+
+def PL(points):
+    return [P(L, H) for L, H in points]
+
+
+def slab(b, outline, holes=(), half=10.0, bevel=1.0, res=0, mat="steel", x0=0.0):
+    return kit.slab(b, PL(outline), [PL(h) for h in holes], half, bevel, res, mat, x0)
+
+
+def lathe_y(b, H, profile, seg=20, mat="steel", x=0.0):
+    """Revolved about a line along the barrel at height H: profile [(L, radius)] from the rear forward."""
+    if profile[0][0] < profile[-1][0]:
+        profile = profile[::-1]
+    b.lathe("y", (x, 0, H - H0), [(L0 - L, r) for L, r in profile], seg=seg, mat=mat, phase=0.5)
+
+
+def rod(b, a, c, r, seg=10, mat="steel", over=0.0):
+    """A round rod between game points a and c (mm), `over` mm past each end."""
+    a, c = Vector(a), Vector(c)
+    d = c - a
+    n = d.length
+    u = d / n
+    rot = Vector((0, 1, 0)).rotation_difference(u).to_matrix().to_4x4()
+    xf = Matrix.Translation(a) @ rot
+    b.lathe("y", (0, 0, 0), [(-over, 0.0), (-over, r), (n + over, r), (n + over, 0.0)], seg=seg, mat=mat, xf=xf)
+
+
+def G(L, H, x=0.0):
+    """Photo (L, H) and x -> game point (x, y, z) mm."""
+    y, z = P(L, H)
+    return (x, y, z)
+
+
+def tube(b, pts, r, x=0.0, seg=12, mat="steel"):
+    """A bent tube through photo points (L, H)."""
+    for p, q in zip(pts, pts[1:]):
+        rod(b, G(*p, x), G(*q, x), r, seg, mat, over=r * 0.35)
+
+
+# ---------------------------------------------------------------------------------------------- the profiles
+RECEIVER = [(432.0, 86.0), (432.0, 140.5), (630.0, 142.5), (688.0, 141.0), (705.0, 126.0), (705.0, 72.0),
+            (678.0, 69.0), (622.0, 70.5), (583.0, 71.0), (550.0, 73.0), (485.0, 84.0)]
+DUST_COVER = [(436.0, 120.0), (436.0, 141.5), (630.0, 143.5), (688.0, 142.0), (703.0, 127.0), (703.0, 120.0)]
+HINGE_BLOCK = [(703.0, 70.0), (703.0, 118.0), (736.0, 118.0), (736.0, 68.0)]
+GRIP = [(622.0, 70.5), (637.5, 32.7), (650.6, -13.0), (659.0, -45.6), (661.0, -48.5), (700.6, -40.0),
+        (710.0, -31.4), (700.6, -23.8), (687.6, 15.3), (681.0, 58.8), (678.0, 69.5)]
+GUARD_OUT = [(579.0, 72.0), (579.0, 38.0), (585.0, 33.5), (619.0, 33.5), (624.0, 39.0), (625.0, 71.0)]
+GUARD_IN = [(583.0, 72.0), (583.0, 41.0), (587.0, 37.5), (617.0, 37.5), (620.5, 41.0), (621.0, 71.0)]
+TRIGGER = [(606.0, 71.0), (612.0, 71.0), (617.5, 56.0), (616.0, 43.0), (611.0, 41.5), (609.5, 55.0)]
+MAG_CATCH = [(556.0, 72.0), (566.0, 72.0), (570.0, 52.0), (583.0, 23.0), (577.0, 18.5), (564.0, 44.0), (558.0, 60.0)]
+REAR_SIGHT = [(625.0, 142.0), (662.0, 142.0), (660.0, 149.5), (655.0, 150.0), (655.0, 161.0), (650.0, 162.5),
+              (639.0, 162.5), (637.0, 150.0), (628.0, 149.5)]
+ARM_HANDGUARD = [(266.0, 131.0), (420.0, 131.0), (420.0, 64.0), (416.0, 61.5), (271.0, 61.5), (266.0, 66.0)]
+SAR_HANDGUARD = [(266.0, 131.0), (420.0, 131.0), (420.0, 62.0), (300.0, 62.0), (282.0, 64.5), (270.0, 71.0),
+                 (266.0, 80.0)]
+HG_BAND = [(420.0, 62.0), (420.0, 138.0), (432.0, 138.0), (432.0, 62.0)]
+FRONT_CAP = [(243.0, 80.0), (243.0, 112.0), (266.0, 113.0), (266.0, 80.0)]
+SIGHT_BLOCK = [(150.0, 122.0), (153.0, 116.0), (178.0, 116.0), (178.0, 140.0), (156.0, 140.0), (150.0, 134.0)]
+GAS_BLOCK = [(127.0, 86.0), (127.0, 112.0), (185.0, 114.0), (185.0, 86.0)]
+# the bipod's yoke on the gas block, its wire-cutter jaws hanging in front (the photo's L 125-150, H 48-72)
+BIPOD_MOUNT = [(126.0, 70.0), (133.0, 90.0), (170.0, 90.0), (172.0, 62.0), (150.0, 50.0), (128.0, 50.0)]
+SAR_LUG = [(172.0, 84.0), (172.0, 112.0), (230.0, 114.0), (230.0, 84.0)]
+SELECTOR_RIGHT = [(546.0, 94.5), (551.0, 100.5), (600.0, 96.0), (639.0, 91.0), (639.0, 83.5), (600.0, 90.0)]
+CARRY_ARM = [(449.0, 52.0), (449.0, 84.0), (456.0, 84.0), (456.0, 52.0)]
+CARRY_HOOK = [(357.0, 53.0), (357.0, 70.0), (364.0, 72.0), (377.0, 60.0), (377.0, 52.0)]
+MAG35 = [(486.0, 86.0), (549.0, 86.0), (550.0, 73.0), (545.0, 19.0), (533.0, -24.0), (516.0, -67.0),
+         (505.0, -113.0), (444.0, -81.5), (452.6, -67.0), (468.0, -24.0), (483.0, 19.7)]
+BUTT = [(952.4, 114.0), (978.7, 112.0), (972.0, -8.0), (965.6, -9.5), (943.0, -1.6), (942.0, 7.8), (950.5, 90.4)]
+STOCK_YOKE = [(736.0, 69.0), (736.0, 113.0), (761.0, 113.0), (761.0, 69.0)]
+STOCK_LOWER = [(756.0, 77.0), (834.0, 77.0), (858.0, 68.0), (887.0, 51.0), (915.0, 33.0), (944.0, 11.0)]
+
+
+def front(b, sar):
+    """Barrel, muzzle device, gas block and front sight, gas tube, the handguard's front cap."""
+    s = SAR_SHIFT if sar else 0.0
+    if sar:
+        # the Galil's own flash hider (the FFV 890's), slots painted
+        lathe_y(b, BORE, [(101.0, 0.0), (101.0, 8.5), (102.5, 10.0), (137.0, 10.0), (139.0, 8.0), (139.0, 0.0)],
+                seg=18, mat="metal")
+        lathe_y(b, BORE, [(138.0, 0.0), (138.0, 7.6), (247.0, 7.6), (247.0, 0.0)], seg=16, mat="metal")
+    else:
+        # the Action Arms import's ported brake, then the barrel
+        lathe_y(b, BORE, [(0.0, 0.0), (0.0, 9.5), (1.5, 10.7), (52.0, 10.7), (54.0, 9.0), (54.0, 0.0)], seg=18,
+                mat="metal")
+        lathe_y(b, BORE, [(53.0, 0.0), (53.0, 7.6), (186.0, 7.6), (186.0, 9.0), (247.0, 9.0), (247.0, 0.0)],
+                seg=16, mat="metal")
+    slab(b, [(L + s, H) for L, H in GAS_BLOCK], half=13.0, bevel=1.5, res=1)
+    slab(b, [(L + s, H) for L, H in SIGHT_BLOCK], half=12.0, bevel=1.5, res=1)
+    # the front sight's ring (its axis along the bore) and post
+    lathe_y(b, 157.0, [(160.0 + s, 0.0), (160.0 + s, 15.0), (176.0 + s, 15.0), (176.0 + s, 0.0)], seg=20)
+    slab(b, [(165.0 + s, 140.0), (165.0 + s, 154.0), (170.0 + s, 154.0), (170.0 + s, 140.0)], half=1.6, bevel=0.4)
+    # the gas tube from the sight block into the receiver
+    lathe_y(b, 127.0, [(176.0 + s, 0.0), (176.0 + s, 10.0), (432.0, 10.0), (432.0, 0.0)], seg=18)
+    if sar:
+        slab(b, SAR_LUG, half=12.0, bevel=1.5, res=1)
+    else:
+        slab(b, BIPOD_MOUNT, half=14.0, bevel=1.5, res=1)
+    slab(b, FRONT_CAP, half=15.0, bevel=1.5, res=1)
+
+
+def build_body(sar):
+    b = kit.Builder()
+    front(b, sar)
+    slab(b, SAR_HANDGUARD if sar else ARM_HANDGUARD, half=25.0, bevel=4.0, res=2, mat="wood")
+    slab(b, HG_BAND, half=18.0, bevel=1.0, res=1)
+    # the milled receiver, the dust cover over it, the hinge block
+    slab(b, RECEIVER, half=16.5, bevel=1.5, res=1)
+    slab(b, DUST_COVER, half=17.0, bevel=4.0, res=2)
+    slab(b, HINGE_BLOCK, half=17.5, bevel=1.5, res=1)
+    slab(b, REAR_SIGHT, half=9.0, bevel=0.8, res=1)
+    slab(b, GRIP, half=15.0, bevel=4.0, res=2, mat="grip")
+    slab(b, GUARD_OUT, [GUARD_IN], half=3.5, bevel=0.6, res=1, mat="metal")
+    slab(b, TRIGGER, half=3.0, bevel=0.6, res=1, mat="metal")
+    slab(b, MAG_CATCH, half=4.0, bevel=0.8, res=1, mat="metal")
+    # the selectors: the right AK-pattern lever on its pivot, the left thumb lever over the grip
+    slab(b, SELECTOR_RIGHT, half=1.0, bevel=0.3, res=1, mat="metal", x0=-17.8)
+    b.lathe("x", G(639.0, 87.0), [(-16.0, 0.0), (-16.0, 5.0), (-19.5, 5.0), (-19.5, 0.0)], seg=14, mat="metal")
+    slab(b, [(651.0, 92.0), (657.0, 92.0), (657.5, 60.0), (654.0, 58.0), (650.5, 60.0)], half=1.0, bevel=0.3,
+         res=1, mat="metal", x0=17.8)
+    b.lathe("x", G(654.0, 90.0), [(16.0, 0.0), (16.0, 4.5), (19.0, 4.5), (19.0, 0.0)], seg=14, mat="metal")
+    if not sar:
+        # the folding carrying handle, folded down on the left under the handguard's rear
+        slab(b, CARRY_ARM, half=3.0, bevel=0.8, res=1, x0=10.0)
+        rod(b, G(449.0, 55.0, 10.0), G(377.0, 55.0, 10.0), 5.5, seg=12, mat="wood")
+        slab(b, CARRY_HOOK, half=3.0, bevel=0.8, res=1, x0=10.0)
+        b.lathe("x", G(452.5, 80.0), [(4.0, 0.0), (4.0, 5.0), (17.0, 5.0), (17.0, 0.0)], seg=12)
+    return b.to_object("GALIL_SAR_BODY" if sar else "GALIL_ARM_BODY")
+
+
+def build_bolt():
+    """The charging handle at rest: its knurled knob over the receiver's front right, the stem down the right side to
+    the carrier's lug (`bolt_fired` moves it back BOLT_TRAVEL)."""
+    b = kit.Builder()
+    b.lathe("z", G(458.5, 141.0, -6.0), [(0.0, 0.0), (0.0, 7.5), (8.5, 7.5), (9.5, 6.5), (9.5, 0.0)], seg=16,
+            mat="metal")
+    rod(b, G(458.5, 143.0, -6.0), G(458.5, 143.0, -20.0), 2.6, seg=8, mat="metal", over=1.0)
+    rod(b, G(458.5, 143.0, -20.0), G(460.0, 106.0, -20.0), 2.6, seg=8, mat="metal", over=1.0)
+    slab(b, [(452.0, 101.0), (452.0, 110.0), (500.0, 110.0), (500.0, 101.0)], half=2.0, bevel=0.6, res=1,
+         mat="metal", x0=-19.0)
+    return b.to_object("GALIL_BOLT")
+
+
+def build_stock():
+    """The tubular stock out, origin at its hinge pin (STOCK_PIVOT, HINGE_X): `stock` places it as it is, `stock_folded`
+    turns it a half turn about the pin's vertical axis onto the receiver's right side."""
+    b = kit.Builder()
+    slab(b, STOCK_YOKE, half=12.0, bevel=1.5, res=1)
+    lathe_y(b, 103.5, [(756.0, 0.0), (756.0, 9.5), (953.0, 9.5), (953.0, 0.0)], seg=16)
+    tube(b, STOCK_LOWER, 8.5, seg=14)
+    slab(b, [(808.7, 82.0), (808.7, 99.0), (833.0, 99.0), (833.0, 82.0)], half=8.0, bevel=1.0, res=1)
+    slab(b, BUTT, half=21.0, bevel=3.0, res=2, mat="grip")
+    ob = b.to_object("GALIL_STOCK")
+    # origin at the pin: the mesh moves by -pin (and +x by -HINGE_X, so `stock` at the pin puts it back in place)
+    py, pz = P(*STOCK_PIVOT)
+    ob.data.transform(Matrix.Translation(Vector((-HINGE_X * K, -py * K, pz * K))))
+    return ob
+
+
+def build_bipod(deployed):
+    """The ARM's bipod in the gun's space (drawn at the origin, as the RPK's): two legs from the hinge under the gas
+    block, folded back under the handguard or swung down and splayed."""
+    b = kit.Builder()
+    hL, hH = BIPOD_HINGE
+    for s in (1, -1):
+        if deployed:
+            ang, spread = math.radians(80.0), math.radians(14.0)          # down, 10 degrees forward
+            d = Vector((s * math.sin(spread), math.cos(ang), -math.sin(ang)))
+        else:
+            d = Vector((0.0, -1.0, 0.0))
+        a = Vector(G(hL, hH, s * 9.0))
+        c = a + d.normalized() * BIPOD_LEG
+        rod(b, a, c, 3.6, seg=10, over=1.0)
+        rod(b, c - d.normalized() * 35.0, c, 4.6, seg=10, mat="dark", over=1.0)        # the foot
+    rod(b, G(hL, hH, 12.0), G(hL, hH, -12.0), 4.0, seg=10, over=1.0)                    # the hinge pin
+    return b.to_object("GALIL_BIPOD_DEPLOYED" if deployed else "GALIL_BIPOD_FOLDED")
+
+
+def build_magazine(name, rounds):
+    """The 35 as on the photo (it curves forward), the 50 continuing its curve 52 mm further; origin at the top's
+    middle (MAG_TOP)."""
+    pts = list(MAG35)
+    if rounds == 50:
+        def ext(p0, p1, p2, length, steps=4):
+            """Continue the polyline p0-p1-p2 by `length` mm, turning each step as much as its last two segments do
+            per mm."""
+            p0, p1, p2 = (np.array(q, float) for q in (p0, p1, p2))
+            d1, d2 = p1 - p0, p2 - p1
+            turn = (math.atan2(d2[1], d2[0]) - math.atan2(d1[1], d1[0])) / np.linalg.norm(d2)
+            ang, a, out = math.atan2(d2[1], d2[0]), p2, []
+            for _ in range(steps):
+                ang += turn * length / steps
+                a = a + np.array([math.cos(ang), math.sin(ang)]) * length / steps
+                out.append((round(a[0], 1), round(a[1], 1)))
+            return out
+        # from the floor's corners on (the floor slants: its front corner 31 mm higher), so the floor moves down whole
+        rear = ext((533.0, -24.0), (516.0, -67.0), (505.0, -113.0), 52.0)
+        frnt = ext((468.0, -24.0), (452.6, -67.0), (444.0, -81.5), 52.0)
+        pts = [(486.0, 86.0), (549.0, 86.0), (550.0, 73.0), (545.0, 19.0), (533.0, -24.0), (516.0, -67.0),
+               (505.0, -113.0)] + rear + frnt[::-1] + [(444.0, -81.5), (452.6, -67.0), (468.0, -24.0), (483.0, 19.7)]
+    b = kit.Builder()
+    mL, mH = MAG_TOP
+    local = [(mL - L, H - mH) for L, H in pts]             # game (y, z) mm about the magazine's own origin
+    kit.slab(b, local, [], 12.5, 1.6, 1, "mag", 0.0)
+    return b.to_object(name)
+
+
+BASE = {"steel": (44, 45, 47), "metal": (54, 55, 58), "dark": (24, 24, 25), "wood": (166, 86, 34),
+        "grip": (36, 36, 38), "mag": (40, 41, 43)}
+
+
+def common(maps, col):
+    p, n = maps["pos"], maps["nrm"]
+    ao_s, ao_b, edge = maps["occ"][..., 0], maps["occ"][..., 1], maps["occ"][..., 2]
+    mott = kit.vnoise(p, 6.0, 1) * 0.6 + kit.vnoise(p, 1.6, 2) * 0.4
+    col *= (0.9 + 0.2 * mott)[..., None]
+    col *= (0.97 + 0.1 * np.clip(n[..., 2], -1, 1))[..., None]
+    occ = (0.7 + 0.3 * np.clip(ao_b, 0, 1) ** 1.3) * (0.74 + 0.26 * np.clip(ao_s, 0, 1))
+    col *= occ[..., None]
+    e = np.clip(edge * 9.0, 0, 1)
+    col += (e * np.clip((ao_s - 0.55) / 0.4, 0, 1) * 50.0 * (0.75 + 0.5 * kit.vnoise(p, 2.5, 5)))[..., None]
+    return col
+
+
+def paint(maps, kind):
+    p, n, mat = maps["pos"], maps["nrm"], maps["mat"]
+    col = np.zeros(p.shape, np.float32)
+    for i, name in enumerate(MATS):
+        col[mat == i] = BASE[name]
+    x = p[..., 0]
+    L, H = L0 - p[..., 1], p[..., 2] + H0
+    side = np.abs(n[..., 0]) > 0.6
+    wood = mat == MATS.index("wood")
+    # the handguard's grain along the gun, and its grooves (the ARM four, the SAR two) and screw heads on the sides
+    grain = kit.vnoise(p * np.array([3.0, 0.12, 3.0]), 1.0, 11) * 0.6 + kit.vnoise(p * np.array([2.0, 0.3, 2.0]),
+                                                                                  0.6, 12) * 0.4
+    col[wood] *= (0.72 + 0.5 * grain[wood])[..., None]
+    grooves = (105.0, 95.0, 85.0, 75.0) if kind == "arm" else (106.0, 96.0)
+    for gH in grooves:
+        g = wood & side & (np.abs(H - gH) < 2.3) & (L > 300.0) & (L < 374.0)
+        col[g] *= 0.6
+    for sL, sH in ((285.0, 117.0), (285.0, 102.0), (404.0, 117.0), (404.0, 102.0)):
+        col[wood & side & (np.hypot(L - sL, H - sH) < 3.6)] = (18, 18, 18)
+    steel = (mat == MATS.index("steel")) | (mat == MATS.index("metal"))
+    if kind in ("arm", "sar"):
+        # the gas tube's vents, the brake's ports / the hider's slots, the receiver's seam under the dust cover
+        col[steel & (np.abs(H - 133.0) < 1.8) & (np.mod(L - 182.0, 9.0) < 3.4) & (L > 180.0) & (L < 210.0)] = 10
+        if kind == "arm":
+            col[steel & side & (np.abs(H - BORE) < 4.0) & (np.mod(L - 6.0, 12.0) < 6.0) & (L < 30.0)] = 8
+        else:
+            col[steel & side & (np.abs(H - BORE) < 6.0) & (L > 104.0) & (L < 130.0) & (np.mod(np.degrees(
+                np.arctan2(x, H - BORE)), 60.0) < 18.0)] = 8
+        col[steel & side & (np.abs(H - 120.5) < 0.6) & (L > 436.0) & (L < 700.0)] *= 0.55
+        # the ejection port on the right
+        col[steel & (n[..., 0] < -0.6) & (L > 462.0) & (L < 540.0) & (H > 104.0) & (H < 121.0)] = 14
+        for sL, sH in ((545.0, 99.0), (600.0, 82.0), (640.0, 118.0), (676.0, 84.0)):
+            col[steel & side & (np.hypot(L - sL, H - sH) < 3.0)] += 16
+    grip = mat == MATS.index("grip")
+    col[grip & side & (np.mod(H * 0.9 + L * 0.2, 3.0) < 0.8) & (H < 30.0)] *= 0.8
+    if kind == "stock":
+        col[grip & (n[..., 1] < -0.6) & (np.mod(H, 6.0) < 2.4)] *= 0.6          # the butt's ribbed pad
+    if kind == "mag":
+        ms = mat == MATS.index("mag")
+        col[ms & side & (np.mod(p[..., 1] * 0.9 + p[..., 2] * 0.25, 9.0) < 1.0)] *= 0.72
+    col = common(maps, col)
+    return np.clip(col, 0, 255)
+
+
+def texture(objects, kinds, size, path):
+    bake = max(size * 4, kit.BAKE // (256 // size) if size < 256 else kit.BAKE)
+    col = np.zeros((bake, bake, 3), np.float32)
+    cover = np.zeros((bake, bake), bool)
+    for ob, kind in zip(objects, kinds):
+        maps = kit.bake_maps(ob, [ob], bake)
+        c = paint(maps, kind)
+        m = maps["cover"]
+        col[m] = c[m]
+        cover |= m
+    col = kit.dilate(col, cover, 4 * (bake // size))
+    kit.save_png(col, size, path)
+
+
+def gp(L, H, x=0.0):
+    return [round(x * K, 4) + 0.0, round((L0 - L) * K, 4) + 0.0, round((H - H0) * K, 4) + 0.0]
+
+
+ZERO = [0.0, 0.0, 0.0]
+
+
+def points(bounds):
+    out = {}
+    for gun, sar in (("GALIL_ARM", False), ("GALIL_SAR", True)):
+        muzzle = 101.0 if sar else 0.0
+        canon = 139.0 if sar else 54.0
+        out[gun] = {
+            "muzzle": {"offset": gp(muzzle, BORE), "rotate": [-90.0, 0.0, -180.0]},
+            "canon": {"offset": gp(canon, BORE), "rotate": ZERO},
+            "magazine": {"offset": gp(*MAG_TOP), "rotate": ZERO},
+            "bolt_fired": {"offset": [0.0, round(-BOLT_TRAVEL * K, 4), 0.0], "rotate": ZERO},
+            "stock": {"offset": gp(STOCK_PIVOT[0], STOCK_PIVOT[1], HINGE_X), "rotate": ZERO},
+            "stock_folded": {"offset": gp(STOCK_PIVOT[0], STOCK_PIVOT[1], HINGE_X), "rotate": [0.0, 0.0, 180.0]},
+            # GoM's optional top rail (its FNC's way) on the dust cover between the charging knob and the rear sight
+            # (GoM's 125 mm rail: L 497-622), the scope where GoM's FNC has it from its rail: 38 mm ahead, 6 up
+            "rail_up": {"offset": gp(560.0, 143.5), "rotate": ZERO},
+            "scope": {"offset": gp(522.4, 149.8), "rotate": ZERO},
+            "world": {"offset": [round(0.02 * K / K_OLD, 4), round(0.13 * K / K_OLD, 4), 0.0],
+                      "rotate": [180.0, 0.0, 180.0]},
+        }
+    out["_notes"] = {
+        "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the "
+                 "pistol grip (photo L %.0f, H %.0f)" % (L0, H0),
+        "magazine": "556x45Magazine35_GALIL / 50_GALIL, origin at the middle of the top",
+        "stock": "GALIL_STOCK, origin at its hinge pin; stock_folded turns it a half turn onto the right side",
+        "bolt_fired": "GALIL_BOLT (the charging handle) back %.0f mm" % BOLT_TRAVEL,
+        "bipod": "GALIL_BIPOD_FOLDED / _DEPLOYED in the gun's space, drawn at the origin (as the RPK's)",
+    }
+    out["_extras"] = {"photo_origin_mm": [L0, H0], "bore_mm": BORE, "k": K, "sar_shift_mm": SAR_SHIFT}
+    out["_bounds"] = bounds
+    return out
+
+
+def main():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    scene.render.engine = 'CYCLES'
+    scene.cycles.device = 'CPU'
+    scene.cycles.seed = 0
+    scene.cycles.use_denoising = False
+    scene.render.bake.margin = 0
+    scene.world = bpy.data.worlds.new("w")
+    scene.world.color = (0, 0, 0)
+    size = 512
+    arm, sar = build_body(False), build_body(True)
+    bolt, stock = build_bolt(), build_stock()
+    bip_f, bip_d = build_bipod(False), build_bipod(True)
+    parts = [arm, sar, bolt, stock, bip_f, bip_d]
+    mags = [build_magazine("556x45Magazine35_GALIL", 35), build_magazine("556x45Magazine50_GALIL", 50)]
+    kit.unwrap(parts, 0.003)
+    kit.unwrap(mags, 0.01)
+    os.makedirs(TEX_DIR, exist_ok=True)
+    texture(parts, ["arm", "sar", "bolt", "stock", "bipod", "bipod"], size, os.path.join(TEX_DIR, "GALIL.png"))
+    texture(mags, ["mag", "mag"], 128, os.path.join(TEX_DIR, "556x45Magazine35_GALIL.png"))
+    bounds = {o.name: kit.bounds_of(o) for o in parts + mags}
+    pts = points(bounds)
+    with open(POINTS_JSON, "w") as fh:
+        json.dump(pts, fh, indent=2)
+        fh.write("\n")
+    kit.export(parts, FBX_GUN)
+    kit.export(mags, FBX_MAGS)
+    for name, bd in bounds.items():
+        print("%-26s tris %5d  min %s  max %s" % (name, bd["tris"], bd["min"], bd["max"]))
+
+
+if __name__ == "__main__":
+    main()

@@ -53,6 +53,10 @@
     (the gun, up to 6 of its 30-round magazines, up to 6 boxes of .223: the AUG/SA was a civilian import). Its 42-round
     magazine comes loose only, one more choice in MarzGuns.World_HighCap_AR_Magazine_Spawner's list beside GoM's long
     STANAGs (placed while GoM's SpawnHighCapMags is on).
+    The Galil ARM and SAR (shared/GunsOfTien/Galil.lua; user, 2026-12-02) are imports too (Action Arms brought both
+    in as semi-automatics until the 1989 ban): two more alternatives in MarzGuns.World_Import_Rifle_Spawner packed as
+    the AUG's (the gun, up to 6 of its 35-round magazines, up to 6 boxes of .223). The ARM's 50 comes loose only,
+    beside GoM's long STANAGs in MarzGuns.World_HighCap_AR_Magazine_Spawner.
     The Glock 21 (shared/GunsOfTien/Glock21.lua; user, 2026-10-30) goes where GoM's Glock 17 does: one more
     alternative in MarzGuns.Zombie_Civilian_Handgun_Spawner and MarzGuns.Zombie_Police_Handgun_Spawner (the gun, up
     to 4 of its magazines and 4 boxes of GoM's .45, as its Glock 17 kits there) and in
@@ -116,7 +120,8 @@ local LISTS = {
         { "GunsOfTien.Mk9_Suppressor" }, "MarzGuns.M&P_Suppressor" },
     { "MarzWeapons/OnCreate/ItemSpawnerTable", "ItemSpawnerMap", "MarzGuns.World_HighCap_AR_Magazine_Spawner",
         { "GunsOfTien.556x45Magazine42_AUG", "GunsOfTien.556x45Magazine100_AUG",       -- the C-Mags (2026-12-02),
-          "GunsOfTien.223Magazine100_Mini14" } },                                       -- beside GoM's own
+          "GunsOfTien.223Magazine100_Mini14",                                           -- beside GoM's own
+          "GunsOfTien.556x45Magazine50_GALIL" } },                                      -- the Galil ARM's 50
 }
 
 -- the real muzzle devices (MuzzleFamilies.lua): one alternative per family in GoM's muzzle device spawner, the
@@ -257,6 +262,15 @@ UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Import_Rifle_Spawner
     { items = { "GunsOfTien.556x45Magazine30_AUG" }, maxAmountChance = 6 },
     { items = { "MarzGuns.223_Box" }, maxAmountChance = 6 },
 } }
+
+-- the Galil ARM and SAR kits (2026-12-02), as the AUG A1's: Action Arms imported both as semi-automatics until 1989
+for _, gun in ipairs({ "GunsOfTien.GALIL_ARM", "GunsOfTien.GALIL_SAR" }) do
+    UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Import_Rifle_Spawner", {
+        { items = { gun }, maxAmountChance = 1 },
+        { items = { "GunsOfTien.556x45Magazine35_GALIL" }, maxAmountChance = 6 },
+        { items = { "MarzGuns.223_Box" }, maxAmountChance = 6 },
+    } }
+end
 
 -- the RPK and RPK-74 kits, as GoM's AK-47 and AK-74 kits in its Russian rifle spawner (6 and 6)
 UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Russian_Rifle_Spawner", {

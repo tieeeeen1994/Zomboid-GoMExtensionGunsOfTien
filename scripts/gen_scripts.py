@@ -26,6 +26,7 @@ GOM_EQUIVALENT = {
     'GLOCK21': 'M1911', 'PPK': 'GLOCK17', 'TT33': 'M1911', 'MAKAROV': 'GLOCK17',       # pistols 2-8
     'M3': 'THOMPSON', 'COLT635': 'MP5',                                                # 2026-12-02
     'AC556': 'MINI_14',
+    'GALIL_ARM': 'FNC', 'GALIL_SAR': 'XM177',                                           # 2026-12-02
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -5525,6 +5526,155 @@ def m3():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# Galil ARM and SAR (user, 2026-12-02: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?"; meshes and points:
+# scripts/build_galil.py from Rock Island's photo of an Action Arms Model 392 and Armemuseum's FFV 890, icons:
+# scripts/make_2026_12_guns_art.py, registries: shared/GunsOfTien/Galil.lua). IMI's 5.56mm rifle of 1972, imported as
+# semi-automatics by Action Arms until 1989: GoM's FNC item copied from GoM's own script at every run (the 5.56 rifle
+# with a side-folding tubular stock: its sounds, handling, AR mount and cans, top rail optics), every GoM model line but
+# the muzzle's and the scopes' dropped. Stats: the ARM GoM's FNC's (449 mm barrel against 460) with its real weight
+# (4.35 kg: 4.4 against the FNC's 3.8 for 3.8) and the bipod's steadiness left to its parts (aim 46, recoil 14); the
+# SAR (332 mm) a carbine between GoM's FNC and XM177: 1.0-1.6, hit 42, aim 40, range 40, 3.75 kg. Sound from
+# sound_model.py's formula: 5.56 from 18.1" 180 / 52, from 13.1" 199 / 57. Auto / Single as the real S / A / R.
+GALIL_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'galil_points.json')
+GALIL_MAGS = [('556x45Magazine35_GALIL', 35, '0.25', 'Galil 35Rds 5.56x45mm Magazine'),
+              ('556x45Magazine50_GALIL', 50, '0.35', 'Galil 50Rds 5.56x45mm Magazine')]
+GOM_AK_MAG30_BOUNDS = ([-0.0096, -0.0222, -0.1307], [0.0088, 0.0770, 0.0044])   # GoM's 7.62x39 30, game frame
+GALIL_GUNS = {
+    'GALIL_ARM': {'name': 'Galil ARM Rifle', 'MinDamage': '1.1', 'MaxDamage': '1.7', 'HitChance': '40',
+                  'Aimingtime': '46', 'RecoilDelay': '14', 'MaxRange': '50.0', 'Weight': '4.4',
+                  'SoundRadius': '180', 'SoundVolume': '52'},
+    'GALIL_SAR': {'name': 'Galil SAR Rifle', 'MinDamage': '1.0', 'MaxDamage': '1.6', 'HitChance': '42',
+                  'Aimingtime': '40', 'RecoilDelay': '15', 'MaxRange': '40.0', 'Weight': '3.8',
+                  'SoundRadius': '199', 'SoundVolume': '57'},
+}
+GALIL_PARTS = [('GALIL_Integrated_Bipod_Folded', 'Galil Integrated Bipod (Folded)'),
+               ('GALIL_Integrated_Bipod_Deployed', 'Galil Integrated Bipod (Deployed)')]
+
+
+def galil():
+    import re
+    pts = json.load(open(GALIL_POINTS))
+    tex = 'weapons/GunsOfTien/GALIL'
+    models = [f"module {MODULE} {{\n"]
+    for gun in GALIL_GUNS:
+        models.append(f"""
+    model {gun} {{
+        mesh     = weapons/firearms/GunsOfTien_GALIL|{gun}_BODY,
+        texture  = {tex},
+        cullFace = None,
+""")
+        for name in ('muzzle', 'canon', 'magazine', 'bolt_fired', 'stock', 'stock_folded', 'rail_up', 'scope',
+                     'world'):
+            models.append(m249_attachment(name, pts[gun][name]))
+        models.append("    }\n")
+    for node in ('GALIL_BOLT', 'GALIL_STOCK', 'GALIL_BIPOD_FOLDED', 'GALIL_BIPOD_DEPLOYED'):
+        models.append(f"""
+    model {node} {{
+        mesh     = weapons/firearms/GunsOfTien_GALIL|{node},
+        texture  = {tex},
+        cullFace = None,
+    }}
+""")
+    for mag, *_ in GALIL_MAGS:
+        bd = pts['_bounds'][mag]
+        models.append(f"""
+    model {mag} {{
+        mesh     = weapons/magazines/GunsOfTien_GALIL_magazines|{mag},
+        texture  = weapons/GunsOfTien/556x45Magazine35_GALIL,
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+{m249_attachment('Bip01_Prop2', prop2_moved(GOM_AK_MAG_PROP2, GOM_AK_MAG30_BOUNDS, (bd['min'], bd['max'])))}    }}
+""")
+    models.append("}\n")
+    write('scripts/GunsOfTien/models_galil.txt', ''.join(models))
+
+    rel = 'scripts/MarzWeapons/items/weapons/assault_rifles.txt'
+    path = next(os.path.join(r, rel) for r in gom_data.GOM if os.path.isfile(os.path.join(r, rel)))
+    gom = open(path, encoding='utf-8').read().replace('\r\n', '\n')
+    a = gom.index('    item FNC {')
+    b = gom.index('\n    }\n', a) + 7
+    fnc = gom[a:b]
+    w = "        ModelWeaponPart             = "
+    items = [f"module {MODULE} {{\n"]
+    for gun, st in GALIL_GUNS.items():
+        rep = {k: v for k, v in st.items() if k != 'name'}
+        rep.update({'MinSightRange': str(SIGHT[gun][0]), 'MaxSightRange': str(SIGHT[gun][1]),
+                    'MagazineType': f'{MODULE}.{GALIL_MAGS[0][0]}', 'MaxAmmo': '35', 'Icon': f'{MODULE}_{gun}',
+                    'WeaponSprite': f'{MODULE}.{gun}'})
+        item = fnc
+        for k, v in rep.items():
+            item, n = re.subn(r'(\n        %s\s*=\s*)[^,\n]+,' % re.escape(k), r'\g<1>%s,' % v, item)
+            assert n == 1, (gun, k)
+        item = item.replace('    item FNC {', f'    item {gun} {{')
+        # GoM's FNC lines: keep the muzzle's (AR mount, cans) and the optics', and the top rail; ours for the rest
+        keep = []
+        for line in item.split('\n'):
+            if 'ModelWeaponPart' in line and not re.search(r' (canon|scope|rail_up),$', line):
+                continue
+            keep.append(line)
+        item = '\n'.join(keep)
+        parts = [f"{w}MarzGuns.Bolt_Lock {MODULE}.GALIL_BOLT bolt_lock bolt_lock,",
+                 f"{w}MarzGuns.Bolt_Fired {MODULE}.GALIL_BOLT bolt_fired bolt_fired,",
+                 f"{w}MarzGuns.FNC_Integrated_Stock_Folded {MODULE}.GALIL_STOCK stock_folded stock_folded,",
+                 f"{w}MarzGuns.FNC_Integrated_Stock_Deployed {MODULE}.GALIL_STOCK stock stock,"]
+        parts += [f"{w}{MODULE}.{mag} {MODULE}.{mag} magazine magazine," for mag, *_ in GALIL_MAGS]
+        if gun == 'GALIL_ARM':
+            parts += [f"{w}{MODULE}.{GALIL_PARTS[0][0]} {MODULE}.GALIL_BIPOD_FOLDED integrated_bipod integrated_bipod,",
+                      f"{w}{MODULE}.{GALIL_PARTS[1][0]} {MODULE}.GALIL_BIPOD_DEPLOYED integrated_bipod "
+                      f"integrated_bipod,"]
+        item = item.replace('        KnockBackOnNoDeath', '\n'.join(parts) + '\n        KnockBackOnNoDeath')
+        items.append('\n' + item)
+    for mag, rounds, weight, _ in GALIL_MAGS:
+        items.append(f"""
+    item {mag} {{
+        AmmoType         = swmg:bullet_556x45,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTien_{mag},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = {rounds},
+        MountOn          = {MODULE}.GALIL_ARM;{MODULE}.GALIL_SAR,
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:riflemagazine,
+        Weight           = {weight},
+        WeightModifier   = {weight},
+        StaticModel      = {MODULE}.{mag},
+        WorldStaticModel = {MODULE}.{mag},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+""")
+    # the bipod's two states, integrated parts exactly as the RPK's (GoM's rail bipod's spread when deployed)
+    for part, _ in GALIL_PARTS:
+        items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = BipodIntegrated,
+        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+    items.append("}\n")
+    write('scripts/GunsOfTien/items_galil.txt', ''.join(items))
+    write('scripts/GunsOfTien/fixing_galil.txt', "module Base {\n" + ''.join(f"""    fixing Fix {gun} {{
+        Require = {MODULE}.{gun},
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+""" for gun in GALIL_GUNS) + "}\n")
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    for gun, st in GALIL_GUNS.items():
+        names[f'{MODULE}.{gun}'] = st['name']
+    for mag, _, _, name in GALIL_MAGS:
+        names[f'{MODULE}.{mag}'] = name
+    for part, name in GALIL_PARTS:
+        names[f'{MODULE}.{part}'] = name
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 if __name__ == '__main__':
     items()
     models()
@@ -5555,6 +5705,7 @@ if __name__ == '__main__':
     colt635()
     ac556()
     m3()
+    galil()
     ppsh41()
     rpk()
     rpd()

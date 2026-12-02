@@ -1,0 +1,344 @@
+{
+  "GALIL_ARM": {
+    "muzzle": {
+      "offset": [
+        0.0,
+        0.4088,
+        0.0193
+      ],
+      "rotate": [
+        -90.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.3763,
+        0.0193
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "magazine": {
+      "offset": [
+        0.0,
+        0.0968,
+        0.0109
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bolt_fired": {
+      "offset": [
+        0.0,
+        -0.0482,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stock": {
+      "offset": [
+        -0.0133,
+        -0.035,
+        0.0139
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stock_folded": {
+      "offset": [
+        -0.0133,
+        -0.035,
+        0.0139
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        180.0
+      ]
+    },
+    "rail_up": {
+      "offset": [
+        0.0,
+        0.0712,
+        0.0455
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "scope": {
+      "offset": [
+        0.0,
+        0.0938,
+        0.0493
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "world": {
+      "offset": [
+        0.0186,
+        0.1206,
+        0.0
+      ],
+      "rotate": [
+        180.0,
+        0.0,
+        180.0
+      ]
+    }
+  },
+  "GALIL_SAR": {
+    "muzzle": {
+      "offset": [
+        0.0,
+        0.3479,
+        0.0193
+      ],
+      "rotate": [
+        -90.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.325,
+        0.0193
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "magazine": {
+      "offset": [
+        0.0,
+        0.0968,
+        0.0109
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bolt_fired": {
+      "offset": [
+        0.0,
+        -0.0482,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stock": {
+      "offset": [
+        -0.0133,
+        -0.035,
+        0.0139
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stock_folded": {
+      "offset": [
+        -0.0133,
+        -0.035,
+        0.0139
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        180.0
+      ]
+    },
+    "rail_up": {
+      "offset": [
+        0.0,
+        0.0712,
+        0.0455
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "scope": {
+      "offset": [
+        0.0,
+        0.0938,
+        0.0493
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "world": {
+      "offset": [
+        0.0186,
+        0.1206,
+        0.0
+      ],
+      "rotate": [
+        180.0,
+        0.0,
+        180.0
+      ]
+    }
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the pistol grip (photo L 678, H 68)",
+    "magazine": "556x45Magazine35_GALIL / 50_GALIL, origin at the middle of the top",
+    "stock": "GALIL_STOCK, origin at its hinge pin; stock_folded turns it a half turn onto the right side",
+    "bolt_fired": "GALIL_BOLT (the charging handle) back 80 mm",
+    "bipod": "GALIL_BIPOD_FOLDED / _DEPLOYED in the gun's space, drawn at the origin (as the RPK's)"
+  },
+  "_extras": {
+    "photo_origin_mm": [
+      678.0,
+      68.0
+    ],
+    "bore_mm": 100.0,
+    "k": 0.000603,
+    "sar_shift_mm": 45.0
+  },
+  "_bounds": {
+    "GALIL_ARM_BODY": {
+      "min": [
+        -0.0151,
+        -0.035,
+        -0.0702
+      ],
+      "max": [
+        0.0151,
+        0.4088,
+        0.0626
+      ],
+      "tris": 2076
+    },
+    "GALIL_SAR_BODY": {
+      "min": [
+        -0.0151,
+        -0.035,
+        -0.0702
+      ],
+      "max": [
+        0.0151,
+        0.3479,
+        0.0626
+      ],
+      "tris": 1808
+    },
+    "GALIL_BOLT": {
+      "min": [
+        -0.0136,
+        0.1073,
+        0.0199
+      ],
+      "max": [
+        0.0009,
+        0.1369,
+        0.0497
+      ],
+      "tris": 204
+    },
+    "GALIL_STOCK": {
+      "min": [
+        0.0006,
+        -0.1463,
+        -0.0606
+      ],
+      "max": [
+        0.0259,
+        0.0,
+        0.0139
+      ],
+      "tris": 540
+    },
+    "GALIL_BIPOD_FOLDED": {
+      "min": [
+        -0.0081,
+        0.167,
+        -0.004
+      ],
+      "max": [
+        0.0081,
+        0.3148,
+        0.0016
+      ],
+      "tris": 200
+    },
+    "GALIL_BIPOD_DEPLOYED": {
+      "min": [
+        -0.0422,
+        0.3099,
+        -0.1411
+      ],
+      "max": [
+        0.0422,
+        0.3396,
+        0.0011
+      ],
+      "tris": 200
+    },
+    "556x45Magazine35_GALIL": {
+      "min": [
+        -0.0075,
+        -0.0196,
+        -0.12
+      ],
+      "max": [
+        0.0075,
+        0.0443,
+        0.0
+      ],
+      "tris": 128
+    },
+    "556x45Magazine50_GALIL": {
+      "min": [
+        -0.0075,
+        -0.0196,
+        -0.1511
+      ],
+      "max": [
+        0.0075,
+        0.0686,
+        0.0
+      ],
+      "tris": 224
+    }
+  }
+}

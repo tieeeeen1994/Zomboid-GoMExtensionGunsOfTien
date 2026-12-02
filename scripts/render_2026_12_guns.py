@@ -25,7 +25,7 @@ GOM = next((p for p in (os.path.expanduser("~/Library/Application Support/Steam/
                         "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/"
                         "42.16/media") if os.path.isdir(p)), None)
 ARGS = sys.argv[sys.argv.index("--") + 1:]
-OUT, WANT = ARGS[0], set(ARGS[1:]) or {"colt635", "ac556", "m3"}
+OUT, WANT = ARGS[0], set(ARGS[1:]) or {"colt635", "ac556", "m3", "galil"}
 
 
 def load(path, texture, keep):
@@ -183,6 +183,50 @@ def m3():
     render("m3_folded_left", (-1, 0, 0), centre, 820 * k, 1600, 700)
 
 
+def galil():
+    """Both Galils (the ARM with its bipod folded and down, its 50), the stock folded, and the ARM's left side framed
+    as references/galil/raw/ria_000.jpg (4798 x 1448 px, 4.839 px a mm, muzzle x 30, bore row 372.5) for the
+    overlay (mirror it left-right first: game space is mirrored)."""
+    allp = json.load(open(os.path.join(HERE, "galil_points.json")))
+    fbx = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTien_GALIL.fbx")
+    tex = os.path.join(TEX, "GALIL.png")
+    parts = {n: load(fbx, tex, n) for n in ("GALIL_ARM_BODY", "GALIL_SAR_BODY", "GALIL_BOLT", "GALIL_STOCK",
+                                             "GALIL_BIPOD_FOLDED", "GALIL_BIPOD_DEPLOYED")}
+    mfbx = os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_GALIL_magazines.fbx")
+    mtex = os.path.join(TEX, "556x45Magazine35_GALIL.png")
+    mags = {r: load(mfbx, mtex, "556x45Magazine%d_GALIL" % r) for r in (35, 50)}
+    for o in parts.values():
+        place(o)
+    k = allp["_extras"]["k"]
+    L0, H0 = allp["_extras"]["photo_origin_mm"]
+    centre = Vector((0.0, (L0 - 490.0) * k, (40.0 - H0) * k))
+    for gun in ("GALIL_ARM", "GALIL_SAR"):
+        pts = allp[gun]
+        place(parts["GALIL_STOCK"], pts["stock"])
+        place(mags[35], pts["magazine"])
+        place(mags[50], pts["magazine"])
+        base = [parts[gun + "_BODY"], parts["GALIL_BOLT"], parts["GALIL_STOCK"], mags[35]]
+        if gun == "GALIL_ARM":
+            base.append(parts["GALIL_BIPOD_FOLDED"])
+        views(gun.lower(), base, centre, 1040 * k)
+    pts = allp["GALIL_ARM"]
+    show_only([parts["GALIL_ARM_BODY"], parts["GALIL_BOLT"], parts["GALIL_STOCK"], mags[50],
+               parts["GALIL_BIPOD_DEPLOYED"]])
+    render("galil_arm_50_bipod_left", (-1, 0, 0), centre, 1040 * k, 1600, 800)
+    render("galil_arm_50_bipod_q", (0.55, 0.75, -0.35), centre, 1200 * k, 1600, 900)
+    place(parts["GALIL_STOCK"], pts["stock_folded"])
+    show_only([parts["GALIL_ARM_BODY"], parts["GALIL_BOLT"], parts["GALIL_STOCK"], mags[35],
+               parts["GALIL_BIPOD_FOLDED"]])
+    render("galil_arm_folded_right", (1, 0, 0), centre, 1040 * k, 1600, 700)
+    render("galil_arm_folded_top", (0, 0, -1), centre, 1040 * k, 1600, 700)
+    place(parts["GALIL_STOCK"], pts["stock"])
+    show_only([parts["GALIL_ARM_BODY"], parts["GALIL_BOLT"], parts["GALIL_STOCK"], mags[35],
+               parts["GALIL_BIPOD_FOLDED"]])
+    cL, cH = (2399.0 - 30.0) / 4.839, 100.0 + (372.5 - 724.0) / 4.839
+    render("galil_arm_photo_left", (-1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 4798 / 4.839 * k,
+           1600, 483)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -204,6 +248,8 @@ def main():
         ac556()
     if "m3" in WANT:
         m3()
+    if "galil" in WANT:
+        galil()
 
 
 main()

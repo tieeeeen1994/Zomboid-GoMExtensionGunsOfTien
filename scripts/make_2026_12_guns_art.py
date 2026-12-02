@@ -72,6 +72,21 @@ def scenes():
                                   (A.attach(A.load_game(m3mags, mag), pts["magazine"]), 1)], [tex("M3"), tex(mag)])
     out[mag] = ({"m": {"camera": rifle["rifle_magazine"]["camera"], "light": rifle["rifle"]["light"]}}, "m",
                 [(A.load_game(m3mags, mag), 0)], [tex(mag)])
+    # the Galils (2026-12-02): stock out, the 35, the ARM's bipod folded, the M3's cameras; the magazines as the M3's
+    pts = json.load(open(os.path.join(HERE, "galil_points.json")))
+    gfbx = os.path.join(FIRE, "GunsOfTien_GALIL.fbx")
+    gmags = os.path.join(MAGS, "GunsOfTien_GALIL_magazines.fbx")
+    m35 = "556x45Magazine35_GALIL"
+    for gun in ("GALIL_ARM", "GALIL_SAR"):
+        objs = [(A.load_game(gfbx, gun + "_BODY"), 0), (A.load_game(gfbx, "GALIL_BOLT"), 0),
+                (A.attach(A.load_game(gfbx, "GALIL_STOCK"), pts[gun]["stock"]), 0),
+                (A.attach(A.load_game(gmags, m35), pts[gun]["magazine"]), 1)]
+        if gun == "GALIL_ARM":
+            objs.append((A.load_game(gfbx, "GALIL_BIPOD_FOLDED"), 0))
+        out[gun] = (rifle, "rifle", objs, [tex("GALIL"), tex(m35)])
+    for mag in (m35, "556x45Magazine50_GALIL"):
+        out[mag] = ({"m": {"camera": rifle["rifle_magazine"]["camera"], "light": rifle["rifle"]["light"]}}, "m",
+                    [(A.load_game(gmags, mag), 0)], [tex(m35)])
     return out
 
 

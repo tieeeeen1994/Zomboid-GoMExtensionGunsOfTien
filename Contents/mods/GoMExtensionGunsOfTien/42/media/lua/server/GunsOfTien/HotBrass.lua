@@ -298,6 +298,28 @@ SpentCasingPhysics.RegisterWeaponParams({
         ejectAngle    = 60,
         spinForce     = { 24, 34 },
     },
+    -- The Galil ARM and SAR (2026-12-02): GoM's FNC's throw (a 5.56 rifle ejecting from its right side ahead of the
+    -- grip); the SAR's port sits where the ARM's does (the same receiver)
+    ["GunsOfTien.GALIL_ARM"] = {
+        forwardOffset = 0.35,
+        sideOffset    = 0.10,
+        heightOffset  = 0.45,
+        shellForce    = 0.90,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 55,
+        spinForce     = { 64, 128 },
+    },
+    ["GunsOfTien.GALIL_SAR"] = {
+        forwardOffset = 0.35,
+        sideOffset    = 0.10,
+        heightOffset  = 0.45,
+        shellForce    = 0.90,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 55,
+        spinForce     = { 64, 128 },
+    },
     -- The Makarov PM (2026-12-02): a compact blowback pistol, the TT-33's throw a little shorter and lighter.
     ["GunsOfTien.MAKAROV"] = {
         forwardOffset = 0.40,

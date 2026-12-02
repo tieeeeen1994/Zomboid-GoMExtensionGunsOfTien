@@ -72,6 +72,8 @@ local GUNS = {
     ["MarzGuns.FNC"] = { parts = AR_DEVICES, lines = true },          -- GoM gives it the mount and cans, `canon`
     ["MarzGuns.MINI_14"] = { parts = AR_DEVICES, lines = true },
     ["GunsOfTien.AC556"] = { parts = AR_DEVICES, lines = true },     -- GoM's Mini-14 item copied: its mount and cans
+    ["GunsOfTien.GALIL_ARM"] = { parts = AR_DEVICES, lines = true },  -- GoM's FNC item copied: its mount and cans
+    ["GunsOfTien.GALIL_SAR"] = { parts = AR_DEVICES, lines = true },
     ["MarzGuns.MODEL_70"] = { parts = AR_ALL, canon = { 0.0, 0.4700, 0.0148 } },
     ["MarzGuns.XM177"] = { parts = AR_ALL, canon = { 0.0, 0.3292, 0.0256 } },     -- the moderator's rear
     ["GunsOfTien.AUG"] = { parts = AR_ALL },

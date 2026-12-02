@@ -1,0 +1,10 @@
+module Base {
+    fixing Fix GALIL_ARM {
+        Require = GunsOfTien.GALIL_ARM,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+    fixing Fix GALIL_SAR {
+        Require = GunsOfTien.GALIL_SAR,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}
