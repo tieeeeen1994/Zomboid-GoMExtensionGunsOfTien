@@ -333,9 +333,9 @@ vz. 82, the Kiparis and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-
 
 ## M3 submachine gun
 
-- M3A1 "grease gun" in .45 ACP, the US Army's submachine gun from 1943 and still the tank crews' gun in 1993: a
-  stamped steel tube, the cocking crank on the right, its sliding wire stock (in or out, as Guns of Marz's MAC-10
-  stock)
+- M3A1 "grease gun" in .45 ACP, the US Army's submachine gun of 1944 and still the tank crews' gun in 1993: a
+  stamped steel tube with the long ejection cover it is cocked through (no crank), the checkered steel grip, its
+  sliding wire stock with the loop butt (in or out, as Guns of Marz's MAC-10 stock)
 - Its own 30-round magazine, and Guns of Marz's MAC-10 30 and 40 fit it (the .45 MAC-10 was built round the M3's
   magazine); its own 30 fits Guns of Marz's MAC-10 too
 - Automatic only, as the real gun, at a slow 450 rounds a minute, easy to keep on target; reloaded and held as Guns of Marz's Thompson
@@ -346,8 +346,8 @@ vz. 82, the Kiparis and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-
 ## Colt 635
 
 - Colt's Model 635 9mm submachine gun (1982; US police, the DEA, the Marshals), built on Guns of Marz's XM177 with the
-  A2 upper's brass deflector behind the ejection port: its sliding stock, the AR charging handle, automatic at 900
-  rounds a minute or single shots
+  A2 upper's brass deflector behind the ejection port and, as on the real gun, no forward assist: its sliding
+  stock, the AR charging handle, automatic at 900 rounds a minute or single shots
 - Takes the Uzi magazines (Colt's 9mm magazines are made from Uzi ones): 20, 25, 32, 40, 50 and the 9mm C-Mag
 - Guns of Marz's rails, optics, foregrips, lights and lasers as on its XM177; the 9mm muzzle mount and parts
 - Found with Guns of Marz's police SMGs and on SWAT zombies, with Uzi magazines and 9mm boxes

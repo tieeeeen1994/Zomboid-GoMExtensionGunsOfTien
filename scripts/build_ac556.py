@@ -10,6 +10,7 @@ whole and given what it lacks (references/ac556: Commons "Mini14GB noBG.jpg", "R
 - the fire selector: a flat lever on the receiver's right side behind the bolt handle's track, its paddle up at the
   rear sight's front (about 14 mm by 5, standing 2.5 mm out);
 - the bayonet lug under the barrel behind the flash hider (16 mm long, 7 down);
+- the safety blade ahead of the trigger guard (a paddle 10 mm by 10 on a stem);
 both textured from a patch of GoM's own blued steel (the receiver's side), so the gun stays one mesh on GoM's MINI_14
 texture. GoM's Mini-14 bolt is drawn by the item's lines. The magazines are the Mini-14's (GoM's 10 / 20 / 30, the
 main mod's Beta C-Mag, Post-93's ProMag 65), hung from GoM's `magazine` point.
@@ -83,6 +84,20 @@ def add_box(bm, uv, u0, mat, x0, x1, y0, y1, z0, z1):
     bmesh.ops.recalc_face_normals(bm, faces=faces)
 
 
+def add_plate(bm, uv, u0, mat, x0, x1, outline):
+    """A flat plate: `outline` [(y, z)] in game coordinates, from x0 to x1, on the texture patch at u0."""
+    a = [bm.verts.new((x0, y, -z)) for y, z in outline]
+    b = [bm.verts.new((x1, y, -z)) for y, z in outline]
+    n = len(outline)
+    faces = [bm.faces.new(a), bm.faces.new(b[::-1])]
+    faces += [bm.faces.new((a[i], b[i], b[(i + 1) % n], a[(i + 1) % n])) for i in range(n)]
+    for f in faces:
+        f.material_index = mat
+        for k, l in enumerate(f.loops):
+            l[uv].uv = u0 + Vector(((k % 2) * 0.002, (k // 2) * 0.002))
+    bmesh.ops.recalc_face_normals(bm, faces=faces)
+
+
 def rail_points(bm):
     """rail_down / _left / _right on the forend's surface (ray casts, game space; data z = -game z)."""
     tree = BVHTree.FromBMesh(bm)
@@ -147,6 +162,14 @@ def main():
     canon = pts["canon"]["offset"][1]
     add_box(bm, uv, u0, best.material_index, -2.6 * K, 2.6 * K, canon - 22.0 * K, canon - 6.0 * K,
             muzzle_z - 4.0 * K - 7.0 * K, muzzle_z - 3.0 * K)
+    # the safety: the Garand-style blade hanging ahead of the trigger guard (off: forward of the guard, as here), a
+    # paddle on a stem up into the trigger housing. GoM's Mini-14 has none. Placed off Rock Island lot 4094/3430
+    # (references/ac556/raw/ria4094_3430_000.jpg, a fixed-stock AC-556's right side) through scripts/photo_fit.py
+    # (fit 1.2647 -365 -466 on render_2026_12_guns.py's ac556_fit_body): photo x 1803-1885, y 462-548. The same fit
+    # lays GoM's stock, guard and trigger on the photo's (remodel pass, 2026-12-02: nothing to move there).
+    add_plate(bm, uv, u0, best.material_index, -1.8 * K, 1.8 * K,
+              [(0.0660, -0.0040), (0.0660, -0.0172), (0.0671, -0.0183), (0.0742, -0.0183), (0.0763, -0.0165),
+               (0.0763, -0.0102), (0.0722, -0.0082), (0.0706, -0.0040)])
     rails, front = rail_points(bm)
     pts.update(rails)
     new = bpy.data.meshes.new("AC556_BODY")

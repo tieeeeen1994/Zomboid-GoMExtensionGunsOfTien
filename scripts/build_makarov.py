@@ -66,11 +66,11 @@ L0, H0 = 155.8, 79.0
 BORE_H = 107.0                     # the barrel's centre at the muzzle (the slide's face H 96.2 to 118)
 SLIDE_TOP, SLIDE_BOTTOM = 118.3, 96.2
 SLIDE_TRAVEL = 38.0
-W_SLIDE, W_FRAME, W_GRIP, W_GUARD = 11.25, 9.5, 14.7, 3.0
+W_SLIDE, W_FRAME, W_GRIP, W_GUARD = 11.25, 9.5, 14.7, 4.5
 W_MAG, W_BASE = 5.6, 6.8
 ROUND_TOP = 7.0                    # the Makarov's slide is round over the top
 TOP_FLAT = 4.0
-RAKE = 0.073                       # the front strap's lean: mm forward per mm up (L 104.6 H 10 to L 100.8 H 62)
+RAKE = 0.136                       # the front strap's lean: mm forward per mm up (L 107 H 10 to L 100.6 H 57)
 
 
 def P(L, H):
@@ -126,21 +126,33 @@ REAR_SIGHT = [(132.2, 118.0), (132.6, 121.2), (133.2, 121.7), (136.0, 121.7), (1
 
 # Frame: the dust cover's front, along the slide to the tang, the back strap (under the grip), the butt, the front
 # strap, the trigger guard's rear root, the opening's rear wall and roof, the guard's front root
+# (Remodelled 2026-12-02, user: "The triggers ... are terrible": the first frame closed the guard's opening with a flat
+# roof at H 81 and a square rear wall at L 89.5, the guard sat 3 mm low and the trigger was a thin crescent 4 mm too
+# far back; that pass's photo overlay had been laid 17 mm off (render_makarov.py's cameras.json centre). Re-read on
+# the photo's 1 mm grid, tmp/review/mak2: the frame's underside slants up to the muzzle, the opening's roof is at
+# H 85-86 and its rear wall curves down to the guard's pivot pin, the front strap leans 0.136.)
 FRAME = [(25.5, 96.2), (155.6, 96.2), (155.8, 90.0), (155.3, 86.6), (153.5, 84.2), (150.0, 82.2), (146.5, 80.6),
          (145.0, 79.3), (145.6, 75.0), (148.3, 65.0), (152.2, 50.0), (156.9, 30.0), (159.8, 15.0), (160.0, 9.5),
-         (159.0, 6.0), (157.0, 4.8), (105.0, 4.8), (104.6, 10.0), (103.0, 35.0), (101.6, 55.0), (100.8, 62.0),
-         (97.5, 58.5), (89.5, 60.0), (89.5, 81.0), (50.0, 81.5), (46.0, 82.5), (45.0, 89.6), (28.5, 89.6),
-         (26.0, 90.8), (25.2, 93.0)]
-# The trigger guard (it hinges down at its front to strip the gun) and its opening
-GUARD = [(45.0, 89.6), (45.5, 82.0), (45.7, 78.0), (46.3, 72.0), (48.5, 65.0), (52.5, 59.5), (58.0, 55.6),
-         (65.5, 54.2), (90.0, 54.0), (97.5, 55.5), (101.0, 59.5), (101.5, 64.0), (98.0, 70.0), (92.0, 85.0),
-         (80.0, 89.6)]
-OPENING = [(50.0, 81.0), (89.5, 81.0), (89.5, 60.0), (86.0, 57.5), (66.0, 57.3), (59.5, 59.0), (54.5, 62.5),
-           (51.2, 67.0), (49.0, 72.5), (48.6, 77.0), (49.0, 80.0)]
-# The trigger: a curved blade, its tip forward
-TRIGGER = [(83.0, 86.0), (78.5, 86.0), (74.5, 83.5), (71.5, 79.5), (69.5, 75.5), (66.5, 71.0), (62.5, 67.5),
-           (58.5, 65.4), (57.2, 64.8), (57.5, 63.8), (60.0, 63.6), (64.0, 64.5), (68.5, 66.8), (72.0, 70.5),
-           (75.0, 75.0), (78.0, 79.0), (81.5, 81.0)]
+         (159.0, 6.0), (157.0, 4.8), (108.0, 4.8), (107.0, 10.0), (105.2, 20.0), (103.6, 30.0), (102.3, 40.0),
+         (101.3, 50.0), (100.5, 56.0), (98.0, 57.6), (95.0, 58.8), (92.5, 60.2), (90.8, 62.0), (91.3, 65.0),
+         (91.5, 69.0), (90.6, 74.0), (88.8, 79.0), (86.0, 82.5), (82.0, 84.5), (74.0, 84.8), (66.0, 85.4),
+         (57.0, 85.8), (53.0, 85.6), (49.0, 86.3), (45.3, 87.3), (40.0, 88.0), (35.0, 88.8), (30.0, 89.3),
+         (28.0, 89.6), (26.0, 90.8), (25.2, 93.0)]
+# The trigger guard, a band from its root under the frame round to its pivot pin (it hinges down at its front to
+# strip the gun): its outer and inner lines, point for point; both ends run into the frame
+GUARD_OUT = [(45.3, 88.5), (45.6, 84.0), (46.0, 80.0), (46.0, 76.0), (46.6, 72.0), (48.2, 67.5), (51.0, 63.5),
+             (55.0, 60.5), (60.0, 58.8), (66.0, 57.9), (74.0, 57.3), (82.0, 56.9), (88.0, 56.5), (94.0, 56.3),
+             (101.6, 55.2)]
+GUARD_IN = [(48.6, 88.5), (48.7, 84.0), (48.6, 80.0), (48.6, 77.0), (49.0, 73.5), (50.4, 69.5), (53.0, 65.6),
+            (56.6, 63.0), (61.0, 61.5), (66.5, 60.7), (74.0, 60.1), (82.0, 59.8), (87.5, 60.0), (93.0, 60.6),
+            (101.6, 60.6)]
+GUARD_FILLET = [(48.3, 88.0), (48.4, 79.0), (49.3, 80.5), (50.8, 83.4), (53.2, 85.3), (56.0, 86.0), (56.0, 88.0)]
+GUARD_PIN = (92.3, 62.8, 1.6)
+# The trigger: a curved blade, its tip forward, and the tail behind its pivot under the frame
+TRIGGER = [(71.0, 88.0), (71.0, 82.0), (70.8, 78.0), (70.0, 75.0), (68.5, 72.5), (66.0, 70.3), (63.0, 68.8),
+           (60.0, 68.0), (58.2, 67.7), (57.3, 67.1), (57.5, 66.2), (59.0, 65.8), (62.0, 66.1), (65.0, 67.0),
+           (68.0, 68.5), (70.5, 70.5), (72.5, 73.0), (73.8, 76.0), (74.4, 78.5), (75.0, 79.9), (77.0, 79.3),
+           (79.5, 79.9), (81.5, 81.5), (82.4, 83.5), (82.0, 85.5), (80.5, 88.0)]
 # The one-piece grip (bakelite, wrapping the back strap): the panel's outline off the photo's red-brown pixels,
 # smoothed; a smooth rounded thumb rest above, the knurled field below it, the star in a ring
 GRIP = [(100.6, 72.0), (99.9, 77.0), (100.5, 81.5), (101.6, 83.4), (104.2, 85.7), (109.0, 87.5), (116.7, 88.5),
@@ -165,12 +177,12 @@ MAG_DEPTH, MAG_TOP, MAG_FOOT = 31.0, 88.0, 3.0
 
 
 def mag_front(H):
-    return 107.8 - RAKE * (H - 4.8)
+    return 110.2 - RAKE * (H - 4.8)
 
 
 MAG_BODY = [(mag_front(MAG_FOOT), MAG_FOOT), (mag_front(MAG_FOOT) + MAG_DEPTH, MAG_FOOT),
             (mag_front(MAG_TOP) + MAG_DEPTH, MAG_TOP), (mag_front(MAG_TOP), MAG_TOP)]
-MAG_BASE = [(107.2, 4.8), (106.8, 2.6), (107.6, 0.6), (109.5, 0.0), (149.5, 0.2), (151.5, 1.2), (151.6, 4.8)]
+MAG_BASE = [(109.6, 4.8), (109.2, 2.6), (110.0, 0.6), (111.9, 0.0), (149.5, 0.2), (151.5, 1.2), (151.6, 4.8)]
 ROUND_TIP = mag_front(MAG_TOP) + 0.8
 
 
@@ -196,9 +208,15 @@ def loft(b, stations, mat):
 def build_body():
     b = kit.Builder()
     slab(b, FRAME, half=W_FRAME, bevel=1.0, res=1)
-    slab(b, GUARD, [OPENING], half=W_GUARD, bevel=1.0, res=1)
+    b.strip([P(L, H) for L, H in GUARD_OUT], [P(L, H) for L, H in GUARD_IN], -W_GUARD, W_GUARD, mat="metal",
+            bevel=0.7)
+    slab(b, GUARD_FILLET, half=W_GUARD, bevel=0.7, res=0)
+    pL, pH, pr = GUARD_PIN
+    b.lathe("x", (0.0, L0 - pL, pH - H0), [(-W_FRAME - 0.5, 0.0), (-W_FRAME - 0.5, pr - 0.4), (-W_FRAME, pr),
+                                           (W_FRAME, pr), (W_FRAME + 0.5, pr - 0.4), (W_FRAME + 0.5, 0.0)],
+            seg=10, mat="metal")
     slab(b, GRIP, half=W_GRIP, bevel=3.2, res=2, mat="grip")
-    slab(b, TRIGGER, half=2.6, bevel=0.8, res=1)
+    slab(b, TRIGGER, half=3.3, bevel=0.9, res=1)
     cL, cH = HAMMER_C
     hammer = []                                           # the spur's rim is cut into teeth
     for k in range(57):

@@ -112,6 +112,12 @@ def colt635():
     place(stock, pts.get("stock_folded"))
     show_only(base + [mags[32]])
     render("colt635_folded_left", (-1, 0, 0), centre, 0.62, 1600, 700)
+    # the right side at 6000 px a game unit (3.618 px a mm) for the photo registration (scripts/photo_fit.py):
+    # the body alone, and with the 32 and GoM's stock
+    show_only([body])
+    render("colt635_fit_body", (1, 0, 0), centre, 0.62, 3720, 1800)
+    show_only(base + [mags[32]])
+    render("colt635_fit_all", (1, 0, 0), centre, 0.62, 3720, 1800)
     show_only(base)
     render("colt635_nomag_under", (0.25, -0.2, 0.95), centre, 0.62, 1600, 700)
     render("colt635_well_close", (0.3, 0.2, 0.93), Vector((0.0, 0.1, 0.0)), 0.12, 800, 800)
@@ -133,6 +139,9 @@ def ac556():
     for n, m in mags.items():
         place(m, pts["magazine"])
         views("ac556_" + n, [body, bolt, m], centre, 0.72)
+    # the right side at 6000 px a game unit (3.618 px a mm) for the photo registration (scripts/photo_fit.py)
+    show_only([body, bolt])
+    render("ac556_fit_body", (1, 0, 0), centre, 0.72, 4320, 1500)
     show_only([body, bolt, mags["30"]])
     render("ac556_selector", (1, 0.1, -0.15), Vector((0.0, 0.08, 0.03)), 0.12, 900, 700)
     render("ac556_lug", (-1, 0, 0), Vector((0.0, 0.41, 0.02)), 0.1, 900, 600)
@@ -175,10 +184,26 @@ def m3():
     for r, m in mags.items():
         place(m, pts["magazine"])
         views("m3_%d" % r, [body, stock, m], centre, 820 * k)
-    # the reference crop's frame (right side, 1.663 px a mm): 1400 x 520 px, its centre at crop (700, 260)
+    # the measuring photo's frame (Rock Island's right side, 6.318 px a mm, here at a third: 1600 x 658), and the
+    # crops of scripts/photo_grid.py's reading sheets (tmp/review/m3a1/g_*.png), for the part-by-part check
     show_only([body, stock, mags[30]])
-    cL, cH = (1315.0 - 700.0) / 1.663, 100.0 + (67.0 - 260.0) / 1.663
-    render("m3_photo_right", (1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 1400 / 1.663 * k, 1400, 520)
+    ph = pts["_extras"]["photo"]
+    s_px, bore = ph["px_per_mm"], pts["_extras"]["bore_mm"]
+
+    def crop(name, la, lb, ha, hb, px_mm):
+        cl, ch = (la + lb) / 2.0, (ha + hb) / 2.0
+        w, h = int(round((lb - la) * px_mm)), int(round((hb - ha) * px_mm))
+        render(name, (1, 0, 0), Vector((0.0, (L0 - cl) * k, (ch - H0) * k)), (lb - la) * k, w, h)
+
+    la, lb = (ph["x0"] - 4800.0) / s_px, ph["x0"] / s_px
+    hb, ha = bore + ph["y0"] / s_px, bore + (ph["y0"] - 1974.0) / s_px
+    crop("m3_photo_right", la, lb, ha, hb, s_px / 3.0)
+    for name, a in (("grip", (330, 520, -55, 135, 6.0)), ("mid", (170, 420, 30, 135, 6.0)),
+                    ("stock", (500, 765, -30, 135, 5.0)), ("front", (-5, 220, 60, 140, 6.0))):
+        crop("m3_crop_" + name, *a)
+    render("m3_rear_q", (0.55, -0.75, -0.3), Vector((0.0, (L0 - 600.0) * k, (40.0 - H0) * k)), 420 * k, 1400, 1000)
+    render("m3_top", (0, 0, -1), centre, 820 * k, 1600, 500)
+    render("m3_under_q", (0.5, 0.3, 0.8), Vector((0.0, (L0 - 420.0) * k, (40.0 - H0) * k)), 300 * k, 1200, 900)
     place(stock, pts["stock_folded"])
     render("m3_folded_left", (-1, 0, 0), centre, 820 * k, 1600, 700)
 
