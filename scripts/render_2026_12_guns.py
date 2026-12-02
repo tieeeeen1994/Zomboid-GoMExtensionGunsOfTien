@@ -208,6 +208,28 @@ def m3():
     render("m3_folded_left", (-1, 0, 0), centre, 820 * k, 1600, 700)
 
 
+def crops(tag, L0, H0, k, windows, side):
+    """Remodel-pass crops (2026-12-03): orthographic side renders of exactly the (L, H) windows of
+    scripts/photo_grid.py's frame, for scripts/photo_overlay.py (--mirror when side is (-1, 0, 0), the gun's left).
+    windows: [(name, L_from, L_to, H_from, H_to, px_per_mm)]."""
+    for name, la, lb, ha, hb, px in windows:
+        w, h = int(round((lb - la) * px)), int(round((hb - ha) * px))
+        render("%s_crop_%s" % (tag, name), side, Vector((0.0, (L0 - (la + lb) / 2.0) * k, ((ha + hb) / 2.0 - H0) * k)),
+               max(lb - la, hb - ha) * k, w, h)
+
+
+GALIL_CROPS = [("trig", 550, 635, 15, 80, 10.65), ("grip", 540, 720, -60, 150, 4.839),
+               ("front", 0, 260, 40, 175, 3.63), ("mid", 240, 560, 40, 175, 3.63), ("stock", 690, 985, -25, 130, 3.63)]
+
+
+PKM_CROPS = [("trig", 700, 880, -70, 60, 7.96), ("front", 0, 340, 30, 170, 3.98), ("mid", 300, 720, 20, 170, 3.98),
+             ("rear", 680, 900, -70, 170, 3.98), ("stock", 860, 1200, -25, 125, 3.98)]
+
+
+KIPARIS_CROPS = [("trig", 195, 320, 25, 135, 7.88), ("front", -5, 200, 40, 145, 3.94),
+                 ("rear", 150, 325, -110, 140, 3.94)]
+
+
 def galil():
     """Both Galils (the ARM with its bipod folded and down, its 50), the stock folded, and the ARM's left side framed
     as references/galil/raw/ria_000.jpg (4798 x 1448 px, 4.839 px a mm, muzzle x 30, bore row 372.5) for the
@@ -250,6 +272,7 @@ def galil():
     cL, cH = (2399.0 - 30.0) / 4.839, 100.0 + (372.5 - 724.0) / 4.839
     render("galil_arm_photo_left", (-1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 4798 / 4.839 * k,
            1600, 483)
+    crops("galil_arm", L0, H0, k, GALIL_CROPS, (-1, 0, 0))
 
 
 def pkm():
@@ -274,6 +297,7 @@ def pkm():
     show_only([body, bf])
     cL, cH = (4792.0 - 2400.0) / 3.98, 100.0 + (254.5 - 451.0) / 3.98
     render("pkm_photo_right", (1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 4800 / 3.98 * k, 1600, 301)
+    crops("pkm", L0, H0, k, PKM_CROPS, (1, 0, 0))
 
 
 def kiparis():
@@ -305,6 +329,7 @@ def kiparis():
     show_only([body, bolt, sf, mags[20]])
     cL, cH = (325.0 - 8.0) / 1.97, 100.0 + (89.0 - 188.0) / 1.97
     render("kiparis_photo_left", (-1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 650 / 1.97 * k, 1300, 752)
+    crops("kiparis", L0, H0, k, KIPARIS_CROPS, (-1, 0, 0))
 
 
 def main():

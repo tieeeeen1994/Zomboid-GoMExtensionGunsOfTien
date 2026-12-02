@@ -107,32 +107,70 @@ def tube(b, pts, r, x=0.0, seg=12, mat="steel"):
         rod(b, G(*p, x), G(*q, x), r, seg, mat, over=r * 0.35)
 
 
+def band(centre, thick):
+    """Outer and inner polylines `thick` apart about a centre line [(L, H)], in game (y, z) (build_m3.py's)."""
+    c = PL(centre)
+    outer, inner = [], []
+    for i, (y, z) in enumerate(c):
+        ya, za = c[max(i - 1, 0)]
+        yb, zb = c[min(i + 1, len(c) - 1)]
+        d = math.hypot(yb - ya, zb - za)
+        ny, nz = -(zb - za) / d, (yb - ya) / d
+        outer.append((y + ny * thick / 2, z + nz * thick / 2))
+        inner.append((y - ny * thick / 2, z - nz * thick / 2))
+    return outer, inner
+
+
 # ---------------------------------------------------------------------------------------------- the profiles
 RECEIVER = [(432.0, 86.0), (432.0, 140.5), (630.0, 142.5), (688.0, 141.0), (705.0, 126.0), (705.0, 72.0),
             (678.0, 69.0), (622.0, 70.5), (583.0, 71.0), (550.0, 73.0), (485.0, 84.0)]
 DUST_COVER = [(436.0, 120.0), (436.0, 141.5), (630.0, 143.5), (688.0, 142.0), (703.0, 127.0), (703.0, 120.0)]
 HINGE_BLOCK = [(703.0, 70.0), (703.0, 118.0), (736.0, 118.0), (736.0, 68.0)]
-GRIP = [(622.0, 70.5), (637.5, 32.7), (650.6, -13.0), (659.0, -45.6), (661.0, -48.5), (700.6, -40.0),
-        (710.0, -31.4), (700.6, -23.8), (687.6, 15.3), (681.0, 58.8), (678.0, 69.5)]
-GUARD_OUT = [(579.0, 72.0), (579.0, 38.0), (585.0, 33.5), (619.0, 33.5), (624.0, 39.0), (625.0, 71.0)]
-GUARD_IN = [(583.0, 72.0), (583.0, 41.0), (587.0, 37.5), (617.0, 37.5), (620.5, 41.0), (621.0, 71.0)]
-TRIGGER = [(606.0, 71.0), (612.0, 71.0), (617.5, 56.0), (616.0, 43.0), (611.0, 41.5), (609.5, 55.0)]
-MAG_CATCH = [(556.0, 72.0), (566.0, 72.0), (570.0, 52.0), (583.0, 23.0), (577.0, 18.5), (564.0, 44.0), (558.0, 60.0)]
-REAR_SIGHT = [(625.0, 142.0), (662.0, 142.0), (660.0, 149.5), (655.0, 150.0), (655.0, 161.0), (650.0, 162.5),
-              (639.0, 162.5), (637.0, 150.0), (628.0, 149.5)]
+# remodel pass 1 (2026-12-03), off tmp/remodel/galil/g_trig*.png (ria_000 at 4.839 and 10.65 px a mm)
+GRIP = [(622.0, 70.5), (624.0, 60.0), (628.0, 45.0), (637.5, 32.7), (643.0, 26.0), (651.6, 5.3), (657.8, -15.3),
+        (660.5, -36.0), (659.5, -46.0), (664.0, -51.0), (690.0, -53.0), (703.0, -47.5), (708.5, -41.5),
+        (710.5, -35.5), (708.5, -30.5), (703.0, -28.0), (697.0, -23.5), (691.9, -15.3), (684.7, 5.3), (680.5, 26.0), (677.4, 46.7), (676.4, 63.0),
+        (678.0, 69.5)]
+# the guard is an open flat bar: its front end rests on the magazine catch, its rear rises into the grip's front
+GUARD_LINE = [(580.5, 35.2), (600.0, 35.2), (614.0, 35.3), (618.5, 36.0), (621.5, 37.8), (623.8, 40.5),
+              (625.5, 44.5), (626.5, 48.0)]
+GUARD_THICK, GUARD_HALF = 2.7, 4.5
+# the blade bows back at mid-height and its tip curls forward
+TRIGGER = [(611.0, 71.0), (610.0, 66.0), (611.8, 60.0), (614.0, 55.0), (615.2, 51.5), (615.2, 47.0), (613.7, 43.0),
+           (611.5, 40.8), (609.2, 40.0), (607.5, 40.7), (607.6, 42.5), (609.4, 46.0), (610.3, 50.0), (610.0, 54.0),
+           (608.8, 58.0), (606.8, 63.0), (605.2, 67.0), (604.5, 71.0)]
+# the catch's plate under the receiver (pivot L 562.2 / H 50.4), the thin front prong and the slanted paddle
+MAG_CATCH = [(555.6, 72.0), (578.2, 72.0), (578.2, 45.0), (574.0, 42.0), (562.0, 42.0), (555.6, 45.0)]
+CATCH_PRONG = [(556.6, 44.3), (561.7, 44.3), (562.2, 19.9), (560.2, 18.4), (558.0, 19.9)]
+CATCH_PADDLE = [(568.8, 44.0), (579.1, 44.0), (584.0, 17.5), (581.0, 15.2), (577.2, 16.2)]
+# the left thumb selector: an arm down from its pivot over the grip's tang to a knurled paddle
+SELECTOR_LEFT = [(657.5, 78.0), (661.0, 78.0), (661.0, 61.0), (665.0, 59.0), (665.5, 48.0), (660.0, 45.0),
+                 (655.0, 48.0), (655.5, 59.0), (658.5, 61.0)]
+# remodel pass 3 (g_rsight.png, 14.5 px a mm): the low front ear, the aperture block, the tall round rear ear
+REAR_SIGHT = [(625.0, 142.0), (627.5, 150.0), (631.5, 160.5), (633.0, 159.5), (633.5, 157.5), (640.0, 158.0),
+              (641.0, 160.0), (651.0, 160.0), (654.0, 163.0), (657.0, 168.0), (661.0, 170.5), (665.0, 170.0),
+              (669.0, 166.0), (672.0, 160.0), (674.0, 152.0), (675.0, 142.0)]
 ARM_HANDGUARD = [(266.0, 131.0), (420.0, 131.0), (420.0, 64.0), (416.0, 61.5), (271.0, 61.5), (266.0, 66.0)]
 SAR_HANDGUARD = [(266.0, 131.0), (420.0, 131.0), (420.0, 62.0), (300.0, 62.0), (282.0, 64.5), (270.0, 71.0),
                  (266.0, 80.0)]
 HG_BAND = [(420.0, 62.0), (420.0, 138.0), (432.0, 138.0), (432.0, 62.0)]
 FRONT_CAP = [(243.0, 80.0), (243.0, 112.0), (266.0, 113.0), (266.0, 80.0)]
 SIGHT_BLOCK = [(150.0, 122.0), (153.0, 116.0), (178.0, 116.0), (178.0, 140.0), (156.0, 140.0), (150.0, 134.0)]
-GAS_BLOCK = [(127.0, 86.0), (127.0, 112.0), (185.0, 114.0), (185.0, 86.0)]
 # the bipod's yoke on the gas block, its wire-cutter jaws hanging in front (the photo's L 125-150, H 48-72)
-BIPOD_MOUNT = [(126.0, 70.0), (133.0, 90.0), (170.0, 90.0), (172.0, 62.0), (150.0, 50.0), (128.0, 50.0)]
+# remodel pass 3 (g_bipod.png, 12.6 px a mm): the yoke under the collar, the legs' head with its two jaws
+BIPOD_MOUNT = [(133.5, 100.0), (133.5, 77.0), (136.0, 73.0), (153.0, 73.0), (153.0, 100.0)]
+BIPOD_HEAD = [(131.0, 70.0), (134.0, 73.5), (158.0, 74.0), (163.0, 70.0), (163.0, 55.0), (155.0, 55.0),
+              (155.0, 48.5), (147.0, 48.5), (146.6, 57.0), (141.0, 57.0), (141.0, 47.5), (133.0, 47.5), (131.0, 52.0)]
 SAR_LUG = [(172.0, 84.0), (172.0, 112.0), (230.0, 114.0), (230.0, 84.0)]
 SELECTOR_RIGHT = [(546.0, 94.5), (551.0, 100.5), (600.0, 96.0), (639.0, 91.0), (639.0, 83.5), (600.0, 90.0)]
-CARRY_ARM = [(449.0, 52.0), (449.0, 84.0), (456.0, 84.0), (456.0, 52.0)]
-CARRY_HOOK = [(357.0, 53.0), (357.0, 70.0), (364.0, 72.0), (377.0, 60.0), (377.0, 52.0)]
+# the carrying handle folded under the handguard (g_handle.png, 7.74 px a mm): the finger-grooved black grip on its
+# block up into the receiver's front, and the spring hook from its front end up into the handguard
+CARRY_GRIP = [(375.0, 57.0), (375.0, 42.0), (380.0, 39.5), (386.0, 40.0), (390.0, 43.0), (392.0, 44.5),
+              (396.0, 42.0), (404.0, 41.0), (412.0, 42.5), (415.0, 45.0), (420.0, 42.5), (430.0, 42.0),
+              (437.0, 44.0), (444.0, 45.5), (449.0, 46.5), (455.0, 46.5), (456.0, 50.0), (456.0, 78.0), (452.0, 81.0),
+              (440.0, 81.0), (434.0, 77.0), (433.0, 62.0), (430.0, 57.5)]
+CARRY_HOOK = [(373.0, 51.0), (366.0, 54.0), (361.5, 57.0), (360.0, 60.0), (361.0, 63.0)]
+LEFT_PLATE = [(437.0, 84.0), (437.0, 97.0), (515.0, 97.0), (521.0, 93.0), (521.0, 87.0), (515.0, 84.0)]
 MAG35 = [(486.0, 86.0), (549.0, 86.0), (550.0, 73.0), (545.0, 19.0), (533.0, -24.0), (516.0, -67.0),
          (505.0, -113.0), (444.0, -81.5), (452.6, -67.0), (468.0, -24.0), (483.0, 19.7)]
 BUTT = [(952.4, 114.0), (978.7, 112.0), (972.0, -8.0), (965.6, -9.5), (943.0, -1.6), (942.0, 7.8), (950.5, 90.4)]
@@ -145,7 +183,8 @@ def front(b, sar):
     s = SAR_SHIFT if sar else 0.0
     if sar:
         # the Galil's own flash hider (the FFV 890's), slots painted
-        lathe_y(b, BORE, [(101.0, 0.0), (101.0, 8.5), (102.5, 10.0), (137.0, 10.0), (139.0, 8.0), (139.0, 0.0)],
+        # remodel pass 4: 45 mm long as on s_021 (it was 38)
+        lathe_y(b, BORE, [(94.0, 0.0), (94.0, 8.5), (95.5, 10.0), (137.0, 10.0), (139.0, 8.0), (139.0, 0.0)],
                 seg=18, mat="metal")
         lathe_y(b, BORE, [(138.0, 0.0), (138.0, 7.6), (247.0, 7.6), (247.0, 0.0)], seg=16, mat="metal")
     else:
@@ -154,7 +193,11 @@ def front(b, sar):
                 mat="metal")
         lathe_y(b, BORE, [(53.0, 0.0), (53.0, 7.6), (186.0, 7.6), (186.0, 9.0), (247.0, 9.0), (247.0, 0.0)],
                 seg=16, mat="metal")
-    slab(b, [(L + s, H) for L, H in GAS_BLOCK], half=13.0, bevel=1.5, res=1)
+    # the barrel's collar under the sight block (round, ria_000 L 128-170, H 92-110), and the web up to the block
+    lathe_y(b, BORE, [(128.0 + s, 0.0), (128.0 + s, 8.5), (129.5 + s, 10.0), (168.5 + s, 10.0), (170.0 + s, 8.5),
+                      (170.0 + s, 0.0)], seg=20)
+    slab(b, [(152.0 + s, 106.0), (152.0 + s, 118.0), (174.0 + s, 118.0), (174.0 + s, 106.0)], half=7.0, bevel=1.0,
+         res=1)
     slab(b, [(L + s, H) for L, H in SIGHT_BLOCK], half=12.0, bevel=1.5, res=1)
     # the front sight's ring (its axis along the bore) and post
     lathe_y(b, 157.0, [(160.0 + s, 0.0), (160.0 + s, 15.0), (176.0 + s, 15.0), (176.0 + s, 0.0)], seg=20)
@@ -164,36 +207,44 @@ def front(b, sar):
     if sar:
         slab(b, SAR_LUG, half=12.0, bevel=1.5, res=1)
     else:
-        slab(b, BIPOD_MOUNT, half=14.0, bevel=1.5, res=1)
+        slab(b, BIPOD_MOUNT, half=11.0, bevel=1.5, res=1)
+        slab(b, BIPOD_HEAD, half=13.0, bevel=1.5, res=1)
     slab(b, FRONT_CAP, half=15.0, bevel=1.5, res=1)
 
 
 def build_body(sar):
     b = kit.Builder()
     front(b, sar)
-    slab(b, SAR_HANDGUARD if sar else ARM_HANDGUARD, half=25.0, bevel=4.0, res=2, mat="wood")
+    slab(b, SAR_HANDGUARD if sar else ARM_HANDGUARD, half=25.0, bevel=7.0, res=3, mat="wood")
     slab(b, HG_BAND, half=18.0, bevel=1.0, res=1)
     # the milled receiver, the dust cover over it, the hinge block
-    slab(b, RECEIVER, half=16.5, bevel=1.5, res=1)
+    slab(b, RECEIVER, half=16.5, bevel=3.0, res=2)
     slab(b, DUST_COVER, half=17.0, bevel=4.0, res=2)
     slab(b, HINGE_BLOCK, half=17.5, bevel=1.5, res=1)
-    slab(b, REAR_SIGHT, half=9.0, bevel=0.8, res=1)
-    slab(b, GRIP, half=15.0, bevel=4.0, res=2, mat="grip")
-    slab(b, GUARD_OUT, [GUARD_IN], half=3.5, bevel=0.6, res=1, mat="metal")
-    slab(b, TRIGGER, half=3.0, bevel=0.6, res=1, mat="metal")
-    slab(b, MAG_CATCH, half=4.0, bevel=0.8, res=1, mat="metal")
+    slab(b, REAR_SIGHT, half=9.0, bevel=1.2, res=1)
+    slab(b, GRIP, half=15.0, bevel=9.0, res=4, mat="grip")
+    outer, inner = band(GUARD_LINE, GUARD_THICK)
+    b.strip(outer, inner, -GUARD_HALF, GUARD_HALF, mat="metal")
+    slab(b, TRIGGER, half=3.0, bevel=0.8, res=2, mat="metal")
+    slab(b, MAG_CATCH, half=6.0, bevel=1.2, res=1, mat="metal")
+    slab(b, CATCH_PRONG, half=3.0, bevel=0.8, res=1, mat="metal")
+    slab(b, CATCH_PADDLE, half=6.0, bevel=1.0, res=1, mat="metal")
+    slab(b, LEFT_PLATE, half=1.0, bevel=0.4, res=1, x0=17.2)
     # the selectors: the right AK-pattern lever on its pivot, the left thumb lever over the grip
     slab(b, SELECTOR_RIGHT, half=1.0, bevel=0.3, res=1, mat="metal", x0=-17.8)
     b.lathe("x", G(639.0, 87.0), [(-16.0, 0.0), (-16.0, 5.0), (-19.5, 5.0), (-19.5, 0.0)], seg=14, mat="metal")
-    slab(b, [(651.0, 92.0), (657.0, 92.0), (657.5, 60.0), (654.0, 58.0), (650.5, 60.0)], half=1.0, bevel=0.3,
-         res=1, mat="metal", x0=17.8)
-    b.lathe("x", G(654.0, 90.0), [(16.0, 0.0), (16.0, 4.5), (19.0, 4.5), (19.0, 0.0)], seg=14, mat="metal")
+    slab(b, SELECTOR_LEFT, half=1.1, bevel=0.4, res=1, mat="metal", x0=17.6)
+    b.lathe("x", G(659.3, 76.0), [(15.5, 0.0), (15.5, 4.0), (18.8, 4.0), (18.8, 0.0)], seg=14, mat="metal")
     if not sar:
         # the folding carrying handle, folded down on the left under the handguard's rear
-        slab(b, CARRY_ARM, half=3.0, bevel=0.8, res=1, x0=10.0)
-        rod(b, G(449.0, 55.0, 10.0), G(377.0, 55.0, 10.0), 5.5, seg=12, mat="wood")
-        slab(b, CARRY_HOOK, half=3.0, bevel=0.8, res=1, x0=10.0)
-        b.lathe("x", G(452.5, 80.0), [(4.0, 0.0), (4.0, 5.0), (17.0, 5.0), (17.0, 0.0)], seg=12)
+        slab(b, CARRY_GRIP, half=9.0, bevel=5.0, res=3, mat="grip", x0=-12.0)
+        # remodel pass 2: the handle's wire bail (ria_003, the right side): from its hinge at the receiver's front
+        # forward outside the handguard, down in front of the grip and in to its front end
+        bail = [(436.0, 120.0, -24.0), (432.0, 120.0, -28.0), (366.0, 120.0, -28.0), (360.0, 115.0, -28.0),
+                (360.0, 63.0, -28.0), (363.0, 57.0, -22.0), (372.0, 52.0, -14.0), (378.0, 50.0, -12.0)]
+        for p0, p1 in zip(bail, bail[1:]):
+            rod(b, G(p0[0], p0[1], p0[2]), G(p1[0], p1[1], p1[2]), 2.0, seg=8, over=0.7)
+        b.lathe("x", G(436.0, 120.0), [(-15.0, 0.0), (-15.0, 4.5), (-27.0, 4.5), (-27.0, 0.0)], seg=12)
     return b.to_object("GALIL_SAR_BODY" if sar else "GALIL_ARM_BODY")
 
 
@@ -218,7 +269,7 @@ def build_stock():
     lathe_y(b, 103.5, [(756.0, 0.0), (756.0, 9.5), (953.0, 9.5), (953.0, 0.0)], seg=16)
     tube(b, STOCK_LOWER, 8.5, seg=14)
     slab(b, [(808.7, 82.0), (808.7, 99.0), (833.0, 99.0), (833.0, 82.0)], half=8.0, bevel=1.0, res=1)
-    slab(b, BUTT, half=21.0, bevel=3.0, res=2, mat="grip")
+    slab(b, BUTT, half=21.0, bevel=7.0, res=3, mat="grip")
     ob = b.to_object("GALIL_STOCK")
     # origin at the pin: the mesh moves by -pin (and +x by -HINGE_X, so `stock` at the pin puts it back in place)
     py, pz = P(*STOCK_PIVOT)
@@ -267,12 +318,18 @@ def build_magazine(name, rounds):
         frnt = ext((468.0, -24.0), (452.6, -67.0), (444.0, -81.5), 52.0)
         pts = [(486.0, 86.0), (549.0, 86.0), (550.0, 73.0), (545.0, 19.0), (533.0, -24.0), (516.0, -67.0),
                (505.0, -113.0)] + rear + frnt[::-1] + [(444.0, -81.5), (452.6, -67.0), (468.0, -24.0), (483.0, 19.7)]
+    # the rear edge from the top rear down to the floor's rear corner, the front edge from its front corner up
+    ri = pts.index((505.0, -113.0)) + (4 if rounds == 50 else 0)
+    rear, front = pts[1:ri + 1], pts[ri + 1:] + [pts[0]]
+    MAG_EDGES[rounds] = (sorted(front, key=lambda q: q[1]), sorted(rear, key=lambda q: q[1]))
     b = kit.Builder()
     mL, mH = MAG_TOP
     local = [(mL - L, H - mH) for L, H in pts]             # game (y, z) mm about the magazine's own origin
     kit.slab(b, local, [], 12.5, 1.6, 1, "mag", 0.0)
     return b.to_object(name)
 
+
+MAG_EDGES = {}
 
 BASE = {"steel": (44, 45, 47), "metal": (54, 55, 58), "dark": (24, 24, 25), "wood": (166, 86, 34),
         "grip": (36, 36, 38), "mag": (40, 41, 43)}
@@ -304,11 +361,13 @@ def paint(maps, kind):
     grain = kit.vnoise(p * np.array([3.0, 0.12, 3.0]), 1.0, 11) * 0.6 + kit.vnoise(p * np.array([2.0, 0.3, 2.0]),
                                                                                   0.6, 12) * 0.4
     col[wood] *= (0.72 + 0.5 * grain[wood])[..., None]
-    grooves = (105.0, 95.0, 85.0, 75.0) if kind == "arm" else (106.0, 96.0)
+    # remodel pass 2: the grooves and screws where ria_000 has them (round-ended, L 289-388)
+    grooves = (115.0, 104.5, 94.5, 83.5) if kind == "arm" else (118.0, 108.0, 98.0)        # the SAR's: s_021
     for gH in grooves:
-        g = wood & side & (np.abs(H - gH) < 2.3) & (L > 300.0) & (L < 374.0)
+        dl = np.maximum(np.maximum(291.5 - L, L - 385.5), 0.0)
+        g = wood & side & (np.hypot(dl, H - gH) < 2.4)
         col[g] *= 0.6
-    for sL, sH in ((285.0, 117.0), (285.0, 102.0), (404.0, 117.0), (404.0, 102.0)):
+    for sL, sH in ((277.0, 117.0), (277.0, 104.0), (399.0, 117.0), (399.0, 104.0)):
         col[wood & side & (np.hypot(L - sL, H - sH) < 3.6)] = (18, 18, 18)
     steel = (mat == MATS.index("steel")) | (mat == MATS.index("metal"))
     if kind in ("arm", "sar"):
@@ -317,7 +376,7 @@ def paint(maps, kind):
         if kind == "arm":
             col[steel & side & (np.abs(H - BORE) < 4.0) & (np.mod(L - 6.0, 12.0) < 6.0) & (L < 30.0)] = 8
         else:
-            col[steel & side & (np.abs(H - BORE) < 6.0) & (L > 104.0) & (L < 130.0) & (np.mod(np.degrees(
+            col[steel & side & (np.abs(H - BORE) < 6.0) & (L > 97.0) & (L < 130.0) & (np.mod(np.degrees(
                 np.arctan2(x, H - BORE)), 60.0) < 18.0)] = 8
         col[steel & side & (np.abs(H - 120.5) < 0.6) & (L > 436.0) & (L < 700.0)] *= 0.55
         # the ejection port on the right
@@ -328,9 +387,18 @@ def paint(maps, kind):
     col[grip & side & (np.mod(H * 0.9 + L * 0.2, 3.0) < 0.8) & (H < 30.0)] *= 0.8
     if kind == "stock":
         col[grip & (n[..., 1] < -0.6) & (np.mod(H, 6.0) < 2.4)] *= 0.6          # the butt's ribbed pad
-    if kind == "mag":
+    if kind.startswith("mag"):
+        # remodel pass 3: four pressed ribs along the magazine's curve (ria_003), at fixed fractions of its width
         ms = mat == MATS.index("mag")
-        col[ms & side & (np.mod(p[..., 1] * 0.9 + p[..., 2] * 0.25, 9.0) < 1.0)] *= 0.72
+        front, rear = MAG_EDGES[int(kind[3:])]
+        mL, mH = MAG_TOP
+        Lm, Hm = mL - p[..., 1], p[..., 2] + mH
+        lf = np.interp(Hm, [q[1] for q in front], [q[0] for q in front])
+        lr = np.interp(Hm, [q[1] for q in rear], [q[0] for q in rear])
+        f = (Lm - lf) / np.maximum(lr - lf, 1.0)
+        for c in (0.2, 0.4, 0.6, 0.8):
+            col[ms & side & (np.abs(f - c) < 0.03) & (Hm < 70.0)] *= 0.6
+            col[ms & side & (np.abs(f - c - 0.05) < 0.02) & (Hm < 70.0)] += 14
     col = common(maps, col)
     return np.clip(col, 0, 255)
 
@@ -359,7 +427,7 @@ ZERO = [0.0, 0.0, 0.0]
 def points(bounds):
     out = {}
     for gun, sar in (("GALIL_ARM", False), ("GALIL_SAR", True)):
-        muzzle = 101.0 if sar else 0.0
+        muzzle = 94.0 if sar else 0.0
         canon = 139.0 if sar else 54.0
         out[gun] = {
             "muzzle": {"offset": gp(muzzle, BORE), "rotate": [-90.0, 0.0, -180.0]},
@@ -408,7 +476,7 @@ def main():
     kit.unwrap(mags, 0.01)
     os.makedirs(TEX_DIR, exist_ok=True)
     texture(parts, ["arm", "sar", "bolt", "stock", "bipod", "bipod"], size, os.path.join(TEX_DIR, "GALIL.png"))
-    texture(mags, ["mag", "mag"], 128, os.path.join(TEX_DIR, "556x45Magazine35_GALIL.png"))
+    texture(mags, ["mag35", "mag50"], 128, os.path.join(TEX_DIR, "556x45Magazine35_GALIL.png"))
     bounds = {o.name: kit.bounds_of(o) for o in parts + mags}
     pts = points(bounds)
     with open(POINTS_JSON, "w") as fh:

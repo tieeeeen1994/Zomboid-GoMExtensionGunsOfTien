@@ -4474,6 +4474,46 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
   Kiparis on the Skorpion's MP7 ones); Workshop pages preview57 (Galils, gun_pair) and preview58 (PKM over the
   Kiparis, long_over_pistol); loot pages 33-36 and preview41 rebuilt (scripts/loot/build.py with lupa's site-packages
   as its lupa dir).
+- **Remodel passes, 2026-12-03** (user: "Let's do remodel passes here too"; the first builds had been shown with
+  overlays only, against the six-pass rule). Each gun rendered in crop windows of its measuring photo's frame
+  (render_2026_12_guns.py `crops()`, GALIL_CROPS / PKM_CROPS / KIPARIS_CROPS) and laid over the photo
+  (scripts/photo_overlay.py; the Galil's left photo and the Kiparis's left need `--mirror`, the PKM's right photo
+  `--flip --mirror`), trigger and guard first, then the other parts and the 3/4 photos; every pass ends with
+  **scripts/openings.py** (new: make_a91m_art.openings for any gun, a photo-framed render's enclosed see-through
+  regions against the photo's brightness). Sheets: tmp/review/<gun>/remodel_sheet.png (photo | model | outline per
+  part) and remodel_views.png (3/4 views).
+  - **Galil** (5 passes + check): 1 the trigger's tip curls forward (it curled back); the guard is an open flat bar
+    from the magazine catch to the grip's front (`GUARD_LINE` through `band` + `Builder.strip`; it had a front
+    upright to the receiver); the catch a plate with a thin front prong and the slanted paddle; the grip rounded
+    (bevel 9) with the photo's front and heel; the left thumb selector an arm to a knurled paddle; the carrying
+    handle a finger-grooved black grip on its block (it was a wooden rod); the gas block a round collar with a web
+    to the sight block; receiver and handguard bevels up. 2 the handle's wire bail on the right (ria_003, Rock
+    Island's 4800 px right side: hinge at the receiver's front, forward outside the handguard, down to the grip);
+    the handguard's grooves (round-ended, L 289-388, H 115 / 104.5 / 94.5 / 83.5) and screws where the photo has
+    them. 3 the rear sight's two ears (a low front one, the tall round rear one with its screw); the bipod's yoke
+    and jawed head off a 12.6 px a mm crop; four pressed ribs along the magazines' curve (`MAG_EDGES`); the butt
+    rounded. 4 the yoke meets the head (a 2 mm slit); the SAR's flash hider 45 mm long from L 94 (it was 38 from
+    101; the FFV 890, s_021) and its handguard's three grooves; the muzzle point moved with it (gen_scripts.py
+    rerun). 5 the grip's heel a rounded lip (it ended in a spike). The folded stock stands 6 mm off the receiver,
+    as the butt (42 wide) does on the real gun; moving the pin in would put the butt into the charging handle.
+  - **PKM** (5 passes + check): 1 off a 9.15 px a mm crop: the trigger bows back with its tip forward; the guard a
+    wire strip from the housing's rear round to its front, with the front spur; the housing's real outline; the grip
+    with its finger notch under the housing and its round heel (bevel 8); the charging handle 8 mm lower, in its slot
+    (H 66-80); the gap between the trunnion and the feed cover closed; the ribbed cartridge guide under the cover
+    (L 605-636); the rear sight's long leaf; the front sight's tall window. 2 the guide on the right only; the left
+    side's ejection port cover on its hinge rod and the safety disc and lever (ria_002, the left close-up, 8.3 px a
+    mm). 3 the leaf's base 12 mm shorter. 4 (openings) the handle's arm a wide plate from the barrel's collar up to
+    the grip (a thin bar left a hole the photo has dark); the box mount a solid web tapering to its rail with a
+    spring wire at each end (it was an open frame). 5 the handle grip's underside level to the cover.
+  - **Kiparis** (5 passes + check; mf_001 is 650 px, so small parts were read at 7.9-11.8 px a mm and checked on
+    Tula's museum shots): 1 the guard a round loop from the receiver's bottom (now down to H 68 between the
+    housing and the grip: it stopped at 77 and left a slot) into the grip, with its spur forward-down; the trigger
+    a slender concave blade; the selector the long crescent from its knob at L 244; the take-down button; the grip
+    rounded. 2 the receiver's narrower upper section on a ledge at H 120 (commons_000 / 001; it was one box), the
+    bolt's slot along the top with the bolt showing. 3-5 the folded butt is stamped, not open wire: solid where its
+    legs meet (below H 94), a gusset plate in each top corner down to H 122, a bar between the legs at H 107.5
+    (g_butt.png at 11.8 px a mm).
+  Icons, preview57 and preview58 regenerated.
 - Not done / for the user: playing all of it; the Galil's right-side AK lever and the SAR's polymer FFV 890 C
   handguard are simplified; the PKM's feed and the Kiparis's ejection port are painted, not modelled; no 200 / 250
   PKM boxes, no Kiparis 10-round magazine, suppressor or laser.

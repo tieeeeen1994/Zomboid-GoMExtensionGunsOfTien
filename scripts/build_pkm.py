@@ -107,31 +107,64 @@ def stadium(L0_, L1, H0_, H1, n=8):
     return pts
 
 
+def band(centre, thick):
+    """Outer and inner polylines `thick` apart about a centre line [(L, H)], in game (y, z) (build_m3.py's)."""
+    c = PL(centre)
+    outer, inner = [], []
+    for i, (y, z) in enumerate(c):
+        ya, za = c[max(i - 1, 0)]
+        yb, zb = c[min(i + 1, len(c) - 1)]
+        d = math.hypot(yb - ya, zb - za)
+        ny, nz = -(zb - za) / d, (yb - ya) / d
+        outer.append((y + ny * thick / 2, z + nz * thick / 2))
+        inner.append((y - ny * thick / 2, z - nz * thick / 2))
+    return outer, inner
+
+
 # ---------------------------------------------------------------------------------------------- the profiles
 SIGHT_TOWER = [(52.0, 108.0), (52.0, 158.0), (55.0, 162.0), (75.0, 162.0), (78.0, 155.0), (90.0, 110.0)]
-SIGHT_WINDOW = [(62.0, 120.0), (72.0, 120.0), (72.0, 133.0), (62.0, 133.0)]
+SIGHT_WINDOW = [(62.0, 118.0), (71.0, 118.0), (71.0, 136.0), (62.0, 136.0)]       # remodel pass 1: the tall slot
 GAS_BLOCK = [(280.0, 58.0), (280.0, 88.0), (315.0, 88.0), (315.0, 58.0)]
 CYL_BLOCK = [(462.0, 60.0), (462.0, 90.0), (514.0, 90.0), (514.0, 60.0)]
-HANDLE_ARM = [(488.0, 110.0), (498.0, 110.0), (534.0, 134.0), (528.0, 140.0)]
+# remodel pass 4 (g_handle.png, 9.95 px a mm): a wide plate from the barrel's collar up to the grip's front
+HANDLE_ARM = [(538.0, 133.0), (529.5, 139.0), (495.0, 118.0), (487.0, 111.0), (534.0, 111.0), (536.5, 124.0)]
 # the grip rises to the rear (the photo's: its front end H 133-145, its rear 146-158)
-HANDLE_GRIP = [(526.0, 138.0), (530.0, 132.0), (600.0, 145.5), (606.0, 151.5), (602.0, 157.5), (530.0, 145.0)]
+HANDLE_GRIP = [(526.0, 138.0), (530.0, 132.0), (562.0, 131.0), (600.0, 141.0), (606.0, 151.5), (602.0, 157.5),
+               (530.0, 145.0)]                 # pass 4: its underside stays level to the cover (g_handle.png)
 BIPOD_YOKE = [(278.0, 58.0), (304.0, 58.0), (302.0, 42.0), (280.0, 42.0)]
 REG_LUG = [(212.0, 62.0), (212.0, 90.0), (245.0, 90.0), (245.0, 62.0)]
-RECEIVER = [(514.0, 52.0), (514.0, 114.0), (588.0, 116.0), (588.0, 136.0), (870.0, 136.0), (878.0, 132.0),
+RECEIVER = [(514.0, 52.0), (514.0, 114.0), (556.0, 118.0), (556.0, 136.0), (870.0, 136.0), (878.0, 132.0),
             (886.0, 108.0), (886.0, 50.0)]
 TOP_COVER = [(556.0, 128.0), (556.0, 147.0), (560.0, 150.5), (700.0, 150.5), (806.0, 149.5), (810.0, 139.0),
              (868.0, 136.5), (868.0, 128.0)]
 REAR_SIGHT = [(716.0, 149.0), (752.0, 149.0), (750.0, 155.0), (745.0, 156.0), (741.0, 163.0), (725.0, 163.0),
               (722.0, 155.0)]
-TRIGGER_HOUSING = [(719.0, 52.0), (719.0, 31.0), (799.0, 31.0), (800.0, 52.0)]
-GUARD_OUT = [(724.0, 33.0), (745.0, 6.0), (775.0, 2.5), (793.0, 2.5), (797.0, 10.0), (796.0, 33.0)]
-GUARD_IN = [(729.0, 33.0), (748.0, 9.5), (775.0, 6.0), (790.0, 6.0), (793.0, 11.0), (792.0, 33.0)]
-TRIGGER = [(770.0, 32.0), (776.0, 32.0), (773.0, 20.0), (771.5, 10.0), (768.0, 11.0), (767.0, 20.0)]
-GRIP = [(800.0, 51.0), (801.0, 26.0), (812.0, 10.0), (820.0, -4.0), (826.0, -30.0), (830.0, -58.0),
-        (845.0, -60.0), (876.0, -50.0), (874.0, -15.0), (866.0, 30.0), (864.0, 51.0)]
-HANDLE = [(691.0, 74.0), (691.0, 90.0), (709.0, 90.0), (709.0, 74.0)]
-BRACKET_OUT = [(585.0, 51.0), (587.0, 32.0), (660.0, 32.0), (662.0, 51.0)]
-BRACKET_IN = [(590.0, 51.0), (591.0, 36.0), (656.0, 36.0), (658.0, 51.0)]
+# remodel pass 1 (2026-12-03), off tmp/remodel/pkm/g_trig.png (ria_000 at 9.15 px a mm)
+TRIGGER_HOUSING = [(724.0, 52.0), (724.0, 34.5), (776.0, 34.5), (788.0, 33.0), (795.0, 30.5), (799.0, 33.0),
+                   (799.0, 52.0)]
+# the guard: a strip from the housing's rear down, along the bottom and rising forward to the housing's front
+GUARD_LINE = [(795.9, 31.0), (795.9, 28.3), (793.7, 20.7), (791.5, 10.8), (788.2, 4.3), (781.7, 1.6), (770.8, 2.1),
+              (759.8, 4.8), (748.9, 7.0), (742.4, 9.2), (738.0, 14.1), (735.8, 24.0), (734.7, 35.0)]
+GUARD_SPUR = [(735.5, 33.0), (733.0, 23.0), (725.0, 21.5), (723.8, 19.0), (730.0, 18.0), (736.0, 20.5), (737.5, 30.0)]
+# the blade bows back and its tip curls forward
+TRIGGER = [(781.0, 35.0), (780.0, 28.0), (779.8, 24.0), (778.8, 17.0), (776.0, 12.5), (772.5, 9.5), (768.5, 7.6),
+           (767.8, 8.8), (770.5, 10.8), (773.8, 14.0), (775.8, 18.0), (776.6, 24.0), (776.2, 28.5), (774.0, 32.0),
+           (772.0, 35.0)]
+# the grip: the finger notch under the housing, the front's rake, the round heel
+GRIP = [(799.0, 51.0), (799.2, 27.0), (801.9, 22.3), (806.0, 20.0), (810.0, 18.5), (814.5, 10.8), (818.8, -5.5),
+        (823.2, -27.4), (826.0, -42.0), (826.5, -48.0), (828.7, -57.0), (833.0, -61.0), (845.0, -62.5),
+        (858.0, -62.0), (869.0, -59.0), (875.0, -52.0), (875.6, -45.0), (874.5, -38.3), (868.0, -16.5),
+        (864.7, 5.4), (862.5, 27.2), (862.0, 43.6), (862.0, 51.0)]
+HANDLE = [(690.0, 66.0), (690.0, 80.0), (707.0, 80.0), (707.0, 66.0)]
+# the feed tray's ribbed cartridge guide standing proud below the cover (g_top.png), the rear sight's long leaf
+FEED_GUIDE = [(605.0, 57.0), (605.0, 103.0), (636.0, 103.0), (636.0, 57.0)]
+PORT_COVER = [(661.0, 64.0), (664.0, 61.0), (743.0, 61.0), (746.0, 64.0), (746.0, 84.0), (743.0, 87.0),
+              (664.0, 87.0), (661.0, 84.0)]
+SIGHT_LEAF = [(730.0, 148.0), (730.0, 152.5), (800.0, 152.5), (807.0, 150.0), (807.0, 138.0), (800.0, 148.0)]
+# remodel pass 4 (g_bracket.png, 11.9 px a mm): the box's mount is a solid web tapering down to its rail, with a
+# spring wire at each end
+BRACKET_WEB = [(661.0, 51.0), (641.0, 37.0), (602.0, 37.0), (580.0, 51.0)]
+BRACKET_RAIL = [(653.0, 30.5), (653.0, 36.5), (651.0, 38.0), (590.0, 38.0), (586.0, 35.5), (586.0, 30.5)]
 STOCK = [(886.0, 101.0), (935.0, 101.0), (958.0, 113.0), (965.0, 115.5), (1150.0, 115.5), (1186.0, 118.0),
          (1188.0, -17.0), (1168.0, -14.0), (1137.0, 5.0), (1053.0, 6.8), (1028.0, 2.6), (1005.0, -14.0),
          (992.0, -6.0), (990.0, 0.5), (944.6, 49.7), (886.0, 51.0)]
@@ -158,21 +191,37 @@ def build_body():
     lathe_y(b, 74.0, [(315.0, 0.0), (315.0, 6.0), (412.0, 6.0), (412.0, 8.0), (495.0, 8.0), (495.0, 0.0)], seg=16)
     slab(b, CYL_BLOCK, half=16.0, bevel=1.5, res=1)
     # the barrel's carrying handle, standing up (the PKM's sits upright beside the feed cover)
-    slab(b, HANDLE_ARM, half=3.0, bevel=0.8, res=1)
+    slab(b, HANDLE_ARM, half=4.0, bevel=0.8, res=1)
     slab(b, HANDLE_GRIP, half=10.0, bevel=3.0, res=2, mat="wood")
     # the receiver, the feed cover and its rear sight, the trigger group, the grip
     slab(b, RECEIVER, half=21.0, bevel=1.5, res=1)
     slab(b, TOP_COVER, half=22.0, bevel=2.5, res=2)
     slab(b, REAR_SIGHT, half=9.0, bevel=0.8, res=1)
     slab(b, TRIGGER_HOUSING, half=12.0, bevel=1.2, res=1)
-    slab(b, GUARD_OUT, [GUARD_IN], half=3.0, bevel=0.6, res=1, mat="metal")
-    slab(b, TRIGGER, half=3.0, bevel=0.6, res=1, mat="metal")
-    slab(b, GRIP, half=15.0, bevel=4.0, res=2, mat="grip")
+    outer, inner = band(GUARD_LINE, 2.4)
+    b.strip(outer, inner, -3.0, 3.0, mat="metal")
+    slab(b, GUARD_SPUR, half=3.0, bevel=0.6, res=1, mat="metal")
+    slab(b, TRIGGER, half=3.0, bevel=0.8, res=2, mat="metal")
+    slab(b, GRIP, half=15.0, bevel=8.0, res=3, mat="grip")
+    slab(b, FEED_GUIDE, half=11.5, bevel=1.5, res=1, x0=-11.5)          # proud on the right only
+    # remodel pass 2 (ria_002, the left side at 8.3 px a mm): the ejection port's cover on its hinge rod, the safety
+    # disc and its lever back over the grip
+    slab(b, PORT_COVER, half=1.2, bevel=0.6, res=1, x0=21.0)
+    rod(b, G(650.0, 89.5, 21.6), G(756.0, 89.5, 21.6), 1.6, seg=8, over=0.5)
+    b.lathe("x", G(787.6, 45.0), [(11.0, 0.0), (11.0, 8.0), (14.5, 8.0), (14.5, 0.0)], seg=18, mat="metal")
+    slab(b, [(786.0, 43.0), (786.0, 47.5), (806.0, 44.5), (806.0, 42.0)], half=1.0, bevel=0.3, res=1, mat="metal",
+         x0=15.2)
+    slab(b, SIGHT_LEAF, half=6.0, bevel=0.8, res=1)
     # the charging handle in its slot on the right, the box's bracket under the feed
     slab(b, HANDLE, half=6.0, bevel=1.2, res=1, mat="metal", x0=-26.0)
-    slab(b, BRACKET_OUT, [BRACKET_IN], half=13.0, bevel=0.6, res=1, mat="metal", x0=BOX_X)
+    slab(b, BRACKET_WEB, half=8.0, bevel=1.0, res=1, mat="metal", x0=BOX_X)
+    slab(b, BRACKET_RAIL, half=13.0, bevel=0.8, res=1, mat="metal", x0=BOX_X)
+    for x in (BOX_X - 11.0, BOX_X + 11.0):
+        for a, c in (((660.0, 50.0), (656.5, 33.0)), ((656.5, 33.0), (653.0, 31.0)),
+                     ((581.5, 50.0), (584.0, 33.0)), ((584.0, 33.0), (587.0, 31.0))):
+            rod(b, G(a[0], a[1], x), G(c[0], c[1], x), 0.9, seg=6, over=0.4)
     # the skeleton stock, the recoil spring tube through its opening, the butt plate
-    slab(b, STOCK, [STOCK_HOLE], half=19.0, bevel=3.0, res=2, mat="wood")
+    slab(b, STOCK, [STOCK_HOLE], half=19.0, bevel=6.0, res=3, mat="wood")
     lathe_y(b, 66.5, [(985.0, 0.0), (985.0, 5.5), (1150.0, 5.5), (1150.0, 0.0)], seg=12)
     slab(b, BUTT_PLATE, half=19.5, bevel=1.5, res=1)
     return b.to_object("PKM_BODY")
@@ -261,7 +310,9 @@ def paint(maps, kind):
         # the flash hider's slots, the charging handle's slot, the feed opening, the receiver's rivets and ribs
         col[steel & side & (np.abs(H - BORE) < 6.0) & (L > 3.0) & (L < 22.0) & (np.mod(np.degrees(np.arctan2(
             p[..., 0], H - BORE)), 60.0) < 20.0)] = 8
-        col[steel & right & (L > 679.0) & (L < 850.0) & (np.abs(H - 82.0) < 3.2)] = 12
+        col[steel & right & (L > 690.0) & (L < 850.0) & (np.abs(H - 73.5) < 3.2)] = 12      # pass 1: g_top.png
+        col[steel & right & (L > 606.0) & (L < 635.0) & (H > 58.0) & (H < 102.0) & (np.mod(H, 6.0) < 2.0)] *= 0.55
+        col[steel & side & (np.abs(H - 100.0) < 0.7) & (L > 556.0) & (L < 866.0)] *= 0.5
         col[steel & right & (L > 592.0) & (L < 648.0) & (H > 96.0) & (H < 118.0)] = 14
         for rL in (540.0, 600.0, 650.0, 720.0, 760.0, 800.0, 845.0, 875.0):
             for rH in (64.0, 92.0):

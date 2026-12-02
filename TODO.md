@@ -58,7 +58,8 @@ Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
 User, 2026-12-02: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?". CLAUDE.md "Galil ARM and SAR, PKM, Kiparis";
 pages preview57 / preview58.
 
-- [ ] **Review the models** (tmp/review/galil, pkm, kiparis; the pages), then merge more-guns into main (it carries main's 3.28.1 remodel).
+- [ ] **Review the models** after the remodel passes of 2026-12-03 (tmp/review/<gun>/remodel_sheet.png and
+      remodel_views.png; the pages), then merge more-guns into main.
 - [ ] **Galils**: AK reload with the 35 and 50, the charging knob moving, the stock folding to the right, the ARM's
       bipod down and resting, the top rail and optics, AR muzzle parts, cases to the right; import-spawner kits.
 - [ ] **PKM**: M60 reload with the box in the off hand, the bipod, automatic only, cases to the left, no link

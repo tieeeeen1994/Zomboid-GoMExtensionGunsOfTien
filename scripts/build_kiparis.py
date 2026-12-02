@@ -92,20 +92,41 @@ def rod(b, a, c, r, seg=10, mat="steel", over=0.0):
 
 
 # ---------------------------------------------------------------------------------------------- the profiles
-RECEIVER = [(52.0, 91.0), (52.0, 129.0), (56.0, 131.5), (270.0, 131.5), (272.0, 133.6), (304.0, 133.6),
-            (310.0, 130.0), (316.0, 118.0), (317.0, 104.0), (313.0, 95.0), (313.0, 80.0), (300.0, 80.0),
-            (250.0, 78.0), (205.0, 77.0), (205.0, 66.0), (166.0, 66.0), (166.0, 72.0), (150.0, 78.0),
+# remodel pass 2 (commons_000 / 001, Tula's): the receiver's lower body to its ledge at H 120 along each side, the
+# narrower upper section with round shoulders on it
+RECEIVER_TOP = [(52.0, 117.0), (52.0, 129.0), (56.0, 131.5), (270.0, 131.5), (272.0, 133.6), (304.0, 133.6),
+                (310.0, 130.0), (314.0, 122.0), (314.5, 117.0)]
+RECEIVER = [(52.0, 91.0), (52.0, 120.0), (315.5, 120.0), (317.0, 104.0), (313.0, 95.0), (313.0, 80.0), (300.0, 80.0),
+            (262.0, 77.0), (248.0, 70.0), (211.0, 68.0), (205.0, 66.0), (166.0, 66.0), (166.0, 72.0), (150.0, 78.0),
             (130.0, 83.0), (100.0, 88.0)]
 FRONT_SIGHT = [(52.0, 131.0), (52.0, 137.0), (57.0, 137.0), (58.0, 131.0)]
 REAR_SIGHT = [(285.0, 133.0), (285.0, 139.0), (296.0, 139.0), (298.0, 133.0)]
-GUARD_OUT = [(206.0, 72.0), (207.0, 52.0), (211.0, 42.0), (220.0, 37.0), (244.0, 37.0), (247.0, 44.0),
-             (248.0, 74.0)]
-GUARD_IN = [(209.5, 72.0), (210.5, 53.0), (214.0, 44.5), (221.0, 40.5), (242.0, 40.5), (244.0, 45.0),
-            (244.5, 74.0)]
-TRIGGER = [(229.0, 74.0), (234.0, 74.0), (239.0, 58.0), (237.0, 45.0), (233.0, 44.0), (234.0, 58.0)]
-GRIP = [(245.0, 76.0), (251.6, 39.7), (261.0, 19.0), (266.7, -8.0), (266.7, -24.0), (272.0, -26.0),
-        (308.7, -9.5), (313.5, 8.0), (308.7, 39.7), (310.0, 55.6), (314.0, 76.0), (313.0, 81.0), (300.0, 80.5)]
-SELECTOR = [(240.0, 112.0), (244.5, 110.0), (238.5, 95.0), (236.5, 80.0), (232.5, 80.5), (234.5, 96.0)]
+# remodel pass 1 (2026-12-03), off tmp/remodel/kiparis/g_trig.png (mf_001 at 7.9 px a mm): the guard a round loop
+# from under the receiver into the grip's front, its little spur forward-down; the slender concave trigger; the
+# long crescent selector from its knob
+GUARD_LINE = [(209.3, 69.5), (207.0, 62.0), (206.5, 52.5), (207.3, 44.0), (210.0, 38.5), (214.0, 36.6),
+              (226.7, 36.3), (238.0, 37.0), (243.2, 38.3), (246.0, 40.5), (250.0, 45.0)]
+TRIGGER = [(232.5, 69.0), (239.0, 69.0), (238.8, 66.5), (236.9, 58.9), (235.6, 48.7), (233.5, 40.5), (231.5, 37.5),
+           (230.0, 38.5), (230.5, 43.6), (231.8, 52.5), (232.6, 60.0), (232.8, 64.0)]
+GRIP = [(244.5, 70.0), (251.6, 39.7), (261.0, 19.0), (266.7, -8.0), (266.7, -24.0), (272.0, -26.0),
+        (308.7, -9.5), (313.5, 8.0), (308.7, 39.7), (310.0, 55.6), (314.0, 76.0), (313.0, 81.0), (300.0, 80.5),
+        (266.0, 79.0), (262.0, 77.0)]
+SELECTOR = [(240.0, 112.0), (234.0, 106.0), (230.0, 98.0), (228.5, 90.0), (229.0, 82.0), (231.5, 74.0), (235.0, 73.5),
+            (233.0, 82.0), (232.5, 90.0), (233.5, 98.0), (237.0, 104.0), (243.0, 108.0), (247.0, 109.0), (247.0, 112.0)]
+
+
+def band(centre, thick):
+    """Outer and inner polylines `thick` apart about a centre line [(L, H)], in game (y, z) (build_m3.py's)."""
+    c = PL(centre)
+    outer, inner = [], []
+    for i, (y, z) in enumerate(c):
+        ya, za = c[max(i - 1, 0)]
+        yb, zb = c[min(i + 1, len(c) - 1)]
+        d = math.hypot(yb - ya, zb - za)
+        ny, nz = -(zb - za) / d, (yb - ya) / d
+        outer.append((y + ny * thick / 2, z + nz * thick / 2))
+        inner.append((y - ny * thick / 2, z - nz * thick / 2))
+    return outer, inner
 
 
 def build_body():
@@ -114,13 +135,18 @@ def build_body():
     b.lathe("y", G(0.0, BORE), [(-60.0, 0.0), (-60.0, 6.2), (-0.8, 6.2), (0.0, 5.4), (0.0, 0.0)], seg=16,
             mat="metal")
     slab(b, RECEIVER, half=13.5, bevel=1.6, res=1)
+    slab(b, RECEIVER_TOP, half=11.5, bevel=3.0, res=2)
     slab(b, FRONT_SIGHT, half=1.4, bevel=0.4)
     slab(b, REAR_SIGHT, half=6.0, bevel=0.6, res=1)
-    slab(b, GUARD_OUT, [GUARD_IN], half=3.0, bevel=0.6, res=1, mat="metal")
-    slab(b, TRIGGER, half=2.6, bevel=0.6, res=1, mat="metal")
-    slab(b, GRIP, half=14.0, bevel=4.0, res=2, mat="grip")
+    outer, inner = band(GUARD_LINE, 3.2)
+    b.strip(outer, inner, -3.0, 3.0, mat="metal")
+    rod(b, G(209.0, 39.0), G(220.0, 26.0), 1.3, seg=8, mat="metal", over=0.6)
+    slab(b, TRIGGER, half=2.6, bevel=0.7, res=2, mat="metal")
+    slab(b, GRIP, half=14.0, bevel=7.5, res=3, mat="grip")
     slab(b, SELECTOR, half=0.9, bevel=0.3, res=1, mat="metal", x0=14.2)
-    b.lathe("x", G(238.5, 108.0), [(13.0, 0.0), (13.0, 4.0), (15.5, 4.0), (15.5, 0.0)], seg=12, mat="metal")
+    b.lathe("x", G(244.0, 109.0), [(13.0, 0.0), (13.0, 4.5), (16.0, 4.5), (16.0, 0.0)], seg=12, mat="metal")
+    # the take-down button over the grip (left)
+    b.lathe("x", G(259.5, 81.5), [(13.0, 0.0), (13.0, 4.2), (15.2, 4.2), (15.2, 0.0)], seg=14, mat="metal")
     # the stock's hinge: a pin through two lugs at the receiver's rear
     b.lathe("x", G(*HINGE), [(-14.5, 0.0), (-14.5, 4.2), (14.5, 4.2), (14.5, 0.0)], seg=14, mat="metal")
     return b.to_object("KIPARIS_BODY")
@@ -140,9 +166,10 @@ def stock_frame():
     rods = []
     for s in (1, -1):
         x = s * ARM_X
-        pts = [G(*HINGE, x), G(300.0, 134.5, x), G(64.0, 136.0, x), G(24.0, 137.0, x), G(33.0, 72.0, x),
-               G(42.0, 72.0, x), G(70.0, 127.0, x)]
+        pts = [G(*HINGE, x), G(300.0, 134.5, x), G(64.0, 136.0, x), G(25.0, 137.0, x), G(35.0, 71.0, x),
+               G(43.0, 71.0, x), G(70.0, 127.0, x)]
         rods += list(zip(pts, pts[1:]))
+        rods.append((G(32.0, 107.5, x), G(61.0, 107.5, x)))          # pass 3: the bar between the legs (g_butt.png)
     for L, H in ((24.0, 137.0), (33.0, 72.0), (42.0, 72.0)):
         rods.append((G(L, H, ARM_X), G(L, H, -ARM_X)))
     return rods
@@ -156,9 +183,15 @@ def build_stock(deployed):
     for a, c in stock_frame():
         rod(b, xf @ a, xf @ c, WIRE_R, seg=10, over=WIRE_R * 0.6)
     # the butt's pad across the frame's lower bar, turned with the rods
-    pad = [(30.0, 66.0), (46.0, 66.0), (44.0, 76.0), (31.0, 76.0)]
+    # remodel pass 3 (g_butt.png, 11.8 px a mm): the stamped butt is solid where its legs meet, below H 93, and has
+    # a gusset in its top corner down to H 122 (side plates over each frame)
+    pad = [(31.0, 66.0), (47.0, 66.0), (49.0, 72.0), (51.5, 94.0), (34.0, 94.0), (33.0, 76.0)]
     for v in kit.slab(b, PL(pad), [], ARM_X + 3.0, 1.2, 1, "dark", 0.0):
         v.co = xf @ v.co
+    for x in (ARM_X, -ARM_X):
+        for v in kit.slab(b, PL([(24.0, 138.0), (62.0, 137.5), (58.0, 122.0), (28.0, 122.0)]), [], 1.6, 0.5, 1,
+                          "steel", x):
+            v.co = xf @ v.co
     return b.to_object("KIPARIS_STOCK_DEPLOYED" if deployed else "KIPARIS_STOCK_FOLDED")
 
 
@@ -211,6 +244,11 @@ def paint(maps, kind):
         # the ejection port on the right, the receiver's pressed seam and pins
         col[steel & (n[..., 0] < -0.6) & (L > 120.0) & (L < 168.0) & (H > 110.0) & (H < 126.0)] = 14
         col[steel & side & (np.abs(H - 121.0) < 0.6) & (L > 60.0) & (L < 300.0)] *= 0.55
+        # pass 2: the bolt's slot along the top, the bolt bright in it (commons_001)
+        top = n[..., 2] > 0.6
+        slot = steel & top & (H > 130.0) & (L > 95.0) & (L < 215.0)
+        col[slot & (np.abs(p[..., 0]) < 2.6)] = 14
+        col[slot & (np.abs(p[..., 0]) < 1.5) & (L > 118.0) & (L < 200.0)] = (118, 118, 120)
         for sL, sH in ((80.0, 104.0), (186.0, 92.0), (262.0, 92.0), (282.0, 112.0)):
             col[steel & side & (np.hypot(L - sL, H - sH) < 2.4)] += 18
     if kind == "mag":
