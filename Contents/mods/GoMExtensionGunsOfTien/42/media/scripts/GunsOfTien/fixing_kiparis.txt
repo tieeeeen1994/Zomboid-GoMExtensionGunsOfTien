@@ -1,0 +1,6 @@
+module Base {
+    fixing Fix KIPARIS {
+        Require = GunsOfTien.KIPARIS,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

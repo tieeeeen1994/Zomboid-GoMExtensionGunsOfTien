@@ -28,6 +28,7 @@ GOM_EQUIVALENT = {
     'AC556': 'MINI_14',
     'GALIL_ARM': 'FNC', 'GALIL_SAR': 'XM177',                                           # 2026-12-02
     'PKM': 'M60',
+    'KIPARIS': 'MAC10',
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -5863,6 +5864,208 @@ def pkm():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# OTs-02 Kiparis (user, 2026-12-02: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?"; meshes and points:
+# scripts/build_kiparis.py, icons: scripts/make_2026_12_guns_art.py, registries: shared/GunsOfTien/Kiparis.lua). Tula's
+# 9x18mm Makarov submachine gun, made and issued to the MVD from 1991: our Skorpion's pattern (held like a pistol and
+# holstered, the model turned, GoM's MP5K reload, its wire stock two hidden parts drawn in place on GoM's MAC-10
+# stock stats, the cocking knob on GoM's Bolt swap). Real: 156 mm barrel, 1.57 kg, 850 rpm, 20 and 30-round
+# magazines. Stats a little over the Skorpion's (0.5-0.85, 113 mm): its longer barrel a little more damage and range,
+# the stock steadier (hit 48); 1.57 kg drawn as the Skorpion's 1.44 is (1.1): 1.2. Sound: the Skorpion's model from
+# 156 mm (-1.4 dB): 61 / 17. Its threaded barrel takes the main mod's 9x18 mount and devices (muzzle_devices.py).
+KIPARIS_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kiparis_points.json')
+KIPARIS_MAGS = [(20, 0.09), (30, 0.13)]
+KIPARIS_STATS = dict(min=0.55, max=0.9, crit=25.0, hit=48, aim=24, recoil=10, range=24.0, stop=3.5, weight=1.2,
+                     radius=61, volume=17, sight=SIGHT['KIPARIS'], angle=(0.95, 0.05), knock=2.0, mag=20)
+KIPARIS_PARTS = [  # hidden integrated stocks: (item, part type, weight, English name); GoM's MAC-10 stock weighs 0.2
+    ('KIPARIS_Integrated_Stock_Folded', 'StockIntegrated', None, 'Kiparis Integrated Stock (Folded)'),
+    ('KIPARIS_Integrated_Stock_Deployed', 'StockIntegrated', 0.2, 'Kiparis Integrated Stock (Deployed)'),
+]
+
+
+def kiparis_mag(rounds):
+    return f'9x18Magazine{rounds}_KIPARIS'
+
+
+def kiparis():
+    pts = json.load(open(KIPARIS_POINTS))
+    s = KIPARIS_STATS
+    tex = 'weapons/GunsOfTien'
+    models = [f"module {MODULE} {{\n", f"""
+    model KIPARIS {{
+        mesh     = weapons/firearms/GunsOfTien_KIPARIS|KIPARIS_BODY,
+        texture  = {tex}/KIPARIS,
+        cullFace = None,
+"""]
+    for name in ('muzzle', 'world', 'magazine', 'bolt_fired'):
+        models.append(m249_attachment(name, pts[name]))
+    models.append("    }\n")
+    # KIPARIS_BOLT = the cocking knob on the top's front left; the two stocks are drawn in place
+    for node in ('BOLT', 'STOCK_FOLDED', 'STOCK_DEPLOYED'):
+        models.append(f"""
+    model KIPARIS_{node} {{
+        mesh     = weapons/firearms/GunsOfTien_KIPARIS|KIPARIS_{node},
+        texture  = {tex}/KIPARIS,
+        cullFace = None,
+    }}
+""")
+    for r, _ in KIPARIS_MAGS:
+        models.append(f"""
+    model {kiparis_mag(r)} {{
+        mesh     = weapons/magazines/GunsOfTien_KIPARIS_magazines|{kiparis_mag(r)},
+        texture  = {tex}/{kiparis_mag(20)},
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+    }}
+""")
+    models.append("}\n")
+    write('scripts/GunsOfTien/models_kiparis.txt', ''.join(models))
+
+    w = "        ModelWeaponPart              = "
+    parts = [f"{w}MarzGuns.Bolt_Lock {MODULE}.KIPARIS_BOLT bolt_lock bolt_lock,",
+             f"{w}MarzGuns.Bolt_Fired {MODULE}.KIPARIS_BOLT bolt_fired bolt_fired,",
+             f"{w}{MODULE}.KIPARIS_Integrated_Stock_Folded {MODULE}.KIPARIS_STOCK_FOLDED stock stock,",
+             f"{w}{MODULE}.KIPARIS_Integrated_Stock_Deployed {MODULE}.KIPARIS_STOCK_DEPLOYED stock stock,"]
+    parts += [f"{w}{MODULE}.{kiparis_mag(r)} {MODULE}.{kiparis_mag(r)} magazine magazine," for r, _ in KIPARIS_MAGS]
+    items = [f"module {MODULE} {{\n", f"""
+    item KIPARIS {{
+        MinDamage                    = {s['min']},
+        MaxDamage                    = {s['max']},
+        CriticalChance               = {s['crit']},
+        AimingPerkCritModifier       = 6,
+        CritDmgMultiplier            = 4.0,
+        HitChance                    = {s['hit']},
+        AimingPerkHitChanceModifier  = 4,
+        Aimingtime                   = {s['aim']},
+        RecoilDelay                  = {s['recoil']},
+        MaxRange                     = {s['range']},
+        AimingPerkRangeModifier      = 0,
+        MinSightRange                = {s['sight'][0]},
+        MaxSightRange                = {s['sight'][1]},
+        MinRange                     = 0.61,
+        MinAngle                     = {s['angle'][0]},
+        AimingPerkMinAngleModifier   = {s['angle'][1]},
+        JamGunChance                 = 1,
+        ConditionLowerChanceOneIn    = 220,
+        ConditionMax                 = 10,
+        PushBackMod                  = 0.3,
+        StopPower                    = {s['stop']},
+        DoorDamage                   = 5,
+        Projectilecount              = 1,
+        MaxHitcount                  = 1,
+        PiercingBullets              = false,
+        DisplayCategory              = Weapon,
+        ItemType                     = base:weapon,
+        SubCategory                  = Firearm,
+        Tags                         = base:hasmetal;base:firearm,
+        Weight                       = {s['weight']},
+        MetalValue                   = 20.0,
+        FireMode                     = Auto,
+        FireModePossibilities        = Auto/Single,
+        CyclicRateMultiplier         = 1.0,
+        IsAimedFirearm               = true,
+        Ranged                       = true,
+        AmmoType                     = gunsoftien:bullet_9x18,
+        AmmoBox                      = {MODULE}.9x18_Box,
+        ClipSize                     = {s['mag']},
+        MagazineType                 = {MODULE}.{kiparis_mag(s['mag'])},
+        MaxAmmo                      = {s['mag']},
+        Reloadtime                   = 30,
+        AttachmentType               = Holster,
+        WeaponReloadType             = handgun,
+        SwingAnim                    = Handgun,
+        MuzzleFlashModelKey          = muzzle_flash_handgun,
+        UseEndurance                 = false,
+        MinimumSwingtime             = 0.5,
+        Swingtime                    = 0.5,
+        SwingAmountBeforeImpact      = 0.0,
+        Icon                         = GunsOfTien_KIPARIS,
+        RunAnim                      = Run_Weapon2,
+        WeaponSprite                 = {MODULE}.KIPARIS,
+        AimReleaseSound              = M9AimRelease,
+        BreakSound                   = M9Break,
+        BringToBearSound             = M9BringToBear,
+        ClickSound                   = M9Jam,
+        DropSound                    = M9Drop,
+        EjectAmmoStartSound          = M9EjectAmmoStart,
+        EjectAmmoSound               = M9EjectAmmo,
+        EjectAmmoStopSound           = M9EjectAmmoStop,
+        EquipSound                   = M9Equip,
+        HitSound                     = BulletImpact,
+        ImpactSound                  = null,
+        InsertAmmoStartSound         = M9InsertAmmoStart,
+        InsertAmmoSound              = M9InsertAmmo,
+        InsertAmmoStopSound          = M9InsertAmmoStop,
+        RackSound                    = M9Rack,
+        ShellFallSound               = M9CartridgeFall,
+        SwingSound                   = M9Shoot,
+        UnequipSound                 = M9UnEquip,
+        SoundGain                    = 1.5,
+        SoundRadius                  = {s['radius']},
+        SoundVolume                  = {s['volume']},
+        NPCSoundBoost                = 1.5,
+        SplatBloodOnNoDeath          = true,
+        SplatNumber                  = 3,
+        SplatSize                    = 3,
+        OnCreate                     = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(parts)}
+        KnockBackOnNoDeath           = true,
+        KnockdownMod                 = {s['knock']},
+        MultipleHitConditionAffected = false,
+        ToHitModifier                = 1.5,
+    }}
+"""]
+    for r, weight in KIPARIS_MAGS:
+        items.append(f"""
+    item {kiparis_mag(r)} {{
+        AmmoType         = gunsoftien:bullet_9x18,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTien_{kiparis_mag(r)},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = {r},
+        MountOn          = {MODULE}.KIPARIS,
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:riflemagazine,
+        Weight           = {weight},
+        WeightModifier   = {weight},
+        StaticModel      = {MODULE}.{kiparis_mag(r)},
+        WorldStaticModel = {MODULE}.{kiparis_mag(r)},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+""")
+    for part, ptype, weight, _ in KIPARIS_PARTS:
+        wl = f"        Weight          = {weight},\n        WeightModifier  = {weight},\n" if weight else ''
+        items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = {ptype},
+{wl}        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+    items.append("}\n")
+    write('scripts/GunsOfTien/items_kiparis.txt', ''.join(items))
+    # GoM repairs its SMGs with Aiming=3
+    write('scripts/GunsOfTien/fixing_kiparis.txt', f"""module Base {{
+    fixing Fix KIPARIS {{
+        Require = {MODULE}.KIPARIS,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    names[f'{MODULE}.KIPARIS'] = 'Kiparis Submachine Gun'
+    for r, _ in KIPARIS_MAGS:      # GoM's names ("MP5 30Rds 9x19mm Magazine")
+        names[f'{MODULE}.{kiparis_mag(r)}'] = f"Kiparis {r}Rds 9x18mm Magazine"
+    for part, _, _, name in KIPARIS_PARTS:
+        names[f'{MODULE}.{part}'] = name
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 if __name__ == '__main__':
     items()
     models()
@@ -5895,6 +6098,7 @@ if __name__ == '__main__':
     m3()
     galil()
     pkm()
+    kiparis()
     ppsh41()
     rpk()
     rpd()

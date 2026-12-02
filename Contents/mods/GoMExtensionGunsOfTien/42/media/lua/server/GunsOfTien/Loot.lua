@@ -53,6 +53,8 @@
     (the gun, up to 6 of its 30-round magazines, up to 6 boxes of .223: the AUG/SA was a civilian import). Its 42-round
     magazine comes loose only, one more choice in MarzGuns.World_HighCap_AR_Magazine_Spawner's list beside GoM's long
     STANAGs (placed while GoM's SpawnHighCapMags is on).
+    The OTs-02 Kiparis (shared/GunsOfTien/Kiparis.lua; user, 2026-12-02) goes where the Skorpion does, by the same
+    Extend Loot Areas rule (KIPARIS_KIT: the gun, up to 6 of its 20 / 30-round magazines, up to 6 boxes of 9x18mm).
     The PKM (shared/GunsOfTien/PKM.lua; user, 2026-12-02) is a third Soviet machine gun beside the RPKs and the RPD:
     its kit (the gun, up to 3 of its 100-round belt boxes, up to 6 boxes of GoM's 7.62x54mmR) in
     MarzGuns.World_Russian_Rifle_Spawner.
@@ -243,6 +245,15 @@ local SKORPION_KIT = {
 }
 UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Russian_Rifle_Spawner", SKORPION_KIT, "lore" }
 UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Short_SMG_Spawner", SKORPION_KIT, "extended" }
+-- The Kiparis kit (2026-12-02) goes where the Skorpion's does, by the same Extend Loot Areas rule: a Russian police
+-- gun of 1991 was in no American shop in 1993 (lore: with GoM's Russian guns; extended: the short SMG spawner)
+local KIPARIS_KIT = {
+    { items = { "GunsOfTien.KIPARIS" }, maxAmountChance = 1 },
+    { items = { "GunsOfTien.9x18Magazine20_KIPARIS", "GunsOfTien.9x18Magazine30_KIPARIS" }, maxAmountChance = 6 },
+    { items = { "GunsOfTien.9x18_Box" }, maxAmountChance = 6 },
+}
+UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Russian_Rifle_Spawner", KIPARIS_KIT, "lore" }
+UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Short_SMG_Spawner", KIPARIS_KIT, "extended" }
 UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_HighCap_Tactical_Magazine_Spawner", {
     { items = { "GunsOfTien.9x18Magazine30_SKORPION" }, maxAmountChance = 1 },
     { items = { "GunsOfTien.9x18_Box" }, maxAmountChance = 2 },

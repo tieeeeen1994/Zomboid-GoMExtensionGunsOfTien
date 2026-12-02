@@ -264,6 +264,17 @@ SpentCasingPhysics.RegisterWeaponParams({
         ejectAngle    = 90,
         spinForce     = { 20, 30 },
     },
+    -- The Kiparis (2026-12-02): out of the right side ahead of the grip, the Skorpion's light 9x18 throw sideways
+    ["GunsOfTien.KIPARIS"] = {
+        forwardOffset = 0.50,
+        sideOffset    = 0.06,
+        heightOffset  = 0.52,
+        shellForce    = 0.55,
+        sideSpread    = 50,
+        heightSpread  = 30,
+        ejectAngle    = 60,
+        spinForce     = { 20, 30 },
+    },
     -- The AC-556 (2026-12-02): GoM's Mini-14's throw (the same port, the bolt's right side)
     ["GunsOfTien.AC556"] = {
         forwardOffset = 0.37,

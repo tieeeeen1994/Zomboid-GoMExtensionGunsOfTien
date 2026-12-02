@@ -25,7 +25,7 @@ GOM = next((p for p in (os.path.expanduser("~/Library/Application Support/Steam/
                         "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/"
                         "42.16/media") if os.path.isdir(p)), None)
 ARGS = sys.argv[sys.argv.index("--") + 1:]
-OUT, WANT = ARGS[0], set(ARGS[1:]) or {"colt635", "ac556", "m3", "galil", "pkm"}
+OUT, WANT = ARGS[0], set(ARGS[1:]) or {"colt635", "ac556", "m3", "galil", "pkm", "kiparis"}
 
 
 def load(path, texture, keep):
@@ -251,6 +251,37 @@ def pkm():
     render("pkm_photo_right", (1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 4800 / 3.98 * k, 1600, 301)
 
 
+def kiparis():
+    """The Kiparis (modelled turned over, as every pistol-held gun: turned back upright here), stock folded and open,
+    its 20 and 30, and its left side framed as references/kiparis/raw/mf_001.jpg (650 x 376 px, 1.97 px a mm, muzzle
+    x 8, bore row 89) for the overlay (mirror it left-right)."""
+    pts = json.load(open(os.path.join(HERE, "kiparis_points.json")))
+    fbx = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTien_KIPARIS.fbx")
+    tex = os.path.join(TEX, "KIPARIS.png")
+    body, bolt, sf, sd = (load(fbx, tex, n) for n in ("KIPARIS_BODY", "KIPARIS_BOLT", "KIPARIS_STOCK_FOLDED",
+                                                       "KIPARIS_STOCK_DEPLOYED"))
+    mfbx = os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_KIPARIS_magazines.fbx")
+    mtex = os.path.join(TEX, "9x18Magazine20_KIPARIS.png")
+    mags = {r: load(mfbx, mtex, "9x18Magazine%d_KIPARIS" % r) for r in (20, 30)}
+    upright = Matrix.Diagonal((-1.0, 1.0, -1.0, 1.0))
+    for o in (body, bolt, sf, sd):
+        place(o)
+        o.matrix_world = upright @ o.matrix_world
+    for m in mags.values():
+        place(m, pts["magazine"])
+        m.matrix_world = upright @ m.matrix_world
+    k = pts["_extras"]["k"]
+    L0, H0 = pts["_extras"]["photo_origin_mm"]
+    centre = Vector((0.0, (L0 - 290.0) * k, (40.0 - H0) * k))
+    views("kiparis_open", [body, bolt, sd, mags[20]], centre, 640 * k)
+    show_only([body, bolt, sf, mags[30]])
+    render("kiparis_folded_30_left", (-1, 0, 0), centre, 640 * k, 1600, 700)
+    render("kiparis_folded_30_q", (0.55, 0.75, -0.35), centre, 700 * k, 1600, 900)
+    show_only([body, bolt, sf, mags[20]])
+    cL, cH = (325.0 - 8.0) / 1.97, 100.0 + (89.0 - 188.0) / 1.97
+    render("kiparis_photo_left", (-1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 650 / 1.97 * k, 1300, 752)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -276,6 +307,8 @@ def main():
         galil()
     if "pkm" in WANT:
         pkm()
+    if "kiparis" in WANT:
+        kiparis()
 
 
 main()

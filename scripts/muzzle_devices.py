@@ -214,7 +214,7 @@ DEVICES = [
 # itself. Checked against the scripts by `py scripts/muzzle_devices.py` (SwingAnim = Handgun).
 TURNED = {
     'GunsOfTien.GLOCK21', 'GunsOfTien.MICROUZI', 'GunsOfTien.MINIUZI', 'GunsOfTien.P90', 'GunsOfTien.PPK',
-    'GunsOfTien.MAKAROV', 'GunsOfTien.SKORPION', 'GunsOfTien.TMP', 'GunsOfTien.TT33', 'GunsOfTien.UZI', 'GunsOfTienPost93.HK416QR22',
+    'GunsOfTien.MAKAROV', 'GunsOfTien.SKORPION', 'GunsOfTien.KIPARIS', 'GunsOfTien.TMP', 'GunsOfTien.TT33', 'GunsOfTien.UZI', 'GunsOfTienPost93.HK416QR22',
     'GunsOfTienPost93.KEDR', 'GunsOfTienPost93.MP7A1', 'GunsOfTienPost93.MP7A2', 'GunsOfTienPost93.P90TR',
     'GunsOfTienPost93.UCP', 'GunsOfTienPost93.VECTOR9', 'GunsOfTienPost93.VECTORSDP', 'MarzGuns.COLT_SINGLE',
     'MarzGuns.DEAGLE', 'MarzGuns.DETECTIVE_38', 'MarzGuns.FIVESEVEN', 'MarzGuns.GLOCK17', 'MarzGuns.HIPOWER',
@@ -250,7 +250,7 @@ FAMILIES = {f['tag']: f for f in [
          can=(36, 190)),
     dict(tag='919', mounts=[NINE_MOUNT, OLD_NINE_MOUNT], family='9x19mm', guns=NINE_GUNS, bore=9.2, scale=0.00066,
          size=(22,) + PISTOL, can=(35, 180)),
-    dict(tag='918', mounts=[MAK_MOUNT], family='9x18mm', guns=['GunsOfTien.SKORPION', 'GunsOfTien.MAKAROV', P93 + 'BIZON', P93 + 'KEDR'],
+    dict(tag='918', mounts=[MAK_MOUNT], family='9x18mm', guns=['GunsOfTien.SKORPION', 'GunsOfTien.MAKAROV', 'GunsOfTien.KIPARIS', P93 + 'BIZON', P93 + 'KEDR'],
          bore=9.5, scale=0.000603, size=(22,) + PISTOL, can=(33, 170)),
     dict(tag='939', mounts=[A91_MOUNT], family='9x39mm', guns=[P93 + '9A91', P93 + 'VSK94'], bore=9.4,
          scale=0.000603, size=(22,) + RIFLE, can=(38, 190)),
@@ -352,7 +352,7 @@ for _m in MOUNTS:                                   # the guns the invented part
     if _m['node'] == '22LR_Muzzle_Mount_Device':
         _m['guns'] = ['GunsOfTien.PPK'] + _m['guns']
     if _m['node'] == '9x18_Muzzle_Mount_Device':
-        _m['guns'] = ['GunsOfTien.SKORPION', 'GunsOfTien.MAKAROV', P93 + 'BIZON'] + _m['guns']
+        _m['guns'] = ['GunsOfTien.SKORPION', 'GunsOfTien.MAKAROV', 'GunsOfTien.KIPARIS', P93 + 'BIZON'] + _m['guns']
 # bore fronts (muzzle_audit.py) and barrel centres (the muzzle slice's top less its half width; GoM's own muzzle
 # point where a magazine tube or ejector shroud hangs under the barrel), 2026-12-01
 CANON.update({
@@ -371,7 +371,7 @@ CANON.update({
 # our own models that get `canon` this far (game units) behind their `muzzle` point, where they have none
 # (patch_models: the generators' model files): the AUG HBAR's at the rear of its ported brake (30 mm game; it
 # screws off, an LMG part covers it)
-CANON_AT_MUZZLE = {'GunsOfTien.PPK': 0.0, 'GunsOfTien.SKORPION': 0.0, 'GunsOfTien.PPSH41': 0.0,
+CANON_AT_MUZZLE = {'GunsOfTien.PPK': 0.0, 'GunsOfTien.SKORPION': 0.0, 'GunsOfTien.KIPARIS': 0.0, 'GunsOfTien.PPSH41': 0.0,
                    'GunsOfTien.TT33': 0.0, 'GunsOfTien.MAKAROV': 0.0, P93 + 'BIZON': 0.0, P93 + 'BIZON207': 0.0, 'GunsOfTien.RPD': 0.0,
                    'GunsOfTien.SVU': 0.0, P93 + 'AUGHBAR': 0.0300}
 # revolvers take no suppressor (the cylinder gap; user, 2026-12-01: drop the cans from the revolvers, keep the
