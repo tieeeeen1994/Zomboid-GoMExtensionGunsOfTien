@@ -31,7 +31,7 @@ module GunsOfTien {
         DisplayCategory              = Weapon,
         ItemType                     = base:weapon,
         SubCategory                  = Firearm,
-        AttachmentType               = Holster,
+        AttachmentType               = HolsterSmall,
         Tags                         = base:hasmetal;base:firearm,
         Weight                       = 0.73,
         MetalValue                   = 30.0,

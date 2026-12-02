@@ -3,7 +3,7 @@ Four new guns in the main mod, and drum magazines for every gun that had none an
 
 New guns (main mod)
 - M3A1 "grease gun" (.45 ACP): the US Army's submachine gun, still the tank crews' gun in 1993. Its own 30-round magazine, and Guns of Marz's MAC-10 magazines fit it (its own 30 fits Guns of Marz's MAC-10 too). Sliding wire stock, automatic only at a slow 450 rounds a minute. Found in army gun storage and army trucks, and with the wartime guns.
-- Makarov PM (9x18mm Makarov): the Soviet pistol, a legal import from 1991. Carried by civilian zombies and sold in gun stores, with 9x18mm boxes.
+- Makarov PM (9x18mm Makarov): the Soviet pistol, a legal import from 1991, small enough for the ankle holster. Carried by civilian zombies and sold in gun stores, with 9x18mm boxes.
 - Colt Model 635 (9x19mm): Colt's AR-15 submachine gun of US police, the DEA and the Marshals, on Guns of Marz's XM177 with the A2 upper's brass deflector. Takes the Uzi magazines. Found with the police SMGs.
 - Ruger AC-556 (5.56x45mm): the select-fire Mini-14 sold to police only, on Guns of Marz's Mini-14. Automatic, three-round bursts or single shots. Takes the Mini-14's magazines and drums. Found with the police rifles.
 

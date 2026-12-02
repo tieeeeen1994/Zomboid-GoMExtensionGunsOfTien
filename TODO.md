@@ -59,7 +59,7 @@ User, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635". CLAUDE.md "M
 pages preview55 / preview56. Models not yet seen by the user.
 
 - [ ] **Review the models** (tmp/review renders, the workshop pages), then merge four-guns into main.
-- [ ] **Makarov PM**: GoM's pistol reload, the slide back on each shot, the 8 in the off hand, Hot Brass; its kits
+- [ ] **Makarov PM**: GoM's pistol reload, the slide back on each shot, the 8 in the off hand, Hot Brass, the ankle holster; its kits
       with the civilian and import pistols.
 - [ ] **M3**: Thompson reload and SMG stance, its 30 and GoM's MAC-10 30 / 40 on the gun and in the off hand, its 30 on GoM's MAC-10
       (placed in GoM's MAC-10 space, in the off hand there with its Thompson prop point), automatic only, the

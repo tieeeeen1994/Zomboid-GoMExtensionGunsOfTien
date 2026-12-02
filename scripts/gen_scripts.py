@@ -4181,7 +4181,8 @@ def makarov():
     # (HitChance 44, Aimingtime 26), a light blowback gun's snappy recoil (RecoilDelay 13), range 18; eight rounds,
     # 730 g (GoM's M1911: 1.1 for 1105 g, so 0.73); famously reliable (jam 1, condition 1 in 220). Sound from
     # sound_model.py's formula (9x18mm from a 3.7" barrel: 106 / 30; GoM's 9mm pistols 114 / 33), GoM's 9mm shot and
-    # M9 handling sounds. Holster as GoM's pistols.
+    # M9 handling sounds. HolsterSmall (user, 2026-12-02: 161 mm and 0.73 kg,
+    # GoM's snub Detective .38's size; the PPK's and Micro Uzi's), so vanilla's ankle holster takes it too.
     item = f"""module {MODULE} {{
 
     item MAKAROV {{
@@ -4215,7 +4216,7 @@ def makarov():
         DisplayCategory              = Weapon,
         ItemType                     = base:weapon,
         SubCategory                  = Firearm,
-        AttachmentType               = Holster,
+        AttachmentType               = HolsterSmall,
         Tags                         = base:hasmetal;base:firearm,
         Weight                       = 0.73,
         MetalValue                   = 30.0,

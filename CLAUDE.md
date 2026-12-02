@@ -4323,7 +4323,7 @@ after asking for guns "that ha[ve] existing stuff in our calibres". All four pre
   `render_makarov.py`): 161 mm, its own 8 (`9x18Magazine8_MAKAROV`, profile "9x18mm Makarov PM"), modelled upside down
   like every pistol-held gun (TURNED), the slide swapped on firing (`slide_fired`), GoM's pistol reload; stats under
   GoM's 9mm service pistols (0.7-1.0, crit 15, hit 44, aim 26, recoil 13, range 18, 0.73 kg, sound 106 / 30), 600 rpm
-  in RealSingleFire. The 9x18 muzzle mount (family 918) at the muzzle (CANON_AT_MUZZLE): its barrel is not threaded,
+  in RealSingleFire; HolsterSmall (user, 2026-12-02: the ankle holster, as GoM's Detective .38 and our PPK). The 9x18 muzzle mount (family 918) at the muzzle (CANON_AT_MUZZLE): its barrel is not threaded,
   as the TT-33's and Skorpion's take the mount the same way. Loot: a legal import from 1991 (East German / Bulgarian
   surplus), so the civilian handgun and imported pistol spawners, as the PPK's kits, with 9x18 boxes.
 - **M3A1** (.45 ACP; `build_m3.py`, photo `references/m3`, overlay checked in `render_2026_12_guns.py m3`): its own

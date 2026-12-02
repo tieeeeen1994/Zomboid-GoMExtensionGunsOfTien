@@ -327,6 +327,7 @@ vz. 82 and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires th
   star, the safety on the slide
 - Hits a little softer than Guns of Marz's 9mm service pistols, quieter, light and quick to aim
 - No attachments: no rail and no threaded barrel
+- Small enough for the ankle holster, as Guns of Marz's Detective .38
 - A legal import from 1991 (East German and Bulgarian surplus): carried by civilian zombies and sold in gun stores
   with Guns of Marz's imported pistols, with 9x18mm boxes
 
