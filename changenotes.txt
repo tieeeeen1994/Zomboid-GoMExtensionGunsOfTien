@@ -1,3 +1,0 @@
-3.28.1
-
-- Fix issues from the four new guns. Also fix a bad API call from Gunworks.
