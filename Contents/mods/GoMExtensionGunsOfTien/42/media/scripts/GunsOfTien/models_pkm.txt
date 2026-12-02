@@ -6,7 +6,7 @@ module GunsOfTien {
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.5210 0.0301, rotate = -90.0000 0.0000 -180.0000, }
         attachment canon { offset = 0.0000 0.4920 0.0301, rotate = 0.0000 0.0000 0.0000, }
-        attachment magazine { offset = -0.0036 0.1275 -0.0109, rotate = 0.0000 0.0000 0.0000, }
+        attachment magazine { offset = -0.0036 0.1471 -0.0078, rotate = 0.0000 0.0000 0.0000, }
         attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
     }
 
@@ -27,6 +27,6 @@ module GunsOfTien {
         texture  = weapons/GunsOfTien/762x54Box100_PKM,
         cullFace = None,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
-        attachment Bip01_Prop2 { offset = 0.0143 0.0539 0.0016, rotate = -64.1581 20.8578 -90.9064, }
+        attachment Bip01_Prop2 { offset = 0.0173 0.0607 0.0060, rotate = -64.1581 20.8578 -90.9064, }
     }
 }

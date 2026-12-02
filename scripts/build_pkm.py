@@ -53,7 +53,9 @@ kit.MATS[:] = MATS
 
 BORE = 100.0
 L0, H0 = 864.0, 50.0                 # the grip's rear-top (the SCAR's, RPD's and Galil's origin rule)
-BOX_TOP = (652.5, 32.0)              # the middle of the box's top, on its bracket under the feed
+# the middle of the box's top, up on the bracket's rail under the feed guide (2026-12-03, user: "The pkm mag looks
+# like it's floating"; the box is 84 x 145 mm in side view on Commons' c_003 / c_017, not 145 x 120)
+BOX_TOP = (620.0, 37.0)
 BOX_X = -6.0                         # the box hangs a little to the right, under the feed opening
 BIPOD_HINGE = (290.0, 40.0)         # in the yoke under the gas block
 BIPOD_FOLDED = (268.0, 566.0, 33.0)  # the folded legs lie level from L 268 to their spade feet at 566, H 33
@@ -260,15 +262,19 @@ def build_box():
     carrying handle folded on the lid."""
     b = kit.Builder()
     bL, bH = BOX_TOP
-    w = 29.0
+    w = 27.0
     def loc(L, H):
         return (bL - L, H - bH)
-    kit.slab(b, [loc(L, H) for L, H in [(580.0, 32.0), (725.0, 32.0), (725.0, -88.0), (580.0, -88.0)]], [], w, 2.0, 1,
-             "box", 0.0)
-    kit.slab(b, [loc(L, H) for L, H in [(578.0, 32.0), (727.0, 32.0), (727.0, 24.0), (578.0, 24.0)]], [], w + 1.2,
+    # the can, its lid's rim at the top (the bracket's rail runs into it), the latch plate and knob on the right face
+    kit.slab(b, [loc(L, H) for L, H in [(578.0, 37.0), (662.0, 37.0), (662.0, -108.0), (578.0, -108.0)]], [], w, 2.0,
+             1, "box", 0.0)
+    kit.slab(b, [loc(L, H) for L, H in [(576.5, 37.0), (663.5, 37.0), (663.5, 27.0), (576.5, 27.0)]], [], w + 1.0,
              1.0, 1, "box", 0.0)
-    kit.slab(b, [loc(L, H) for L, H in [(610.0, 32.0), (695.0, 32.0), (695.0, 36.0), (610.0, 36.0)]], [], 4.0, 1.0, 1,
-             "dark", 0.0)
+    for v in kit.slab(b, [loc(L, H) for L, H in [(608.0, -36.0), (632.0, -36.0), (628.0, -88.0), (612.0, -88.0)]],
+                      [], 0.8, 0.4, 1, "box", 0.0):
+        v.co.x -= w + 0.6
+    b.lathe("x", (0.0, bL - 620.0, -80.0 - bH), [(-w - 1.0, 0.0), (-w - 1.0, 3.0), (-w - 4.5, 3.0), (-w - 4.5, 0.0)],
+            seg=10, mat="metal")
     return b.to_object(BOX)
 
 
@@ -320,7 +326,12 @@ def paint(maps, kind):
         col[steel & side & (np.abs(H - 122.0) < 0.7) & (L > 600.0) & (L < 860.0)] *= 0.55
     if kind == "box":
         bx = mat == MATS.index("box")
-        col[bx & side & ((np.abs(H + 28.0) < 1.0) | (np.abs(H - 4.0) < 1.0))] *= 0.7        # pressed ribs
+        Lb, Hb = BOX_TOP[0] - p[..., 1], p[..., 2] + BOX_TOP[1]           # the box bakes in its own frame
+        col[bx & side & (np.abs(Hb + 36.0) < 1.0)] *= 0.55                              # the lid's hinged seam
+        for la, lb in ((584.0, 604.0), (610.0, 630.0), (636.0, 656.0)):                  # the lid's pressed panels
+            panel = bx & side & (Hb > -28.0) & (Hb < 16.0) & (Lb > la) & (Lb < lb)
+            edge = panel & ((Lb < la + 1.2) | (Lb > lb - 1.2) | (Hb < -26.8) | (Hb > 14.8))
+            col[edge] *= 0.6
     col = common(maps, col)
     return np.clip(col, 0, 255)
 

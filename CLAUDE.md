@@ -4505,6 +4505,13 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
     mm). 3 the leaf's base 12 mm shorter. 4 (openings) the handle's arm a wide plate from the barrel's collar up to
     the grip (a thin bar left a hole the photo has dark); the box mount a solid web tapering to its rail with a
     spring wire at each end (it was an open frame). 5 the handle grip's underside level to the cover.
+    Then the user, on the sheets: "The pkm mag looks like it's floating". The 100-round box had been guessed (145
+    long, 120 tall, its rear half 18 mm under the receiver with nothing between); Commons' PKMs with the box on
+    (references/pkm/raw/c_003 right 3/4, c_017 right side; `ref_hunt.py search pkm c "PKM machine gun"`) show it
+    84 mm along the gun and about 145 tall, centred under the ribbed feed guide, its top up on the bracket's rail.
+    Now L 578-662, H 37 to -108, 54 wide; the lid's rim, its hinged seam at H -36, three pressed panels, the latch
+    plate and knob on the right face. BOX_TOP (620, 37): the `magazine` point moved and the box's Bip01_Prop2
+    follows its bounds (gen_scripts.py rerun).
   - **Kiparis** (5 passes + check; mf_001 is 650 px, so small parts were read at 7.9-11.8 px a mm and checked on
     Tula's museum shots): 1 the guard a round loop from the receiver's bottom (now down to H 68 between the
     housing and the grip: it stopped at 77 and left a slot) into the grip, with its spur forward-down; the trigger
