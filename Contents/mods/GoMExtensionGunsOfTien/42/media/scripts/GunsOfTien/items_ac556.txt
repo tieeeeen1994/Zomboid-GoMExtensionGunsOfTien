@@ -36,7 +36,7 @@ module GunsOfTien {
         Weight                      = 2.9,
         MetalValue                  = 50.0,
         FireMode                    = Auto,
-        FireModePossibilities       = Auto/Single,
+        FireModePossibilities       = Auto/Burst/Single,
         CyclicRateMultiplier        = 1.0,
         IsAimedFirearm              = true,
         Ranged                      = true,

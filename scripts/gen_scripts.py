@@ -5352,8 +5352,8 @@ def colt635():
 # copied from GoM's own script at every run (its bolt, magazines, top rail and optics, AR mount and cans, sounds), with
 # the AC-556's body, select fire, the main mod's Beta C-Mag for the Mini-14 (Post-93's ProMag 65 adds its own line).
 # Stats: GoM's Mini-14 (18.5": 1.1-1.7, crit 25, hit 40, aim 45, recoil 15, range 50) unchanged but for the fire control:
-# Auto / Single (Ruger's three-round burst has no mode of its own in Gunworks: GoM's guns give none), a heavier
-# action (3.0 kg: 2.9 against GoM's 2.8).
+# Auto / Burst / Single as the real selector (Gunworks' RealBurst, three rounds; GoM's M4A1 has the same
+# Auto/Burst/Single line), a heavier action (3.0 kg: 2.9 against GoM's 2.8).
 AC556_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ac556_points.json')
 
 
@@ -5366,7 +5366,7 @@ def ac556():
     a = gom.index('    item MINI_14 {')
     b = gom.index('\n    }\n', a) + 7
     item = gom[a:b]
-    rep = {'Weight': '2.9', 'FireMode': 'Auto', 'FireModePossibilities': 'Auto/Single',
+    rep = {'Weight': '2.9', 'FireMode': 'Auto', 'FireModePossibilities': 'Auto/Burst/Single',
            'Icon': f'{MODULE}_AC556', 'WeaponSprite': f'{MODULE}.AC556',
            'MinSightRange': str(SIGHT['AC556'][0]), 'MaxSightRange': str(SIGHT['AC556'][1])}
     for k, v in rep.items():
@@ -5409,7 +5409,8 @@ def ac556():
 # Stats between GoM's MAC-10 (5.75": 0.7-1.1) and Thompson (10.5": 1.0-1.6, hit 50, aim 40, recoil 15, range 30) for
 # its 8" barrel: 0.9-1.4, crit 20, hit 50 (450 rpm holds on target), aim 38, recoil 14, range 28; 3.7 kg drawn as GoM's
 # Thompson is (4.0 for 4.9 kg): 3.0. Sound from sound_model.py's formula (.45 from 8"): 70 / 20; GoM's Thompson's
-# shot and handling sounds.
+# shot and handling sounds. Its own 30 fits GoM's MAC-10 too (its MountOn; M3.lua adds it to GoM's "45 MAC10" profile
+# and GoM's MAC-10 a model line for {M3_MAG}_GoM, built in GoM's MAC-10 space by build_m3.py).
 M3_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'm3_points.json')
 M3_MAG = '45Magazine30_M3'
 M3_MODELS = {'MarzGuns.45Magazine30_MAC10': '45Magazine30_M3', 'MarzGuns.45Magazine40_MAC10': '45Magazine40_M3',
@@ -5444,7 +5445,13 @@ def m3():
         texture  = {tex}/M3,
         cullFace = None,
     }}
-{mags}}}
+{mags}
+    model {M3_MAG}_GoM {{
+        mesh     = weapons/magazines/GunsOfTien_M3_magazines|{M3_MAG}_GoM,
+        texture  = {tex}/{M3_MAG},
+        cullFace = None,
+    }}
+}}
 """)
     rel = 'scripts/MarzWeapons/items/weapons/smgs.txt'
     path = next(os.path.join(r, rel) for r in gom_data.GOM if os.path.isfile(os.path.join(r, rel)))
@@ -5455,7 +5462,8 @@ def m3():
     rep = {'MinDamage': '0.9', 'MaxDamage': '1.4', 'Aimingtime': '38', 'RecoilDelay': '14', 'MaxRange': '28.0',
            'MinSightRange': str(SIGHT['M3'][0]), 'MaxSightRange': str(SIGHT['M3'][1]), 'MaxHitcount': '1',
            'Weight': '3.0', 'MagazineType': f'{MODULE}.{M3_MAG}', 'Icon': f'{MODULE}_M3',
-           'WeaponSprite': f'{MODULE}.M3', 'SoundRadius': '70', 'SoundVolume': '20'}
+           'WeaponSprite': f'{MODULE}.M3', 'SoundRadius': '70', 'SoundVolume': '20',
+           'FireModePossibilities': 'Auto'}     # automatic only, as the real gun (and our M249 / RPD)
     for k, v in rep.items():
         item, n = re.subn(r'(\n        %s\s*=\s*)[^,\n]+,' % re.escape(k), r'\g<1>%s,' % v, item)
         assert n == 1, k
@@ -5478,7 +5486,7 @@ def m3():
         Icon             = GunsOfTien_{M3_MAG},
         ItemType         = base:weaponpart,
         MaxAmmo          = 30,
-        MountOn          = {MODULE}.M3,
+        MountOn          = {MODULE}.M3;MarzGuns.MAC10,
         PartType         = Clip,
         Tags             = base:hasmetal;base:riflemagazine,
         Weight           = 0.1,

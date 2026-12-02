@@ -33,4 +33,10 @@ module GunsOfTien {
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
         attachment Bip01_Prop2 { offset = 0.0031 0.0939 0.0025, rotate = -87.5316 0.6323 -109.3767, }
     }
+
+    model 45Magazine30_M3_GoM {
+        mesh     = weapons/magazines/GunsOfTien_M3_magazines|45Magazine30_M3_GoM,
+        texture  = weapons/GunsOfTien/45Magazine30_M3,
+        cullFace = None,
+    }
 }

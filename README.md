@@ -336,16 +336,17 @@ vz. 82 and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires th
   stamped steel tube, the cocking crank on the right, its sliding wire stock (in or out, as Guns of Marz's MAC-10
   stock)
 - Its own 30-round magazine, and Guns of Marz's MAC-10 30 and 40 fit it (the .45 MAC-10 was built round the M3's
-  magazine)
-- Automatic at a slow 450 rounds a minute, easy to keep on target; reloaded and held as Guns of Marz's Thompson
+  magazine); its own 30 fits Guns of Marz's MAC-10 too
+- Automatic only, as the real gun, at a slow 450 rounds a minute, easy to keep on target; reloaded and held as Guns of Marz's Thompson
 - The .45 muzzle mount and the .45 muzzle parts on its barrel; no rail
 - Found in army gun storage and army trucks (Fort Knox's tank crews) and with Guns of Marz's wartime guns, with its
   magazines and .45 boxes
 
 ## Colt 635
 
-- Colt's Model 635 9mm submachine gun (1982; US police, the DEA, the Marshals), built on Guns of Marz's XM177: its
-  sliding stock, the AR charging handle, automatic at 900 rounds a minute or single shots
+- Colt's Model 635 9mm submachine gun (1982; US police, the DEA, the Marshals), built on Guns of Marz's XM177 with the
+  A2 upper's brass deflector behind the ejection port: its sliding stock, the AR charging handle, automatic at 900
+  rounds a minute or single shots
 - Takes the Uzi magazines (Colt's 9mm magazines are made from Uzi ones): 20, 25, 32, 40, 50 and the 9mm C-Mag
 - Guns of Marz's rails, optics, foregrips, lights and lasers as on its XM177; the 9mm muzzle mount and parts
 - Found with Guns of Marz's police SMGs and on SWAT zombies, with Uzi magazines and 9mm boxes
@@ -353,8 +354,8 @@ vz. 82 and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires th
 ## AC-556
 
 - Ruger's AC-556, the select-fire Mini-14 sold only to police and government (1979), built on Guns of Marz's Mini-14:
-  the fire selector on the right of the receiver, a bayonet lug under the barrel, automatic at 750 rounds a minute or
-  single shots
+  the fire selector on the right of the receiver, a bayonet lug under the barrel, automatic at 750 rounds a minute,
+  three-round bursts or single shots
 - Takes the Mini-14's magazines: Guns of Marz's 10, 20 and 30, Beta's 100-round C-Mag, with the Post-93 add-on
   ProMag's 65-round drum
 - Guns of Marz's top rail and optics, its AR muzzle mount and cans, and the real AR muzzle devices

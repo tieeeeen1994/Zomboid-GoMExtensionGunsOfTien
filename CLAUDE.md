@@ -4334,10 +4334,13 @@ after asking for guns "that ha[ve] existing stuff in our calibres". All four pre
   hit 50, aim 38, recoil 14, range 28, 3.0, sound 70 / 20 from sound_model.py). Feed: its own `45Magazine30_M3` (its
   Bip01_Prop2 from GoM's Thompson box via `prop2_moved`) and GoM's MAC-10 30 / 40, drawn on the M3 as
   `45Magazine30_M3` / `45Magazine40_M3` (GoM's mesh is at GoM's size and in another axis frame), profile ".45 ACP M3",
-  the MAC-10 magazines' MountOn appended. Ours does not go on GoM's MAC-10: a `_GoM` model line as the RPK's on the
-  AK-47 would need GoM's magazine axis frame (its 30 is 0.169 long along data y, ours along z); left for the user to
-  ask. Stock: GoM's `MAC10_Integrated_Stock_Folded / _Deployed` parts and stats (FoldingStock, found folded). 450 rpm,
-  Auto / Single (every GoM automatic keeps a single mode, its M60 too), Thompson reload and SMG stance, Hot Brass out
+  the MAC-10 magazines' MountOn appended. Ours fits GoM's MAC-10 too (user, 2026-12-02): its MountOn, GoM's "45 MAC10"
+  profile, and a DoParam model line on GoM's MAC-10 (as RPK.lua's on the AK-47) for `45Magazine30_M3_GoM`, our 30
+  rebuilt by build_m3.py in GoM's MAC-10 space: GoM draws its MAC-10 magazines in the gun's own space (no `magazine`
+  attachment on either model) and the MAC-10 is modelled upside down, GoM's 30 there at x +-0.0106, y 0.0254-0.0567,
+  z -0.0433 (top) to 0.1261 in the art scripts' game frame; ours turned 180 degrees about y, scaled 1.1466 (GoM's
+  length) and its top's middle on GoM's. Stock: GoM's `MAC10_Integrated_Stock_Folded / _Deployed` parts and stats (FoldingStock, found folded). 450 rpm,
+  automatic only (`FireModePossibilities = Auto`, user 2026-12-02; our M249 and RPD the same), Thompson reload and SMG stance, Hot Brass out
   to the right. ACP45_GUNS (the .45 mount and parts at its muzzle). Loot (lore): World_Army_Rifle_Spawner (the M3A1
   was the US tank crews' gun into the 1990s; Fort Knox, the Armor School, is in Knox County) and
   World_Oldies_Spawner beside the Thompson, as GoM's kits (6 magazines, 6 boxes).
@@ -4345,11 +4348,15 @@ after asking for guns "that ha[ve] existing stuff in our calibres". All four pre
   magwell block textured from a dark patch of the same texture; GoM's XM177 item copied (stats 1.0-1.6, hit 52, aim 36,
   recoil 12, range 32, 2.1), XM177 stock parts, AR bolt / handle, `ar15_rifle` reload, 900 rpm; joins the main mod's
   "9x19mm Uzi" profile (Colt's magazines are modified Uzi ones), Rails.Register as the XM177; NINE_GUNS. Kept from
-  GoM's XM177: its A1-style upper; the real 635 has an A2 upper with a brass deflector (not modelled). Loot: the
+  GoM's XM177: its A1-style upper and teardrop forward assist, with the A2's brass deflector added (user,
+  2026-12-02; `DEFLECTOR` in build_colt635.py: a wedge behind the ejection port, the port's height, face forward,
+  textured from GoM's upper beside it; GoM's M16A2 and M4A1 share the XM177's receiver mesh, none has one to copy). Loot: the
   police SMG spawner beside the Uzi, its Uzi 20 / 32.
 - **AC-556** (5.56; `build_ac556.py`): GoM's Mini-14 body plus a fire selector on the right rear of the receiver and
-  a bayonet lug under the barrel (both boxes on a blued-steel texture patch); GoM's MINI_14 item copied, Auto / Single
-  (Ruger's three-round burst has no Gunworks mode), 2.9 kg; GoM's "Mini14" profile (so the main mod's C-Mag and
+  a bayonet lug under the barrel (both boxes on a blued-steel texture patch); GoM's MINI_14 item copied, Auto / Burst
+  / Single as the real selector (Gunworks' `RealBurst`: `RateOfFire.BURST_DEFAULT_COUNT` 3 rounds at the gun's rpm,
+  then `BURST_DELAY_MS` 500 before the next; GoM's M4A1 has the same line; an earlier note here that Gunworks has no
+  burst mode was wrong), 2.9 kg; GoM's "Mini14" profile (so the main mod's C-Mag and
   Post-93's ProMag 65, whose DoParam line now names it too), the Mini-14 bolt and `mini14_marz` reload (GoMReloads),
   750 rpm, top rail + optics, AR devices (MuzzleFamilies). Loot: police rifle spawner only (sold to police and
   government).

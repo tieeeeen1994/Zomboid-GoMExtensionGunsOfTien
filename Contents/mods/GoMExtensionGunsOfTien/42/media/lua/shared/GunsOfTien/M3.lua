@@ -4,10 +4,10 @@
 
     - feed: its own 30-round magazine and GoM's MAC-10 30 and 40 (the .45 MAC-10 was built round the M3's
       magazine), one profile of their own, all in GoM's ".45 ACP" family; the MAC-10's magazines list the M3 in
-      their MountOn. Ours does not go on GoM's MAC-10 (GoM's gun has no model line for it);
-    - about 450 rounds a minute (the M3A1's slow open bolt), Auto / Single as every automatic GoM gun (its
-      M60 too: the real M3 is automatic only, single shots by trigger control); GoM's Thompson spread halved for
-      the slow rate;
+      their MountOn. Ours fits GoM's MAC-10 the same way: GoM's "45 MAC10" profile, its MountOn (items_m3.txt) and a
+      model line on GoM's MAC-10 for 45Magazine30_M3_GoM (our mesh in GoM's MAC-10 space, build_m3.py);
+    - about 450 rounds a minute (the M3A1's slow open bolt), automatic only as the real gun (user, 2026-12-02; our
+      M249 and RPD too); GoM's Thompson spread halved for the slow rate;
     - no bolt part: the bolt shows only through the ejection port, under its cover;
     - reload: GoM's Thompson reload (GoMReloads.lua), the magazine in the off hand at its own size;
     - held with GoM's SMG stance, as GoM holds its Thompson (GripStances.lua);
@@ -38,6 +38,19 @@ local STOCK_DEPLOYED = "MarzGuns.MAC10_Integrated_Stock_Deployed"
 Magazine.RegisterMagazineProfile(".45 ACP M3", { OWN, MAC10_MAGS[1], MAC10_MAGS[2] })
 Magazine.RegisterWeaponWithProfile(".45 ACP M3", M3)
 Ammo.RegisterMultipleItemsWithFamilies({ [".45 ACP"] = { OWN } })
+
+-- Ours on GoM's MAC-10: GoM's profile appended to, and a model line on GoM's gun (DoParam adds to the script's list
+-- and every MAC-10 shares it, as RPK.lua does on GoM's AK-47). Once per script object: rebuilt when a game is left.
+Magazine.RegisterMagazineProfile("45 MAC10", { OWN })
+local gomMac10Done = {}
+local function gomMac10Model()
+    local script = ScriptManager.instance:getItem("MarzGuns.MAC10")
+    if not script or gomMac10Done[script] then return end
+    gomMac10Done[script] = true
+    script:DoParam("ModelWeaponPart = " .. OWN .. " " .. OWN .. "_GoM magazine magazine")
+end
+Events.OnGameBoot.Add(gomMac10Model)
+Events.OnInitGlobalModData.Add(gomMac10Model)
 
 RateOfFire.RegisterWeapon(M3, { rpm = 450, enableSpread = true, sustainedSpread = 0.15, maxSpread = 3.0 })
 ReloadAnim.RegisterWeapon(M3, require("GunsOfTien/GoMReloads").profile("thompson_marz"))

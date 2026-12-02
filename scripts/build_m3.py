@@ -5,7 +5,8 @@
 Writes (M = Contents/mods/GoMExtensionGunsOfTien/42/media):
     M/models_X/weapons/firearms/GunsOfTien_M3.fbx            M3_BODY, M3_STOCK
     M/models_X/weapons/magazines/GunsOfTien_M3_magazines.fbx 45Magazine30_M3, 45Magazine40_M3 (GoM's MAC-10
-                                                             magazines drawn as M3 magazines on this gun)
+                                                             magazines drawn as M3 magazines on this gun),
+                                                             45Magazine30_M3_GoM (ours on GoM's MAC-10)
     M/textures/weapons/GunsOfTien/M3.png                      256
     M/textures/weapons/GunsOfTien/45Magazine30_M3.png         128 (both magazines)
     scripts/m3_points.json                                   attachment points (game space)
@@ -59,6 +60,13 @@ L0, H0 = TRIGGER_L + 57.5, BORE - 16.0      # GoM's M24 rule for a straight stoc
 MAG_POINT = (250.5, 95.0)                   # the middle of the magazine's top, up in the housing
 MAG_DEPTH, MAG_HALF = 44.0, 11.0
 MAG_LEN = {30: 245.0, 40: 245.0 + 10 * 4.4}
+# Our 30 on GoM's MAC-10 (user, 2026-12-02): GoM draws its MAC-10 magazines in the gun's own space (neither model has a
+# "magazine" attachment), and GoM's MAC-10 is modelled upside down (the pistol rule: +z down, the magazine hanging
+# along +z). GoM's 30 there (smgs.fbx, game frame): x -0.0106..0.0106, y 0.0254..0.0567, z -0.0433 (its top) ..0.1261.
+# So ours is turned 180 degrees about y, scaled to GoM's length (0.1694 / 0.1477: GoM's MAC-10 at about 0.00069 a mm)
+# and its top's middle put on GoM's.
+GOM_MAC10_TOP = (0.0, (0.0254 + 0.0567) / 2, -0.0433)
+GOM_MAC10_SCALE = round((0.1261 + 0.0433) / (MAG_LEN[30] * K), 4)
 STOCK_TRAVEL = 178.0                        # 757 mm out, 579 in
 
 
@@ -167,6 +175,20 @@ BASE = {"steel": (60, 61, 63), "metal": (50, 51, 54), "dark": (20, 20, 21), "mag
         "brass": (156, 122, 64)}
 
 
+def gom_mac10_copy(mag):
+    """45Magazine30_M3 as 45Magazine30_M3_GoM, in GoM's MAC-10 space (GOM_MAC10_TOP). Mesh data is game (x, y, -z)
+    (kit.Builder.to_object); the turn about y keeps the winding."""
+    me = mag.data.copy()
+    me.name = mag.name + "_GoM"
+    s, (tx, ty, tz) = GOM_MAC10_SCALE, GOM_MAC10_TOP
+    for v in me.vertices:
+        x, y, z = v.co                                  # data: game z = -z
+        v.co = (-x * s + tx, y * s + ty, -z * s - tz)   # game (-x, y, -z) s + t, back to data
+    ob = bpy.data.objects.new(me.name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
 def common(maps, col, mat):
     p, n = maps["pos"], maps["nrm"]
     ao_s, ao_b, edge = maps["occ"][..., 0], maps["occ"][..., 1], maps["occ"][..., 2]
@@ -271,6 +293,7 @@ def main():
     texture([body, stock], [[body], [stock]], ["body", "stock"], 256, os.path.join(TEX_DIR, "M3.png"))
     for m in mags:
         texture([m], [[m]], ["mag"], 128, os.path.join(TEX_DIR, m.name + ".png"))
+    mags.append(gom_mac10_copy(mags[0]))       # after the texture: it shares the 30's UVs and texture
     bounds = {o.name: kit.bounds_of(o) for o in [body, stock] + mags}
     pts = points(bounds)
     bounds["M3_STOCK_folded"] = kit.bounds_of(stock, (0, STOCK_TRAVEL * K, 0))

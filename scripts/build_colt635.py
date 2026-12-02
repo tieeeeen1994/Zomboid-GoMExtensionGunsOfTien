@@ -15,6 +15,11 @@ of flash hider), where the XM177's 11.5" barrel carries its 4.2" moderator.
   barrel stub to 44 mm, the moderator squeezed into a 57 mm birdcage (MAP), the rest unchanged;
 - the magazine well block (COLT635 in the body: the block at the rear of the well, behind the magazine) textured from
   a dark patch of GoM's own texture (its lower receiver), so the gun stays one mesh on GoM's XM177 texture;
+- the A2 upper's brass deflector (user, 2026-12-02: the real 635 has Colt's A2 upper, GoM's XM177 the A1 one): a wedge
+  on the right of the upper behind the ejection port, the port's height, ahead of the forward assist, its flat face forward, sloping back
+  into the receiver (DEFLECTOR; GoM's XM177 upper read off its mesh and the review renders: the right wall at x
+  -0.0088, the port's rear edge at y 0.060, the bore at z 0.0258), textured from GoM's own upper beside it. GoM's
+  teardrop forward assist stays (the 635's is round);
 - GoM's XM177 bolt, AR15 charging handle and XM177 stock are drawn by the item's lines, as on the XM177.
 The magazines are the main mod's Uzi magazines (the "9x19mm Uzi" profile, Beta's 9mm C-Mag included), hung from a
 `magazine` point at the well's front: the Uzi magazine is 33 mm deep against the STANAG's 63, so its middle is 15 mm
@@ -58,6 +63,11 @@ GOM_MAG_Y = 0.1015              # GoM's `magazine` (the STANAG's feed lips, its 
 STANAG_HALF, UZI_HALF = 31.5 * R, 16.5 * R
 MAG_Y = GOM_MAG_Y - STANAG_HALF + UZI_HALF
 BLOCK = dict(x=10.6 * R, y0=MAG_Y + UZI_HALF + 0.3 * R, y1=GOM_MAG_Y + STANAG_HALF - 0.5 * R)
+# the deflector (game space, +x the gun's left): its face 1 mm behind the port, 22 mm long, as tall as the port and
+# over it to the upper's shoulder (references/colt635 commons_004: a block the port's height beside its rear edge),
+# 36 mm, standing 11 mm off the wall at its face (the real one about 7 mm off an A2 upper's flat side, GoM's wall
+# being 2 mm further in), its inner edge 1 mm inside the wall
+DEFLECTOR = dict(wall=-0.0082, out=-0.0150, y_face=0.0594, y_back=0.0462, z0=0.0180, z1=0.0398)
 
 
 def ymap(y):
@@ -129,6 +139,26 @@ def main():
         for k, l in enumerate(f.loops):
             l[uv].uv = u0 + Vector(((k % 2) * 0.002, (k // 2) * 0.002))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[-6:])
+    # the brass deflector: a wedge, data space (x, y, -z)
+    D = DEFLECTOR
+    target = Vector((D["wall"] - 0.0006, (D["y_face"] + D["y_back"]) / 2, -(D["z0"] + D["z1"]) / 2))
+    best, best_d = None, 1e9
+    for f in bm.faces:
+        d = (f.calc_center_median() - target).length
+        if d < best_d and f.normal.x < -0.8:
+            best, best_d = f, d
+    u1 = sum((l[uv].uv for l in best.loops), Vector((0, 0))) / len(best.loops)
+    w = [bm.verts.new(c) for c in (
+        (D["wall"], D["y_face"], -D["z0"]), (D["out"], D["y_face"], -D["z0"]), (D["out"], D["y_face"], -D["z1"]),
+        (D["wall"], D["y_face"], -D["z1"]), (D["wall"], D["y_back"], -D["z0"]), (D["wall"], D["y_back"], -D["z1"]))]
+    tris = [[w[0], w[1], w[2], w[3]], [w[1], w[4], w[5], w[2]], [w[0], w[4], w[1]], [w[3], w[2], w[5]],
+            [w[0], w[3], w[5], w[4]]]
+    for q in tris:
+        f = bm.faces.new(q)
+        f.material_index = best.material_index
+        for k, l in enumerate(f.loops):
+            l[uv].uv = u1 + Vector(((k % 2) * 0.002, (k // 2) * 0.002))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[-5:])
     new = bpy.data.meshes.new("COLT635_BODY")
     bm.to_mesh(new)
     bm.free()
@@ -152,6 +182,7 @@ def main():
     with open(POINTS, "w") as fh:
         json.dump(pts, fh, indent=2)
         fh.write("\n")
+    print("COLT635 deflector textured from a face %.4f off" % best_d)
     print("COLT635 moved %d vertices, muzzle %.4f, magazine %.4f, well bottom %.4f" % (moved, MUZZLE, MAG_Y, -bottom))
 
 
