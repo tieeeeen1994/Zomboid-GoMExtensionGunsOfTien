@@ -7,7 +7,7 @@ module GunsOfTien {
         attachment muzzle { offset = 0.0000 0.4263 0.0422, rotate = -90.0000 0.0000 -180.0000, }
         attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
         attachment magazine { offset = 0.0072 0.1037 0.0235, rotate = 0.0000 -45.0000 0.0000, }
-        attachment box { offset = 0.0199 0.1019 0.0115, rotate = 0.0000 0.0000 0.0000, }
+        attachment box { offset = 0.0060 0.1019 -0.0006, rotate = 0.0000 0.0000 0.0000, }
         attachment belt { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment cover { offset = 0.0000 0.1369 0.0609, rotate = 0.0000 0.0000 0.0000, }
         attachment cover_open { offset = 0.0000 0.1369 0.0609, rotate = -70.0000 0.0000 0.0000, }

@@ -59,11 +59,13 @@ BOX_TOP = (620.0, 37.0)
 BOX_X = -6.0                         # the box hangs a little to the right, under the feed opening
 # the belt (user, 2026-12-03: "Where is the belt of bullets in this PKM. The m60 from GoM had shows the belt"):
 # centre (x, H) of each round from the feed tray (1, under the cover) out of the receiver's right side, then hanging:
-# straight down from the feed and sagging out into the box's chute (9) (user: "curve the belt downwards rather than
-# upward"; a quadratic sag from (-29, 112) through (-32, 44) to (-84, 39), rounds spaced evenly along it); the rounds
+# straight down from the feed and sagging out into the hole in the box's lid (9 inside) (user: "curve the belt
+# downwards rather than upward"; "That top is the cover ... below that is a hole where the belt goes out"; a
+# quadratic sag from (-29, 112) through (-34, 55) to (-68, 12), rounds spaced evenly along it); the rounds
 # lie along the bore, case heads at L 660
-BELT = [(-14.0, 112.0), (-29.0, 112.0), (-30.3, 97.6), (-33.2, 83.4), (-38.2, 69.8), (-46.0, 57.6), (-56.7, 48.0),
-        (-69.8, 41.8), (-84.0, 39.0)]
+BELT = [(-14.0, 112.0), (-29.0, 112.0), (-30.9, 96.6), (-34.0, 81.3), (-38.4, 66.4), (-44.0, 51.9), (-50.8, 37.9),
+        (-58.9, 24.6), (-68.0, 12.0)]
+HOLE = (-76.0, -33.0)                # the belt's hole in the box's lid, box x (gun x + 6), under its propped cover
 ROUND_HEAD_L = 660.0
 BIPOD_HINGE = (290.0, 40.0)         # in the yoke under the gas block
 BIPOD_FOLDED = (268.0, 566.0, 33.0)  # the folded legs lie level from L 268 to their spade feet at 566, H 33
@@ -282,7 +284,7 @@ def build_round(i, x, H):
 def build_box():
     """The 100-round box, origin on the bracket's rail (BOX_TOP, BOX_X): a can 84 along the gun, 145 tall and 220
     across it (user, 2026-12-03: its long side runs ACROSS the gun; then a render of a PKM from the front right:
-    the ribbed face toward the muzzle, the strap on the right end, the belt's chute on the lid over that end). The
+    the ribbed face toward the muzzle, the strap on the right end, the belt's hole in the lid over that end under its propped cover). The
     faces toward the muzzle and the stock carry a raised frame and two long ribs; the lid's latch at its front; the
     latch plate and knob on the left end (c_003). +X is the gun's left."""
     b = kit.Builder()
@@ -290,10 +292,20 @@ def build_box():
     w = 110.0
     def loc(L, H):
         return (bL - L, H - bH)
+    # the can and its lid's rim; the belt's hole in the lid over the right end is painted (dark, x HOLE): a cut would
+    # split the can and its bevels show as seams
     kit.slab(b, [loc(L, H) for L, H in [(578.0, 37.0), (662.0, 37.0), (662.0, -108.0), (578.0, -108.0)]], [], w, 3.0,
              1, "box", 0.0)
     kit.slab(b, [loc(L, H) for L, H in [(576.5, 37.0), (663.5, 37.0), (663.5, 26.0), (576.5, 26.0)]], [], w + 1.2,
              1.0, 1, "box", 0.0)
+    xh0, xh1 = HOLE
+    # the hole's cover, hinged at its outer edge and propped open, leaning out over the right end
+    a = math.radians(65.0)
+    d, n = (-math.cos(a), math.sin(a)), (math.sin(a) * 2.5, math.cos(a) * 2.5)
+    p1 = (xh0 + 40.0 * d[0], 40.0 * d[1])
+    b.prism("y", [(xh0, 0.0), p1, (p1[0] + n[0], p1[1] + n[1]), (xh0 + n[0], n[1])], -38.0, 38.0, mat="box",
+            bevel=0.5)
+    b.box(xh0 - 3.0, xh0 + 3.0, -38.0, 38.0, -1.0, 3.0, mat="metal", bevel=0.5)                 # its hinge
     for y, d in ((bL - 578.0, 1.0), (bL - 662.0, -1.0)):             # the faces toward the muzzle and the stock
         def rib(x0, x1, z0, z1):
             b.box(x0, x1, min(y - d * 0.5, y + d * 1.3), max(y - d * 0.5, y + d * 1.3), z0, z1, mat="box", bevel=0.6)
@@ -305,7 +317,6 @@ def build_box():
         rib(-37.0, 97.0, -100.0, -96.0)
     yf = bL - 578.0
     b.box(30.0, 46.0, yf - 2.0, yf + 3.0, -14.0, 1.0, mat="metal", bevel=0.5)       # the lid's latch, front
-    b.box(-w + 2.0, -52.0, -24.0, 24.0, -2.0, 15.0, mat="box", bevel=2.0)          # the belt's chute, right end
     # the latch plate and knob on the left end (c_003)
     b.box(w - 0.5, w + 1.5, -15.0, 15.0, -125.0, -55.0, mat="box", bevel=0.4)
     b.lathe("x", (w + 1.5, 0.0, -112.0), [(0.0, 0.0), (0.0, 3.5), (4.5, 3.5), (4.5, 0.0)], seg=10, mat="metal")
@@ -368,6 +379,8 @@ def paint(maps, kind):
         bx = mat == MATS.index("box")
         Hb = p[..., 2] + BOX_TOP[1]                                      # the box bakes in its own frame
         col[bx & (np.abs(Hb - 25.0) < 0.8)] *= 0.55                                   # the lid's seam
+        x = p[..., 0]
+        col[bx & (n[..., 2] > 0.6) & (Hb > 36.0) & (x > HOLE[0] + 1.0) & (x < HOLE[1]) & (np.abs(p[..., 1]) < 39.0)] = 12
     col = common(maps, col)
     return np.clip(col, 0, 255)
 

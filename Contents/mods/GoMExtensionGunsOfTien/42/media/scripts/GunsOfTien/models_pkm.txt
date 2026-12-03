@@ -28,7 +28,7 @@ module GunsOfTien {
         texture  = weapons/GunsOfTien/762x54Box100_PKM,
         cullFace = None,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
-        attachment Bip01_Prop2 { offset = 0.0153 0.0569 0.0047, rotate = -64.1581 20.8578 -90.9064, }
+        attachment Bip01_Prop2 { offset = 0.0129 0.0512 0.0020, rotate = -64.1581 20.8578 -90.9064, }
     }
 
     model 762x54_PKM_1 {

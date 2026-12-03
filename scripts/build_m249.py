@@ -70,7 +70,8 @@ L0, H0 = 707.0, 251.0
 BORE = 321.0
 GAS = 291.0                        # the gas cylinder's axis under the barrel
 HINGE = (480.0, 352.0)             # the feed cover's hinge, at its front
-BOX_TOP = (538.0, 270.0, 33.0)     # middle of the box's top: L, H, x (left of centre, as the box hangs)
+BOX_TOP = (538.0, 250.0, 10.0)     # middle of the box's top: L, H, x (under the gun, 10 left so the belt clears the
+                                   # well; 2026-12-03, the 1985 photo: ~95 mm of belt above it; was 270 / 33 left)
 BOX_L, BOX_W, BOX_H = 100.0, 88.0, 168.0
 MAG_LIPS = (535.0, 290.0, 12.0)    # where a STANAG's feed lips sit: L, H, x
 MAG_TILT = -45.0                   # its well slants down to the left, 45 degrees (rotate about Y, game space)
@@ -97,8 +98,8 @@ CARRIER_TRAVEL = PORT_SPLIT - PORT_L[0] - 0.5
 
 # the belt: centre (x, H) of each round on its way from the tray (1, inside the receiver, seen with the cover open) to
 # the box's mouth (9); the rounds lie along the bore, case heads at L 545
-BELT = [(10.0, 322.0), (22.0, 322.0), (33.0, 320.0), (43.0, 316.0), (51.0, 309.0), (56.0, 300.0), (58.0, 290.0),
-        (57.0, 280.0), (55.0, 270.0)]
+BELT = [(10.0, 322.0), (22.0, 322.0), (34.0, 318.0), (44.0, 310.0), (50.0, 299.0), (50.0, 288.0), (50.0, 277.0),
+        (50.0, 266.0), (50.0, 255.0)]
 ROUND_HEAD_L = 545.0
 
 
@@ -461,7 +462,7 @@ def paint(maps, kind):
         col[side & ((np.abs(np.abs(y) - (BOX_L / 2.0 - 16.0)) < 0.8) | (np.abs(z + 16.0) < 0.8)
                     | (np.abs(z + BOX_H - 16.0) < 0.8)) & (np.abs(y) < BOX_L / 2.0 - 15.0)] *= 0.7
         # the belt's mouth on top, on the outer side of the lid
-        col[od & top & (x > 12.0) & (x < 34.0) & (np.abs(y) < BOX_L / 2.0 - 12.0) & (z > -1.0)] = 14
+        col[od & top & (x > 33.0) & (x < 44.0) & (np.abs(y) < BOX_L / 2.0 - 12.0) & (z > -1.0)] = 14
     elif kind == "round":
         cop = mat == MATS.index("copper")
         tip = cop & ((L0 - y) < ROUND_HEAD_L - 52.5)                                      # M855: green tip

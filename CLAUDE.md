@@ -1811,7 +1811,11 @@ parts. Features follow GoM's pistols ("match the features of what GoM has"); des
   meets the trigger housing) L 707 / H 251. The box size (100 x 88 x 168 mm since 2026-12-03, 112 x 88 x 165 before)
   is read off the 1985 and 1989 photos against the gun. 2026-12-03 (user: "M249 200 round mag looks like this", the
   1985 photo): the box was a sharp block with the 1989 photo's stencil; now a plain moulded can, corners rounded 14
-  mm (`rrect` prism along Z, bevel 5), darker OD (62, 70, 54), a faint moulded panel rim on the sides.
+  mm (`rrect` prism along Z, bevel 5), darker OD (62, 70, 54), a faint moulded panel rim on the sides. Then
+  (the same photo again; "it goes from the center and it's just not one side"): the box under the gun (top middle
+  10 mm left of centre, was 33) and 20 mm lower (H 250: the photo shows ~95 mm of belt above it), the belt rising
+  straight from its left edge (x 50, clear of the STANAG well's corner at x 45 / H 281) into the tray, the mouth
+  painted there.
 - Drawn at 0.65 (GoM's rifles; its STANAGs then fit, and GoM's M60 is 0.615 of its real length). The feed cover is one
   node with its origin at its front hinge: points `cover` / `cover_open` (rotate -70 about X lifts the rear). STANAGs
   hang at `magazine` (feed lips L 535 / H 290, 12 mm left of centre) with rotate 0 -45 0, slanting down to the gun's
@@ -4470,7 +4474,11 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
   m60 from GoM had shows the belt"): nine 7.62x54R rounds with their link loops (`762x54_PKM_1..9` in the box's FBX,
   in the gun's space, point `belt` at the origin; case heads at L 660) from the feed tray (1, H 112) out of the
   receiver's right side, hanging straight down along it and sagging out into the chute on the box's lid over its
-  right end (9, x -84 / H 39; user: "curve the belt downwards rather than upward", and the box stays put), GoM's
+  right end (user: "curve the belt downwards rather than upward", and the box stays put). Then "The bullet is
+  showing through the mag. That top is the cover ... below that is a hole where the belt goes out": the raised
+  block on the lid is the hole's cover, hinged at its outer edge (box x -76) and propped open at 65 degrees; the
+  hole (box x -76 .. -33) is painted dark on the one-piece can (a cut split the can and its bevels showed as
+  seams); the last rounds sag down into it (9 at x -68 / H 12, inside). GoM's
   Bullet_1..9 parts shown by ammo count (`Animations.RegisterWeaponsWithCustomStates` in PKM.lua, as the M249's);
   BeltRoundRows.lua already keeps them out of tooltips. Loot beside the RPD in the Russian rifle spawner. Hot Brass: GoM's M60's mirrored
   (the PKM ejects to the left). No muzzle parts and no optics (no mount modelled).
