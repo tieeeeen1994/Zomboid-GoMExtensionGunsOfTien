@@ -243,6 +243,8 @@ Two Soviet pistol calibres. The Tokarev TT-33 and the PPSh-41 (below) fire the f
 [*]Kalashnikov's general-purpose machine gun of 1969 in 7.62x54mmR: its 100-round belt box hung under the receiver, the wooden carrying handle on the barrel, the folding bipod, the skeleton stock
 [*]Automatic only at 650 rounds a minute; hits like Guns of Marz's M60, a little steadier and famously reliable
 [*]Reloaded as Guns of Marz's M60; its belt does not come apart, so it needs no belt links
+[*]The belt's last rounds run from the box into the gun, fewer as it empties
+[*]Its side rail takes Guns of Marz's AK mount and every AK optic, seated at the back of the receiver
 [*]Found with Guns of Marz's Russian guns beside the RPKs and the RPD, with its boxes and 7.62x54mmR boxes
 [/list]
 

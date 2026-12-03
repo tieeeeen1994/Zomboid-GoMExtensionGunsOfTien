@@ -381,6 +381,8 @@ vz. 82, the Kiparis and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-
   wooden carrying handle on the barrel, the folding bipod, the skeleton stock
 - Automatic only at 650 rounds a minute; hits like Guns of Marz's M60, a little steadier and famously reliable
 - Reloaded as Guns of Marz's M60; its belt does not come apart, so it needs no belt links
+- The belt's last rounds run from the box into the gun, fewer as it empties
+- Its side rail takes Guns of Marz's AK mount and every AK optic, seated at the back of the receiver
 - Found with Guns of Marz's Russian guns beside the RPKs and the RPD, with its boxes and 7.62x54mmR boxes
 
 ## OTs-02 Kiparis
