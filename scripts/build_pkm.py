@@ -67,6 +67,9 @@ BELT = [(-14.0, 112.0), (-29.0, 112.0), (-30.9, 96.6), (-34.0, 81.3), (-38.4, 66
         (-58.9, 24.6), (-68.0, 12.0)]
 HOLE = (-76.0, -33.0)                # the belt's hole in the box's lid, box x (gun x + 6), under its propped cover
 ROUND_HEAD_L = 660.0
+SIDE_RAIL = [(770.0, 112.0), (770.0, 125.0), (850.0, 125.0), (850.0, 112.0)]
+MOUNT_L = (772.0, 828.0)            # the mount's clamp and bridge along the rail
+SCOPE_H = 168.0                     # the seat's top, where GoM's optics stand (over the cover, clear of the rear sight)
 BIPOD_HINGE = (290.0, 40.0)         # in the yoke under the gas block
 BIPOD_FOLDED = (268.0, 566.0, 33.0)  # the folded legs lie level from L 268 to their spade feet at 566, H 33
 BIPOD_LEG = 300.0
@@ -236,7 +239,33 @@ def build_body():
     slab(b, STOCK, [STOCK_HOLE], half=19.0, bevel=6.0, res=3, mat="wood")
     lathe_y(b, 66.5, [(985.0, 0.0), (985.0, 5.5), (1150.0, 5.5), (1150.0, 0.0)], seg=12)
     slab(b, BUTT_PLATE, half=19.5, bevel=1.5, res=1)
+    # the optic rail on the receiver's left (+x), behind the feed: a dovetail plate (the real gun's, always there)
+    slab(b, SIDE_RAIL, half=1.5, bevel=0.4, res=1, mat="metal", x0=23.5)
+    slab(b, [(SIDE_RAIL[0][0], 119.0), (SIDE_RAIL[0][0], 125.0), (SIDE_RAIL[2][0], 125.0), (SIDE_RAIL[2][0], 119.0)],
+         half=1.2, bevel=0.3, res=1, mat="metal", x0=26.0)
     return b.to_object("PKM_BODY")
+
+
+def build_mount():
+    """The optic mount (drawn for GoM's AK side mount, user 2026-12-03: "PKM should accept AK mount but it can be a
+    different shape ... like the reality version"), in the gun's space: its clamp on the left rail with the lever,
+    the upright beside the cover, the bridge across it and the seat over the middle, behind the rear sight, where
+    GoM's AK optics sit (point `scope`)."""
+    b = kit.Builder()
+    L0m, L1m = MOUNT_L
+    slab(b, [(L0m, 108.0), (L0m, 128.0), (L1m, 128.0), (L1m, 108.0)], half=5.0, bevel=1.0, res=1, mat="metal",
+         x0=31.0)                                                       # the clamp on the rail
+    slab(b, [(L0m + 6.0, 126.0), (L0m + 6.0, 160.0), (L1m - 6.0, 160.0), (L1m - 6.0, 126.0)], half=3.0, bevel=0.8,
+         res=1, mat="metal", x0=31.0)                                   # the upright
+    slab(b, [(L0m, 157.0), (L0m, 165.0), (L1m, 165.0), (L1m, 157.0)], half=22.5, bevel=1.0, res=1, mat="metal",
+         x0=11.5)                                                       # the bridge over the cover
+    slab(b, [(L0m + 2.0, 165.0), (L0m + 2.0, SCOPE_H), (L1m - 2.0, SCOPE_H), (L1m - 2.0, 165.0)], half=9.0,
+         bevel=0.5, res=1, mat="metal", x0=0.0)                         # the seat
+    b.lathe("x", (0.0, L0 - (L0m + L1m) / 2.0, 118.0 - H0), [(36.0, 0.0), (36.0, 5.0), (40.0, 5.0), (40.0, 0.0)],
+            seg=12, mat="dark")                                         # the clamp's lever boss
+    slab(b, [(L0m + 10.0, 112.0), (L0m + 10.0, 124.0), (L1m + 18.0, 121.0), (L1m + 18.0, 115.0)], half=1.5,
+         bevel=0.4, res=1, mat="dark", x0=41.0)                         # its lever, swung back
+    return b.to_object("PKM_MOUNT")
 
 
 def build_bipod(deployed):
@@ -412,6 +441,8 @@ def points(bounds):
         "canon": {"offset": gp(48.0, BORE), "rotate": ZERO},
         "magazine": {"offset": gp(BOX_TOP[0], BOX_TOP[1], BOX_X), "rotate": ZERO},
         "belt": {"offset": ZERO, "rotate": ZERO},
+        "rail_up": {"offset": ZERO, "rotate": ZERO},
+        "scope": {"offset": gp(sum(MOUNT_L) / 2.0, SCOPE_H), "rotate": ZERO},
         "world": {"offset": [round(0.02 * K / K_OLD, 4), round(0.13 * K / K_OLD, 4), 0.0],
                   "rotate": [180.0, 0.0, 180.0]},
     }
@@ -441,11 +472,12 @@ def main():
     bip_f, bip_d = build_bipod(False), build_bipod(True)
     box = build_box()
     rounds = [build_round(i + 1, x, H) for i, (x, H) in enumerate(BELT)]
-    parts = [body, bip_f, bip_d]
+    mount = build_mount()
+    parts = [body, bip_f, bip_d, mount]
     kit.unwrap(parts, 0.003)
     kit.unwrap([box] + rounds, 0.008)
     os.makedirs(TEX_DIR, exist_ok=True)
-    texture(parts, ["body", "bipod", "bipod"], 512, os.path.join(TEX_DIR, "PKM.png"))
+    texture(parts, ["body", "bipod", "bipod", "bipod"], 512, os.path.join(TEX_DIR, "PKM.png"))
     texture([box] + rounds, ["box"] + ["round"] * len(rounds), 256, os.path.join(TEX_DIR, BOX + ".png"))
     bounds = {o.name: kit.bounds_of(o) for o in parts + [box] + rounds}
     pts = points(bounds)

@@ -5701,10 +5701,10 @@ def pkm():
         texture  = {tex}/PKM,
         cullFace = None,
 """]
-    for name in ('muzzle', 'canon', 'magazine', 'belt', 'world'):
+    for name in ('muzzle', 'canon', 'magazine', 'belt', 'rail_up', 'scope', 'world'):
         models.append(m249_attachment(name, pts[name]))
     models.append("    }\n")
-    for node in ('BIPOD_FOLDED', 'BIPOD_DEPLOYED'):
+    for node in ('BIPOD_FOLDED', 'BIPOD_DEPLOYED', 'MOUNT'):
         models.append(f"""
     model PKM_{node} {{
         mesh     = weapons/firearms/GunsOfTien_PKM|PKM_{node},
@@ -5737,6 +5737,9 @@ def pkm():
              f"{w}{MODULE}.PKM_Integrated_Bipod_Deployed {MODULE}.PKM_BIPOD_DEPLOYED integrated_bipod integrated_bipod,",
              f"{w}{MODULE}.{PKM_BOX} {MODULE}.{PKM_BOX} magazine magazine,"]
     parts += [f"{w}MarzGuns.Bullet_{i} {MODULE}.762x54_PKM_{i} belt belt," for i in range(1, 10)]
+    # GoM's AK side mount drawn as the PKM's own (its clamp on the left rail), and GoM's AK optics on its seat
+    parts.append(f"{w}MarzGuns.AK_Mount {MODULE}.PKM_MOUNT rail_up rail_up,")
+    parts += [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in GOM_AK_OPTICS]
     items = [f"module {MODULE} {{\n", f"""
     item PKM {{
         MinDamage                    = 1.6,

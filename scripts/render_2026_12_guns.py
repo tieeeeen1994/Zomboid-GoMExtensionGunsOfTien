@@ -302,6 +302,22 @@ def pkm():
         show_only([body, bd, box] + belt[:n])
         render("pkm_belt%d" % n, (0.5, -0.82, -0.25), Vector((0.0, (L0 - 620.0) * k, (20.0 - H0) * k)), 450 * k, 900,
                800)
+    # the optic mount (GoM's AK mount drawn as ours) with GoM's PSO-1 and Kobra on its seat
+    mount = load(fbx, tex, "PKM_MOUNT")
+    place(mount)
+    scopes = {}
+    for o in ("PSO1_Scope", "Kobra_Sight"):
+        scopes[o] = load(os.path.join(GOM, "models_X/weapons/parts/scopes.fbx"),
+                         os.path.join(GOM, "textures/weapons/parts/scopes", o + ".png"), o)
+        place(scopes[o], pts["scope"])
+    mid = Vector((0.0, (L0 - 700.0) * k, (110.0 - H0) * k))
+    for o, sc in scopes.items():
+        show_only([body, bf, box, mount, sc] + belt)
+        render("pkm_%s_left" % o, (-1, 0, 0), mid, 700 * k, 1400, 700)
+        render("pkm_%s_q" % o, (-0.62, -0.5, -0.45), mid, 800 * k, 1400, 900)
+    show_only([body, bf, mount])
+    render("pkm_mount_q", (-0.62, -0.5, -0.45), mid, 600 * k, 1400, 900)
+    render("pkm_mount_front", (0, -1, 0), mid, 450 * k, 900, 900)
     show_only([body, bf])
     cL, cH = (4792.0 - 2400.0) / 3.98, 100.0 + (254.5 - 451.0) / 3.98
     render("pkm_photo_right", (1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 4800 / 3.98 * k, 1600, 301)

@@ -57,12 +57,56 @@ for i = 1, 9 do
 end
 Animations.RegisterWeaponsWithCustomStates(PKM, belt)
 
--- A found gun: the bipod folded, its box at the RPD's chance for its drum. No optics: no mount is modelled (the real
--- PKM's left-side dovetail takes Soviet sights GoM does not have).
+-- GoM's AK side mount (drawn as the PKM's own: its clamp on the left-side dovetail, a bridge over the cover) and GoM's
+-- AK optics on it (user, 2026-12-03: "PKM should accept AK mount"): appended to their MountOn, as RPK.lua does
+local OPTICS = { "EXPS1_Sight", "EXPS3_Sight", "ElcanX2_Scope", "LR10X_Scope", "Aimpoint_Sight", "TA28_Scope",
+    "LR4X_Scope", "OKP3_Sight", "ReflexS2_Sight", "JS14_Sight", "Kobra_Sight", "TR06X_Scope", "PSO1_Scope",
+    "LRX12X_Scope" }
+local MOUNT_PARTS = { "MarzGuns.AK_Mount" }
+for _, o in ipairs(OPTICS) do MOUNT_PARTS[#MOUNT_PARTS + 1] = "MarzGuns." .. o end
+
+local function appendMountOn(partType)
+    local script = ScriptManager.instance:getItem(partType)
+    if not script then return end
+    local item = instanceItem(partType)
+    local current = item and item.getMountOn and item:getMountOn()
+    local list, seen = {}, {}
+    if current then
+        for i = 0, current:size() - 1 do
+            local entry = tostring(current:get(i))
+            if not seen[entry] then
+                seen[entry] = true
+                list[#list + 1] = entry
+            end
+        end
+    end
+    if seen[PKM] then return end
+    list[#list + 1] = PKM
+    script:DoParam("MountOn = " .. table.concat(list, ";"))
+end
+
+local function appendAll()
+    for _, part in ipairs(MOUNT_PARTS) do appendMountOn(part) end
+end
+Events.OnGameBoot.Add(appendAll)
+Events.OnInitGlobalModData.Add(appendAll)
+pcall(appendAll)
+
+-- A found gun: the bipod folded, its box at the RPD's chance for its drum, GoM's AK optics with the mount (":AM") at
+-- the RPK's chances.
 local ok, points = pcall(require, "MarzWeapons/OnCreate/AttachmentPointsTable")
 local spawnTable = ok and type(points) == "table" and points.weaponAttachmentTablesAndChances
 if spawnTable then
-    spawnTable[PKM] = { required = { FOLDED }, optionals = { BOX .. ":50" } }
+    local optionals = { BOX .. ":50" }
+    for _, o in ipairs({ "ReflexS2_Sight", "Kobra_Sight", "OKP3_Sight", "JS14_Sight", "EXPS3_Sight", "EXPS1_Sight",
+        "Aimpoint_Sight" }) do optionals[#optionals + 1] = "MarzGuns." .. o .. ":5:AM" end
+    for _, o in ipairs({ "LR4X_Scope", "TA28_Scope", "ElcanX2_Scope" }) do
+        optionals[#optionals + 1] = "MarzGuns." .. o .. ":3:AM"
+    end
+    for _, o in ipairs({ "TR06X_Scope", "PSO1_Scope", "LR10X_Scope", "LRX12X_Scope" }) do
+        optionals[#optionals + 1] = "MarzGuns." .. o .. ":1:AM"
+    end
+    spawnTable[PKM] = { required = { FOLDED }, optionals = optionals }
 end
 
 GunsOfTien_PKM = { PKM = PKM, BOX = BOX, FOLDED = FOLDED, DEPLOYED = DEPLOYED }

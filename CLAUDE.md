@@ -4499,7 +4499,13 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
   seams); the last rounds sag down into it (9 at x -68 / H 12, inside). GoM's
   Bullet_1..9 parts shown by ammo count (`Animations.RegisterWeaponsWithCustomStates` in PKM.lua, as the M249's);
   BeltRoundRows.lua already keeps them out of tooltips. Loot beside the RPD in the Russian rifle spawner. Hot Brass: GoM's M60's mirrored
-  (the PKM ejects to the left). No muzzle parts and no optics (no mount modelled).
+  (the PKM ejects to the left). No muzzle parts. Optics (user, 2026-12-03: "PKM should accept AK mount but it can
+  be a different shape ... like the reality version"): the real gun's dovetail on the receiver's left (SIDE_RAIL,
+  L 770-850, H 112-125, part of the body) and GoM's AK_Mount item drawn as our PKM_MOUNT (in the gun's space,
+  point `rail_up` at the origin): its clamp on the rail with the lever swung back, an upright beside the cover, a
+  bridge across it and a seat over the middle at H 168 (MOUNT_L 772-828, behind the rear sight); GoM's AK optics at
+  `scope` on the seat; PKM.lua appends the mount and the 14 optics to their MountOn (RPK.lua's way) and gives a
+  found gun the RPK's optics chances (":AM"). Renders: pkm_PSO1_Scope_* / pkm_Kobra_Sight_* / pkm_mount_*.
 - **Kiparis** (`build_kiparis.py`; 1.97 px/mm from 317 mm folded): the Skorpion's pattern throughout: built upright,
   turned half a turn about the bore at export, origin in the hollow under the grip's tang (L 309 / H 74), the
   magazine gets TURN. KIPARIS_STOCK_FOLDED is the photo's pose (wire arms along the top, the butt frame hanging in
