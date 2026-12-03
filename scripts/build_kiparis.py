@@ -107,11 +107,13 @@ REAR_SIGHT = [(285.0, 133.0), (285.0, 139.0), (296.0, 139.0), (298.0, 133.0)]
 # long crescent selector from its knob
 GUARD_LINE = [(209.3, 69.5), (207.0, 62.0), (206.5, 52.5), (207.3, 44.0), (210.0, 38.5), (214.0, 36.6),
               (226.7, 36.3), (238.0, 37.0), (243.2, 38.3), (246.0, 40.5), (250.0, 45.0)]
-# the blade hooks forward (mf_001's pixels by scripts/trace_part.py, the shape off Tula's commons_001): wide where it
-# leaves the receiver, its rear convex, its front concave, the tip forward and just clear of the guard
-TRIGGER = [(240.0, 70.5), (239.6, 64.0), (238.8, 59.0), (237.6, 54.0), (236.3, 49.8), (234.9, 46.0), (233.4, 42.8),
-           (231.8, 40.4), (230.2, 39.2), (228.8, 39.0), (228.3, 39.8), (229.6, 41.6), (231.1, 44.4), (232.3, 47.8),
-           (232.9, 51.5), (233.0, 55.5), (232.7, 59.5), (232.5, 63.5), (232.5, 70.5)]
+# the blade read off a 31.5 px a mm grid of mf_001 (user: "Kiparis trigger is still bad"): 12 mm wide where it
+# leaves the receiver, its front concave, its rear straight then convex, tapering to a tip curled forward (lifted
+# 1.5 mm below H 50 to clear the guard's bar)
+TRIGGER = [(229.0, 70.5), (229.0, 67.5), (231.2, 63.7), (233.1, 59.9), (234.7, 56.1), (235.3, 52.3), (235.2, 50.0),
+           (234.5, 47.2), (233.4, 44.8), (232.1, 42.4), (230.9, 40.3), (230.6, 39.5), (231.2, 39.2), (231.9, 39.7),
+           (233.1, 41.6), (234.7, 44.0), (236.6, 46.7), (238.2, 49.3), (239.1, 52.3), (239.4, 56.1), (239.6, 59.9),
+           (240.1, 63.7), (241.0, 66.9), (241.3, 70.5)]
 # remodel pass 6 (user: "Kiparis also looks terrible"): the grip traced off mf_001's orange pixels
 # (scripts/trace_part.py --warm 60): the finger shelf over the guard's rear, the front slanting back to the
 # little-finger hook, the heel, the deep web under the beavertail that reaches back over the hand (it was a

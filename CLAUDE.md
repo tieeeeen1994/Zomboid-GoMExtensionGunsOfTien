@@ -10,6 +10,11 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
 
 ## Working rules (the user's; kept here because Claude's memory stays on one computer)
 
+- **A photo the user sends settles the question** (2026-12-03, after the PKM box was turned the wrong way twice:
+  "Why do you keep messing this up?"): build what it shows. Read each face of a 3/4 photo by where its edges run
+  against the gun's axis and the bipod's spread, never re-read it to agree with another reference; when other
+  photos seem to disagree, say so and ask before building either.
+
 - **One entry per key in a Lua table** (found 2026-12-01, a player: "birdshot no longer works"): a key written
   twice in one table constructor is set twice, the later value replacing the earlier with no error. 3.25.0 added
   the special rounds as second `["12Gauge"]`, `[".30-06"]`, `["7.62x51mm"]` entries in the main mod's
@@ -4521,10 +4526,12 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
     Now L 578-662, H 37 to -108, 54 wide; the lid's rim, its hinged seam at H -36, three pressed panels, the latch
     plate and knob on the right face. BOX_TOP (620, 37): the `magazine` point moved and the box's Bip01_Prop2
     follows its bounds (gen_scripts.py rerun).
-    Then "PKM mag looks bad", with a front-left photo of a PKM with its box: c_003 is a 3/4 view of the box's END,
-    so 84 is its thickness. The box runs along the gun (the user's photo, c_020, c_025): now L 515-722 (207), H 37
-    to -108, 84 thick, olive (84, 92, 46), the lid's rim and seam, two pressed panels a side with painted ribs, the
-    carrying strap folded down the front end, the latch plate and knob on the rear end; box texture 256.
+    Then "PKM mag looks bad" with a front-left photo of a PKM and its box. I turned the box along the gun (207
+    long), reading c_020 over the user's photo; the user: "that's not how the orientation of the box is". The box
+    is 84 along the gun (c_003's end face, seen from the gun's left), 145 tall and 207 ACROSS it, sticking out on
+    both sides: L 578-662, H 37 to -108, x +-103.5 (BOX_X -6), olive (84, 92, 46), the lid's rim and seam, two
+    pressed panels with painted ribs on the faces toward the muzzle and the stock, the carrying strap down the left
+    end (as on the user's photo), the latch plate and knob on the right end; box texture 256.
   - **Kiparis** (5 passes + check; mf_001 is 650 px, so small parts were read at 7.9-11.8 px a mm and checked on
     Tula's museum shots): 1 the guard a round loop from the receiver's bottom (now down to H 68 between the
     housing and the grip: it stopped at 77 and left a slot) into the grip, with its spur forward-down; the trigger
@@ -4545,6 +4552,10 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
     lug to L 318, in to L 304 over the beavertail); the raised marking plate (L 151-229, H 92-108) with its
     stamping, three trigger-group pins, the bent latch lever on the front left; the texture 512 (256 drew the
     grooves as a checker), the grip a brighter amber.
+    8 (user: "Kiparis trigger is still bad. Trigger guard is good"): the blade read off a 31.5 px a mm grid of
+    mf_001 (`photo_grid`-style crop, scratch): 12 mm wide where it leaves the receiver (L 229-241), the front concave
+    (back to L 235.3 at H 50), the rear straight then convex, the tip curled forward to L 230.6; below H 50 lifted
+    1.5 mm to clear the guard's bar. The curved lever above it on the receiver is the selector, not the trigger.
   Icons, preview57 and preview58 regenerated.
 - Not done / for the user: playing all of it; the Galil's right-side AK lever and the SAR's polymer FFV 890 C
   handguard are simplified; the PKM's feed and the Kiparis's ejection port are painted, not modelled; no 200 / 250
