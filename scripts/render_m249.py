@@ -155,8 +155,9 @@ def main():
     state(deployed=True)
     R.render("M249_left_deployed", left, centre + Vector((0, 0, -0.04)), length * k, w, 800)
     R.render("M249_front_deployed", (0, -1, 0), Vector((0.0, 0.0, -0.03)), 0.3, 800, 800)
-    state(rounds=4)
-    R.render("M249_belt4", q_left, Vector((0.0, 0.11, 0.0)), 0.25, 900, 800)
+    for n in (9, 5, 4, 2, 1):                   # the belt as it runs down: the rounds nearest the feed stay last
+        state(rounds=n)
+        R.render("M249_belt%d" % n, q_left, Vector((0.0, 0.11, 0.0)), 0.25, 900, 800)
     if GOM:
         objs = R.load(os.path.join(GOM, "models_X/weapons/firearms/M60.fbx"),
                       os.path.join(GOM, "textures/weapons/firearms/lmgs/M60.png"))

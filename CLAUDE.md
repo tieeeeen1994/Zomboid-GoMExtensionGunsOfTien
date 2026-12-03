@@ -1819,7 +1819,12 @@ parts. Features follow GoM's pistols ("match the features of what GoM has"); des
   (Shiner Tactical's listing), and the 1985 photo zoomed shows the near face is the box's left END (narrow, tall,
   corners round), so the box runs ACROSS the gun as the PKM's: 109 along it, 188 tall, 226 across, centred (top
   middle x 0, H 250), its end corners rounded 12 mm (a rounded profile in Y-Z run across X), the dovetail rail under
-  the gun's centre, the belt's mouth on the top at x 43-57.
+  the gun's centre, the belt's mouth on the top at x 43-57. Then "The mag locks from the bottom in the center of
+  the mag": the box's middle under the magazine well (top middle x 25, H 255), a lock tab on its top (box x -6..18)
+  up into the well's mouth in place of the rail, the mouth at box x 19-32. Belt states: render_m249.py writes
+  `M249_belt9/5/4/2/1.png` and render_2026_12_guns.py `pkm_belt9/5/4/2/1.png` (user: "We need to know how it looks
+  like when it only has 5 bullets, or 4, or 2 or even 1"): the rounds nearest the feed stay last, so a short belt
+  hangs from the feed with its tail clear of the box; with 1-2 left the rounds sit in the tray under the cover.
 - Drawn at 0.65 (GoM's rifles; its STANAGs then fit, and GoM's M60 is 0.615 of its real length). The feed cover is one
   node with its origin at its front hinge: points `cover` / `cover_open` (rotate -70 about X lifts the rear). STANAGs
   hang at `magazine` (feed lips L 535 / H 290, 12 mm left of centre) with rotate 0 -45 0, slanting down to the gun's

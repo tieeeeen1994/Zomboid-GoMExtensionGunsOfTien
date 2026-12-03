@@ -70,8 +70,9 @@ L0, H0 = 707.0, 251.0
 BORE = 321.0
 GAS = 291.0                        # the gas cylinder's axis under the barrel
 HINGE = (480.0, 352.0)             # the feed cover's hinge, at its front
-BOX_TOP = (538.0, 250.0, 0.0)      # middle of the box's top: L, H, x (centred under the gun, running across it as the
-                                   # PKM's; 2026-12-03, the 1985 photo: ~95 mm of belt above it; was 270 / 33 left)
+BOX_TOP = (538.0, 255.0, 25.0)     # middle of the box's top: L, H, x (across the gun as the PKM's, its middle under the
+                                   # magazine well, where it locks: user, 2026-12-03, "The mag locks from the bottom in
+                                   # the center of the mag"; was 270 / 33 left, then 250 / 0)
 BOX_L, BOX_W, BOX_H = 109.0, 226.0, 188.0   # along the gun, across it, tall: FN's 8.9 x 7.4 x 4.3 in
 MAG_LIPS = (535.0, 290.0, 12.0)    # where a STANAG's feed lips sit: L, H, x
 MAG_TILT = -45.0                   # its well slants down to the left, 45 degrees (rotate about Y, game space)
@@ -324,7 +325,7 @@ def build_box():
     b.prism("x", [(u, v - h / 2.0 - 3.5) for u, v in rrect(hl, h / 2.0 - 3.5, 12.0)], -hw, hw, mat="od", bevel=3.0)
     b.prism("x", [(u, v - 5.0) for u, v in rrect(hl + 1.2, 5.0, 4.0)], -hw - 1.2, hw + 1.2, mat="od", bevel=1.5)  # lid
     b.box(-hw - 3.0, -hw + 0.5, -14.0, 14.0, -40.0, -6.0, mat="dark", bevel=1.0)             # latch, right end
-    b.box(-8.0, 8.0, -hl + 8.0, hl - 8.0, 0.0, 6.0, mat="od", bevel=1.5)                     # dovetail rail
+    b.box(-6.0, 18.0, -18.0, 18.0, 0.0, 12.0, mat="od", bevel=1.5)       # the lock, up into the magazine well's mouth
     for y in (-hl + 16.0, hl - 16.0):                                                         # carrying strap loops
         b.box(hw - 2.0, hw + 3.0, y - 6.0, y + 6.0, -30.0, -18.0, mat="od", bevel=1.0)
     return b.to_object("556x45Box200_M249")
@@ -464,7 +465,7 @@ def paint(maps, kind):
         col[side & ((np.abs(np.abs(y) - (BOX_L / 2.0 - 16.0)) < 0.8) | (np.abs(z + 16.0) < 0.8)
                     | (np.abs(z + BOX_H - 16.0) < 0.8)) & (np.abs(y) < BOX_L / 2.0 - 15.0)] *= 0.7
         # the belt's mouth on top, on the outer side of the lid
-        col[od & top & (x > 43.0) & (x < 57.0) & (np.abs(y) < BOX_L / 2.0 - 12.0) & (z > -1.0)] = 14
+        col[od & top & (x > 19.0) & (x < 32.0) & (np.abs(y) < BOX_L / 2.0 - 12.0) & (z > -1.0)] = 14
     elif kind == "round":
         cop = mat == MATS.index("copper")
         tip = cop & ((L0 - y) < ROUND_HEAD_L - 52.5)                                      # M855: green tip
