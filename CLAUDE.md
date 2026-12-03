@@ -4501,11 +4501,15 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
   BeltRoundRows.lua already keeps them out of tooltips. Loot beside the RPD in the Russian rifle spawner. Hot Brass: GoM's M60's mirrored
   (the PKM ejects to the left). No muzzle parts. Optics (user, 2026-12-03: "PKM should accept AK mount but it can
   be a different shape ... like the reality version"): the real gun's dovetail on the receiver's left (SIDE_RAIL,
-  L 770-850, H 112-125, part of the body) and GoM's AK_Mount item drawn as our PKM_MOUNT (in the gun's space,
-  point `rail_up` at the origin): its clamp on the rail with the lever swung back, an upright beside the cover, a
-  bridge across it and a seat over the middle at H 168 (MOUNT_L 772-828, behind the rear sight); GoM's AK optics at
-  `scope` on the seat; PKM.lua appends the mount and the 14 optics to their MountOn (RPK.lua's way) and gives a
-  found gun the RPK's optics chances (":AM"). Renders: pkm_PSO1_Scope_* / pkm_Kobra_Sight_* / pkm_mount_*.
+  L 812-872, H 112-125, part of the body) and GoM's AK_Mount item drawn as our PKM_MOUNT (in the gun's space,
+  point `rail_up` at the origin): its clamp on the rail with the lever swung back, an upright beside the receiver, a
+  bridge across the cover's low tail (136.5) and a seat over the middle at H 152 (MOUNT_L 816-868). Placed as on
+  the scoped PKPs `references/pkm/raw/n_000.jpg` / `n_007.jpg` (2026-12-04, user: long scopes "look awkward"; it was
+  mid-receiver at H 168 before): at the receiver's rear, low, every optic's eyepiece over the stock's front, the
+  10x / 12x scopes reaching forward over the cover. GoM's AK optics at `scope` on the seat; PKM.lua appends the
+  mount and the 14 optics to their MountOn (RPK.lua's way) and gives a found gun the RPK's optics chances (":AM").
+  Renders: pkm_<optic>_left / _q for PSO-1, Kobra, LR4X, TR06X, LR10X, LRX12X, pkm_mount_*;
+  tmp/review/pkm/scopes_sheet.png (the two photos over the six).
 - **Kiparis** (`build_kiparis.py`; 1.97 px/mm from 317 mm folded): the Skorpion's pattern throughout: built upright,
   turned half a turn about the bore at export, origin in the hollow under the grip's tang (L 309 / H 74), the
   magazine gets TURN. KIPARIS_STOCK_FOLDED is the photo's pose (wire arms along the top, the butt frame hanging in

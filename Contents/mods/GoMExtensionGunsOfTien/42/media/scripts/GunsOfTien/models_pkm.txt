@@ -9,7 +9,7 @@ module GunsOfTien {
         attachment magazine { offset = -0.0036 0.1471 -0.0078, rotate = 0.0000 0.0000 0.0000, }
         attachment belt { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment rail_up { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
-        attachment scope { offset = 0.0000 0.0386 0.0712, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0133 0.0615, rotate = 0.0000 0.0000 0.0000, }
         attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
     }
 

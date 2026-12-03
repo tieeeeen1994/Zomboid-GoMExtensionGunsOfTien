@@ -306,7 +306,7 @@ def pkm():
     mount = load(fbx, tex, "PKM_MOUNT")
     place(mount)
     scopes = {}
-    for o in ("PSO1_Scope", "Kobra_Sight"):
+    for o in ("PSO1_Scope", "Kobra_Sight", "LR10X_Scope", "LRX12X_Scope", "TR06X_Scope", "LR4X_Scope"):
         scopes[o] = load(os.path.join(GOM, "models_X/weapons/parts/scopes.fbx"),
                          os.path.join(GOM, "textures/weapons/parts/scopes", o + ".png"), o)
         place(scopes[o], pts["scope"])

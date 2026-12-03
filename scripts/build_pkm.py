@@ -67,9 +67,12 @@ BELT = [(-14.0, 112.0), (-29.0, 112.0), (-30.9, 96.6), (-34.0, 81.3), (-38.4, 66
         (-58.9, 24.6), (-68.0, 12.0)]
 HOLE = (-76.0, -33.0)                # the belt's hole in the box's lid, box x (gun x + 6), under its propped cover
 ROUND_HEAD_L = 660.0
-SIDE_RAIL = [(770.0, 112.0), (770.0, 125.0), (850.0, 125.0), (850.0, 112.0)]
-MOUNT_L = (772.0, 828.0)            # the mount's clamp and bridge along the rail
-SCOPE_H = 168.0                     # the seat's top, where GoM's optics stand (over the cover, clear of the rear sight)
+# the optic sits at the receiver's rear, low, its eyepiece over the stock's front, as on the scoped PKPs of
+# references/pkm/raw/n_000.jpg and n_007.jpg (2026-12-04, user: long scopes "look awkward"; mid-receiver and 17 mm
+# higher before)
+SIDE_RAIL = [(812.0, 112.0), (812.0, 125.0), (872.0, 125.0), (872.0, 112.0)]
+MOUNT_L = (816.0, 868.0)            # the mount's clamp and bridge along the rail
+SCOPE_H = 152.0                     # the seat's top, where GoM's optics stand (over the cover's low tail, 136.5)
 BIPOD_HINGE = (290.0, 40.0)         # in the yoke under the gas block
 BIPOD_FOLDED = (268.0, 566.0, 33.0)  # the folded legs lie level from L 268 to their spade feet at 566, H 33
 BIPOD_LEG = 300.0
@@ -249,17 +252,17 @@ def build_body():
 def build_mount():
     """The optic mount (drawn for GoM's AK side mount, user 2026-12-03: "PKM should accept AK mount but it can be a
     different shape ... like the reality version"), in the gun's space: its clamp on the left rail with the lever,
-    the upright beside the cover, the bridge across it and the seat over the middle, behind the rear sight, where
+    the upright beside the cover, the bridge across the cover's low tail and the seat over the middle, at the receiver's rear, where
     GoM's AK optics sit (point `scope`)."""
     b = kit.Builder()
     L0m, L1m = MOUNT_L
     slab(b, [(L0m, 108.0), (L0m, 128.0), (L1m, 128.0), (L1m, 108.0)], half=5.0, bevel=1.0, res=1, mat="metal",
          x0=31.0)                                                       # the clamp on the rail
-    slab(b, [(L0m + 6.0, 126.0), (L0m + 6.0, 160.0), (L1m - 6.0, 160.0), (L1m - 6.0, 126.0)], half=3.0, bevel=0.8,
+    slab(b, [(L0m + 6.0, 126.0), (L0m + 6.0, SCOPE_H - 8.0), (L1m - 6.0, SCOPE_H - 8.0), (L1m - 6.0, 126.0)], half=3.0, bevel=0.8,
          res=1, mat="metal", x0=31.0)                                   # the upright
-    slab(b, [(L0m, 157.0), (L0m, 165.0), (L1m, 165.0), (L1m, 157.0)], half=22.5, bevel=1.0, res=1, mat="metal",
+    slab(b, [(L0m, SCOPE_H - 11.0), (L0m, SCOPE_H - 3.0), (L1m, SCOPE_H - 3.0), (L1m, SCOPE_H - 11.0)], half=22.5, bevel=1.0, res=1, mat="metal",
          x0=11.5)                                                       # the bridge over the cover
-    slab(b, [(L0m + 2.0, 165.0), (L0m + 2.0, SCOPE_H), (L1m - 2.0, SCOPE_H), (L1m - 2.0, 165.0)], half=9.0,
+    slab(b, [(L0m + 2.0, SCOPE_H - 3.0), (L0m + 2.0, SCOPE_H), (L1m - 2.0, SCOPE_H), (L1m - 2.0, SCOPE_H - 3.0)], half=9.0,
          bevel=0.5, res=1, mat="metal", x0=0.0)                         # the seat
     b.lathe("x", (0.0, L0 - (L0m + L1m) / 2.0, 118.0 - H0), [(36.0, 0.0), (36.0, 5.0), (40.0, 5.0), (40.0, 0.0)],
             seg=12, mat="dark")                                         # the clamp's lever boss
