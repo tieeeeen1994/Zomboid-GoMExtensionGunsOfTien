@@ -53,17 +53,17 @@ Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
 - Weak still (models, not blocking): the -2-07's AK-74 stock reads as a plank, the Vityaz's lower handguard is boxy,
   textures are plain (few markings), the selector / ejection side details are flat.
 
-### 4. Galil ARM and SAR, PKM, Kiparis, 3.29.0 (main mod; 2026-12-02 on branch more-guns, not played)
+### 4. Galil ARM and SAR, PKM, Kiparis, 3.29.0 (main mod; models passed and merged into main 2026-12-04, not played)
 
 User, 2026-12-02: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?". CLAUDE.md "Galil ARM and SAR, PKM, Kiparis";
 pages preview57 / preview58.
 
-- [ ] **Review the models** after the remodel passes of 2026-12-03 (tmp/review/<gun>/remodel_sheet.png and
-      remodel_views.png; the pages), then merge more-guns into main.
 - [ ] **Galils**: AK reload with the 35 and 50, the charging knob moving, the stock folding to the right, the ARM's
       bipod down and resting, the top rail and optics, AR muzzle parts, cases to the right; import-spawner kits.
 - [ ] **PKM**: M60 reload with the box in the off hand, the bipod, automatic only, cases to the left, no link
-      prompts; Russian-spawner kit.
+      prompts, the belt's rounds going as it fires (9, 5, 1), GoM's AK mount and an optic on the side rail;
+      Russian-spawner kit.
+- [ ] **M249**: a reload with the remade 200-round box in the off hand.
 - [ ] **Kiparis**: held and holstered as the Skorpion, MP5K reload with the 20 / 30, the stock folding over, the
       9x18 mount and parts on its barrel; Russian / short-SMG kits by Extend Loot Areas.
 
