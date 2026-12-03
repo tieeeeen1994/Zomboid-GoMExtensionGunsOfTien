@@ -94,7 +94,8 @@ def scenes():
     pbox = os.path.join(MAGS, "GunsOfTien_PKM_box.fbx")
     box = "762x54Box100_PKM"
     out["PKM"] = (lmg, "lmg", [(A.load_game(pfbx, "PKM_BODY"), 0), (A.load_game(pfbx, "PKM_BIPOD_FOLDED"), 0),
-                               (A.attach(A.load_game(pbox, box), pts["magazine"]), 1)], [tex("PKM"), tex(box)])
+                               (A.attach(A.load_game(pbox, box), pts["magazine"]), 1)]
+                  + [(A.load_game(pbox, "762x54_PKM_%d" % i), 1) for i in range(1, 10)], [tex("PKM"), tex(box)])
     out[box] = (lmg, "box", [(A.load_game(pbox, box), 0)], [tex(box)])
     # the Kiparis (2026-12-02): as the Skorpion's icons (make_skorpion_art.py): the MP7 cameras, stock folded, its 20,
     # turned back upright (it is modelled turned over, held like a pistol)

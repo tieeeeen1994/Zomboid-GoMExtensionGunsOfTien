@@ -616,7 +616,9 @@ GUNS = {
         "points": "pkm_points.json",
         "assembled": [(PKM_FBX, n, os.path.join(MAIN_TEX, "PKM.png"), None) for n in ("PKM_BODY", "PKM_BIPOD_DEPLOYED")]
         + [(os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_PKM_box.fbx"), "762x54Box100_PKM",
-            os.path.join(MAIN_TEX, "762x54Box100_PKM.png"), "magazine")],
+            os.path.join(MAIN_TEX, "762x54Box100_PKM.png"), "magazine")]
+        + [(os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_PKM_box.fbx"), "762x54_PKM_%d" % i,
+            os.path.join(MAIN_TEX, "762x54Box100_PKM.png"), None) for i in range(1, 10)],
         "view": RPK_VIEW, "scale": round(RPK_ORTHO * 1192 / 1040, 3), "size": (2400, 1800),
     },
     "kiparis": {

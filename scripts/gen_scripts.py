@@ -5701,7 +5701,7 @@ def pkm():
         texture  = {tex}/PKM,
         cullFace = None,
 """]
-    for name in ('muzzle', 'canon', 'magazine', 'world'):
+    for name in ('muzzle', 'canon', 'magazine', 'belt', 'world'):
         models.append(m249_attachment(name, pts[name]))
     models.append("    }\n")
     for node in ('BIPOD_FOLDED', 'BIPOD_DEPLOYED'):
@@ -5721,6 +5721,14 @@ def pkm():
         attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
 {m249_attachment('Bip01_Prop2', prop2_moved(GOM_M60_BOX_PROP2, GOM_M60_BOX_BOUNDS, (bd['min'], bd['max'])))}    }}
 """)
+    for i in range(1, 10):                  # the belt's nine visible rounds, in the gun's space (the M249's way)
+        models.append(f"""
+    model 762x54_PKM_{i} {{
+        mesh     = weapons/magazines/GunsOfTien_PKM_box|762x54_PKM_{i},
+        texture  = {tex}/{PKM_BOX},
+        cullFace = None,
+    }}
+""")
     models.append("}\n")
     write('scripts/GunsOfTien/models_pkm.txt', ''.join(models))
 
@@ -5728,6 +5736,7 @@ def pkm():
     parts = [f"{w}{MODULE}.PKM_Integrated_Bipod_Folded {MODULE}.PKM_BIPOD_FOLDED integrated_bipod integrated_bipod,",
              f"{w}{MODULE}.PKM_Integrated_Bipod_Deployed {MODULE}.PKM_BIPOD_DEPLOYED integrated_bipod integrated_bipod,",
              f"{w}{MODULE}.{PKM_BOX} {MODULE}.{PKM_BOX} magazine magazine,"]
+    parts += [f"{w}MarzGuns.Bullet_{i} {MODULE}.762x54_PKM_{i} belt belt," for i in range(1, 10)]
     items = [f"module {MODULE} {{\n", f"""
     item PKM {{
         MinDamage                    = 1.6,

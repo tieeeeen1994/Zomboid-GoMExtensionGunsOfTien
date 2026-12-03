@@ -9,7 +9,9 @@
       body: no Bolt part (as our M3);
     - the folding bipod as GoM's M60's and our RPD's (no stat changes), resting on walls and tables;
     - reload: GoM's M60 reload (GoMReloads.lua), the box in the off hand at its own size (our model, GoM's M60 box's
-      hand point moved onto it).
+      hand point moved onto it);
+    - the belt: nine rounds from the box's chute up into the feed, GoM's Bullet_1..9 parts (PartType Animated1..9)
+      drawn with our round models, attached while that many rounds are left (Animations.CheckStates), as the M249.
 --]]
 
 local Magazine = require("WeaponSystems/Utils/Magazine")
@@ -20,6 +22,7 @@ local FoldingBipod = require("WeaponSystems/Utils/FoldingBipod")
 local BipodSystem = require("WeaponSystems/Utils/BipodSystem")
 local CSA = require("WeaponSystems/Utils/CustomStatsAttachments")
 local PreventRemoval = require("WeaponSystems/Utils/PreventRemovals")
+local Animations = require("WeaponSystems/Utils/Animations")
 
 for _, file in ipairs({ "Magazines", "RPM", "ReloadsAndAnims/ReloadAnims", "Bipods", "AttachmentCustomStats",
     "PermanentAttachments", "Ammunition" }) do
@@ -47,6 +50,12 @@ CSA.RegisterMultipleParts({ [DEPLOYED] = {}, [FOLDED] = {} })
 
 ReloadAnim.RegisterWeapon(PKM, require("GunsOfTien/GoMReloads").profile("m60_lmg"))
 PreventRemoval.Register({ BOX })
+
+local belt = {}
+for i = 1, 9 do
+    belt[i] = { threshold = i, part = "MarzGuns.Bullet_" .. i, slot = "Animated" .. i }
+end
+Animations.RegisterWeaponsWithCustomStates(PKM, belt)
 
 -- A found gun: the bipod folded, its box at the RPD's chance for its drum. No optics: no mount is modelled (the real
 -- PKM's left-side dovetail takes Soviet sights GoM does not have).

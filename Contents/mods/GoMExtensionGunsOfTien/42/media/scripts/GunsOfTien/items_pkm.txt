@@ -85,6 +85,15 @@ module GunsOfTien {
         ModelWeaponPart              = GunsOfTien.PKM_Integrated_Bipod_Folded GunsOfTien.PKM_BIPOD_FOLDED integrated_bipod integrated_bipod,
         ModelWeaponPart              = GunsOfTien.PKM_Integrated_Bipod_Deployed GunsOfTien.PKM_BIPOD_DEPLOYED integrated_bipod integrated_bipod,
         ModelWeaponPart              = GunsOfTien.762x54Box100_PKM GunsOfTien.762x54Box100_PKM magazine magazine,
+        ModelWeaponPart              = MarzGuns.Bullet_1 GunsOfTien.762x54_PKM_1 belt belt,
+        ModelWeaponPart              = MarzGuns.Bullet_2 GunsOfTien.762x54_PKM_2 belt belt,
+        ModelWeaponPart              = MarzGuns.Bullet_3 GunsOfTien.762x54_PKM_3 belt belt,
+        ModelWeaponPart              = MarzGuns.Bullet_4 GunsOfTien.762x54_PKM_4 belt belt,
+        ModelWeaponPart              = MarzGuns.Bullet_5 GunsOfTien.762x54_PKM_5 belt belt,
+        ModelWeaponPart              = MarzGuns.Bullet_6 GunsOfTien.762x54_PKM_6 belt belt,
+        ModelWeaponPart              = MarzGuns.Bullet_7 GunsOfTien.762x54_PKM_7 belt belt,
+        ModelWeaponPart              = MarzGuns.Bullet_8 GunsOfTien.762x54_PKM_8 belt belt,
+        ModelWeaponPart              = MarzGuns.Bullet_9 GunsOfTien.762x54_PKM_9 belt belt,
         KnockBackOnNoDeath           = true,
     }
 

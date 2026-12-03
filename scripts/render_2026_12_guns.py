@@ -284,14 +284,16 @@ def pkm():
     body, bf, bd = (load(fbx, tex, n) for n in ("PKM_BODY", "PKM_BIPOD_FOLDED", "PKM_BIPOD_DEPLOYED"))
     box = load(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_PKM_box.fbx"),
                os.path.join(TEX, "762x54Box100_PKM.png"), "762x54Box100_PKM")
-    for o in (body, bf, bd):
+    belt = [load(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_PKM_box.fbx"),
+                 os.path.join(TEX, "762x54Box100_PKM.png"), "762x54_PKM_%d" % i) for i in range(1, 10)]
+    for o in [body, bf, bd] + belt:
         place(o)
     place(box, pts["magazine"])
     k = pts["_extras"]["k"]
     L0, H0 = pts["_extras"]["photo_origin_mm"]
     centre = Vector((0.0, (L0 - 600.0) * k, (40.0 - H0) * k))
-    views("pkm", [body, bf, box], centre, 1260 * k)
-    show_only([body, bd, box])
+    views("pkm", [body, bf, box] + belt, centre, 1260 * k)
+    show_only([body, bd, box] + belt)
     render("pkm_bipod_right", (1, 0, 0), centre, 1260 * k, 1600, 800)
     render("pkm_bipod_q", (0.55, 0.75, -0.35), centre, 1400 * k, 1600, 900)
     # the box from the front right, as the user's render of a PKM (2026-12-03): its ribbed face toward the muzzle

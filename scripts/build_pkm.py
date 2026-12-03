@@ -4,7 +4,7 @@
 
 Writes (M = Contents/mods/GoMExtensionGunsOfTien/42/media):
     M/models_X/weapons/firearms/GunsOfTien_PKM.fbx        PKM_BODY, PKM_BIPOD_FOLDED, PKM_BIPOD_DEPLOYED
-    M/models_X/weapons/magazines/GunsOfTien_PKM_box.fbx   762x54Box100_PKM
+    M/models_X/weapons/magazines/GunsOfTien_PKM_box.fbx   762x54Box100_PKM, belt rounds 762x54_PKM_1..9
     M/textures/weapons/GunsOfTien/PKM.png                 512
     M/textures/weapons/GunsOfTien/762x54Box100_PKM.png    256
     scripts/pkm_points.json                               attachment points (game space)
@@ -48,7 +48,7 @@ BOX = "762x54Box100_PKM"
 K = 0.000603
 K_OLD = 0.00065
 kit.K = K
-MATS = ["steel", "metal", "dark", "wood", "grip", "box", "strap"]
+MATS = ["steel", "metal", "dark", "wood", "grip", "box", "strap", "brass", "copper", "link"]
 kit.MATS[:] = MATS
 
 BORE = 100.0
@@ -57,6 +57,12 @@ L0, H0 = 864.0, 50.0                 # the grip's rear-top (the SCAR's, RPD's an
 # floating"; then "PKM mag looks bad" with photos: 84 along the gun, 145 tall, 220 across it)
 BOX_TOP = (620.0, 37.0)
 BOX_X = -6.0                         # the box hangs a little to the right, under the feed opening
+# the belt (user, 2026-12-03: "Where is the belt of bullets in this PKM. The m60 from GoM had shows the belt"):
+# centre (x, H) of each round from the feed tray (1, under the cover) out of the receiver's right side and down
+# into the box's chute (9), as the M249's; the rounds lie along the bore, case heads at L 660
+BELT = [(-10.0, 112.0), (-24.0, 112.0), (-38.0, 109.0), (-50.0, 102.0), (-58.0, 91.0), (-63.0, 79.0),
+        (-66.0, 66.0), (-68.0, 53.0), (-69.0, 40.0)]
+ROUND_HEAD_L = 660.0
 BIPOD_HINGE = (290.0, 40.0)         # in the yoke under the gas block
 BIPOD_FOLDED = (268.0, 566.0, 33.0)  # the folded legs lie level from L 268 to their spade feet at 566, H 33
 BIPOD_LEG = 300.0
@@ -257,6 +263,20 @@ def build_bipod(deployed):
     return b.to_object("PKM_BIPOD_DEPLOYED" if deployed else "PKM_BIPOD_FOLDED")
 
 
+def build_round(i, x, H):
+    """One 7.62x54R round of the belt in the gun's space (GoM's M60 way), lying along the bore, case head at
+    ROUND_HEAD_L, with its link (the PKM's belt does not disintegrate)."""
+    b = kit.Builder()
+    y0 = L0 - ROUND_HEAD_L
+    c = (x, 0.0, H - H0)
+    b.lathe("y", c, [(y0, 0.0), (y0, 7.2), (y0 + 1.6, 7.2), (y0 + 1.7, 6.2), (y0 + 40.0, 5.8), (y0 + 44.5, 4.3),
+                     (y0 + 53.6, 4.3)], seg=8, mat="brass")
+    b.lathe("y", c, [(y0 + 53.6, 3.95), (y0 + 62.0, 3.9), (y0 + 72.0, 2.0), (y0 + 77.0, 0.0)], seg=8, mat="copper")
+    for a, d in ((12.0, 10.0), (30.0, 8.0)):                       # the link's two loops round the case
+        b.box(x - 7.4, x + 7.4, y0 + a, y0 + a + d, H - H0 - 7.4, H - H0 + 7.4, mat="link")
+    return b.to_object("762x54_PKM_%d" % i)
+
+
 def build_box():
     """The 100-round box, origin on the bracket's rail (BOX_TOP, BOX_X): a can 84 along the gun, 145 tall and 220
     across it (user, 2026-12-03: its long side runs ACROSS the gun; then a render of a PKM from the front right:
@@ -283,7 +303,7 @@ def build_box():
         rib(-37.0, 97.0, -100.0, -96.0)
     yf = bL - 578.0
     b.box(30.0, 46.0, yf - 2.0, yf + 3.0, -14.0, 1.0, mat="metal", bevel=0.5)       # the lid's latch, front
-    b.box(-w + 2.0, -w + 36.0, -24.0, 24.0, -2.0, 15.0, mat="box", bevel=2.0)      # the belt's chute, right end
+    b.box(-w + 2.0, -52.0, -24.0, 24.0, -2.0, 15.0, mat="box", bevel=2.0)          # the belt's chute, right end
     # the latch plate and knob on the left end (c_003)
     b.box(w - 0.5, w + 1.5, -15.0, 15.0, -125.0, -55.0, mat="box", bevel=0.4)
     b.lathe("x", (w + 1.5, 0.0, -112.0), [(0.0, 0.0), (0.0, 3.5), (4.5, 3.5), (4.5, 0.0)], seg=10, mat="metal")
@@ -296,7 +316,8 @@ def build_box():
 
 
 BASE = {"steel": (46, 47, 49), "metal": (56, 57, 60), "dark": (24, 24, 25), "wood": (168, 74, 30),
-        "grip": (178, 66, 30), "box": (84, 92, 46), "strap": (150, 138, 96)}   # the box: olive steel
+        "grip": (178, 66, 30), "box": (84, 92, 46), "strap": (150, 138, 96),
+        "brass": (150, 120, 64), "copper": (146, 90, 56), "link": (48, 48, 50)}   # the box: olive steel
 
 
 def common(maps, col):
@@ -375,6 +396,7 @@ def points(bounds):
         "muzzle": {"offset": gp(0.0, BORE), "rotate": [-90.0, 0.0, -180.0]},
         "canon": {"offset": gp(48.0, BORE), "rotate": ZERO},
         "magazine": {"offset": gp(BOX_TOP[0], BOX_TOP[1], BOX_X), "rotate": ZERO},
+        "belt": {"offset": ZERO, "rotate": ZERO},
         "world": {"offset": [round(0.02 * K / K_OLD, 4), round(0.13 * K / K_OLD, 4), 0.0],
                   "rotate": [180.0, 0.0, 180.0]},
     }
@@ -383,6 +405,7 @@ def points(bounds):
                  "pistol grip (photo L %.0f, H %.0f)" % (L0, H0),
         "magazine": "%s, origin at the middle of its top, hung on the bracket under the feed" % BOX,
         "bipod": "PKM_BIPOD_FOLDED / _DEPLOYED in the gun's space, drawn at the origin (as the RPD's)",
+        "belt": "762x54_PKM_1..9 (in the box's FBX) in the gun's space, drawn at the origin (as the M249's)",
     }
     pts["_extras"] = {"photo_origin_mm": [L0, H0], "bore_mm": BORE, "k": K}
     pts["_bounds"] = bounds
@@ -402,19 +425,20 @@ def main():
     body = build_body()
     bip_f, bip_d = build_bipod(False), build_bipod(True)
     box = build_box()
+    rounds = [build_round(i + 1, x, H) for i, (x, H) in enumerate(BELT)]
     parts = [body, bip_f, bip_d]
     kit.unwrap(parts, 0.003)
-    kit.unwrap([box], 0.01)
+    kit.unwrap([box] + rounds, 0.008)
     os.makedirs(TEX_DIR, exist_ok=True)
     texture(parts, ["body", "bipod", "bipod"], 512, os.path.join(TEX_DIR, "PKM.png"))
-    texture([box], ["box"], 256, os.path.join(TEX_DIR, BOX + ".png"))
-    bounds = {o.name: kit.bounds_of(o) for o in parts + [box]}
+    texture([box] + rounds, ["box"] + ["round"] * len(rounds), 256, os.path.join(TEX_DIR, BOX + ".png"))
+    bounds = {o.name: kit.bounds_of(o) for o in parts + [box] + rounds}
     pts = points(bounds)
     with open(POINTS_JSON, "w") as fh:
         json.dump(pts, fh, indent=2)
         fh.write("\n")
     kit.export(parts, FBX_GUN)
-    kit.export([box], FBX_BOX)
+    kit.export([box] + rounds, FBX_BOX)
     for name, bd in bounds.items():
         print("%-24s tris %5d  min %s  max %s" % (name, bd["tris"], bd["min"], bd["max"]))
 

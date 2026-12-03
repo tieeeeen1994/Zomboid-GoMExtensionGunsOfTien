@@ -7,6 +7,7 @@ module GunsOfTien {
         attachment muzzle { offset = 0.0000 0.5210 0.0301, rotate = -90.0000 0.0000 -180.0000, }
         attachment canon { offset = 0.0000 0.4920 0.0301, rotate = 0.0000 0.0000 0.0000, }
         attachment magazine { offset = -0.0036 0.1471 -0.0078, rotate = 0.0000 0.0000 0.0000, }
+        attachment belt { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
     }
 
@@ -28,5 +29,59 @@ module GunsOfTien {
         cullFace = None,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
         attachment Bip01_Prop2 { offset = 0.0153 0.0569 0.0047, rotate = -64.1581 20.8578 -90.9064, }
+    }
+
+    model 762x54_PKM_1 {
+        mesh     = weapons/magazines/GunsOfTien_PKM_box|762x54_PKM_1,
+        texture  = weapons/GunsOfTien/762x54Box100_PKM,
+        cullFace = None,
+    }
+
+    model 762x54_PKM_2 {
+        mesh     = weapons/magazines/GunsOfTien_PKM_box|762x54_PKM_2,
+        texture  = weapons/GunsOfTien/762x54Box100_PKM,
+        cullFace = None,
+    }
+
+    model 762x54_PKM_3 {
+        mesh     = weapons/magazines/GunsOfTien_PKM_box|762x54_PKM_3,
+        texture  = weapons/GunsOfTien/762x54Box100_PKM,
+        cullFace = None,
+    }
+
+    model 762x54_PKM_4 {
+        mesh     = weapons/magazines/GunsOfTien_PKM_box|762x54_PKM_4,
+        texture  = weapons/GunsOfTien/762x54Box100_PKM,
+        cullFace = None,
+    }
+
+    model 762x54_PKM_5 {
+        mesh     = weapons/magazines/GunsOfTien_PKM_box|762x54_PKM_5,
+        texture  = weapons/GunsOfTien/762x54Box100_PKM,
+        cullFace = None,
+    }
+
+    model 762x54_PKM_6 {
+        mesh     = weapons/magazines/GunsOfTien_PKM_box|762x54_PKM_6,
+        texture  = weapons/GunsOfTien/762x54Box100_PKM,
+        cullFace = None,
+    }
+
+    model 762x54_PKM_7 {
+        mesh     = weapons/magazines/GunsOfTien_PKM_box|762x54_PKM_7,
+        texture  = weapons/GunsOfTien/762x54Box100_PKM,
+        cullFace = None,
+    }
+
+    model 762x54_PKM_8 {
+        mesh     = weapons/magazines/GunsOfTien_PKM_box|762x54_PKM_8,
+        texture  = weapons/GunsOfTien/762x54Box100_PKM,
+        cullFace = None,
+    }
+
+    model 762x54_PKM_9 {
+        mesh     = weapons/magazines/GunsOfTien_PKM_box|762x54_PKM_9,
+        texture  = weapons/GunsOfTien/762x54Box100_PKM,
+        cullFace = None,
     }
 }

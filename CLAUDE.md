@@ -4466,7 +4466,12 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
   olive). The charging handle is in the body (it does not move with the bolt): no Bolt part, as the M3. Items
   (`pkm()`, the RPD's template): GoM's M60's numbers for 7.62x54R, Auto only, 650 rpm, the SVD's MSR700Shoot (the
   round's sound), 220 / 63; GoM's "m60_lmg" reload with the box at GoM's M60 box's hand point; no belt links (its
-  belt is non-disintegrating). Loot beside the RPD in the Russian rifle spawner. Hot Brass: GoM's M60's mirrored
+  belt is non-disintegrating). The visible belt (user, 2026-12-03: "Where is the belt of bullets in this PKM. The
+  m60 from GoM had shows the belt"): nine 7.62x54R rounds with their link loops (`762x54_PKM_1..9` in the box's FBX,
+  in the gun's space, point `belt` at the origin; case heads at L 660) from the feed tray (1, H 112) out of the
+  receiver's right side and down into the chute on the box's lid over its right end (9, x -69 / H 40), GoM's
+  Bullet_1..9 parts shown by ammo count (`Animations.RegisterWeaponsWithCustomStates` in PKM.lua, as the M249's);
+  BeltRoundRows.lua already keeps them out of tooltips. Loot beside the RPD in the Russian rifle spawner. Hot Brass: GoM's M60's mirrored
   (the PKM ejects to the left). No muzzle parts and no optics (no mount modelled).
 - **Kiparis** (`build_kiparis.py`; 1.97 px/mm from 317 mm folded): the Skorpion's pattern throughout: built upright,
   turned half a turn about the bore at export, origin in the hollow under the grip's tang (L 309 / H 74), the
