@@ -294,6 +294,8 @@ def pkm():
     show_only([body, bd, box])
     render("pkm_bipod_right", (1, 0, 0), centre, 1260 * k, 1600, 800)
     render("pkm_bipod_q", (0.55, 0.75, -0.35), centre, 1400 * k, 1600, 900)
+    # the box from the front right, as the user's render of a PKM (2026-12-03): its ribbed face toward the muzzle
+    render("pkm_box_front", (0.5, -0.82, -0.25), Vector((0.0, (L0 - 620.0) * k, (-20.0 - H0) * k)), 700 * k, 1400, 900)
     show_only([body, bf])
     cL, cH = (4792.0 - 2400.0) / 3.98, 100.0 + (254.5 - 451.0) / 3.98
     render("pkm_photo_right", (1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 4800 / 3.98 * k, 1600, 301)

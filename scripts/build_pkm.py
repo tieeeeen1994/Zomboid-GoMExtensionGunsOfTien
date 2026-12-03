@@ -20,7 +20,7 @@ Measured on Rock Island Auction's photo of a Wise Lite Arms PKM (lot 4098/1513, 
 right side, 4800 px): level within a pixel (the barrel's middle at row 254.5 from x 3800 to 4780), 3.98 px a mm from
 1192 mm butt to muzzle (the barrel then reads 18.8 mm across). Frame (L, H) mm: L back from the flash hider's tip, the
 bore at H 100, read off 5 mm grid crops (`photo_grid.py references/pkm/raw/ria_000.jpg 4792 254.5 3.98 ... --flip`).
-Widths are the real gun's: receiver and feed cover 44, stock 38, grip 30, the box 207.
+Widths are the real gun's: receiver and feed cover 44, stock 38, grip 30, the box 220.
 """
 
 import sys as _sys
@@ -54,7 +54,7 @@ kit.MATS[:] = MATS
 BORE = 100.0
 L0, H0 = 864.0, 50.0                 # the grip's rear-top (the SCAR's, RPD's and Galil's origin rule)
 # on the box's top, up on the bracket's rail under the feed guide (2026-12-03, user: "The pkm mag looks like it's
-# floating"; then "PKM mag looks bad" with a photo: 84 along the gun, 145 tall, 207 across it)
+# floating"; then "PKM mag looks bad" with photos: 84 along the gun, 145 tall, 220 across it)
 BOX_TOP = (620.0, 37.0)
 BOX_X = -6.0                         # the box hangs a little to the right, under the feed opening
 BIPOD_HINGE = (290.0, 40.0)         # in the yoke under the gas block
@@ -258,29 +258,40 @@ def build_bipod(deployed):
 
 
 def build_box():
-    """The 100-round box, origin on the bracket's rail (BOX_TOP, BOX_X): a can 84 along the gun, 145 tall and 207
-    across it (user, 2026-12-03: its long side runs ACROSS the gun; c_003 shows its left end), the lid's rim, two
-    pressed panels on the faces toward the muzzle and the stock, the carrying strap down the left end, the latch
-    plate and knob on the right end. +X is the gun's left."""
+    """The 100-round box, origin on the bracket's rail (BOX_TOP, BOX_X): a can 84 along the gun, 145 tall and 220
+    across it (user, 2026-12-03: its long side runs ACROSS the gun; then a render of a PKM from the front right:
+    the ribbed face toward the muzzle, the strap on the right end, the belt's chute on the lid over that end). The
+    faces toward the muzzle and the stock carry a raised frame and two long ribs; the lid's latch at its front; the
+    latch plate and knob on the left end (c_003). +X is the gun's left."""
     b = kit.Builder()
     bL, bH = BOX_TOP
-    w = 103.5
+    w = 110.0
     def loc(L, H):
         return (bL - L, H - bH)
     kit.slab(b, [loc(L, H) for L, H in [(578.0, 37.0), (662.0, 37.0), (662.0, -108.0), (578.0, -108.0)]], [], w, 3.0,
              1, "box", 0.0)
     kit.slab(b, [loc(L, H) for L, H in [(576.5, 37.0), (663.5, 37.0), (663.5, 26.0), (576.5, 26.0)]], [], w + 1.2,
              1.0, 1, "box", 0.0)
-    yf, yb = bL - 578.0, bL - 662.0                                    # the faces toward the muzzle and the stock
-    for z0, z1 in ((-77.0, -32.0), (-135.0, -85.0)):                  # the pressed panels
-        b.box(-w + 9.0, w - 9.0, yf - 0.5, yf + 1.2, z0, z1, mat="box", bevel=0.5)
-        b.box(-w + 9.0, w - 9.0, yb - 1.2, yb + 0.5, z0, z1, mat="box", bevel=0.5)
-    # the latch on the right end: a plate and its knob low down
-    b.box(-w - 1.5, -w + 0.5, -15.0, 15.0, -125.0, -55.0, mat="box", bevel=0.4)
-    b.lathe("x", (-w - 1.5, 0.0, -112.0), [(0.0, 0.0), (0.0, 3.5), (-4.5, 3.5), (-4.5, 0.0)], seg=10, mat="metal")
-    # the carrying strap: its plate on the lid, the strap folded down the left end
-    b.box(w - 16.0, w + 1.5, -16.0, 16.0, 0.0, 1.5, mat="metal", bevel=0.3)
-    b.box(w + 0.5, w + 3.0, -14.0, 14.0, -80.0, -2.0, mat="strap", bevel=0.6)
+    for y, d in ((bL - 578.0, 1.0), (bL - 662.0, -1.0)):             # the faces toward the muzzle and the stock
+        def rib(x0, x1, z0, z1):
+            b.box(x0, x1, min(y - d * 0.5, y + d * 1.3), max(y - d * 0.5, y + d * 1.3), z0, z1, mat="box", bevel=0.6)
+        rib(-97.0, 97.0, -17.0, -14.0)                                 # the raised frame across the upper third
+        rib(-97.0, 97.0, -50.0, -47.0)
+        rib(-97.0, -94.0, -50.0, -14.0)
+        rib(94.0, 97.0, -50.0, -14.0)
+        rib(-37.0, 97.0, -72.0, -68.0)                                 # the two long ribs below it
+        rib(-37.0, 97.0, -100.0, -96.0)
+    yf = bL - 578.0
+    b.box(30.0, 46.0, yf - 2.0, yf + 3.0, -14.0, 1.0, mat="metal", bevel=0.5)       # the lid's latch, front
+    b.box(-w + 2.0, -w + 36.0, -24.0, 24.0, -2.0, 15.0, mat="box", bevel=2.0)      # the belt's chute, right end
+    # the latch plate and knob on the left end (c_003)
+    b.box(w - 0.5, w + 1.5, -15.0, 15.0, -125.0, -55.0, mat="box", bevel=0.4)
+    b.lathe("x", (w + 1.5, 0.0, -112.0), [(0.0, 0.0), (0.0, 3.5), (4.5, 3.5), (4.5, 0.0)], seg=10, mat="metal")
+    # the carrying strap: its two plates on the right end, the strap hanging between them in a loop
+    for z0, z1 in ((-20.0, -8.0), (-122.0, -110.0)):
+        b.box(-w - 1.5, -w + 0.5, -16.0, 16.0, z0, z1, mat="metal", bevel=0.3)
+    band = [(-w - 1.0, -14.0), (-w - 7.0, -40.0), (-w - 11.0, -80.0), (-w - 9.0, -105.0), (-w - 1.0, -116.0)]
+    b.prism("y", band + [(x + 2.5, z) for x, z in band[::-1]], -14.0, 14.0, mat="strap")
     return b.to_object(BOX)
 
 
@@ -332,10 +343,8 @@ def paint(maps, kind):
         col[steel & side & (np.abs(H - 122.0) < 0.7) & (L > 600.0) & (L < 860.0)] *= 0.55
     if kind == "box":
         bx = mat == MATS.index("box")
-        Lb, Hb = BOX_TOP[0] - p[..., 1], p[..., 2] + BOX_TOP[1]           # the box bakes in its own frame
+        Hb = p[..., 2] + BOX_TOP[1]                                      # the box bakes in its own frame
         col[bx & (np.abs(Hb - 25.0) < 0.8)] *= 0.55                                   # the lid's seam
-        face = bx & (np.abs(n[..., 1]) > 0.6) & (np.abs(p[..., 0]) < 92.0)              # the panels' ribs
-        col[face & (np.mod(Hb, 9.0) < 1.0) & (Hb < 4.0) & (Hb > -97.0)] *= 0.78
     col = common(maps, col)
     return np.clip(col, 0, 255)
 

@@ -4529,9 +4529,13 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
     Then "PKM mag looks bad" with a front-left photo of a PKM and its box. I turned the box along the gun (207
     long), reading c_020 over the user's photo; the user: "that's not how the orientation of the box is". The box
     is 84 along the gun (c_003's end face, seen from the gun's left), 145 tall and 207 ACROSS it, sticking out on
-    both sides: L 578-662, H 37 to -108, x +-103.5 (BOX_X -6), olive (84, 92, 46), the lid's rim and seam, two
-    pressed panels with painted ribs on the faces toward the muzzle and the stock, the carrying strap down the left
-    end (as on the user's photo), the latch plate and knob on the right end; box texture 256.
+    both sides: L 578-662, H 37 to -108, x +-110 (BOX_X -6), olive (84, 92, 46), the lid's rim and seam; box
+    texture 256. The user then sent a render of a PKM from the front right (cartridges in view, so the gun's right
+    side): the ribbed face is the box's FRONT, the strap face beside it its RIGHT end. So, on the faces toward the
+    muzzle and the stock, a raised frame over the upper third and two long ribs below it (from x -37 to the left
+    end); the lid's latch at its front; the belt's chute on the lid over the right end; the strap hanging in a
+    loop between two plates on the right end; the latch plate and knob on the left end (c_003).
+    render_2026_12_guns.py writes `pkm_box_front.png` from that angle (mirror it to compare).
   - **Kiparis** (5 passes + check; mf_001 is 650 px, so small parts were read at 7.9-11.8 px a mm and checked on
     Tula's museum shots): 1 the guard a round loop from the receiver's bottom (now down to H 68 between the
     housing and the grip: it stopped at 77 and left a slot) into the grip, with its spur forward-down; the trigger
