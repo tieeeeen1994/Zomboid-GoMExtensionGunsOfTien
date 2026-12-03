@@ -79,6 +79,8 @@ MAG_TILT = -45.0                   # its well slants down to the left, 45 degree
 COVER_OPEN = -70.0                 # the feed cover swung up about its hinge (rotate about X)
 PIVOT = (255.0, 266.0, 11.0)       # bipod leg pivots: L, H, |x|
 W_RECV, W_COVER, W_TRIG, W_GRIP, W_STOCK, W_HG, W_SHIELD = 27.0, 28.0, 15.0, 15.0, 20.0, 30.0, 22.0
+HANDLE_X = 14.0                    # the carrying handle's rod and grip, left of centre (its lug on the shield's edge)
+HANDLE_GRIP = ((390.0, 402.0), (482.0, 424.0))   # the grip's front (at the bent rod) and rear (the knob) ends: L, H
 COCKING_TRAVEL = 110.0             # the cocking handle's pull: from the slot's front (L 494) to its rear (L 640)
 # GoM's optional Picatinny rails, its own 125 mm models (user, 2026-10-30): on top the feed cover with a rail (US issue
 # from the late 1990s) between the hinge and the rear sight (L 646), its base 2 mm over the cover's flat top (H 356.5)
@@ -240,14 +242,19 @@ def build_body():
                      (180.0, 13.5), (167.0, 13.5), (165.0, 11.5), (165.0, 0.0)], seg=16, mat="metal")
     lathe_y(b, GAS, [(280.0, 0.0), (280.0, 17.0), (238.0, 17.0), (238.0, 0.0)], seg=16, mat="metal")
     box(b, 245.0, 265.0, PIVOT[1] - 6.0, GAS - 14.0, -16.0, 16.0, mat="steel", bevel=1.5)
-    # carrying handle (PIP, folding; up as photographed): its pivot on the heat shield, the arm, the rubber grip
-    lathe_y(b, 353.5, [(470.0, 0.0), (470.0, 8.5), (421.0, 8.5), (421.0, 0.0)], seg=12, mat="steel")
-    box(b, 378.0, 422.0, 349.0, 357.0, -3.5, 3.5, mat="steel", bevel=1.0)
-    box(b, 374.0, 382.0, 352.0, 402.0, -3.5, 3.5, mat="steel", bevel=1.0)
-    centre = gpt(417.0, 414.0)
-    rot = kit.rot_x(-16.7, centre)
-    b.lathe("y", tuple(centre), [(-47.0, 0.0), (-47.0, 9.5), (45.0, 9.5), (47.0, 8.0), (47.0, 0.0)], seg=14,
-            mat="rubber", xf=rot)
+    # carrying handle (up as photographed; user, 2026-12-03, a photo of one: "Our model is wrong"): a round rod from
+    # its lug on the heat shield's left edge, straight up, bent back into the thick stippled grip, which runs to the
+    # rear, rising, and ends in a broad knob with its screw
+    box(b, 370.0, 388.0, 346.0, 358.0, HANDLE_X - 6.0, HANDLE_X + 6.0, mat="steel", bevel=1.5)
+    for p0, p1 in ((gpt(379.0, 352.0, HANDLE_X), gpt(379.0, 397.0, HANDLE_X)),
+                   (gpt(379.0, 397.0, HANDLE_X), gpt(HANDLE_GRIP[0][0] + 2.0, HANDLE_GRIP[0][1], HANDLE_X))):
+        m, n = along(p0, p1)
+        b.lathe("y", (0.0, 0.0, 0.0), [(-4.5, 0.0), (-4.5, 4.5), (n + 4.5, 4.5), (n + 4.5, 0.0)], seg=10,
+                mat="steel", xf=m)
+    m, n = along(gpt(*HANDLE_GRIP[0], HANDLE_X), gpt(*HANDLE_GRIP[1], HANDLE_X))
+    b.lathe("y", (0.0, 0.0, 0.0), [(0.0, 0.0), (0.0, 9.0), (3.0, 11.0), (8.0, 13.5), (n - 9.0, 14.5), (n - 7.0, 17.5),
+                                   (n - 1.5, 18.0), (n, 16.0), (n, 4.0), (n + 1.5, 3.5), (n + 1.5, 0.0)], seg=16,
+            mat="rubber", xf=m)
     return b.to_object("M249_BODY")
 
 
@@ -435,9 +442,9 @@ def paint(maps, kind):
         grip = poly & side & (L > 645.0) & (L < 737.0) & (H < 250.0)
         for hh in np.arange(162.0, 222.0, 6.0):
             col[grip & (np.abs(H - hh) < 1.0)] *= 0.55
-        # carrying handle grip: rubber rings
+        # carrying handle grip: stippled
         rub = mat == MATS.index("rubber")
-        col[rub & (L < 470.0) & (np.mod(L, 9.0) < 2.2)] *= 0.6
+        col[rub & (kit.vnoise(p, 1.5, 9) > 0.62)] *= 0.7                     # the grip's stippling
         # barrel: the bore and the flash hider's slots; the front sight's post
         metal = mat == MATS.index("metal")
         r = np.hypot(x, H - BORE)
@@ -466,7 +473,8 @@ def paint(maps, kind):
         col[side & ((np.abs(np.abs(y) - (BOX_L / 2.0 - 16.0)) < 0.8) | (np.abs(z + 16.0) < 0.8)
                     | (np.abs(z + BOX_H - 16.0) < 0.8)) & (np.abs(y) < BOX_L / 2.0 - 15.0)] *= 0.7
         # the belt's mouth on top, on the outer side of the lid
-        col[od & top & (x > 43.0) & (x < 57.0) & (np.abs(y) < BOX_L / 2.0 - 12.0) & (z > -1.0)] = 14
+        col[od & top & (x > 43.0) & (x < 57.0) & (y > BOX_TOP[0] - ROUND_HEAD_L - 3.0)
+            & (y < BOX_TOP[0] - ROUND_HEAD_L + 60.0) & (z > -1.0)] = 14             # under the belt's rounds
     elif kind == "round":
         cop = mat == MATS.index("copper")
         tip = cop & ((L0 - y) < ROUND_HEAD_L - 52.5)                                      # M855: green tip
@@ -554,7 +562,7 @@ def points(bounds):
         "cover_latch": gp(706.0, 357.0), "cover_front": gp(560.0, 360.0),
         "tray_entry": gp(520.0, 322.0, W_RECV + 4.0), "box_top_outer": gp(BOX_TOP[0], BOX_TOP[1], BOX_TOP[2] + 30.0),
         "box_bottom": gp(BOX_TOP[0], BOX_TOP[1] - BOX_H, BOX_TOP[2]),
-        "cocking_handle": gp(506.0, 311.0, -W_RECV - 16.0), "carry_handle": gp(417.0, 414.0),
+        "cocking_handle": gp(506.0, 311.0, -W_RECV - 16.0), "carry_handle": gp(436.0, 413.0, HANDLE_X),
         "handguard_left": gp(410.0, 290.0, W_HG + 2.0),
     }
     pts["_bounds"] = bounds
