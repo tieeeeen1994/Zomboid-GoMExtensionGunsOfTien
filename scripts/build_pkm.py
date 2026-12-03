@@ -58,10 +58,12 @@ L0, H0 = 864.0, 50.0                 # the grip's rear-top (the SCAR's, RPD's an
 BOX_TOP = (620.0, 37.0)
 BOX_X = -6.0                         # the box hangs a little to the right, under the feed opening
 # the belt (user, 2026-12-03: "Where is the belt of bullets in this PKM. The m60 from GoM had shows the belt"):
-# centre (x, H) of each round from the feed tray (1, under the cover) out of the receiver's right side and down
-# into the box's chute (9), as the M249's; the rounds lie along the bore, case heads at L 660
-BELT = [(-10.0, 112.0), (-24.0, 112.0), (-38.0, 109.0), (-50.0, 102.0), (-58.0, 91.0), (-63.0, 79.0),
-        (-66.0, 66.0), (-68.0, 53.0), (-69.0, 40.0)]
+# centre (x, H) of each round from the feed tray (1, under the cover) out of the receiver's right side, then hanging:
+# straight down from the feed and sagging out into the box's chute (9) (user: "curve the belt downwards rather than
+# upward"; a quadratic sag from (-29, 112) through (-32, 44) to (-84, 39), rounds spaced evenly along it); the rounds
+# lie along the bore, case heads at L 660
+BELT = [(-14.0, 112.0), (-29.0, 112.0), (-30.3, 97.6), (-33.2, 83.4), (-38.2, 69.8), (-46.0, 57.6), (-56.7, 48.0),
+        (-69.8, 41.8), (-84.0, 39.0)]
 ROUND_HEAD_L = 660.0
 BIPOD_HINGE = (290.0, 40.0)         # in the yoke under the gas block
 BIPOD_FOLDED = (268.0, 566.0, 33.0)  # the folded legs lie level from L 268 to their spade feet at 566, H 33
