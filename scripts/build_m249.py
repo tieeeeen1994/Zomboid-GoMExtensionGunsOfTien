@@ -79,7 +79,7 @@ MAG_TILT = -45.0                   # its well slants down to the left, 45 degree
 COVER_OPEN = -70.0                 # the feed cover swung up about its hinge (rotate about X)
 PIVOT = (255.0, 266.0, 11.0)       # bipod leg pivots: L, H, |x|
 W_RECV, W_COVER, W_TRIG, W_GRIP, W_STOCK, W_HG, W_SHIELD = 27.0, 28.0, 15.0, 15.0, 20.0, 30.0, 22.0
-HANDLE_X = 14.0                    # the carrying handle's rod and grip, left of centre (its lug on the shield's edge)
+HANDLE_X = 0.0                     # the carrying handle's rod and grip, centred on the shield (user: "not centered")
 HANDLE_GRIP = ((407.0, 396.0), (490.0, 425.0))   # the grip's front (at the bent rod) and rear (the knob) ends: L, H
 COCKING_TRAVEL = 110.0             # the cocking handle's pull: from the slot's front (L 494) to its rear (L 640)
 # GoM's optional Picatinny rails, its own 125 mm models (user, 2026-10-30): on top the feed cover with a rail (US issue

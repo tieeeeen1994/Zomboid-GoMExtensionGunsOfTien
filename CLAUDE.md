@@ -1826,7 +1826,7 @@ parts. Features follow GoM's pistols ("match the features of what GoM has"); des
   "Just move the box hole": the painted mouth ran along the box's middle while the rounds lie further forward; now
   it runs under the rounds; then "Make the hole smaller": a slot just round them (x 46-54, L ROUND_HEAD_L - 1 .. - 55). The carrying handle (user's photo, "Our model is wrong"):
   was a flat arm with a pivot tube on the shield and a thin ringed grip. Then "Ours is still wrong" with a right
-  side photo and FN's M249S from the right (read against the whole gun, 0.81 px a mm): a round rod (x HANDLE_X 14)
+  side photo and FN's M249S from the right (read against the whole gun, 0.81 px a mm): a round rod (x HANDLE_X 0, centred: "not centered" at 14)
   from its lug at the shield's rear (L 440-462) forward just over the shield to L 405, straight up 35 mm, bent back
   into the ridged grip (four finger ridges, r 12-14, HANDLE_GRIP L 407 / H 396 to L 490 / H 425, rising 19 degrees to
   the rear) ending in a rounded knob (r 15.5); `carry_handle` point on the grip's middle. Checked side by side with
