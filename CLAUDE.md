@@ -4526,6 +4526,16 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
     (g_butt.png at 11.8 px a mm).
     6 (user: "Trigger looks bad") the trigger a forward hook (wide at the receiver, rear convex, front concave,
     tip forward just over the guard; mf_001 traced, the shape off commons_001): it was a straight taper.
+    7 (user: "Kiparis also looks terrible"): the grip traced off mf_001's orange pixels (`trace_part.py --warm 60`):
+    the finger shelf over the guard, the front slanting back to the little-finger hook, the heel, and the deep web
+    under the beavertail (it had been a brick 17 mm too fat there), its eight grooves painted where the photo has
+    them; the butt rebuilt off the photo's brightness on a 3 mm grid: each side a stamped plate (front strut, foot,
+    brace up to the arm) open only in the window above the barrel (L 37-57, H 109-121), the butt plate across the
+    front split for the barrel, the foot bar, open between the sides (pass 3's pad, gussets and middle bar went;
+    the deployed butt read as a block); the receiver's rear off the photo (round top corner from L 298, the hinge
+    lug to L 318, in to L 304 over the beavertail); the raised marking plate (L 151-229, H 92-108) with its
+    stamping, three trigger-group pins, the bent latch lever on the front left; the texture 512 (256 drew the
+    grooves as a checker), the grip a brighter amber.
   Icons, preview57 and preview58 regenerated.
 - Not done / for the user: playing all of it; the Galil's right-side AK lever and the SAR's polymer FFV 890 C
   handguard are simplified; the PKM's feed and the Kiparis's ejection port are painted, not modelled; no 200 / 250

@@ -5,7 +5,7 @@ inside an (L, H) box, its outline as (L, H) points in the photo frame of scripts
                                 [--seed L,H] [--png OUT]
 
 --dark: grey level under which a pixel is the part; --step: point spacing along the outline in mm;
---seed: a point inside the part (else the largest region); --png: the box, 8x, with the outline drawn.
+--warm N: trace warm pixels (red - blue > N) instead of dark ones; --seed: a point inside the part (else the largest region); --png: the box, 8x, with the outline drawn.
 """
 
 import argparse
@@ -21,6 +21,7 @@ ap.add_argument("--bore", type=float, default=100.0)
 ap.add_argument("--flip", action="store_true")
 ap.add_argument("--dark", type=float, default=110.0)
 ap.add_argument("--step", type=float, default=1.0)
+ap.add_argument("--warm", type=float, help="trace pixels whose red exceeds blue by this much (an orange grip)")
 ap.add_argument("--seed")
 ap.add_argument("--png")
 a = ap.parse_args()
@@ -29,9 +30,8 @@ UP = 8                                                  # trace on an 8x upsampl
 sign = -1.0 if a.flip else 1.0
 xa, xb = sorted((a.x0 + sign * a.la * a.s, a.x0 + sign * a.lb * a.s))
 ya, yb = a.y0 - (a.hb - a.bore) * a.s, a.y0 - (a.ha - a.bore) * a.s
-im = Image.open(a.photo).convert("L").crop((int(xa), int(ya), int(xb) + 1, int(yb) + 1))
-im = im.resize((im.width * UP, im.height * UP), Image.BICUBIC)
-g = np.asarray(im).astype(float)
+im = Image.open(a.photo).convert("RGB").crop((int(xa), int(ya), int(xb) + 1, int(yb) + 1))
+im = np.asarray(im.resize((im.width * UP, im.height * UP), Image.BICUBIC)).astype(float)
 ox, oy = int(xa), int(ya)
 
 
@@ -45,7 +45,7 @@ def to_px(L, H):
     return (x - ox) * UP, (y - oy) * UP
 
 
-dark = g < a.dark
+dark = (im[..., 0] - im[..., 2] > a.warm) if a.warm is not None else (im.mean(axis=2) < a.dark)
 lab = np.zeros(dark.shape, int)
 n = 0
 sizes = {}
