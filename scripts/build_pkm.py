@@ -6,7 +6,7 @@ Writes (M = Contents/mods/GoMExtensionGunsOfTien/42/media):
     M/models_X/weapons/firearms/GunsOfTien_PKM.fbx        PKM_BODY, PKM_BIPOD_FOLDED, PKM_BIPOD_DEPLOYED
     M/models_X/weapons/magazines/GunsOfTien_PKM_box.fbx   762x54Box100_PKM
     M/textures/weapons/GunsOfTien/PKM.png                 512
-    M/textures/weapons/GunsOfTien/762x54Box100_PKM.png    128
+    M/textures/weapons/GunsOfTien/762x54Box100_PKM.png    256
     scripts/pkm_points.json                               attachment points (game space)
 
 Kalashnikov's general-purpose machine gun in its 1969 PKM form (user, 2026-12-02: "Can we add Kiparis, PKM, Galil
@@ -20,7 +20,7 @@ Measured on Rock Island Auction's photo of a Wise Lite Arms PKM (lot 4098/1513, 
 right side, 4800 px): level within a pixel (the barrel's middle at row 254.5 from x 3800 to 4780), 3.98 px a mm from
 1192 mm butt to muzzle (the barrel then reads 18.8 mm across). Frame (L, H) mm: L back from the flash hider's tip, the
 bore at H 100, read off 5 mm grid crops (`photo_grid.py references/pkm/raw/ria_000.jpg 4792 254.5 3.98 ... --flip`).
-Widths are the real gun's: receiver and feed cover 44, stock 38, grip 30, the box 58.
+Widths are the real gun's: receiver and feed cover 44, stock 38, grip 30, the box 84.
 """
 
 import sys as _sys
@@ -48,13 +48,13 @@ BOX = "762x54Box100_PKM"
 K = 0.000603
 K_OLD = 0.00065
 kit.K = K
-MATS = ["steel", "metal", "dark", "wood", "grip", "box"]
+MATS = ["steel", "metal", "dark", "wood", "grip", "box", "strap"]
 kit.MATS[:] = MATS
 
 BORE = 100.0
 L0, H0 = 864.0, 50.0                 # the grip's rear-top (the SCAR's, RPD's and Galil's origin rule)
-# the middle of the box's top, up on the bracket's rail under the feed guide (2026-12-03, user: "The pkm mag looks
-# like it's floating"; the box is 84 x 145 mm in side view on Commons' c_003 / c_017, not 145 x 120)
+# on the box's top, up on the bracket's rail under the feed guide (2026-12-03, user: "The pkm mag looks like it's
+# floating"; then "PKM mag looks bad", with a photo: the box is 207 long, 145 tall, 84 thick, its long side along the gun)
 BOX_TOP = (620.0, 37.0)
 BOX_X = -6.0                         # the box hangs a little to the right, under the feed opening
 BIPOD_HINGE = (290.0, 40.0)         # in the yoke under the gas block
@@ -258,28 +258,37 @@ def build_bipod(deployed):
 
 
 def build_box():
-    """The 100-round box, origin at the middle of its top (BOX_TOP, BOX_X): its lid, the feed flap on the right, the
-    carrying handle folded on the lid."""
+    """The 100-round box, origin on the bracket's rail (BOX_TOP, BOX_X): a can 207 long, 145 tall and 84 thick, its
+    long sides along the gun (the user's photo, Commons' c_020 / c_025; c_003 is a 3/4 view of its end), the lid's
+    rim, two pressed panels on each side, the carrying strap hanging down the front end, the latch plate and knob on
+    the rear end."""
     b = kit.Builder()
     bL, bH = BOX_TOP
-    w = 27.0
+    w = 42.0
     def loc(L, H):
         return (bL - L, H - bH)
-    # the can, its lid's rim at the top (the bracket's rail runs into it), the latch plate and knob on the right face
-    kit.slab(b, [loc(L, H) for L, H in [(578.0, 37.0), (662.0, 37.0), (662.0, -108.0), (578.0, -108.0)]], [], w, 2.0,
+    kit.slab(b, [loc(L, H) for L, H in [(515.0, 37.0), (722.0, 37.0), (722.0, -108.0), (515.0, -108.0)]], [], w, 3.0,
              1, "box", 0.0)
-    kit.slab(b, [loc(L, H) for L, H in [(576.5, 37.0), (663.5, 37.0), (663.5, 27.0), (576.5, 27.0)]], [], w + 1.0,
+    kit.slab(b, [loc(L, H) for L, H in [(513.5, 37.0), (723.5, 37.0), (723.5, 26.0), (513.5, 26.0)]], [], w + 1.2,
              1.0, 1, "box", 0.0)
-    for v in kit.slab(b, [loc(L, H) for L, H in [(608.0, -36.0), (632.0, -36.0), (628.0, -88.0), (612.0, -88.0)]],
-                      [], 0.8, 0.4, 1, "box", 0.0):
-        v.co.x -= w + 0.6
-    b.lathe("x", (0.0, bL - 620.0, -80.0 - bH), [(-w - 1.0, 0.0), (-w - 1.0, 3.0), (-w - 4.5, 3.0), (-w - 4.5, 0.0)],
-            seg=10, mat="metal")
+    for H0, H1 in ((5.0, -40.0), (-48.0, -98.0)):                     # the pressed panels, both sides
+        for side in (-1.0, 1.0):
+            kit.slab(b, [loc(L, H) for L, H in [(526.0, H0), (711.0, H0), (711.0, H1), (526.0, H1)]], [], 0.7, 0.5,
+                     1, "box", side * (w + 0.4))
+    y0, y1 = bL - 515.0, bL - 722.0                                    # the front and rear ends (local y)
+    # the latch on the rear end: a plate and its knob low down (c_003)
+    b.box(-15.0, 15.0, y1 - 1.5, y1 + 0.5, -125.0, -55.0, mat="box", bevel=0.4)
+    b.lathe("y", (0.0, y1, -112.0), [(0.0, 0.0), (0.0, 3.5), (-4.5, 3.5), (-4.5, 0.0)], seg=10, mat="metal")
+    # the carrying strap, folded down the front end from its plate on the lid (c_025)
+    out = [(y0 + 1.0, -6.0), (y0 + 5.0, -18.0), (y0 + 9.0, -45.0), (y0 + 9.0, -70.0), (y0 + 4.0, -84.0)]
+    inn = [(y0 - 1.0, -6.0), (y0 + 2.6, -18.0), (y0 + 6.6, -45.0), (y0 + 6.6, -70.0), (y0 + 2.0, -82.5)]
+    b.strip(out, inn, -14.0, 14.0, mat="strap")
+    b.box(-16.0, 16.0, y0 - 12.0, y0 + 1.5, 0.0, 1.5, mat="metal", bevel=0.3)
     return b.to_object(BOX)
 
 
 BASE = {"steel": (46, 47, 49), "metal": (56, 57, 60), "dark": (24, 24, 25), "wood": (168, 74, 30),
-        "grip": (178, 66, 30), "box": (40, 46, 36)}     # the box: dark green-grey steel
+        "grip": (178, 66, 30), "box": (84, 92, 46), "strap": (150, 138, 96)}   # the box: olive steel
 
 
 def common(maps, col):
@@ -327,11 +336,8 @@ def paint(maps, kind):
     if kind == "box":
         bx = mat == MATS.index("box")
         Lb, Hb = BOX_TOP[0] - p[..., 1], p[..., 2] + BOX_TOP[1]           # the box bakes in its own frame
-        col[bx & side & (np.abs(Hb + 36.0) < 1.0)] *= 0.55                              # the lid's hinged seam
-        for la, lb in ((584.0, 604.0), (610.0, 630.0), (636.0, 656.0)):                  # the lid's pressed panels
-            panel = bx & side & (Hb > -28.0) & (Hb < 16.0) & (Lb > la) & (Lb < lb)
-            edge = panel & ((Lb < la + 1.2) | (Lb > lb - 1.2) | (Hb < -26.8) | (Hb > 14.8))
-            col[edge] *= 0.6
+        col[bx & (np.abs(Hb - 25.0) < 0.8)] *= 0.55                                   # the lid's seam
+        col[bx & side & (Lb > 527.0) & (Lb < 710.0) & (np.mod(Hb, 9.0) < 1.0) & (Hb < 4.0) & (Hb > -97.0)] *= 0.78
     col = common(maps, col)
     return np.clip(col, 0, 255)
 
@@ -394,7 +400,7 @@ def main():
     kit.unwrap([box], 0.01)
     os.makedirs(TEX_DIR, exist_ok=True)
     texture(parts, ["body", "bipod", "bipod"], 512, os.path.join(TEX_DIR, "PKM.png"))
-    texture([box], ["box"], 128, os.path.join(TEX_DIR, BOX + ".png"))
+    texture([box], ["box"], 256, os.path.join(TEX_DIR, BOX + ".png"))
     bounds = {o.name: kit.bounds_of(o) for o in parts + [box]}
     pts = points(bounds)
     with open(POINTS_JSON, "w") as fh:

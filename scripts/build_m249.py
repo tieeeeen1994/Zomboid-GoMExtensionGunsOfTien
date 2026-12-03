@@ -20,8 +20,9 @@ side (cocking handle, ejection side; muzzle right), bipod down, no box), turned 
 1038 mm overall (FM 23-14, 1994, Table 1-2): 3.817 px/mm. Profiles are written in that photo's (L, H) mm: L back from
 the muzzle tip, H up from the lowest point (the bipod's foot). The bore is at H 321.
 The 200-round box (olive drab plastic, clipped under the receiver, the belt rising from it into the feed tray on the
-left) is from the US Army's 1985 photo DA-SC-85-11586 and the USMC's 1989 photo DM-ST-90-02821 (its stencil); its size
-(112 x 88 x 165 mm) is read off those photos against the gun, no published drawing.
+left) is from the US Army's 1985 photo DA-SC-85-11586 and the USMC's 1989 photo DM-ST-90-02821; its size (100 x 88 x
+168 mm) is read off those photos against the gun, no published drawing. Plain and well rounded, as on the 1985 photo
+(user, 2026-12-03; the 1989 box's stencil is gone).
 
 GoM's rifle conventions (CLAUDE.md, "Gun assets in GoM"): upright, +Y muzzle, +Z top, +X the gun's LEFT, origin at
 the rear-top of the pistol grip, drawn at 0.603 of real size, the M16A2's proportion (0.65 before 2026-10-26, as GoM draws most of its rifles) (the SCARs too; GoM's STANAG
@@ -70,7 +71,7 @@ BORE = 321.0
 GAS = 291.0                        # the gas cylinder's axis under the barrel
 HINGE = (480.0, 352.0)             # the feed cover's hinge, at its front
 BOX_TOP = (538.0, 270.0, 33.0)     # middle of the box's top: L, H, x (left of centre, as the box hangs)
-BOX_L, BOX_W, BOX_H = 112.0, 88.0, 165.0
+BOX_L, BOX_W, BOX_H = 100.0, 88.0, 168.0
 MAG_LIPS = (535.0, 290.0, 12.0)    # where a STANAG's feed lips sit: L, H, x
 MAG_TILT = -45.0                   # its well slants down to the left, 45 degrees (rotate about Y, game space)
 COVER_OPEN = -70.0                 # the feed cover swung up about its hinge (rotate about X)
@@ -300,15 +301,28 @@ def build_bipod(deployed):
     return b.to_object("M249_BIPOD_DEPLOYED" if deployed else "M249_BIPOD_FOLDED")
 
 
+def rrect(hw, hl, r, n=4):
+    """A rounded rectangle [(x, y)] of half sizes hw, hl, corner radius r, n segments a corner."""
+    pts = []
+    for cx, cy, a0 in ((hw - r, hl - r, 0.0), (-hw + r, hl - r, 90.0), (-hw + r, -hl + r, 180.0),
+                       (hw - r, -hl + r, 270.0)):
+        for k in range(n + 1):
+            a = math.radians(a0 + 90.0 * k / n)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
 def build_box():
-    """The 200-round box in its own frame: origin at the middle of its top, +Y forward, +X the gun's left."""
+    """The 200-round box in its own frame: origin at the middle of its top, +Y forward, +X the gun's left. A plain
+    moulded can with well rounded corners (user, 2026-12-03, "M249 200 round mag looks like this", a photo of the
+    M249 with its box: no stencilling, the corners round)."""
     b = kit.Builder()
     hl, hw, h = BOX_L / 2.0, BOX_W / 2.0, BOX_H
-    b.box(-hw, hw, -hl, hl, -h, -7.0, mat="od", bevel=3.0)
-    b.box(-hw - 1.2, hw + 1.2, -hl - 1.2, hl + 1.2, -9.0, 0.0, mat="od", bevel=2.0)         # the lid
+    b.prism("z", rrect(hw, hl, 14.0), -h, -7.0, mat="od", bevel=5.0)
+    b.prism("z", rrect(hw + 1.2, hl + 1.2, 15.0), -9.5, 0.0, mat="od", bevel=2.0)              # the lid
     b.box(-hw - 3.0, -hw + 0.5, -14.0, 14.0, -40.0, -6.0, mat="dark", bevel=1.0)             # latch, inner side
     b.box(-hw + 6.0, -hw + 22.0, -hl + 8.0, hl - 8.0, 0.0, 6.0, mat="od", bevel=1.5)         # dovetail rail
-    for y in (-hl + 10.0, hl - 10.0):                                                         # carrying strap loops
+    for y in (-hl + 16.0, hl - 16.0):                                                         # carrying strap loops
         b.box(hw - 2.0, hw + 3.0, y - 6.0, y + 6.0, -30.0, -18.0, mat="od", bevel=1.0)
     return b.to_object("556x45Box200_M249")
 
@@ -331,10 +345,9 @@ def build_round(i, x, H):
 
 BASE = {  # sRGB: phosphated steel, black polymer, a greyer barrel and gas parts, OD box, brass, copper, links
     "steel": (56, 56, 58), "polymer": (46, 46, 48), "metal": (70, 70, 72), "dark": (22, 22, 23),
-    "rubber": (36, 36, 37), "od": (86, 88, 64), "brass": (158, 126, 66), "copper": (146, 90, 56),
+    "rubber": (36, 36, 37), "od": (62, 70, 54), "brass": (158, 126, 66), "copper": (146, 90, 56),
     "link": (40, 40, 42),
 }
-YELLOW = (196, 170, 70)
 
 
 def rounded_rect(L, H, La, Lb, Ha, Hb, r):
@@ -444,13 +457,9 @@ def paint(maps, kind):
         pass
     elif kind == "box":
         od = mat == MATS.index("od")
-        face = od & left & (x > BOX_W / 2.0 - 0.6)
-        u, v = -y, z                                     # reads from the muzzle end toward the stock (game view)
-        u0 = -BOX_L / 2.0 + 10.0
-        for k, text in enumerate(("200 CARTRIDGES", "5.56 MM", "4-M855-1-M856", "M27", "FOR MG M249")):
-            col[face & kit.text_mask(u, v, text, u0, -32.0 - k * 15.0, 7.0)] = YELLOW
-        col[face & (np.hypot(u - (u0 + 70.0), v + 108.0) < 4.0)] = YELLOW               # the ball / tracer marks
-        col[face & rounded_rect(u, v, u0 + 64.0, u0 + 82.0, -95.0, -90.0, 1.0)] = YELLOW
+        side = od & (np.abs(x) > BOX_W / 2.0 - 0.6) & (z < -14.0) & (z > -BOX_H + 14.0)      # moulded panel rim
+        col[side & ((np.abs(np.abs(y) - (BOX_L / 2.0 - 16.0)) < 0.8) | (np.abs(z + 16.0) < 0.8)
+                    | (np.abs(z + BOX_H - 16.0) < 0.8)) & (np.abs(y) < BOX_L / 2.0 - 15.0)] *= 0.7
         # the belt's mouth on top, on the outer side of the lid
         col[od & top & (x > 12.0) & (x < 34.0) & (np.abs(y) < BOX_L / 2.0 - 12.0) & (z > -1.0)] = 14
     elif kind == "round":

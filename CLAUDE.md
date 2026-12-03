@@ -1803,8 +1803,10 @@ parts. Features follow GoM's pistols ("match the features of what GoM has"); des
   first said. Its bore slopes 13.0 degrees: the photo was turned 13 degrees clockwise (barrel top level within 1-2
   px over 400 px), traced with trace_outline.py (threshold 225, eps 2) and scaled to FM 23-14's 1038 mm (3.817 px/mm):
   `scripts/m249_reference_outline.json` (its photo_px refer to the turned crop, not kept). Bore H 321, origin (grip
-  meets the trigger housing) L 707 / H 251. The box size (112 x 88 x 165 mm) is read off the 1985 and 1989 photos
-  against the gun; the 1989 Panama photo (DM-ST-90-02821) shows its stencil.
+  meets the trigger housing) L 707 / H 251. The box size (100 x 88 x 168 mm since 2026-12-03, 112 x 88 x 165 before)
+  is read off the 1985 and 1989 photos against the gun. 2026-12-03 (user: "M249 200 round mag looks like this", the
+  1985 photo): the box was a sharp block with the 1989 photo's stencil; now a plain moulded can, corners rounded 14
+  mm (`rrect` prism along Z, bevel 5), darker OD (62, 70, 54), a faint moulded panel rim on the sides.
 - Drawn at 0.65 (GoM's rifles; its STANAGs then fit, and GoM's M60 is 0.615 of its real length). The feed cover is one
   node with its origin at its front hinge: points `cover` / `cover_open` (rotate -70 about X lifts the rear). STANAGs
   hang at `magazine` (feed lips L 535 / H 290, 12 mm left of centre) with rotate 0 -45 0, slanting down to the gun's
@@ -4455,8 +4457,8 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
   collar, gas regulator and port lug, gas cylinder, bipod yoke, the carrying handle with its grip rising to the rear
   as on the photo, receiver, feed cover, rear sight, trigger group, the orange grip, the skeleton stock with the
   spring tube, the box bracket), PKM_BIPOD_FOLDED / _DEPLOYED (legs level at H 33 from L 268 to spade feet at 568,
-  hinge at L 290 / H 40), its 100-round box (`762x54Box100_PKM`, origin at its top middle 6 mm right of centre, dark
-  green-grey). The charging handle is in the body (it does not move with the bolt): no Bolt part, as the M3. Items
+  hinge at L 290 / H 40), its 100-round box (`762x54Box100_PKM`, origin on the bracket's rail 6 mm right of centre,
+  olive). The charging handle is in the body (it does not move with the bolt): no Bolt part, as the M3. Items
   (`pkm()`, the RPD's template): GoM's M60's numbers for 7.62x54R, Auto only, 650 rpm, the SVD's MSR700Shoot (the
   round's sound), 220 / 63; GoM's "m60_lmg" reload with the box at GoM's M60 box's hand point; no belt links (its
   belt is non-disintegrating). Loot beside the RPD in the Russian rifle spawner. Hot Brass: GoM's M60's mirrored
@@ -4500,6 +4502,9 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
     part's outline inside a photo frame's (L, H) box, 8x upsampled) and the grey trigger plate added under the
     receiver (H 65 from the catch to the trigger, 61.5 behind it): the receiver alone stopped at H 71, so the blade
     hung 6 mm long below an empty slot, leaning forward.
+    7 (user: "The galil grip is bad") the grip's outline read off a 5 mm grid crop of ria_000 (the sling crosses
+    its middle, so no pixel trace): its back edge had been 4-8 mm too far forward the whole way down (the grip read
+    thin) and its base flat where the photo's rises ~15 mm to the rear; bevel 9 -> 6 (flatter sides).
   - **PKM** (5 passes + check): 1 off a 9.15 px a mm crop: the trigger bows back with its tip forward; the guard a
     wire strip from the housing's rear round to its front, with the front spur; the housing's real outline; the grip
     with its finger notch under the housing and its round heel (bevel 8); the charging handle 8 mm lower, in its slot
@@ -4516,6 +4521,10 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
     Now L 578-662, H 37 to -108, 54 wide; the lid's rim, its hinged seam at H -36, three pressed panels, the latch
     plate and knob on the right face. BOX_TOP (620, 37): the `magazine` point moved and the box's Bip01_Prop2
     follows its bounds (gen_scripts.py rerun).
+    Then "PKM mag looks bad", with a front-left photo of a PKM with its box: c_003 is a 3/4 view of the box's END,
+    so 84 is its thickness. The box runs along the gun (the user's photo, c_020, c_025): now L 515-722 (207), H 37
+    to -108, 84 thick, olive (84, 92, 46), the lid's rim and seam, two pressed panels a side with painted ribs, the
+    carrying strap folded down the front end, the latch plate and knob on the rear end; box texture 256.
   - **Kiparis** (5 passes + check; mf_001 is 650 px, so small parts were read at 7.9-11.8 px a mm and checked on
     Tula's museum shots): 1 the guard a round loop from the receiver's bottom (now down to H 68 between the
     housing and the grip: it stopped at 77 and left a slot) into the grip, with its spur forward-down; the trigger
