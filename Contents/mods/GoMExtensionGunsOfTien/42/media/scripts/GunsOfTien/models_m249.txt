@@ -7,7 +7,7 @@ module GunsOfTien {
         attachment muzzle { offset = 0.0000 0.4263 0.0422, rotate = -90.0000 0.0000 -180.0000, }
         attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
         attachment magazine { offset = 0.0072 0.1037 0.0235, rotate = 0.0000 -45.0000 0.0000, }
-        attachment box { offset = 0.0151 0.1019 0.0024, rotate = 0.0000 0.0000 0.0000, }
+        attachment box { offset = 0.0000 0.1019 0.0024, rotate = 0.0000 0.0000 0.0000, }
         attachment belt { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment cover { offset = 0.0000 0.1369 0.0609, rotate = 0.0000 0.0000 0.0000, }
         attachment cover_open { offset = 0.0000 0.1369 0.0609, rotate = -70.0000 0.0000 0.0000, }
@@ -65,8 +65,8 @@ module GunsOfTien {
         mesh     = weapons/magazines/GunsOfTien_M249_box|556x45Box200_M249,
         texture  = weapons/GunsOfTien/556x45Box200_M249,
         cullFace = None,
-        attachment world { offset = -0.0699 0.0000 -0.0531, rotate = 90.0000 0.0000 -90.0000, }
-        attachment Bip01_Prop2 { offset = 0.0207 0.0691 0.0089, rotate = -64.1581 20.8578 -90.9064, }
+        attachment world { offset = -0.0699 0.0000 -0.0507, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0198 0.0670 0.0079, rotate = -64.1581 20.8578 -90.9064, }
     }
 
     model 556x45_M249_1 {
