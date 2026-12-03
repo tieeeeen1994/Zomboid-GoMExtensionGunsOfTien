@@ -25,7 +25,7 @@ GOM = next((p for p in (os.path.expanduser("~/Library/Application Support/Steam/
                         "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/"
                         "42.16/media") if os.path.isdir(p)), None)
 ARGS = sys.argv[sys.argv.index("--") + 1:]
-OUT, WANT = ARGS[0], set(ARGS[1:]) or {"colt635", "ac556", "m3"}
+OUT, WANT = ARGS[0], set(ARGS[1:]) or {"colt635", "ac556", "m3", "galil", "pkm", "kiparis"}
 
 
 def load(path, texture, keep):
@@ -208,6 +208,154 @@ def m3():
     render("m3_folded_left", (-1, 0, 0), centre, 820 * k, 1600, 700)
 
 
+def crops(tag, L0, H0, k, windows, side):
+    """Remodel-pass crops (2026-12-03): orthographic side renders of exactly the (L, H) windows of
+    scripts/photo_grid.py's frame, for scripts/photo_overlay.py (--mirror when side is (-1, 0, 0), the gun's left).
+    windows: [(name, L_from, L_to, H_from, H_to, px_per_mm)]."""
+    for name, la, lb, ha, hb, px in windows:
+        w, h = int(round((lb - la) * px)), int(round((hb - ha) * px))
+        render("%s_crop_%s" % (tag, name), side, Vector((0.0, (L0 - (la + lb) / 2.0) * k, ((ha + hb) / 2.0 - H0) * k)),
+               max(lb - la, hb - ha) * k, w, h)
+
+
+GALIL_CROPS = [("trig", 550, 635, 15, 80, 10.65), ("grip", 540, 720, -60, 150, 4.839),
+               ("front", 0, 260, 40, 175, 3.63), ("mid", 240, 560, 40, 175, 3.63), ("stock", 690, 985, -25, 130, 3.63)]
+
+
+PKM_CROPS = [("trig", 700, 880, -70, 60, 7.96), ("front", 0, 340, 30, 170, 3.98), ("mid", 300, 720, 20, 170, 3.98),
+             ("rear", 680, 900, -70, 170, 3.98), ("stock", 860, 1200, -25, 125, 3.98)]
+
+
+KIPARIS_CROPS = [("trig", 195, 320, 25, 135, 7.88), ("front", -5, 200, 40, 145, 3.94),
+                 ("rear", 150, 325, -110, 140, 3.94)]
+
+
+def galil():
+    """Both Galils (the ARM with its bipod folded and down, its 50), the stock folded, and the ARM's left side framed
+    as references/galil/raw/ria_000.jpg (4798 x 1448 px, 4.839 px a mm, muzzle x 30, bore row 372.5) for the
+    overlay (mirror it left-right first: game space is mirrored)."""
+    allp = json.load(open(os.path.join(HERE, "galil_points.json")))
+    fbx = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTien_GALIL.fbx")
+    tex = os.path.join(TEX, "GALIL.png")
+    parts = {n: load(fbx, tex, n) for n in ("GALIL_ARM_BODY", "GALIL_SAR_BODY", "GALIL_BOLT", "GALIL_STOCK",
+                                             "GALIL_BIPOD_FOLDED", "GALIL_BIPOD_DEPLOYED")}
+    mfbx = os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_GALIL_magazines.fbx")
+    mtex = os.path.join(TEX, "556x45Magazine35_GALIL.png")
+    mags = {r: load(mfbx, mtex, "556x45Magazine%d_GALIL" % r) for r in (35, 50)}
+    for o in parts.values():
+        place(o)
+    k = allp["_extras"]["k"]
+    L0, H0 = allp["_extras"]["photo_origin_mm"]
+    centre = Vector((0.0, (L0 - 490.0) * k, (40.0 - H0) * k))
+    for gun in ("GALIL_ARM", "GALIL_SAR"):
+        pts = allp[gun]
+        place(parts["GALIL_STOCK"], pts["stock"])
+        place(mags[35], pts["magazine"])
+        place(mags[50], pts["magazine"])
+        base = [parts[gun + "_BODY"], parts["GALIL_BOLT"], parts["GALIL_STOCK"], mags[35]]
+        if gun == "GALIL_ARM":
+            base.append(parts["GALIL_BIPOD_FOLDED"])
+        views(gun.lower(), base, centre, 1040 * k)
+    pts = allp["GALIL_ARM"]
+    show_only([parts["GALIL_ARM_BODY"], parts["GALIL_BOLT"], parts["GALIL_STOCK"], mags[50],
+               parts["GALIL_BIPOD_DEPLOYED"]])
+    render("galil_arm_50_bipod_left", (-1, 0, 0), centre, 1040 * k, 1600, 800)
+    render("galil_arm_50_bipod_q", (0.55, 0.75, -0.35), centre, 1200 * k, 1600, 900)
+    place(parts["GALIL_STOCK"], pts["stock_folded"])
+    show_only([parts["GALIL_ARM_BODY"], parts["GALIL_BOLT"], parts["GALIL_STOCK"], mags[35],
+               parts["GALIL_BIPOD_FOLDED"]])
+    render("galil_arm_folded_right", (1, 0, 0), centre, 1040 * k, 1600, 700)
+    render("galil_arm_folded_top", (0, 0, -1), centre, 1040 * k, 1600, 700)
+    place(parts["GALIL_STOCK"], pts["stock"])
+    show_only([parts["GALIL_ARM_BODY"], parts["GALIL_BOLT"], parts["GALIL_STOCK"], mags[35],
+               parts["GALIL_BIPOD_FOLDED"]])
+    cL, cH = (2399.0 - 30.0) / 4.839, 100.0 + (372.5 - 724.0) / 4.839
+    render("galil_arm_photo_left", (-1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 4798 / 4.839 * k,
+           1600, 483)
+    crops("galil_arm", L0, H0, k, GALIL_CROPS, (-1, 0, 0))
+
+
+def pkm():
+    """The PKM with its box, the bipod folded and down, and its right side framed as references/pkm/raw/ria_000.jpg
+    (4800 x 902 px, 3.98 px a mm, muzzle x 4792 on the right, bore row 254.5) for the overlay (mirror it left-right)."""
+    pts = json.load(open(os.path.join(HERE, "pkm_points.json")))
+    fbx = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTien_PKM.fbx")
+    tex = os.path.join(TEX, "PKM.png")
+    body, bf, bd = (load(fbx, tex, n) for n in ("PKM_BODY", "PKM_BIPOD_FOLDED", "PKM_BIPOD_DEPLOYED"))
+    box = load(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_PKM_box.fbx"),
+               os.path.join(TEX, "762x54Box100_PKM.png"), "762x54Box100_PKM")
+    belt = [load(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_PKM_box.fbx"),
+                 os.path.join(TEX, "762x54Box100_PKM.png"), "762x54_PKM_%d" % i) for i in range(1, 10)]
+    for o in [body, bf, bd] + belt:
+        place(o)
+    place(box, pts["magazine"])
+    k = pts["_extras"]["k"]
+    L0, H0 = pts["_extras"]["photo_origin_mm"]
+    centre = Vector((0.0, (L0 - 600.0) * k, (40.0 - H0) * k))
+    views("pkm", [body, bf, box] + belt, centre, 1260 * k)
+    show_only([body, bd, box] + belt)
+    render("pkm_bipod_right", (1, 0, 0), centre, 1260 * k, 1600, 800)
+    render("pkm_bipod_q", (0.55, 0.75, -0.35), centre, 1400 * k, 1600, 900)
+    # the box from the front right, as the user's render of a PKM (2026-12-03): its ribbed face toward the muzzle
+    render("pkm_box_front", (0.5, -0.82, -0.25), Vector((0.0, (L0 - 620.0) * k, (-20.0 - H0) * k)), 700 * k, 1400, 900)
+    for n in (9, 5, 4, 2, 1):                   # the belt as it runs down: the rounds nearest the feed stay last
+        show_only([body, bd, box] + belt[:n])
+        render("pkm_belt%d" % n, (0.5, -0.82, -0.25), Vector((0.0, (L0 - 620.0) * k, (20.0 - H0) * k)), 450 * k, 900,
+               800)
+    # the optic mount (GoM's AK mount drawn as ours) with GoM's PSO-1 and Kobra on its seat
+    mount = load(fbx, tex, "PKM_MOUNT")
+    place(mount)
+    scopes = {}
+    for o in ("PSO1_Scope", "Kobra_Sight", "LR10X_Scope", "LRX12X_Scope", "TR06X_Scope", "LR4X_Scope"):
+        scopes[o] = load(os.path.join(GOM, "models_X/weapons/parts/scopes.fbx"),
+                         os.path.join(GOM, "textures/weapons/parts/scopes", o + ".png"), o)
+        place(scopes[o], pts["scope"])
+    mid = Vector((0.0, (L0 - 700.0) * k, (110.0 - H0) * k))
+    for o, sc in scopes.items():
+        show_only([body, bf, box, mount, sc] + belt)
+        render("pkm_%s_left" % o, (-1, 0, 0), mid, 700 * k, 1400, 700)
+        render("pkm_%s_q" % o, (-0.62, -0.5, -0.45), mid, 800 * k, 1400, 900)
+    show_only([body, bf, mount])
+    render("pkm_mount_q", (-0.62, -0.5, -0.45), mid, 600 * k, 1400, 900)
+    render("pkm_mount_front", (0, -1, 0), mid, 450 * k, 900, 900)
+    show_only([body, bf])
+    cL, cH = (4792.0 - 2400.0) / 3.98, 100.0 + (254.5 - 451.0) / 3.98
+    render("pkm_photo_right", (1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 4800 / 3.98 * k, 1600, 301)
+    crops("pkm", L0, H0, k, PKM_CROPS, (1, 0, 0))
+
+
+def kiparis():
+    """The Kiparis (modelled turned over, as every pistol-held gun: turned back upright here), stock folded and open,
+    its 20 and 30, and its left side framed as references/kiparis/raw/mf_001.jpg (650 x 376 px, 1.97 px a mm, muzzle
+    x 8, bore row 89) for the overlay (mirror it left-right)."""
+    pts = json.load(open(os.path.join(HERE, "kiparis_points.json")))
+    fbx = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTien_KIPARIS.fbx")
+    tex = os.path.join(TEX, "KIPARIS.png")
+    body, bolt, sf, sd = (load(fbx, tex, n) for n in ("KIPARIS_BODY", "KIPARIS_BOLT", "KIPARIS_STOCK_FOLDED",
+                                                       "KIPARIS_STOCK_DEPLOYED"))
+    mfbx = os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTien_KIPARIS_magazines.fbx")
+    mtex = os.path.join(TEX, "9x18Magazine20_KIPARIS.png")
+    mags = {r: load(mfbx, mtex, "9x18Magazine%d_KIPARIS" % r) for r in (20, 30)}
+    upright = Matrix.Diagonal((-1.0, 1.0, -1.0, 1.0))
+    for o in (body, bolt, sf, sd):
+        place(o)
+        o.matrix_world = upright @ o.matrix_world
+    for m in mags.values():
+        place(m, pts["magazine"])
+        m.matrix_world = upright @ m.matrix_world
+    k = pts["_extras"]["k"]
+    L0, H0 = pts["_extras"]["photo_origin_mm"]
+    centre = Vector((0.0, (L0 - 290.0) * k, (40.0 - H0) * k))
+    views("kiparis_open", [body, bolt, sd, mags[20]], centre, 640 * k)
+    show_only([body, bolt, sf, mags[30]])
+    render("kiparis_folded_30_left", (-1, 0, 0), centre, 640 * k, 1600, 700)
+    render("kiparis_folded_30_q", (0.55, 0.75, -0.35), centre, 700 * k, 1600, 900)
+    show_only([body, bolt, sf, mags[20]])
+    cL, cH = (325.0 - 8.0) / 1.97, 100.0 + (89.0 - 188.0) / 1.97
+    render("kiparis_photo_left", (-1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 650 / 1.97 * k, 1300, 752)
+    crops("kiparis", L0, H0, k, KIPARIS_CROPS, (-1, 0, 0))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -229,6 +377,12 @@ def main():
         ac556()
     if "m3" in WANT:
         m3()
+    if "galil" in WANT:
+        galil()
+    if "pkm" in WANT:
+        pkm()
+    if "kiparis" in WANT:
+        kiparis()
 
 
 main()

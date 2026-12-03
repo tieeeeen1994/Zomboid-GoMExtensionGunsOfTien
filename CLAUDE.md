@@ -10,6 +10,11 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
 
 ## Working rules (the user's; kept here because Claude's memory stays on one computer)
 
+- **A photo the user sends settles the question** (2026-12-03, after the PKM box was turned the wrong way twice:
+  "Why do you keep messing this up?"): build what it shows. Read each face of a 3/4 photo by where its edges run
+  against the gun's axis and the bipod's spread, never re-read it to agree with another reference; when other
+  photos seem to disagree, say so and ask before building either.
+
 - **One entry per key in a Lua table** (found 2026-12-01, a player: "birdshot no longer works"): a key written
   twice in one table constructor is set twice, the later value replacing the earlier with no error. 3.25.0 added
   the special rounds as second `["12Gauge"]`, `[".30-06"]`, `["7.62x51mm"]` entries in the main mod's
@@ -1803,8 +1808,32 @@ parts. Features follow GoM's pistols ("match the features of what GoM has"); des
   first said. Its bore slopes 13.0 degrees: the photo was turned 13 degrees clockwise (barrel top level within 1-2
   px over 400 px), traced with trace_outline.py (threshold 225, eps 2) and scaled to FM 23-14's 1038 mm (3.817 px/mm):
   `scripts/m249_reference_outline.json` (its photo_px refer to the turned crop, not kept). Bore H 321, origin (grip
-  meets the trigger housing) L 707 / H 251. The box size (112 x 88 x 165 mm) is read off the 1985 and 1989 photos
-  against the gun; the 1989 Panama photo (DM-ST-90-02821) shows its stencil.
+  meets the trigger housing) L 707 / H 251. The box size: FN's (below); 112 x 88 x 165, then 100 x 88 x 168, had
+  been read off the 1985 and 1989 photos against the gun. 2026-12-03 (user: "M249 200 round mag looks like this", the
+  1985 photo): the box was a sharp block with the 1989 photo's stencil; now a plain moulded can, corners rounded 14
+  mm (`rrect` prism along Z, bevel 5), darker OD (62, 70, 54), a faint moulded panel rim on the sides. Then
+  (the same photo again; "it goes from the center and it's just not one side"): the box under the gun (top middle
+  10 mm left of centre, was 33) and 20 mm lower (H 250: the photo shows ~95 mm of belt above it), the belt rising
+  straight from its left edge (x 50, clear of the STANAG well's corner at x 45 / H 281) into the tray, the mouth
+  painted there. Then "That's not how the 200 round box mag looks": FN's own size is 8.9 x 7.4 x 4.3 in
+  (Shiner Tactical's listing), and the 1985 photo zoomed shows the near face is the box's left END (narrow, tall,
+  corners round), so the box runs ACROSS the gun as the PKM's: 109 along it, 188 tall, 226 across, centred (top
+  middle x 0, H 250), its end corners rounded 12 mm (a rounded profile in Y-Z run across X), the dovetail rail under
+  the gun's centre, the belt's mouth on the top at x 43-57. Then "The mag locks from the bottom in the center of
+  the mag": first its middle under the magazine well (x 25); the user: "That's not the center". Now centred under
+  the gun (top middle x 0, H 255), a lock tab in the middle of its top (box x -10..4, 20 tall) up to the receiver's
+  bottom (H 274.5) in place of the rail, clear of the well's lowest corner (x 4 / H 274); the mouth at x 43-57. Then
+  "Just move the box hole": the painted mouth ran along the box's middle while the rounds lie further forward; now
+  it runs under the rounds; then "Make the hole smaller": a slot just round them (x 46-54, L ROUND_HEAD_L - 1 .. - 55). The carrying handle (user's photo, "Our model is wrong"):
+  was a flat arm with a pivot tube on the shield and a thin ringed grip. Then "Ours is still wrong" with a right
+  side photo and FN's M249S from the right (read against the whole gun, 0.81 px a mm): a round rod (x HANDLE_X -16: the gun's RIGHT; first +14, then 0; the user's top view and m_018 / m_021 / c_013 in references/m249 show its lug beside the barrel on the right at the shield's rear, the handle folding down on that side)
+  from its lug at the shield's rear (L 440-462) forward just over the shield to L 405, straight up 35 mm, bent back
+  into the ridged grip (four finger ridges, r 12-14, HANDLE_GRIP L 407 / H 396 to L 490 / H 425, rising 19 degrees to
+  the rear) ending in a rounded knob (r 15.5); `carry_handle` point on the grip's middle. Checked side by side with
+  the FN photo (tmp/review/m249/handle_cmp.png). Belt states: render_m249.py writes
+  `M249_belt9/5/4/2/1.png` and render_2026_12_guns.py `pkm_belt9/5/4/2/1.png` (user: "We need to know how it looks
+  like when it only has 5 bullets, or 4, or 2 or even 1"): the rounds nearest the feed stay last, so a short belt
+  hangs from the feed with its tail clear of the box; with 1-2 left the rounds sit in the tray under the cover.
 - Drawn at 0.65 (GoM's rifles; its STANAGs then fit, and GoM's M60 is 0.615 of its real length). The feed cover is one
   node with its origin at its front hinge: points `cover` / `cover_open` (rotate -70 about X lifts the rear). STANAGs
   hang at `magazine` (feed lips L 535 / H 290, 12 mm left of centre) with rotate 0 -45 0, slanting down to the gun's
@@ -4419,6 +4448,164 @@ after asking for guns "that ha[ve] existing stuff in our calibres". All four pre
   - Tools kept: `scripts/photo_grid.py` (gridded crops), `scripts/photo_overlay.py` (photo | render | outline for a
     builder's own frame), `scripts/photo_fit.py` (GoM-mesh guns). Icons, preview55 and preview56 regenerated;
     gen_scripts.py rerun (the M3's muzzle / canon / magazine points, the Makarov's Bip01_Prop2).
+
+## Galil ARM and SAR, PKM, Kiparis (main mod, 2026-12-02; branch more-guns, 3.29.0 with main's 3.28.1 remodel merged in; not played)
+
+User: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?" after the Steam "Gun Wishlist" thread was read (Galil asked
+four times, PKM three, Kiparis with the Makarov / APS requests). All four in the main mod: the Kiparis was made and
+issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into service until 1991"), so before July 1993.
+- **References** (references/<gun>/, SOURCES.tsv; Commons answered 429 on image downloads for a while, then worked):
+  Galil: Rock Island lot 79/794 (an Action Arms Model 392 = ARM, left side, 4798 px; the measuring photo,
+  `raw/ria_000.jpg`) and lots 4094/3614, 74/955, 73/1881; the Armemuseum's FFV 890 (the Swedish trial Galil SAR,
+  `raw/s_019` right side, `s_021` left, studio white) and FFV 890 C; PKM: Rock Island lot 4098/1513 (a Wise Lite Arms
+  PKM, right side, 4800 px, `raw/ria_000.jpg`) and lots 70/3390, 1041/2817; Kiparis: modernfirearms.net's three
+  photos (`raw/mf_000` open with its suppressor and laser, right side; `mf_001` folded, left side, 650 px: the
+  measuring photo; `mf_002` field-stripped) and Commons' Tula museum shots (angled, behind glass).
+- **scripts/photo_grid.py** (new): 5 mm grid crops of any level photo, `X0 Y0 S L_FROM L_TO H_FROM H_TO ZOOM OUT
+  [--flip]` in the M3's frame (L back from the muzzle, bore at --bore); every profile here was read off it.
+- **Galil** (`build_galil.py`; L from the ARM's brake tip, bore H 100, 4.839 px/mm from 979 mm): one receiver for both
+  guns; the SAR = the ARM's front 45 mm further back (`SAR_SHIFT`: sight block, gas block) with the FFV 890's flash
+  hider from L 101 and its handguard's lower front rounded; the ARM keeps the import's ported brake. Nodes
+  GALIL_ARM_BODY / GALIL_SAR_BODY / GALIL_BOLT (the charging handle's knurled knob above the receiver front, its
+  stem down the right; `bolt_fired` 80 mm) / GALIL_STOCK (origin at its hinge pin on the right, x -22; `stock_folded`
+  = rotate Z 180, it then lies forward along the right side) / GALIL_BIPOD_FOLDED / _DEPLOYED (in the gun's space,
+  drawn at the origin, the RPK's way; its yoke and wire-cutter jaws in the ARM's body). Magazines: the 35 traced off
+  the photo, the 50 = the 35's edges continued 52 mm along their curve from the slanted floor's corners; their
+  Bip01_Prop2 = GoM's AK 30's moved onto them (`GOM_AK_MAG30_BOUNDS`). Items (`gen_scripts.py galil()`): GoM's FNC
+  item copied (its canon / scope / rail_up lines kept, the rest replaced), ARM the FNC's stats at 4.4 kg, SAR a
+  carbine (1.0-1.6, hit 42, aim 40, range 40, 3.8), sounds 180 / 52 and 199 / 57 (sound_model.py's formula), Auto /
+  Single (the real S / A / R). Galil.lua: profile "5.56x45mm Galil", 650 rpm, GoM's "ak_rifle" reload, the FNC's
+  stock parts (FoldingStock), Rails.Register Up with the FNC's optics (the FNC pattern: GoM's optional top rail, here
+  on the dust cover L 497-622 between the charging knob and the rear sight), the RPK's bipod registration, joins
+  RPK.lua's CLOSES_ON_EMPTY at OnGameBoot / OnInitGlobalModData (no hold-open; RPK.lua sorts after Galil.lua and a
+  `require` of it could run it twice), FNC spawn chances. Loot: two kits in GoM's import rifle spawner as the AUG
+  A1's (Action Arms' imports), the 50 loose in the high-cap AR magazine spawner. Hot Brass: GoM's FNC's numbers.
+- **PKM** (`build_pkm.py`; L from the flash hider's tip, 3.98 px/mm from 1192 mm, `--flip` photo): PKM_BODY (barrel,
+  collar, gas regulator and port lug, gas cylinder, bipod yoke, the carrying handle with its grip rising to the rear
+  as on the photo, receiver, feed cover, rear sight, trigger group, the orange grip, the skeleton stock with the
+  spring tube, the box bracket), PKM_BIPOD_FOLDED / _DEPLOYED (legs level at H 33 from L 268 to spade feet at 568,
+  hinge at L 290 / H 40), its 100-round box (`762x54Box100_PKM`, origin on the bracket's rail 6 mm right of centre,
+  olive). The charging handle is in the body (it does not move with the bolt): no Bolt part, as the M3. Items
+  (`pkm()`, the RPD's template): GoM's M60's numbers for 7.62x54R, Auto only, 650 rpm, the SVD's MSR700Shoot (the
+  round's sound), 220 / 63; GoM's "m60_lmg" reload with the box at GoM's M60 box's hand point; no belt links (its
+  belt is non-disintegrating). The visible belt (user, 2026-12-03: "Where is the belt of bullets in this PKM. The
+  m60 from GoM had shows the belt"): nine 7.62x54R rounds with their link loops (`762x54_PKM_1..9` in the box's FBX,
+  in the gun's space, point `belt` at the origin; case heads at L 660) from the feed tray (1, H 112) out of the
+  receiver's right side, hanging straight down along it and sagging out into the chute on the box's lid over its
+  right end (user: "curve the belt downwards rather than upward", and the box stays put). Then "The bullet is
+  showing through the mag. That top is the cover ... below that is a hole where the belt goes out": the raised
+  block on the lid is the hole's cover, hinged at its outer edge (box x -76) and propped open at 65 degrees; the
+  hole (box x -76 .. -33) is painted dark on the one-piece can (a cut split the can and its bevels showed as
+  seams); the last rounds sag down into it (9 at x -68 / H 12, inside). GoM's
+  Bullet_1..9 parts shown by ammo count (`Animations.RegisterWeaponsWithCustomStates` in PKM.lua, as the M249's);
+  BeltRoundRows.lua already keeps them out of tooltips. Loot beside the RPD in the Russian rifle spawner. Hot Brass: GoM's M60's mirrored
+  (the PKM ejects to the left). No muzzle parts. Optics (user, 2026-12-03: "PKM should accept AK mount but it can
+  be a different shape ... like the reality version"): the real gun's dovetail on the receiver's left (SIDE_RAIL,
+  L 812-872, H 112-125, part of the body) and GoM's AK_Mount item drawn as our PKM_MOUNT (in the gun's space,
+  point `rail_up` at the origin): its clamp on the rail with the lever swung back, an upright beside the receiver, a
+  bridge across the cover's low tail (136.5) and a seat over the middle at H 152 (MOUNT_L 816-868). Placed as on
+  the scoped PKPs `references/pkm/raw/n_000.jpg` / `n_007.jpg` (2026-12-04, user: long scopes "look awkward"; it was
+  mid-receiver at H 168 before): at the receiver's rear, low, every optic's eyepiece over the stock's front, the
+  10x / 12x scopes reaching forward over the cover. GoM's AK optics at `scope` on the seat; PKM.lua appends the
+  mount and the 14 optics to their MountOn (RPK.lua's way) and gives a found gun the RPK's optics chances (":AM").
+  Renders: pkm_<optic>_left / _q for PSO-1, Kobra, LR4X, TR06X, LR10X, LRX12X, pkm_mount_*;
+  tmp/review/pkm/scopes_sheet.png (the two photos over the six).
+- **Kiparis** (`build_kiparis.py`; 1.97 px/mm from 317 mm folded): the Skorpion's pattern throughout: built upright,
+  turned half a turn about the bore at export, origin in the hollow under the grip's tang (L 309 / H 74), the
+  magazine gets TURN. KIPARIS_STOCK_FOLDED is the photo's pose (wire arms along the top, the butt frame hanging in
+  front with the barrel through it); _DEPLOYED = that turned 189.8 degrees about the pin at L 310 / H 105 (the open
+  arm 16.6 degrees down, mf_000), 593 mm open against 590. Bolt part = the cocking knob on the top's front left
+  (55 mm). Items: `kiparis()` is `skorpion()` with names and numbers swapped (0.55-0.9, hit 48, range 24, 1.2 kg,
+  61 / 17, its 20 / 30 on one texture); muzzle_devices.py: in TURNED, the 918 family and mount, CANON_AT_MUZZLE.
+  Kiparis.lua from Skorpion.lua; loot by the Skorpion's Extend Loot Areas rule (KIPARIS_KIT).
+- Renders: render_2026_12_guns.py `galil` / `pkm` / `kiparis` (with `*_photo_*` views framed as the measuring photos;
+  overlays checked: they sit on the photos); icons in make_2026_12_guns_art.py (the PKM on the M249's cameras, the
+  Kiparis on the Skorpion's MP7 ones); Workshop pages preview57 (Galils, gun_pair) and preview58 (PKM over the
+  Kiparis, long_over_pistol); loot pages 33-36 and preview41 rebuilt (scripts/loot/build.py with lupa's site-packages
+  as its lupa dir).
+- **Remodel passes, 2026-12-03** (user: "Let's do remodel passes here too"; the first builds had been shown with
+  overlays only, against the six-pass rule). Each gun rendered in crop windows of its measuring photo's frame
+  (render_2026_12_guns.py `crops()`, GALIL_CROPS / PKM_CROPS / KIPARIS_CROPS) and laid over the photo
+  (scripts/photo_overlay.py; the Galil's left photo and the Kiparis's left need `--mirror`, the PKM's right photo
+  `--flip --mirror`), trigger and guard first, then the other parts and the 3/4 photos; every pass ends with
+  **scripts/openings.py** (new: make_a91m_art.openings for any gun, a photo-framed render's enclosed see-through
+  regions against the photo's brightness). Sheets: tmp/review/<gun>/remodel_sheet.png (photo | model | outline per
+  part) and remodel_views.png (3/4 views).
+  - **Galil** (5 passes + check): 1 the trigger's tip curls forward (it curled back); the guard is an open flat bar
+    from the magazine catch to the grip's front (`GUARD_LINE` through `band` + `Builder.strip`; it had a front
+    upright to the receiver); the catch a plate with a thin front prong and the slanted paddle; the grip rounded
+    (bevel 9) with the photo's front and heel; the left thumb selector an arm to a knurled paddle; the carrying
+    handle a finger-grooved black grip on its block (it was a wooden rod); the gas block a round collar with a web
+    to the sight block; receiver and handguard bevels up. 2 the handle's wire bail on the right (ria_003, Rock
+    Island's 4800 px right side: hinge at the receiver's front, forward outside the handguard, down to the grip);
+    the handguard's grooves (round-ended, L 289-388, H 115 / 104.5 / 94.5 / 83.5) and screws where the photo has
+    them. 3 the rear sight's two ears (a low front one, the tall round rear one with its screw); the bipod's yoke
+    and jawed head off a 12.6 px a mm crop; four pressed ribs along the magazines' curve (`MAG_EDGES`); the butt
+    rounded. 4 the yoke meets the head (a 2 mm slit); the SAR's flash hider 45 mm long from L 94 (it was 38 from
+    101; the FFV 890, s_021) and its handguard's three grooves; the muzzle point moved with it (gen_scripts.py
+    rerun). 5 the grip's heel a rounded lip (it ended in a spike). The folded stock stands 6 mm off the receiver,
+    as the butt (42 wide) does on the real gun; moving the pin in would put the butt into the charging handle.
+    6 (user: "Trigger looks bad") the trigger traced off ria_000's pixels (**scripts/trace_part.py**: a dark
+    part's outline inside a photo frame's (L, H) box, 8x upsampled) and the grey trigger plate added under the
+    receiver (H 65 from the catch to the trigger, 61.5 behind it): the receiver alone stopped at H 71, so the blade
+    hung 6 mm long below an empty slot, leaning forward.
+    7 (user: "The galil grip is bad") the grip's outline read off a 5 mm grid crop of ria_000 (the sling crosses
+    its middle, so no pixel trace): its back edge had been 4-8 mm too far forward the whole way down (the grip read
+    thin) and its base flat where the photo's rises ~15 mm to the rear; bevel 9 -> 6 (flatter sides).
+  - **PKM** (5 passes + check): 1 off a 9.15 px a mm crop: the trigger bows back with its tip forward; the guard a
+    wire strip from the housing's rear round to its front, with the front spur; the housing's real outline; the grip
+    with its finger notch under the housing and its round heel (bevel 8); the charging handle 8 mm lower, in its slot
+    (H 66-80); the gap between the trunnion and the feed cover closed; the ribbed cartridge guide under the cover
+    (L 605-636); the rear sight's long leaf; the front sight's tall window. 2 the guide on the right only; the left
+    side's ejection port cover on its hinge rod and the safety disc and lever (ria_002, the left close-up, 8.3 px a
+    mm). 3 the leaf's base 12 mm shorter. 4 (openings) the handle's arm a wide plate from the barrel's collar up to
+    the grip (a thin bar left a hole the photo has dark); the box mount a solid web tapering to its rail with a
+    spring wire at each end (it was an open frame). 5 the handle grip's underside level to the cover.
+    Then the user, on the sheets: "The pkm mag looks like it's floating". The 100-round box had been guessed (145
+    long, 120 tall, its rear half 18 mm under the receiver with nothing between); Commons' PKMs with the box on
+    (references/pkm/raw/c_003 right 3/4, c_017 right side; `ref_hunt.py search pkm c "PKM machine gun"`) show it
+    84 mm along the gun and about 145 tall, centred under the ribbed feed guide, its top up on the bracket's rail.
+    Now L 578-662, H 37 to -108, 54 wide; the lid's rim, its hinged seam at H -36, three pressed panels, the latch
+    plate and knob on the right face. BOX_TOP (620, 37): the `magazine` point moved and the box's Bip01_Prop2
+    follows its bounds (gen_scripts.py rerun).
+    Then "PKM mag looks bad" with a front-left photo of a PKM and its box. I turned the box along the gun (207
+    long), reading c_020 over the user's photo; the user: "that's not how the orientation of the box is". The box
+    is 84 along the gun (c_003's end face, seen from the gun's left), 145 tall and 207 ACROSS it, sticking out on
+    both sides: L 578-662, H 37 to -108, x +-110 (BOX_X -6), olive (84, 92, 46), the lid's rim and seam; box
+    texture 256. The user then sent a render of a PKM from the front right (cartridges in view, so the gun's right
+    side): the ribbed face is the box's FRONT, the strap face beside it its RIGHT end. So, on the faces toward the
+    muzzle and the stock, a raised frame over the upper third and two long ribs below it (from x -37 to the left
+    end); the lid's latch at its front; the belt's chute on the lid over the right end; the strap hanging in a
+    loop between two plates on the right end; the latch plate and knob on the left end (c_003).
+    render_2026_12_guns.py writes `pkm_box_front.png` from that angle (mirror it to compare).
+  - **Kiparis** (5 passes + check; mf_001 is 650 px, so small parts were read at 7.9-11.8 px a mm and checked on
+    Tula's museum shots): 1 the guard a round loop from the receiver's bottom (now down to H 68 between the
+    housing and the grip: it stopped at 77 and left a slot) into the grip, with its spur forward-down; the trigger
+    a slender concave blade; the selector the long crescent from its knob at L 244; the take-down button; the grip
+    rounded. 2 the receiver's narrower upper section on a ledge at H 120 (commons_000 / 001; it was one box), the
+    bolt's slot along the top with the bolt showing. 3-5 the folded butt is stamped, not open wire: solid where its
+    legs meet (below H 94), a gusset plate in each top corner down to H 122, a bar between the legs at H 107.5
+    (g_butt.png at 11.8 px a mm).
+    6 (user: "Trigger looks bad") the trigger a forward hook (wide at the receiver, rear convex, front concave,
+    tip forward just over the guard; mf_001 traced, the shape off commons_001): it was a straight taper.
+    7 (user: "Kiparis also looks terrible"): the grip traced off mf_001's orange pixels (`trace_part.py --warm 60`):
+    the finger shelf over the guard, the front slanting back to the little-finger hook, the heel, and the deep web
+    under the beavertail (it had been a brick 17 mm too fat there), its eight grooves painted where the photo has
+    them; the butt rebuilt off the photo's brightness on a 3 mm grid: each side a stamped plate (front strut, foot,
+    brace up to the arm) open only in the window above the barrel (L 37-57, H 109-121), the butt plate across the
+    front split for the barrel, the foot bar, open between the sides (pass 3's pad, gussets and middle bar went;
+    the deployed butt read as a block); the receiver's rear off the photo (round top corner from L 298, the hinge
+    lug to L 318, in to L 304 over the beavertail); the raised marking plate (L 151-229, H 92-108) with its
+    stamping, three trigger-group pins, the bent latch lever on the front left; the texture 512 (256 drew the
+    grooves as a checker), the grip a brighter amber.
+    8 (user: "Kiparis trigger is still bad. Trigger guard is good"): the blade read off a 31.5 px a mm grid of
+    mf_001 (`photo_grid`-style crop, scratch): 12 mm wide where it leaves the receiver (L 229-241), the front concave
+    (back to L 235.3 at H 50), the rear straight then convex, the tip curled forward to L 230.6; below H 50 lifted
+    1.5 mm to clear the guard's bar. The curved lever above it on the receiver is the selector, not the trigger.
+  Icons, preview57 and preview58 regenerated.
+- Not done / for the user: playing all of it; the Galil's right-side AK lever and the SAR's polymer FFV 890 C
+  handguard are simplified; the PKM's feed and the Kiparis's ejection port are painted, not modelled; no 200 / 250
+  PKM boxes, no Kiparis 10-round magazine, suppressor or laser.
 
 ## Fixed bayonets (2026-11-19; built, not played)
 

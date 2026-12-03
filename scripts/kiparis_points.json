@@ -1,0 +1,149 @@
+{
+  "muzzle": {
+    "offset": [
+      0.0,
+      0.1863,
+      -0.0157
+    ],
+    "rotate": [
+      -90.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "magazine": {
+    "offset": [
+      0.0,
+      0.0748,
+      -0.006
+    ],
+    "rotate": [
+      -180.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "bolt_fired": {
+    "offset": [
+      0.0,
+      -0.0332,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "world": {
+    "offset": [
+      -0.0232,
+      0.0,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle; held like a pistol, so modelled upside down as GoM's MP5K / MAC-10 and our Skorpion: +Z the gun's BOTTOM, +X its RIGHT; origin = the hollow under the grip's tang (photo L 309, H 74)",
+    "magazine": "9x18Magazine20 / 30_KIPARIS hang straight down from here (their feed lips)",
+    "bolt_fired": "KIPARIS_BOLT (the cocking knob) back 55 mm real",
+    "stocks": "KIPARIS_STOCK_FOLDED / _DEPLOYED are drawn in place (no point): the wire stock up over the top, or swung 189.8 degrees back about its pin"
+  },
+  "_extras": {
+    "handgun_hold": true,
+    "photo_origin_mm": [
+      309.0,
+      74.0
+    ],
+    "bore_mm": 100.0,
+    "k": 0.000603,
+    "hinge_mm": [
+      310.0,
+      105.0
+    ]
+  },
+  "_bounds": {
+    "KIPARIS_BODY": {
+      "min": [
+        -0.0096,
+        -0.0054,
+        -0.0392
+      ],
+      "max": [
+        0.0088,
+        0.1863,
+        0.0601
+      ],
+      "tris": 3224
+    },
+    "KIPARIS_BOLT": {
+      "min": [
+        -0.0063,
+        0.1468,
+        -0.0389
+      ],
+      "max": [
+        -0.0009,
+        0.1523,
+        -0.0344
+      ],
+      "tris": 72
+    },
+    "KIPARIS_STOCK_FOLDED": {
+      "min": [
+        -0.008,
+        -0.0027,
+        -0.0399
+      ],
+      "max": [
+        0.008,
+        0.1738,
+        0.0039
+      ],
+      "tris": 776
+    },
+    "KIPARIS_STOCK_DEPLOYED": {
+      "min": [
+        -0.008,
+        -0.1703,
+        -0.0201
+      ],
+      "max": [
+        0.008,
+        0.0014,
+        0.0316
+      ],
+      "tris": 776
+    },
+    "9x18Magazine20_KIPARIS": {
+      "min": [
+        -0.0071,
+        -0.0104,
+        -0.0724
+      ],
+      "max": [
+        0.0071,
+        0.0104,
+        0.0
+      ],
+      "tris": 148
+    },
+    "9x18Magazine30_KIPARIS": {
+      "min": [
+        -0.0071,
+        -0.0104,
+        -0.1013
+      ],
+      "max": [
+        0.0071,
+        0.0104,
+        0.0
+      ],
+      "tris": 148
+    }
+  }
+}

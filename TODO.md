@@ -53,15 +53,25 @@ Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
 - Weak still (models, not blocking): the -2-07's AK-74 stock reads as a plank, the Vityaz's lower handguard is boxy,
   textures are plain (few markings), the selector / ejection side details are flat.
 
-### 3. Four guns of 1993 (main mod; uploaded in 3.28.0 on 2026-12-02, not played)
+### 4. Galil ARM and SAR, PKM, Kiparis, 3.29.0 (main mod; models passed and merged into main 2026-12-04, not played)
+
+User, 2026-12-02: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?". CLAUDE.md "Galil ARM and SAR, PKM, Kiparis";
+pages preview57 / preview58.
+
+- [ ] **Galils**: AK reload with the 35 and 50, the charging knob moving, the stock folding to the right, the ARM's
+      bipod down and resting, the top rail and optics, AR muzzle parts, cases to the right; import-spawner kits.
+- [ ] **PKM**: M60 reload with the box in the off hand, the bipod, automatic only, cases to the left, no link
+      prompts, the belt's rounds going as it fires (9, 5, 1), GoM's AK mount and an optic on the side rail;
+      Russian-spawner kit.
+- [ ] **M249**: a reload with the remade 200-round box in the off hand.
+- [ ] **Kiparis**: held and holstered as the Skorpion, MP5K reload with the 20 / 30, the stock folding over, the
+      9x18 mount and parts on its barrel; Russian / short-SMG kits by Extend Loot Areas.
+
+### 3. Four guns of 1993 (main mod; uploaded in 3.28.0 on 2026-12-02, remodel in 3.28.1 on 2026-12-03, not played)
 
 User, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635". CLAUDE.md "Makarov PM, M3, Colt 635 and AC-556";
 pages preview55 / preview56.
 
-- [ ] **3.28.1, not uploaded**: the remodel (user, 2026-12-02: "The triggers and some stocks are terrible"): the M3
-      rebuilt as an M3A1 from a Rock Island photo, the Makarov's trigger, guard and front strap, the Colt 635's
-      forward assist gone, the AC-556's safety blade; changenotes.txt, both mod.info at 3.28.1. Review
-      tmp/review/remodel_*.jpg, then upload with the new preview55 and preview56 on the Steam page.
 - [ ] **Makarov PM**: GoM's pistol reload, the slide back on each shot, the 8 in the off hand, Hot Brass, the ankle holster; its kits
       with the civilian and import pistols.
 - [ ] **M3**: Thompson reload and SMG stance, its 30 and GoM's MAC-10 30 / 40 on the gun and in the off hand, its 30 on GoM's MAC-10

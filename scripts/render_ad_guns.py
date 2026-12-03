@@ -192,6 +192,15 @@ MAKAROV_SCALE = round(G21_SCALE * 161 / 208, 3)
 M3_FBX = os.path.join(MAIN_FIRE, "GunsOfTien_M3.fbx")
 XM177_TEX = os.path.join(GOM, "textures/weapons/firearms/assault_rifles/XM177.png")
 MINI14_TEX = os.path.join(GOM, "textures/weapons/firearms/semi_rifles/MINI_14.png")
+# preview57 / 58 (2026-12-02, user: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?"): the Galil ARM (bipod down)
+# and SAR, stocks out, their 35, from the RPKs' view at one scale; the PKM with its box and bipod down, that view
+# scaled to its 1192 mm; the Kiparis open with its 20, the Skorpion's view scaled to its 590 mm
+GALIL_FBX = os.path.join(MAIN_FIRE, "GunsOfTien_GALIL.fbx")
+GALIL_TEX = os.path.join(MAIN_TEX, "GALIL.png")
+GALIL_35 = (os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_GALIL_magazines.fbx"),
+            "556x45Magazine35_GALIL", os.path.join(MAIN_TEX, "556x45Magazine35_GALIL.png"), "magazine")
+PKM_FBX = os.path.join(MAIN_FIRE, "GunsOfTien_PKM.fbx")
+KIPARIS_FBX = os.path.join(MAIN_FIRE, "GunsOfTien_KIPARIS.fbx")
 
 
 # preview17, the main mod's RPK and RPK-74 (2026-11-02): GoM's AK textures on our meshes; the RPK with its 75-round
@@ -258,6 +267,7 @@ KEDR_OPEN = [(KEDR_FBX, n, os.path.join(TEX, "KEDR.png"), None) for n in
     (os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_KEDR_magazines.fbx"),
      "9x18Magazine30_KEDR", os.path.join(TEX, "9x18Magazine30_KEDR.png"), "magazine")]
 MAKAROV_SCALE, MAKAROV_SIZE = 0.56, (2400, 1500)
+KIPARIS_SCALE = round(MAKAROV_SCALE * 590 / 517, 3)     # the Skorpion's 517 mm open (its spec's scale) to 590
 # the same guns with their stocks folded (the Skorpion's 24, the Kedr's 20), for each mod's own page
 SKORPION_FOLDED = [(f, "SKORPION_STOCK_FOLDED" if n == "SKORPION_STOCK_DEPLOYED" else n, t, p)
                    for f, n, t, p in SKORPION_OPEN]
@@ -588,6 +598,36 @@ GUNS = {
                        os.path.join(GOM, "textures/weapons/magazines/semi_rifles/223Magazine30_Mini14.png"),
                        "magazine")],
         "view": RPK_VIEW, "scale": RPK_ORTHO, "size": RPK_SIZE,
+    },
+    "galil_arm": {
+        "points": "galil_points.json", "points_key": "GALIL_ARM",
+        "assembled": [(GALIL_FBX, "GALIL_ARM_BODY", GALIL_TEX, None), (GALIL_FBX, "GALIL_BOLT", GALIL_TEX, None),
+                      (GALIL_FBX, "GALIL_STOCK", GALIL_TEX, "stock"),
+                      (GALIL_FBX, "GALIL_BIPOD_DEPLOYED", GALIL_TEX, None), GALIL_35],
+        "view": RPK_VIEW, "scale": RPK_ORTHO, "size": (2400, 1700),
+    },
+    "galil_sar": {
+        "points": "galil_points.json", "points_key": "GALIL_SAR",
+        "assembled": [(GALIL_FBX, "GALIL_SAR_BODY", GALIL_TEX, None), (GALIL_FBX, "GALIL_BOLT", GALIL_TEX, None),
+                      (GALIL_FBX, "GALIL_STOCK", GALIL_TEX, "stock"), GALIL_35],
+        "view": RPK_VIEW, "scale": RPK_ORTHO, "size": (2400, 1700),
+    },
+    "pkm": {
+        "points": "pkm_points.json",
+        "assembled": [(PKM_FBX, n, os.path.join(MAIN_TEX, "PKM.png"), None) for n in ("PKM_BODY", "PKM_BIPOD_DEPLOYED")]
+        + [(os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_PKM_box.fbx"), "762x54Box100_PKM",
+            os.path.join(MAIN_TEX, "762x54Box100_PKM.png"), "magazine")]
+        + [(os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_PKM_box.fbx"), "762x54_PKM_%d" % i,
+            os.path.join(MAIN_TEX, "762x54Box100_PKM.png"), None) for i in range(1, 10)],
+        "view": RPK_VIEW, "scale": round(RPK_ORTHO * 1192 / 1040, 3), "size": (2400, 1800),
+    },
+    "kiparis": {
+        "points": "kiparis_points.json", "upright": True, "centre_on_assembled": True,
+        "assembled": [(KIPARIS_FBX, n, os.path.join(MAIN_TEX, "KIPARIS.png"), None)
+                      for n in ("KIPARIS_BODY", "KIPARIS_BOLT", "KIPARIS_STOCK_DEPLOYED")]
+        + [(os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_KIPARIS_magazines.fbx"),
+            "9x18Magazine20_KIPARIS", os.path.join(MAIN_TEX, "9x18Magazine20_KIPARIS.png"), "magazine")],
+        "view": TMP_VIEW, "scale": KIPARIS_SCALE, "size": MAKAROV_SIZE,
     },
     # the main mod's Uzis (preview10): (gun, stock folded, magazine)
     "uzi": {"uzi": ("UZI", True, "9x19Magazine32_UZI"), "view": UZI_VIEW, "scale": UZI_SCALE, "size": UZI_SIZE},

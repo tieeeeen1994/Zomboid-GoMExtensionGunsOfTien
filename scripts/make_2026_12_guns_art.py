@@ -72,6 +72,44 @@ def scenes():
                                   (A.attach(A.load_game(m3mags, mag), pts["magazine"]), 1)], [tex("M3"), tex(mag)])
     out[mag] = ({"m": {"camera": rifle["rifle_magazine"]["camera"], "light": rifle["rifle"]["light"]}}, "m",
                 [(A.load_game(m3mags, mag), 0)], [tex(mag)])
+    # the Galils (2026-12-02): stock out, the 35, the ARM's bipod folded, the M3's cameras; the magazines as the M3's
+    pts = json.load(open(os.path.join(HERE, "galil_points.json")))
+    gfbx = os.path.join(FIRE, "GunsOfTien_GALIL.fbx")
+    gmags = os.path.join(MAGS, "GunsOfTien_GALIL_magazines.fbx")
+    m35 = "556x45Magazine35_GALIL"
+    for gun in ("GALIL_ARM", "GALIL_SAR"):
+        objs = [(A.load_game(gfbx, gun + "_BODY"), 0), (A.load_game(gfbx, "GALIL_BOLT"), 0),
+                (A.attach(A.load_game(gfbx, "GALIL_STOCK"), pts[gun]["stock"]), 0),
+                (A.attach(A.load_game(gmags, m35), pts[gun]["magazine"]), 1)]
+        if gun == "GALIL_ARM":
+            objs.append((A.load_game(gfbx, "GALIL_BIPOD_FOLDED"), 0))
+        out[gun] = (rifle, "rifle", objs, [tex("GALIL"), tex(m35)])
+    for mag in (m35, "556x45Magazine50_GALIL"):
+        out[mag] = ({"m": {"camera": rifle["rifle_magazine"]["camera"], "light": rifle["rifle"]["light"]}}, "m",
+                    [(A.load_game(gmags, mag), 0)], [tex(m35)])
+    # the PKM (2026-12-02): its box, the bipod folded, the M249's lmg camera; the box on the M249's box camera
+    lmg = json.load(open(os.path.join(HERE, "m249_icon_cameras.json")))
+    pts = json.load(open(os.path.join(HERE, "pkm_points.json")))
+    pfbx = os.path.join(FIRE, "GunsOfTien_PKM.fbx")
+    pbox = os.path.join(MAGS, "GunsOfTien_PKM_box.fbx")
+    box = "762x54Box100_PKM"
+    out["PKM"] = (lmg, "lmg", [(A.load_game(pfbx, "PKM_BODY"), 0), (A.load_game(pfbx, "PKM_BIPOD_FOLDED"), 0),
+                               (A.attach(A.load_game(pbox, box), pts["magazine"]), 1)]
+                  + [(A.load_game(pbox, "762x54_PKM_%d" % i), 1) for i in range(1, 10)], [tex("PKM"), tex(box)])
+    out[box] = (lmg, "box", [(A.load_game(pbox, box), 0)], [tex(box)])
+    # the Kiparis (2026-12-02): as the Skorpion's icons (make_skorpion_art.py): the MP7 cameras, stock folded, its 20,
+    # turned back upright (it is modelled turned over, held like a pistol)
+    mp7 = json.load(open(A.CAMERAS_JSON))
+    pts = json.load(open(os.path.join(HERE, "kiparis_points.json")))
+    kfbx = os.path.join(FIRE, "GunsOfTien_KIPARIS.fbx")
+    kmags = os.path.join(MAGS, "GunsOfTien_KIPARIS_magazines.fbx")
+    k20 = "9x18Magazine20_KIPARIS"
+    up = {"offset": [0.0, 0.0, 0.0], "rotate": [0.0, 180.0, 0.0]}
+    objs = [(A.load_game(kfbx, n), 0) for n in ("KIPARIS_BODY", "KIPARIS_BOLT", "KIPARIS_STOCK_FOLDED")]
+    objs.append((A.attach(A.load_game(kmags, k20), pts["magazine"]), 1))
+    out["KIPARIS"] = (mp7, "gun", [(A.attach(t, up), i) for t, i in objs], [tex("KIPARIS"), tex(k20)])
+    for mag in (k20, "9x18Magazine30_KIPARIS"):
+        out[mag] = (mp7, "magazine", [(A.load_game(kmags, mag), 0)], [tex(k20)])
     return out
 
 

@@ -264,6 +264,17 @@ SpentCasingPhysics.RegisterWeaponParams({
         ejectAngle    = 90,
         spinForce     = { 20, 30 },
     },
+    -- The Kiparis (2026-12-02): out of the right side ahead of the grip, the Skorpion's light 9x18 throw sideways
+    ["GunsOfTien.KIPARIS"] = {
+        forwardOffset = 0.50,
+        sideOffset    = 0.06,
+        heightOffset  = 0.52,
+        shellForce    = 0.55,
+        sideSpread    = 50,
+        heightSpread  = 30,
+        ejectAngle    = 60,
+        spinForce     = { 20, 30 },
+    },
     -- The AC-556 (2026-12-02): GoM's Mini-14's throw (the same port, the bolt's right side)
     ["GunsOfTien.AC556"] = {
         forwardOffset = 0.37,
@@ -297,6 +308,40 @@ SpentCasingPhysics.RegisterWeaponParams({
         heightSpread  = 30,
         ejectAngle    = 60,
         spinForce     = { 24, 34 },
+    },
+    -- The PKM (2026-12-02): out of the left side of the receiver (its port is on the left: the belt feeds from the
+    -- right), GoM's M60's throw mirrored
+    ["GunsOfTien.PKM"] = {
+        forwardOffset = 0.28,
+        sideOffset    = -0.08,
+        heightOffset  = 0.49,
+        shellForce    = 0.90,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 75,
+        spinForce     = { 46, 64 },
+    },
+    -- The Galil ARM and SAR (2026-12-02): GoM's FNC's throw (a 5.56 rifle ejecting from its right side ahead of the
+    -- grip); the SAR's port sits where the ARM's does (the same receiver)
+    ["GunsOfTien.GALIL_ARM"] = {
+        forwardOffset = 0.35,
+        sideOffset    = 0.10,
+        heightOffset  = 0.45,
+        shellForce    = 0.90,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 55,
+        spinForce     = { 64, 128 },
+    },
+    ["GunsOfTien.GALIL_SAR"] = {
+        forwardOffset = 0.35,
+        sideOffset    = 0.10,
+        heightOffset  = 0.45,
+        shellForce    = 0.90,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 55,
+        spinForce     = { 64, 128 },
     },
     -- The Makarov PM (2026-12-02): a compact blowback pistol, the TT-33's throw a little shorter and lighter.
     ["GunsOfTien.MAKAROV"] = {

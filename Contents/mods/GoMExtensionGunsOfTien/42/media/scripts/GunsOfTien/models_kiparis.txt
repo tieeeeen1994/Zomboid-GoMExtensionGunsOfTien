@@ -1,0 +1,43 @@
+module GunsOfTien {
+
+    model KIPARIS {
+        mesh     = weapons/firearms/GunsOfTien_KIPARIS|KIPARIS_BODY,
+        texture  = weapons/GunsOfTien/KIPARIS,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1863 -0.0157, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.1863 -0.0157, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = -0.0232 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment magazine { offset = 0.0000 0.0748 -0.0060, rotate = -180.0000 0.0000 -180.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0332 0.0000, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model KIPARIS_BOLT {
+        mesh     = weapons/firearms/GunsOfTien_KIPARIS|KIPARIS_BOLT,
+        texture  = weapons/GunsOfTien/KIPARIS,
+        cullFace = None,
+    }
+
+    model KIPARIS_STOCK_FOLDED {
+        mesh     = weapons/firearms/GunsOfTien_KIPARIS|KIPARIS_STOCK_FOLDED,
+        texture  = weapons/GunsOfTien/KIPARIS,
+        cullFace = None,
+    }
+
+    model KIPARIS_STOCK_DEPLOYED {
+        mesh     = weapons/firearms/GunsOfTien_KIPARIS|KIPARIS_STOCK_DEPLOYED,
+        texture  = weapons/GunsOfTien/KIPARIS,
+        cullFace = None,
+    }
+
+    model 9x18Magazine20_KIPARIS {
+        mesh     = weapons/magazines/GunsOfTien_KIPARIS_magazines|9x18Magazine20_KIPARIS,
+        texture  = weapons/GunsOfTien/9x18Magazine20_KIPARIS,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model 9x18Magazine30_KIPARIS {
+        mesh     = weapons/magazines/GunsOfTien_KIPARIS_magazines|9x18Magazine30_KIPARIS,
+        texture  = weapons/GunsOfTien/9x18Magazine20_KIPARIS,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+}

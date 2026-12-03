@@ -1,0 +1,10 @@
+3.29.0
+Four new guns in the main mod.
+
+New guns (main mod)
+- Galil ARM and SAR (5.56x45mm): IMI's rifle, the ARM with its bipod and carrying handle, the short SAR. Their own 35 and 50-round magazines, the side-folding stock, Guns of Marz's top rail. Found with the imported rifles in gun stores.
+- PKM (7.62x54mmR): the Soviet general-purpose machine gun with its 100-round belt box (no links needed) and bipod, automatic only. Its belt's last rounds show running into the gun, and its side rail takes Guns of Marz's AK mount and AK optics. Found with the Russian guns beside the RPD.
+- OTs-02 Kiparis (9x18mm Makarov): the Russian police submachine gun of 1991, its wire stock folding over the top, 20 and 30-round magazines, held like a pistol. Takes the 9x18mm muzzle parts. Found with the Russian guns.
+
+Changes
+- FN M249: its 200-round box remade at the real box's size, across the gun under the magazine well with the belt rising from its top, and the carrying handle as on the real gun.
