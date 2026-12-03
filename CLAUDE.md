@@ -1808,14 +1808,18 @@ parts. Features follow GoM's pistols ("match the features of what GoM has"); des
   first said. Its bore slopes 13.0 degrees: the photo was turned 13 degrees clockwise (barrel top level within 1-2
   px over 400 px), traced with trace_outline.py (threshold 225, eps 2) and scaled to FM 23-14's 1038 mm (3.817 px/mm):
   `scripts/m249_reference_outline.json` (its photo_px refer to the turned crop, not kept). Bore H 321, origin (grip
-  meets the trigger housing) L 707 / H 251. The box size (100 x 88 x 168 mm since 2026-12-03, 112 x 88 x 165 before)
-  is read off the 1985 and 1989 photos against the gun. 2026-12-03 (user: "M249 200 round mag looks like this", the
+  meets the trigger housing) L 707 / H 251. The box size: FN's (below); 112 x 88 x 165, then 100 x 88 x 168, had
+  been read off the 1985 and 1989 photos against the gun. 2026-12-03 (user: "M249 200 round mag looks like this", the
   1985 photo): the box was a sharp block with the 1989 photo's stencil; now a plain moulded can, corners rounded 14
   mm (`rrect` prism along Z, bevel 5), darker OD (62, 70, 54), a faint moulded panel rim on the sides. Then
   (the same photo again; "it goes from the center and it's just not one side"): the box under the gun (top middle
   10 mm left of centre, was 33) and 20 mm lower (H 250: the photo shows ~95 mm of belt above it), the belt rising
   straight from its left edge (x 50, clear of the STANAG well's corner at x 45 / H 281) into the tray, the mouth
-  painted there.
+  painted there. Then "That's not how the 200 round box mag looks": FN's own size is 8.9 x 7.4 x 4.3 in
+  (Shiner Tactical's listing), and the 1985 photo zoomed shows the near face is the box's left END (narrow, tall,
+  corners round), so the box runs ACROSS the gun as the PKM's: 109 along it, 188 tall, 226 across, centred (top
+  middle x 0, H 250), its end corners rounded 12 mm (a rounded profile in Y-Z run across X), the dovetail rail under
+  the gun's centre, the belt's mouth on the top at x 43-57.
 - Drawn at 0.65 (GoM's rifles; its STANAGs then fit, and GoM's M60 is 0.615 of its real length). The feed cover is one
   node with its origin at its front hinge: points `cover` / `cover_open` (rotate -70 about X lifts the rear). STANAGs
   hang at `magazine` (feed lips L 535 / H 290, 12 mm left of centre) with rotate 0 -45 0, slanting down to the gun's
