@@ -1825,10 +1825,12 @@ parts. Features follow GoM's pistols ("match the features of what GoM has"); des
   bottom (H 274.5) in place of the rail, clear of the well's lowest corner (x 4 / H 274); the mouth at x 43-57. Then
   "Just move the box hole": the painted mouth ran along the box's middle while the rounds lie further forward; now
   it runs under the rounds; then "Make the hole smaller": a slot just round them (x 46-54, L ROUND_HEAD_L - 1 .. - 55). The carrying handle (user's photo, "Our model is wrong"):
-  was a flat arm with a pivot tube on the shield and a thin ringed grip; now a round rod from a lug on the shield's
-  left edge (x HANDLE_X 14, L 379), straight up, bent back into a thick stippled grip (r 14.5, HANDLE_GRIP L 390 /
-  H 402 to L 482 / H 424, rising to the rear) ending in a broad knob (r 18) with its screw; `carry_handle` point on
-  the grip's middle. Belt states: render_m249.py writes
+  was a flat arm with a pivot tube on the shield and a thin ringed grip. Then "Ours is still wrong" with a right
+  side photo and FN's M249S from the right (read against the whole gun, 0.81 px a mm): a round rod (x HANDLE_X 14)
+  from its lug at the shield's rear (L 440-462) forward just over the shield to L 405, straight up 35 mm, bent back
+  into the ridged grip (four finger ridges, r 12-14, HANDLE_GRIP L 407 / H 396 to L 490 / H 425, rising 19 degrees to
+  the rear) ending in a rounded knob (r 15.5); `carry_handle` point on the grip's middle. Checked side by side with
+  the FN photo (tmp/review/m249/handle_cmp.png). Belt states: render_m249.py writes
   `M249_belt9/5/4/2/1.png` and render_2026_12_guns.py `pkm_belt9/5/4/2/1.png` (user: "We need to know how it looks
   like when it only has 5 bullets, or 4, or 2 or even 1"): the rounds nearest the feed stay last, so a short belt
   hangs from the feed with its tail clear of the box; with 1-2 left the rounds sit in the tray under the cover.

@@ -80,7 +80,7 @@ COVER_OPEN = -70.0                 # the feed cover swung up about its hinge (ro
 PIVOT = (255.0, 266.0, 11.0)       # bipod leg pivots: L, H, |x|
 W_RECV, W_COVER, W_TRIG, W_GRIP, W_STOCK, W_HG, W_SHIELD = 27.0, 28.0, 15.0, 15.0, 20.0, 30.0, 22.0
 HANDLE_X = 14.0                    # the carrying handle's rod and grip, left of centre (its lug on the shield's edge)
-HANDLE_GRIP = ((390.0, 402.0), (482.0, 424.0))   # the grip's front (at the bent rod) and rear (the knob) ends: L, H
+HANDLE_GRIP = ((407.0, 396.0), (490.0, 425.0))   # the grip's front (at the bent rod) and rear (the knob) ends: L, H
 COCKING_TRAVEL = 110.0             # the cocking handle's pull: from the slot's front (L 494) to its rear (L 640)
 # GoM's optional Picatinny rails, its own 125 mm models (user, 2026-10-30): on top the feed cover with a rail (US issue
 # from the late 1990s) between the hinge and the rear sight (L 646), its base 2 mm over the cover's flat top (H 356.5)
@@ -242,19 +242,21 @@ def build_body():
                      (180.0, 13.5), (167.0, 13.5), (165.0, 11.5), (165.0, 0.0)], seg=16, mat="metal")
     lathe_y(b, GAS, [(280.0, 0.0), (280.0, 17.0), (238.0, 17.0), (238.0, 0.0)], seg=16, mat="metal")
     box(b, 245.0, 265.0, PIVOT[1] - 6.0, GAS - 14.0, -16.0, 16.0, mat="steel", bevel=1.5)
-    # carrying handle (up as photographed; user, 2026-12-03, a photo of one: "Our model is wrong"): a round rod from
-    # its lug on the heat shield's left edge, straight up, bent back into the thick stippled grip, which runs to the
-    # rear, rising, and ends in a broad knob with its screw
-    box(b, 370.0, 388.0, 346.0, 358.0, HANDLE_X - 6.0, HANDLE_X + 6.0, mat="steel", bevel=1.5)
-    for p0, p1 in ((gpt(379.0, 352.0, HANDLE_X), gpt(379.0, 397.0, HANDLE_X)),
-                   (gpt(379.0, 397.0, HANDLE_X), gpt(HANDLE_GRIP[0][0] + 2.0, HANDLE_GRIP[0][1], HANDLE_X))):
-        m, n = along(p0, p1)
+    # carrying handle (user, 2026-12-03, three photos: "Our model is wrong", "Ours is still wrong", and FN's M249S
+    # from the right, read against the whole gun at 0.81 px a mm): a round rod from its lug at the shield's rear, forward just over the shield,
+    # straight up, bent back into the ridged grip, which runs back over the feed cover rising, to a rounded knob
+    box(b, 440.0, 462.0, 346.0, 360.0, HANDLE_X - 7.0, HANDLE_X + 7.0, mat="steel", bevel=1.5)
+    path = [(455.0, 356.0), (405.0, 356.0), (405.0, 391.0), HANDLE_GRIP[0]]
+    for (La, Ha), (Lb, Hb) in zip(path, path[1:]):
+        m, n = along(gpt(La, Ha, HANDLE_X), gpt(Lb, Hb, HANDLE_X))
         b.lathe("y", (0.0, 0.0, 0.0), [(-4.5, 0.0), (-4.5, 4.5), (n + 4.5, 4.5), (n + 4.5, 0.0)], seg=10,
                 mat="steel", xf=m)
     m, n = along(gpt(*HANDLE_GRIP[0], HANDLE_X), gpt(*HANDLE_GRIP[1], HANDLE_X))
-    b.lathe("y", (0.0, 0.0, 0.0), [(0.0, 0.0), (0.0, 9.0), (3.0, 11.0), (8.0, 13.5), (n - 9.0, 14.5), (n - 7.0, 17.5),
-                                   (n - 1.5, 18.0), (n, 16.0), (n, 4.0), (n + 1.5, 3.5), (n + 1.5, 0.0)], seg=16,
-            mat="rubber", xf=m)
+    prof = [(0.0, 0.0), (0.0, 10.0), (4.0, 12.0)]
+    for k in range(4):                                                # the finger ridges
+        prof += [(10.0 + 16.0 * k, 14.0), (18.0 + 16.0 * k, 12.2)]
+    prof += [(n - 14.0, 13.0), (n - 8.0, 15.5), (n - 3.0, 15.0), (n, 11.0), (n, 0.0)]
+    b.lathe("y", (0.0, 0.0, 0.0), prof, seg=16, mat="rubber", xf=m)
     return b.to_object("M249_BODY")
 
 
@@ -442,9 +444,6 @@ def paint(maps, kind):
         grip = poly & side & (L > 645.0) & (L < 737.0) & (H < 250.0)
         for hh in np.arange(162.0, 222.0, 6.0):
             col[grip & (np.abs(H - hh) < 1.0)] *= 0.55
-        # carrying handle grip: stippled
-        rub = mat == MATS.index("rubber")
-        col[rub & (kit.vnoise(p, 1.5, 9) > 0.62)] *= 0.7                     # the grip's stippling
         # barrel: the bore and the flash hider's slots; the front sight's post
         metal = mat == MATS.index("metal")
         r = np.hypot(x, H - BORE)
@@ -562,7 +561,7 @@ def points(bounds):
         "cover_latch": gp(706.0, 357.0), "cover_front": gp(560.0, 360.0),
         "tray_entry": gp(520.0, 322.0, W_RECV + 4.0), "box_top_outer": gp(BOX_TOP[0], BOX_TOP[1], BOX_TOP[2] + 30.0),
         "box_bottom": gp(BOX_TOP[0], BOX_TOP[1] - BOX_H, BOX_TOP[2]),
-        "cocking_handle": gp(506.0, 311.0, -W_RECV - 16.0), "carry_handle": gp(436.0, 413.0, HANDLE_X),
+        "cocking_handle": gp(506.0, 311.0, -W_RECV - 16.0), "carry_handle": gp(448.0, 410.0, HANDLE_X),
         "handguard_left": gp(410.0, 290.0, W_HG + 2.0),
     }
     pts["_bounds"] = bounds
