@@ -473,8 +473,8 @@ def paint(maps, kind):
         col[side & ((np.abs(np.abs(y) - (BOX_L / 2.0 - 16.0)) < 0.8) | (np.abs(z + 16.0) < 0.8)
                     | (np.abs(z + BOX_H - 16.0) < 0.8)) & (np.abs(y) < BOX_L / 2.0 - 15.0)] *= 0.7
         # the belt's mouth on top, on the outer side of the lid
-        col[od & top & (x > 43.0) & (x < 57.0) & (y > BOX_TOP[0] - ROUND_HEAD_L - 3.0)
-            & (y < BOX_TOP[0] - ROUND_HEAD_L + 60.0) & (z > -1.0)] = 14             # under the belt's rounds
+        col[od & top & (x > 46.0) & (x < 54.0) & (y > BOX_TOP[0] - ROUND_HEAD_L + 1.0)
+            & (y < BOX_TOP[0] - ROUND_HEAD_L + 55.0) & (z > -1.0)] = 14             # just round the belt's rounds
     elif kind == "round":
         cop = mat == MATS.index("copper")
         tip = cop & ((L0 - y) < ROUND_HEAD_L - 52.5)                                      # M855: green tip

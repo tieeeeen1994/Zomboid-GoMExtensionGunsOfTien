@@ -1824,7 +1824,7 @@ parts. Features follow GoM's pistols ("match the features of what GoM has"); des
   the gun (top middle x 0, H 255), a lock tab in the middle of its top (box x -10..4, 20 tall) up to the receiver's
   bottom (H 274.5) in place of the rail, clear of the well's lowest corner (x 4 / H 274); the mouth at x 43-57. Then
   "Just move the box hole": the painted mouth ran along the box's middle while the rounds lie further forward; now
-  it runs under the rounds (L ROUND_HEAD_L + 3 .. - 60). The carrying handle (user's photo, "Our model is wrong"):
+  it runs under the rounds; then "Make the hole smaller": a slot just round them (x 46-54, L ROUND_HEAD_L - 1 .. - 55). The carrying handle (user's photo, "Our model is wrong"):
   was a flat arm with a pivot tube on the shield and a thin ringed grip; now a round rod from a lug on the shield's
   left edge (x HANDLE_X 14, L 379), straight up, bent back into a thick stippled grip (r 14.5, HANDLE_GRIP L 390 /
   H 402 to L 482 / H 424, rising to the rear) ending in a broad knob (r 18) with its screw; `carry_handle` point on
