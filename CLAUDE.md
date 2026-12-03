@@ -4496,6 +4496,10 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
     101; the FFV 890, s_021) and its handguard's three grooves; the muzzle point moved with it (gen_scripts.py
     rerun). 5 the grip's heel a rounded lip (it ended in a spike). The folded stock stands 6 mm off the receiver,
     as the butt (42 wide) does on the real gun; moving the pin in would put the butt into the charging handle.
+    6 (user: "Trigger looks bad") the trigger traced off ria_000's pixels (**scripts/trace_part.py**: a dark
+    part's outline inside a photo frame's (L, H) box, 8x upsampled) and the grey trigger plate added under the
+    receiver (H 65 from the catch to the trigger, 61.5 behind it): the receiver alone stopped at H 71, so the blade
+    hung 6 mm long below an empty slot, leaning forward.
   - **PKM** (5 passes + check): 1 off a 9.15 px a mm crop: the trigger bows back with its tip forward; the guard a
     wire strip from the housing's rear round to its front, with the front spur; the housing's real outline; the grip
     with its finger notch under the housing and its round heel (bevel 8); the charging handle 8 mm lower, in its slot
@@ -4520,6 +4524,8 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
     bolt's slot along the top with the bolt showing. 3-5 the folded butt is stamped, not open wire: solid where its
     legs meet (below H 94), a gusset plate in each top corner down to H 122, a bar between the legs at H 107.5
     (g_butt.png at 11.8 px a mm).
+    6 (user: "Trigger looks bad") the trigger a forward hook (wide at the receiver, rear convex, front concave,
+    tip forward just over the guard; mf_001 traced, the shape off commons_001): it was a straight taper.
   Icons, preview57 and preview58 regenerated.
 - Not done / for the user: playing all of it; the Galil's right-side AK lever and the SAR's polymer FFV 890 C
   handguard are simplified; the PKM's feed and the Kiparis's ejection port are painted, not modelled; no 200 / 250

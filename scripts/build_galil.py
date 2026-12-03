@@ -135,10 +135,18 @@ GRIP = [(622.0, 70.5), (624.0, 60.0), (628.0, 45.0), (637.5, 32.7), (643.0, 26.0
 GUARD_LINE = [(580.5, 35.2), (600.0, 35.2), (614.0, 35.3), (618.5, 36.0), (621.5, 37.8), (623.8, 40.5),
               (625.5, 44.5), (626.5, 48.0)]
 GUARD_THICK, GUARD_HALF = 2.7, 4.5
-# the blade bows back at mid-height and its tip curls forward
-TRIGGER = [(611.0, 71.0), (610.0, 66.0), (611.8, 60.0), (614.0, 55.0), (615.2, 51.5), (615.2, 47.0), (613.7, 43.0),
-           (611.5, 40.8), (609.2, 40.0), (607.5, 40.7), (607.6, 42.5), (609.4, 46.0), (610.3, 50.0), (610.0, 54.0),
-           (608.8, 58.0), (606.8, 63.0), (605.2, 67.0), (604.5, 71.0)]
+# traced off ria_000's pixels (scripts/trace_part.py, 2026-12-03): the blade hangs from the trigger plate, its
+# front concave, its rear convex down to the forward-curled tip
+TRIGGER = [(606.9, 66.0), (607.3, 64.1), (608.1, 62.9), (608.8, 61.7), (609.4, 60.5), (609.8, 59.1), (610.2, 57.8),
+           (610.4, 56.3), (610.5, 54.9), (610.6, 53.4), (610.5, 52.0), (610.4, 50.5), (610.1, 49.2), (609.8, 47.8),
+           (609.5, 46.4), (608.9, 45.1), (608.4, 43.8), (607.7, 42.6), (607.4, 41.2), (607.7, 39.9), (608.9, 39.6),
+           (609.7, 40.3), (610.9, 41.0), (611.5, 42.3), (612.1, 43.5), (612.7, 44.8), (613.3, 46.1), (613.7, 47.3),
+           (614.1, 48.7), (614.6, 50.0), (614.8, 51.4), (615.1, 52.8), (615.3, 54.2), (615.4, 55.6), (615.4, 57.1),
+           (615.6, 58.4), (616.3, 59.7), (616.8, 66.0)]
+# the grey trigger plate under the receiver (ria_000: H 65 from the magazine catch to the trigger, down to 61.5
+# behind it); the receiver alone left a 6 mm gap above the guard's window
+TRIGGER_PLATE = [(576.0, 71.0), (623.0, 71.0), (623.0, 62.5), (620.5, 61.3), (617.0, 61.8), (616.3, 65.0),
+                 (576.0, 65.2)]
 # the catch's plate under the receiver (pivot L 562.2 / H 50.4), the thin front prong and the slanted paddle
 MAG_CATCH = [(555.6, 72.0), (578.2, 72.0), (578.2, 45.0), (574.0, 42.0), (562.0, 42.0), (555.6, 45.0)]
 CATCH_PRONG = [(556.6, 44.3), (561.7, 44.3), (562.2, 19.9), (560.2, 18.4), (558.0, 19.9)]
@@ -225,6 +233,7 @@ def build_body(sar):
     slab(b, GRIP, half=15.0, bevel=9.0, res=4, mat="grip")
     outer, inner = band(GUARD_LINE, GUARD_THICK)
     b.strip(outer, inner, -GUARD_HALF, GUARD_HALF, mat="metal")
+    slab(b, TRIGGER_PLATE, half=11.0, bevel=1.0, res=1, mat="metal")
     slab(b, TRIGGER, half=3.0, bevel=0.8, res=2, mat="metal")
     slab(b, MAG_CATCH, half=6.0, bevel=1.2, res=1, mat="metal")
     slab(b, CATCH_PRONG, half=3.0, bevel=0.8, res=1, mat="metal")
