@@ -67,6 +67,13 @@ pages preview57 / preview58.
 - [ ] **Kiparis**: held and holstered as the Skorpion, MP5K reload with the 20 / 30, the stock folding over, the
       9x18 mount and parts on its barrel; Russian / short-SMG kits by Extend Loot Areas.
 
+### 5. AN-94 (Post-93; model built 2026-12-04, branch an94, approved by the user 2026-12-04, magazine at 0 degrees)
+
+CLAUDE.md "AN-94"; sheets docs/post93_an94_passes.png (every pass) and docs/post93_an94_preview.png.
+
+- [ ] Wire it after the model passes: items, two-round burst / auto, GoM's AK reload with GoM's 5.45 magazines,
+      optics on the left dovetail, loot, Hot Brass, icons, preview page.
+
 ### 3. Four guns of 1993 (main mod; uploaded in 3.28.0 on 2026-12-02, remodel in 3.28.1 on 2026-12-03, not played)
 
 User, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635". CLAUDE.md "Makarov PM, M3, Colt 635 and AC-556";

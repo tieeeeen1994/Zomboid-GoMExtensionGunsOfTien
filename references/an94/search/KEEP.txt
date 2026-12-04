@@ -1,0 +1,16 @@
+Real AN-94 photos worth using from the 2026-12-04 sweep (the rest: other guns' stocks, AI images, game renders, CGI).
+an_94_airsoft/04          rusmilitary studio, front left from below: magazine cant, left side of stock, brake
+an_94_airsoft/02          4160x3120 close of a real gun: receiver, handguard, magazine
+an_94_airsoft/10,12,14    2560x1707 studio 3/4 views (same set as stock_folded/15,26 and top_view/19,22); a dummy
+                          ("ММГ АН-94") with another stock, handguard and grip: shared parts only (magazine, front end)
+an_94_airsoft/09          real gun on cloth with its manual card
+an_94_airsoft/11,13       rusmilitary: both sides, field stripped parts laid out flat
+an_94_stock_folded/09,10  real gun with night sight from above left / left side (stock top edge)
+an_94_stock_folded/06     real gun on wooden floor (also top_view/13)
+an_94_top_view/09         field kit laid out, stock seen from above at an angle
+an_94_top_view/18         museum display
+an_94_field_stripped/10   studio, parts laid out
+ан_94_абакан_приклад/27   colour cutaway drawing (internals, part sizes)
+ан_94_абакан_приклад/08   magazine article page (side photos)
+Not references: an_94_airsoft/06 (CGI scene), field_stripped/08,13 (3D printed prop), every Call of Duty / sketchfab /
+artstation render.

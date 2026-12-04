@@ -1,0 +1,26 @@
+# bing: AN-94 Abakan top view
+01.jpg	720x405	https://media.sketchfab.com/models/682159c5b67d45058f854939acfa58f6/thumbnails/66a2ff241b2547d499454f412785ce5a/59c7b0f16bf041308148b9626e41649f.jpeg
+02.jpg	1920x1080	https://media.sketchfab.com/models/f97961e336db419d98501e3449d9c49f/thumbnails/987849d7d31342c9bb00261c05f99416/0c779c8e3bb245f9a135a63d8d69ca54.jpeg
+03.jpg	1024x302	https://media.istockphoto.com/id/176818932/photo/an-94-abakan-assault-rifle.jpg?s=1024x1024&w=is&k=20&c=FG5rxuBzI9C94_FwDLeNG2gtUt-BBXcvnjJQyvwIdKs=
+04.jpg	1600x1600	https://cdna.artstation.com/p/assets/covers/images/016/320/302/large/krisztian-panits-thumbnail.jpg?1551728143
+05.jpg	720x405	https://media.sketchfab.com/models/5b2549a7d04545bb9ca8fc47c2fade08/thumbnails/2ed3fc228084460faedddecb17928231/2067a2f79e7a429c8694a1c65d77fa60.jpeg
+06.webp	1600x900	https://img-new.cgtrader.com/items/653606/f3469b5493/abakan-an94-lowpoly-3d-model-f3469b5493.webp
+07.jpg	1920x1080	https://media.sketchfab.com/models/f4ac440c06a7401eaf497489f62b95ad/thumbnails/86af196083944077a547067300a6d106/737798276e294538949776c5ef4e0914.jpeg
+08.jpg	1920x810	https://cdna.artstation.com/p/assets/images/images/032/421/522/large/nikita-bykov-2.jpg?1606388309
+09.jpg	650x422	http://www.sinopa.ee/sor/bo001/bo04av/bo04av03/03an94/an94abakan03.jpg
+10.jpg	1920x1080	https://media.sketchfab.com/models/e28fddf2a44949289d48d381508b88cc/thumbnails/bc52fe4ce11f4b43a42be73ea946bfef/83e03ddbf30a4003ba05ff325e9350a9.jpeg
+11.png	1505x724	https://fbi.cults3d.com/uploaders/42718144/illustration-file/ea057771-5c10-4966-a0df-1c32153210ba/Screenshot-2025-09-05-234603.png
+12.jpg	1920x1080	https://cdnb.artstation.com/p/assets/covers/images/046/003/351/large/alex-alex-an94-render11-na.jpg?1644068673
+13.jpg	960x619	https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/AN-94_Abakan_(3).jpg/960px-AN-94_Abakan_(3).jpg
+14.jpg	720x405	https://media.sketchfab.com/models/c1dab85ac04149df936a10d7010e918c/thumbnails/f1ffd9a370a9427eb0f1204b3f647c2f/29fdd092ad8344cb92e78d587a432e5b.jpeg
+15.jpg	320x320	https://avatars.mds.yandex.net/i?id=71e77c5c8deadf1ff2e264113bb4221400fef040-12347089-images-thumbs&n=13
+16.webp	910x512	https://download-warehouse.sketchup.com/warehouse/v1.0/content/public/b7d8781c-5c5a-4bc8-b7a9-a6e0a3920946
+17.jpg	1920x1080	https://media.sketchfab.com/models/101180b129ef46d5bc2dd4408ab8e19f/thumbnails/821182a8b54b44bfa2e26e6b2b2b3e37/d515740ff1344656bbeac404ce598024.jpeg
+18.jpg	480x320	https://avatars.mds.yandex.net/i?id=3a97b7494a7f38ba4ee956a1018067d17104f41f-5888509-images-thumbs&n=13
+19.jpg	2560x1707	https://laserwar.com/UploadImages/News/2023/05/lets-get-ready-for-abakan-photo-13.jpg
+20.webp	910x512	https://download-warehouse.sketchup.com/warehouse/v1.0/content/public/7ff53334-64bf-45f0-9279-4fc68482d74d
+21.jpg	1920x1080	https://media.sketchfab.com/models/06f89bc21cc540ac8f1928a856558cab/thumbnails/f81146f4e6354a5791688d449ca95ade/26ace5be22d1456084e560f1fba6c6fb.jpeg
+22.jpg	2560x1707	https://laserwar.com/UploadImages/Equipment/2023/07/an-94-abakan-photo-8.jpg
+23.jpg	1920x1080	https://p.turbosquid.com/ts-thumb/n7/3bgcFP/bMsEvfN2/greymtl4/png/1576614261/1920x1080/fit_q87/3553c76eacee9e55a3195da6e72933a436f0f2a4/greymtl4.jpg
+24.jpg	1440x1080	https://3dmdb.com/previews/13487290.jpg
+25.jpg	480x310	https://avatars.mds.yandex.net/i?id=13f188b32953939ae646a9e451b971dbde5427dc-5449291-images-thumbs&n=13

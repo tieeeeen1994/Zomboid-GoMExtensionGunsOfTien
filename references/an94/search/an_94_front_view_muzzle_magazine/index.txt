@@ -1,0 +1,23 @@
+# bing: AN-94 front view muzzle magazine
+01.jpg	720x405	https://media.sketchfab.com/models/5b2549a7d04545bb9ca8fc47c2fade08/thumbnails/2ed3fc228084460faedddecb17928231/2067a2f79e7a429c8694a1c65d77fa60.jpeg
+02.jpg	1024x546	https://modernfirearms.net/wp-content/uploads/2010/10/an94-disasm.jpg
+03.jpg	716x403	https://gbaike-image.cdn.bcebos.com/b999a9014c086e061d956f84a3506cf40ad163d95df1/b999a9014c086e061d956f84a3506cf40ad163d95df1_16_9?x-bce-process=image/format,f_auto
+04.jpg	1920x1080	https://blog.activision.com/content/dam/atvi/activision/atvi-touchui/blog/callofduty/body/AGB-MW-AN-94-Detail-001.jpg
+05.jpg	1280x720	https://i.ytimg.com/vi/-wXNfOki12M/maxresdefault.jpg
+06.jpg	1920x1080	https://bnetcmsus-a.akamaihd.net/cms/page_media/XUSV2XSDH8801597788288930.jpg
+07.jpg	644x400	https://gbaike-image.cdn.bcebos.com/a8014c086e061d950a7b64f7daac1dd162d9f3d35cf1/a8014c086e061d950a7b64f7daac1dd162d9f3d35cf1_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_400,limit_1
+08.webp	1024x969	https://warhistory.org/media/2024/12/5999583996_b1bd79b8c1_b.jpg
+09.jpg	1050x590	https://gbaike-image.cdn.bcebos.com/1ad5ad6eddc451da81cb3a520aa44566d0160924944b/1ad5ad6eddc451da81cb3a520aa44566d0160924944b_16_9?x-bce-process=image/format,f_auto
+10.png	1100x512	http://bluejaythemeister.weebly.com/uploads/2/6/4/6/26465130/an-94-mk-iv-complete-v1-8_orig.png
+11.png	1100x529	http://bluejaythemeister.weebly.com/uploads/2/6/4/6/26465130/4405811_orig.png
+12.png	1000x800	http://bluejaythemeister.weebly.com/uploads/2/6/4/6/26465130/an-94-mk-iii-complete-v3_orig.png
+13.jpg	1920x1080	https://media.sketchfab.com/models/b179411a2c0e40bead03d17868f53585/thumbnails/70d8477a704844e0a7a6420907c7c8c9/db48594a87954d418ca656ad406efe40.jpeg
+14.png	1100x512	https://bluejaythemeister.weebly.com/uploads/2/6/4/6/26465130/an-94-mk-iii-complete-v4-8_orig.png
+15.png	1100x512	http://bluejaythemeister.weebly.com/uploads/2/6/4/6/26465130/an-94-mk-iv-complete-v1-4_orig.png
+16.jpg	2560x1707	https://laserwar.com/UploadImages/News/2023/05/lets-get-ready-for-abakan-photo-13.jpg
+17.png	1100x529	http://bluejaythemeister.weebly.com/uploads/2/6/4/6/26465130/3299736_orig.png
+18.jpg	1098x651	https://gbaike-image.cdn.bcebos.com/267f9e2f070828381f30b6d319c1be014c086f065bf9/267f9e2f070828381f30b6d319c1be014c086f065bf9_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_1024,limit_1
+19.jpg	1827x710	https://gbaike-image.cdn.bcebos.com/dcc451da81cb39dbb6fd4d67724e1e24ab18972b9af0/dcc451da81cb39dbb6fd4d67724e1e24ab18972b9af0_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_1024,limit_1
+20.jpg	640x318	https://cdn-fastly.thefirearmblog.com/media/2024/05/15/14044246/nikonov-s-an-94-abakan-rifle.jpg?size=720x845&nocrop=1
+21.png	572x621	https://smallarmssolutions.com/uploads/3/5/3/1/35313045/2575665_orig.png
+22.jpg	1920x1080	https://blog.activision.com/content/dam/atvi/activision/atvi-touchui/blog/callofduty/body/AGB-MW-AN-94-Detail-002.jpg

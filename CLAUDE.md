@@ -15,6 +15,20 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
   against the gun's axis and the bipod's spread, never re-read it to agree with another reference; when other
   photos seem to disagree, say so and ask before building either.
 
+- **Assume only as last resort** (user, 2026-12-04, on the AN-94: "Be sure to collect a lot of angles for accuracy! Assume only as last resort."): every shape and number comes from a photo, a measurement or a source; when none can be found after looking, the guess is named as one in the gun's section and to the user.
+- **A clear photo per angle before building a part** (user, 2026-12-04, after the AN-94's charging handle and stock:
+  "No reference on an angle, then you're terrible at the modeling"): before modelling, make a coverage table (each
+  part x side, top, front / rear, 3/4) naming the photo that shows it clearly. A side photo gives the outline only,
+  never depth or which way a part points: every part needs a second angle. A gap is searched for, then asked for
+  (name the part and angle), before building; a part built on a gap is listed as a guess. Each part's render is
+  checked beside every photo that shows it, from that photo's angle, and big shapes are settled before details.
+  Published data counts as a reference too (user, 2026-12-04: "You can also use existing world data like
+  dimensions"): overall / folded length, height, width, barrel length, magazine and part sizes from manuals, makers
+  and spec sites fill a missing angle (a width fixes a top view) and check the photo scale; cite the source.
+  The sweep runs before pass 0 with `py -I scripts/image_search.py <gun> "query" ...` (Bing through hidden Edge,
+  Commons API when Bing gives nothing; never past a captcha): one numbered contact sheet per query in
+  `references/<gun>/search/`. Expect noise (other guns' stocks, AI images, game renders, CGI scenes): only real
+  photos are references; game models and CGI are not, however clean they look.
 - **One entry per key in a Lua table** (found 2026-12-01, a player: "birdshot no longer works"): a key written
   twice in one table constructor is set twice, the later value replacing the earlier with no error. 3.25.0 added
   the special rounds as second `["12Gauge"]`, `[".30-06"]`, `["7.62x51mm"]` entries in the main mod's
@@ -4606,6 +4620,84 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
 - Not done / for the user: playing all of it; the Galil's right-side AK lever and the SAR's polymer FFV 890 C
   handguard are simplified; the PKM's feed and the Kiparis's ejection port are painted, not modelled; no 200 / 250
   PKM boxes, no Kiparis 10-round magazine, suppressor or laser.
+
+## AN-94 (Post-93, 2026-12-04; model only, twelve remodel passes; not wired)
+
+User, 2026-12-04: "Can we do 1 gun an-94 only? For this, let's iterate how you model. Do 10 passes for this so i can
+see if you're doing it correctly. Be sure to collect a lot of angles for accuracy! Assume only as last resort." Post-93
+(adopted 1997). Branch `an94`. Files: `scripts/post93/build_an94.py` (AN94_BODY / AN94_BOLT = the charging handle /
+AN94_STOCK, `AN94.png` 512, `an94_points.json`), `render_an94.py -- DIR`, `an94_sheets.py DIR` (crop overlays on
+c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.png, docs/post93_an94_preview.png).
+- **References** (references/an94/, 44 photos, SOURCES.tsv): Commons' category AN-94 (exhibition and museum shots, the
+  2014 Tank Biathlon close-ups c_010-c_021 of a TEST gun: another stock, scope bracket, smooth left lower handguard, so
+  only its receiver, front end and controls were used), Modern Firearms (mf_000-003: both sides, the left controls
+  close-up, field strip), GunRF (side, field strip). Commons full-text searches return junk for this gun (deleted).
+  **Measuring photo** c_002 ("AN-94 Abakan (3)", production gun, RIGHT side, muzzle right, 1920 px): 2.012 px a mm
+  from 943 mm, muzzle x 1911, bore row 557 (`photo_grid.py ... --flip`). Its brake chambers and sight ring are round
+  in it (no squash). **mf_001 does not agree** (rear-sight drum ~40 mm further back, everything ~13% taller against
+  its length, round chambers too): an earlier or different gun, not used for proportions; c_003 (left side) sides
+  with c_002 (drum at L 619 against 612). Izhmash-style drawing c_006 follows mf_001.
+- **Magazine**: GoM's 545x39Magazine30 family at 0.603 / 0.6457 (the RPK-74's `_GoT` way), lips at (546, 103),
+  pitched 2 degrees: fitted by rendering it over c_002's dark pixels below the well (IoU 0.81). **No cant (0 degrees),
+  the user's pick** (2026-12-04, from front views at 0 / 3 / 5 / 7 / 10, after "the mag looks ridiculous. Even if
+  you have references, you can't really identify the correct angles"). The real gun's cant has no figure anywhere
+  (Wikipedia "several degrees", Guns & Ammo "slight, but noticeable"); pass 12 measured 18 on
+  search/an_94_airsoft/10 and 12 on airsoft/04 with `an94_camfit.py` (rms 31 and 14 px) and built 15, then 10:
+  both rejected. Don't re-propose a cant from photos; a part's angle the eye judges is the user's call.
+- **Passes** (each: build, photo-framed crops laid over c_002 with photo_overlay.py, 3/4 views, openings.py):
+  0 first build off 5 mm grid crops; 1 magazine fit, sight ring and drum, handguard cap, lower-handguard ribs, rear
+  sight guards, curved stock bottom; 2 front sight off a 14 px/mm crop (ring centre L 120.5 / H 134, drum L 111.6 /
+  118.5, D boss, base L 114-134), trigger traced (`trace_part.py`, tip L 619 / H 43, leaning forward), guard measured
+  column by column (bar H 33.5-38.5, window top H 57.5); 3 the left side off c_003 (selector bar L 592-663 with cam
+  disc and knurled tab, "ОД 2 АВ", button L 667, hinge stud L 686, optics rail in a recess L 516-643), rounder
+  sections; 4 the brake one figure-8 body (c_021, c_001: keyhole ports on the left faces, recessed discs with a centre
+  hole on the right) on a round neck; 5 the receiver's lower front to H 60, the handguard's rear foot (to H 46) and its
+  cut-back top corner (12 px/mm crop); 6 stock latch knob, sling loop, the slot along the stock's lower edge; 7 bright
+  lower tube (production guns: c_002, mf_001), chequered grip panel, rounded handguard ends, the mag catch with its
+  toe; 8 bayonet bracket a plate as wide as the tube (c_021), sight base step and barrel sleeve, drum knurling; 9
+  left-side overlay on c_003, the stock's release lever on its left; 10 tones a step lighter (steel 67, polymer 60),
+  the brake outline unfolded; 11 the user's review ("The charging handle looks bad. The stock looks bad."): the
+  handle is a flat arm out of the slot with a round knob on top pointing straight out (c_002 shows the knob end on,
+  the dark oval at L 432-439 / H 131-138; c_001 / c_004 from the front right show it running down-left, which from
+  there is outward), the old thin hook was a misreading; the stock re-traced column by column (pass 1's bottom hung
+  up to 7 mm low at the wrist, the toe drops to H -5.5 and reaches L 942), a separate 5 mm rubber butt pad, the sling
+  slot, a taper from half width 20 at the butt to 16.5 at the hinge (**an estimate**: no top or rear view of the
+  production stock was found; c_010-c_021's stock is the test gun's), and area-weighted normals on every part (the
+  Kedr's fix: the stock's flat sides shaded as wedges). Review sheet docs/post93_an94_pass11.png. 12 the photo sweep
+  (`scripts/image_search.py`, references/an94/search/KEEP.txt): a measured cant of 15 tried and reverted (above); the studio
+  photos airsoft/10, 12, 14 are a dummy marked "ММГ АН-94" with ANOTHER stock (open: a thin beam and a tall butt with
+  nothing under the beam), a smooth handguard with a cut-out upper and a brown grip, so only parts shared with c_002's
+  gun are read off them; the solid stock of c_002 stays (stock_folded/09, 10 and airsoft/04 show it too).
+- **Camera fits** (pass 12): `py -I scripts/post93/an94_camfit.py KEY OUT.npy` recovers a photo's camera from
+  landmark pairs (pixel <-> lat, L, H mm; PHOTOS in the file) and prints the magazine's well -> floorplate direction
+  per cant; `blender -b --factory-startup -P scripts/post93/an94_camrender.py -- OUT.npy PHOTO DIR CANT ...` renders
+  the model through it and lays it over the photo, so any part can be checked from that photo's angle. Traps: the
+  fit's frame must be right-handed (x right, y forward, z up; a left-handed one fits the mirror camera); landmarks
+  all on the centre plane cannot tell the camera's side, so add side-face points and check the printed camera
+  centre; the Blender review scene is the mirror of the real gun (+X its left), so renders of it read mirrored
+  (render_an94's "right" shows the muzzle on the left).
+- **Traps found**: an outline that folds back on itself (the brake's arcs ran to L 70.8, its end points then
+  stepped back to L 70) makes `kit.slab` grow the silhouette by the bevel, leave spikes and turn the shell inside out
+  (its left paint showed on the right: `n.x` follows the shell). Check a part's size on the photo-framed render, not
+  only by eye. Review renders now cull back faces (as the game does), so an inside-out shell shows as a hole.
+  Third (pass 11): the stock's mesh has its origin at the hinge pin, so its baked positions in `paint` are relative to
+  that pin; every stock mark up to pass 10 sat 20 mm forward and 16 mm low (`paint` now shifts them back).
+- **Optic mount** (2026-12-04, after the user asked "What about the dovetail + scopes then"): GoM's AK_Mount item is to be
+  drawn as our `AN94_MOUNT` (in the gun's FBX, the gun's space, point `rail_up` at the origin), the PKM's way: clamp
+  along the whole left rail (MOUNT_L 552-636, as the real mount on references/an94/search/an_94_stock_folded/10.jpg,
+  L 551-645), its lever swung back, an upright, a bridge across the cover clearing the rear sight drum (top H 138),
+  the seat on the bore's line at SCOPE_H 152 (`scope`). Every optic's eyepiece then sits over the hinge, as the
+  photo's 1P29-type sight. Renders: render_an94.py `an94_mount_*`, `an94_<optic>_left / _q` (PSO-1, Kobra, LR4X,
+  TR06X, LR10X, LRX12X).
+- **Trigger from the user's photo** (2026-12-04: first "Make it more vertical", an 18 degree tilt; then a crop of
+  an_94_stock_folded/10.jpg, "Look at this trigger. Make it like this", kept as references/an94/user_trigger_2026-12-04.jpg):
+  `TRIGGER_PHOTO` traced on that crop, front edge straight down for the upper half then sweeping forward, tip at
+  L 624 / H 40. One scale both ways off the window's depth: that photo is shot from the front left and shortens
+  lengths (window 1.3:1 there, 2.1:1 on c_002), so fitting the trace to our window's length squashed it back into
+  the old slant. The trigger's look is the user's call over c_002's trace.
+- **Not done**: wiring (items, Gunworks registries with the two-round burst,
+  GoM's AK reload, the AK_Mount's ModelWeaponPart line for AN94_MOUNT and MountOn, loot, Hot Brass, icons, Workshop page). No bayonet, scope
+  bracket or GP-30.
 
 ## Fixed bayonets (2026-11-19; built, not played)
 

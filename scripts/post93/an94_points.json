@@ -1,0 +1,181 @@
+{
+  "AN94": {
+    "muzzle": {
+      "offset": [
+        0.0,
+        0.4173,
+        0.0229
+      ],
+      "rotate": [
+        -90.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.3727,
+        0.0229
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "magazine": {
+      "offset": [
+        0.0,
+        0.088,
+        0.0247
+      ],
+      "rotate": [
+        2.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bolt_fired": {
+      "offset": [
+        0.0,
+        -0.0543,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rail_up": {
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "scope": {
+      "offset": [
+        0.0,
+        0.0591,
+        0.0543
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stock": {
+      "offset": [
+        -0.0127,
+        -0.0121,
+        0.0096
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stock_folded": {
+      "offset": [
+        -0.0127,
+        -0.0121,
+        0.0096
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        180.0
+      ]
+    },
+    "world": {
+      "offset": [
+        0.0186,
+        0.1206,
+        0.0
+      ],
+      "rotate": [
+        180.0,
+        0.0,
+        180.0
+      ]
+    }
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the pistol grip (photo L 692, H 62)",
+    "magazine": "GoM's 545x39Magazine30 family at 0.603 / 0.6457 (its feed lips), cant 0 degrees about the bore's direction (+ = foot to the right)",
+    "stock": "AN94_STOCK, origin at its hinge pin; stock_folded turns it a half turn onto the right side",
+    "bolt_fired": "AN94_BOLT (the charging handle) back 90 mm",
+    "mount": "AN94_MOUNT (GoM's AK_Mount drawn as the gun's own) in the gun's space at rail_up; scope = its seat"
+  },
+  "_extras": {
+    "photo_origin_mm": [
+      692.0,
+      62.0
+    ],
+    "bore_mm": 100.0,
+    "k": 0.000603
+  },
+  "_bounds": {
+    "AN94_BODY": {
+      "min": [
+        -0.0144,
+        -0.0181,
+        -0.0564
+      ],
+      "max": [
+        0.0144,
+        0.4173,
+        0.0481
+      ],
+      "tris": 8024
+    },
+    "AN94_BOLT": {
+      "min": [
+        -0.0218,
+        0.1517,
+        0.0329
+      ],
+      "max": [
+        -0.0115,
+        0.1574,
+        0.0455
+      ],
+      "tris": 296
+    },
+    "AN94_STOCK": {
+      "min": [
+        0.0005,
+        -0.1387,
+        -0.0504
+      ],
+      "max": [
+        0.0249,
+        -0.0055,
+        0.0099
+      ],
+      "tris": 1140
+    },
+    "AN94_MOUNT": {
+      "min": [
+        -0.0072,
+        0.0205,
+        0.0235
+      ],
+      "max": [
+        0.0214,
+        0.0844,
+        0.0543
+      ],
+      "tris": 268
+    }
+  }
+}

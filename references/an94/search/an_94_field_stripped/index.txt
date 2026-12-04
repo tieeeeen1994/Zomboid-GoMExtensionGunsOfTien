@@ -1,0 +1,26 @@
+# bing: AN-94 field stripped
+01.jpg	716x403	https://gbaike-image.cdn.bcebos.com/b999a9014c086e061d956f84a3506cf40ad163d95df1/b999a9014c086e061d956f84a3506cf40ad163d95df1_16_9?x-bce-process=image/format,f_auto
+02.png	750x1247	https://game.gtimg.cn/images/aqtw/cp/a20220916gcqzy/an94.png
+03.jpg	1280x720	https://i.ytimg.com/vi/-wXNfOki12M/maxresdefault.jpg
+04.jpg	480x360	https://i.ytimg.com/vi/YjEnKnjWog8/hqdefault.jpg
+05.jpg	480x360	https://i.ytimg.com/vi/D2CSrFB4O14/hqdefault.jpg
+06.jpg	1920x1080	https://blog.activision.com/content/dam/atvi/activision/atvi-touchui/blog/callofduty/body/AGB-MW-AN-94-Detail-001.jpg
+07.jpg	1135x636	https://assets-global.website-files.com/628555501ce3640a820fdbb5/62c1f1858758bba33b8dff1a_AN-94.jpeg
+08.jpg	4080x1836	https://preview.redd.it/lego-an-94-call-of-duty-modern-warfare-v0-mr6gowebcfwb1.jpg?width=4080&format=pjpg&auto=webp&s=c1c38290f6d75c797981e76701147cc3531d756f
+09.jpg	1280x720	https://i.ytimg.com/vi/2dTSsTKexds/maxresdefault.jpg
+10.jpg	980x735	https://static.wixstatic.com/media/573e80_1117dfea21b9422bb7c6b40ce9cb7b4b~mv2.jpg/v1/fill/w_980,h_735,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/573e80_1117dfea21b9422bb7c6b40ce9cb7b4b~mv2.jpg
+11.jpg	1050x590	https://gbaike-image.cdn.bcebos.com/1ad5ad6eddc451da81cb3a520aa44566d0160924944b/1ad5ad6eddc451da81cb3a520aa44566d0160924944b_16_9?x-bce-process=image/format,f_auto
+12.jpg	1200x675	https://pbs.twimg.com/media/HJ0wkjXW4AAsLwe.jpg
+13.jpg	4080x1836	https://preview.redd.it/lego-an-94-call-of-duty-modern-warfare-v0-27rqg69ccfwb1.jpg?width=4080&format=pjpg&auto=webp&s=21b4f07a1b97437d4a27731640ed5aefc8239ca9
+14.jpg	1080x1528	https://preview.redd.it/an-94-fanart-v0-loc12ldzex2d1.jpeg?width=1080&crop=smart&auto=webp&s=778fca248e90faa0b1c22c1f527bf6db396c8bae
+15.jpg	1920x1080	https://media.sketchfab.com/models/781795c818234a0d8a6d6f5ed1df4c38/thumbnails/4b4275df811a435786bbcb7493c00072/cf062bf259cb4d9a9dfba3901e904456.jpeg
+16.jpg	1098x651	https://gbaike-image.cdn.bcebos.com/267f9e2f070828381f30b6d319c1be014c086f065bf9/267f9e2f070828381f30b6d319c1be014c086f065bf9_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_1024,limit_1
+17.jpg	480x360	https://i.ytimg.com/vi/bQqXK8G3_GQ/hqdefault.jpg
+18.jpg	1300x956	https://c8.alamy.com/compde/2k4p0tk/eine-reihe-von-vier-fahrzeugen-des-high-mobility-artillery-rocket-systems-die-zu-1-bataillon-94-field-artillery-regiment-17-field-artillery-brigade-aus-der-joint-base-lewis-mcchord-washington-gehoren-fahren-in-richtung-ihres-verbindungspunktes-auf-der-andersen-air-force-base-guam-26-september-2022-die-empfangseinheit-alpha-company-2-bataillon-27-infanterie-regiment-3-infanterie-brigade-kampfteam-25-infanterie-division-beobachtet-wie-sie-sich-darauf-vorbereiten-die-himars-zu-ihren-schusspositionen-zu-eskortieren-2k4p0tk.jpg
+19.jpg	652x608	https://media.rightmove.co.uk/property-epc/f0d21d2ce/740797641720176/f0d21d2ce0c8e7f2035c348f284b374f.jpeg
+20.jpg	1280x853	https://www.mlive.com/resizer/v2/ONYO2MVOA5DPFNWY7MQEKLDD5A.JPG?auth=324ed7d9aa0800f120e8862bd04240686a5ce2ea6f39403829be9ba8000bf93d&width=1280&smart=true&quality=90
+21.jpg	1024x1024	https://cdnb.artstation.com/p/assets/covers/images/083/117/015/large/konstantin-tokmakov-konstantin-tokmakov-thumbnail2.jpg?1734815661
+22.jpg	1000x714	https://www.popularairsoft.com/sites/default/files/2024-12/royalamouries_an94_part1.jpg
+23.jpg	720x604	https://cdn-fastly.thefirearmblog.com/media/2025/03/07/07491/the-last-nail-in-the-coffin-of-soviet-small-arms-the-an-94.jpg?size=720x845&nocrop=1
+24.jpg	1200x900	https://cdnb.artstation.com/p/assets/images/images/000/540/201/large/pavel-kutejnikov-abakan-an-94-2-by-kutejnikov-d8b73f2.jpg?1426105211
+25.jpg	750x422	https://www.hxchector.com/wp-content/uploads/call-of-duty-modern-warfare-an-94-750x422.jpg
