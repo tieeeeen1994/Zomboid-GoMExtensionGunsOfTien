@@ -1,0 +1,6 @@
+module Base {
+    fixing Fix AN94 {
+        Require = GunsOfTienPost93.AN94,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

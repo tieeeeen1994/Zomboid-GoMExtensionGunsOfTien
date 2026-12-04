@@ -1,0 +1,34 @@
+module GunsOfTienPost93 {
+
+    model AN94 {
+        mesh     = weapons/firearms/GunsOfTienPost93_AN94|AN94_BODY,
+        texture  = weapons/GunsOfTienPost93/AN94,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.4173 0.0229, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.0880 0.0247, rotate = 2.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0543 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0591 0.0543, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = -0.0127 -0.0121 0.0096, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = -0.0127 -0.0121 0.0096, rotate = 0.0000 0.0000 180.0000, }
+    }
+
+    model AN94_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_AN94|AN94_BOLT,
+        texture  = weapons/GunsOfTienPost93/AN94,
+        cullFace = None,
+    }
+
+    model AN94_STOCK {
+        mesh     = weapons/firearms/GunsOfTienPost93_AN94|AN94_STOCK,
+        texture  = weapons/GunsOfTienPost93/AN94,
+        cullFace = None,
+    }
+
+    model AN94_MOUNT {
+        mesh     = weapons/firearms/GunsOfTienPost93_AN94|AN94_MOUNT,
+        texture  = weapons/GunsOfTienPost93/AN94,
+        cullFace = None,
+    }
+}

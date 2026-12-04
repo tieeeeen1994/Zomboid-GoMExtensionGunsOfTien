@@ -131,6 +131,13 @@ for gun, uses in pairs({ A91M = "Uses 7.62x39mm rounds", A91M_GL = "Uses 40mm ro
 end
 -- The 9A-91 and VSK-94 (shared/GunsOfTienPost93/9A91.lua): the 9A-91's folding stock with GoM's AKS-74U stock stats
 -- (the UMP's lines: the same values and spread)
+-- The AN-94 (shared/GunsOfTienPost93/AN94.lua): its folded stock costs the AKS-74U stock's stats
+lines[M .. "AN94"] = { "Uses 5.45x39mm rounds", "Burst and the first two rounds on Automatic at 1800 rpm" }
+GunsOfTien_TooltipStates[M .. "AN94_Integrated_Stock_Folded"] = {
+    "Folding stock folded:",
+    "Aiming Time increased by 4",
+    "Hit Chance reduced by 8%",
+}
 lines[M .. "9A91"] = { "Uses 9x39mm rounds" }
 lines[M .. "VSK94"] = { "Uses 9x39mm rounds" }
 lines[M .. "9x39Magazine20_9A91"] = { "Uses 9x39mm rounds." }

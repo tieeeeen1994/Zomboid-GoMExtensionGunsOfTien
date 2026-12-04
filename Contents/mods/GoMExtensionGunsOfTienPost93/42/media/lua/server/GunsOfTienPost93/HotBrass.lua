@@ -1,6 +1,6 @@
 --[[
     Guns of Tien - Post-93 -- Hot Brass (spent casing ejection) for the MP7A1 / A2, P90 TR, Five-seveN, UCP, SCAR-L and SCAR-H,
-    UMP45 and UMP9, Steyr AUG A3, Para and HBAR, KRISS Vector .45 and 9mm, MDRx .223 and .308, the HK416 .22 pistol, the HK417s, the PP-19 Bizon family
+    UMP45 and UMP9, Steyr AUG A3, Para and HBAR, KRISS Vector .45 and 9mm, MDRx .223 and .308, the HK416 .22 pistol, the HK417s, the PP-19 Bizon family, the AN-94
 
     Casings by round item key, ejection by gun full type (falls back to a default per reload type), pressure by the
     Gunworks ammo profile name. Hot Brass ships the casings HBVCEF.46x30_Casing / 57x28_Casing. Only with Hot Brass (HBVCEFb42).
@@ -227,6 +227,12 @@ SpentCasingPhysics.RegisterWeaponParams({
         heightSpread  = 60,
         ejectAngle    = 25,
         spinForce     = { 164, 164 },
+    },
+    -- The AN-94 throws its cases to the right from its AK-type port over the magazine: the 9A-91's values (GoM's
+    -- AKS-74U port place, a rifle case's throw)
+    ["GunsOfTienPost93.AN94"] = {
+        forwardOffset = 0.35, sideOffset = 0.10, heightOffset = 0.45, shellForce = 0.90,
+        sideSpread = 60, heightSpread = 75, ejectAngle = 45, spinForce = { 64, 128 },
     },
     ["GunsOfTienPost93.GROZA2"] = {
         forwardOffset = 0.44,

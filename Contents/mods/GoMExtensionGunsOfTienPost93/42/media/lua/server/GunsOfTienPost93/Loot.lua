@@ -162,6 +162,8 @@ local vsk94 = kit({ M .. "VSK94" }, { M .. "9x39Magazine20_9A91" }, { "MarzGuns.
 -- the A-91M with GoM's AK-47 30 and box
 local a91m = kit({ M .. "A91M" }, { "MarzGuns.762x39Magazine30" }, { "MarzGuns.762x39_Box" })
 local a91mProto = kit({ M .. "A91MPROTO" }, { M .. "762x54Magazine20_SV98" }, { "MarzGuns.762x54_Box" })
+-- the AN-94 with GoM's AK-74 30 and 5.45 box, as the Groza-2
+local an94 = kit({ M .. "AN94" }, { "MarzGuns.545x39Magazine30_Bakelite" }, { "MarzGuns.545x39_Box" })
 -- the Kedr with its magazines and the main mod's 9x18mm box (the round has no loot of its own)
 local kedr = kit({ M .. "KEDR" }, { M .. "9x18Magazine20_KEDR", M .. "9x18Magazine30_KEDR" }, { "GunsOfTien.9x18_Box" })
 -- the PP-19 Bizon family with their standard magazines and their rounds' boxes (the main mod's 9x18 and 7.62x25, GoM's 9x19)
@@ -227,6 +229,7 @@ local GUNS = {
     { MERC_RIFLE, a91, { 2, 4 }, { 4, 8 } }, { MERC_SNIPER, vsk94, { 3, 6 }, { 6, 10 } },
     { RUSSIAN_RIFLE, a91m, 6, 6 }, { MERC_RIFLE, a91m, { 2, 4 }, { 4, 8 } },
     { RUSSIAN_RIFLE, a91mProto, 6, 6 }, { MERC_RIFLE, a91mProto, { 2, 4 }, { 4, 8 } },
+    { RUSSIAN_RIFLE, an94, 6, 6 }, { MERC_RIFLE, an94, { 2, 4 }, { 4, 8 } },
     -- the Bizon family, rifle-held and two-handed (user, 2026-11-27): with the Russian guns, as the 9A-91 (never with
     -- the holstered short SMGs, where the one-handed Kedr goes with Extend Loot Areas)
     { RUSSIAN_RIFLE, bizon, 6, 6 }, { RUSSIAN_RIFLE, bizon201, 6, 6 }, { RUSSIAN_RIFLE, bizon207, 6, 6 },
@@ -299,6 +302,7 @@ local EXTENDED_GUNS = {
     { CRIME_RIFLE, groza1, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, groza2, { 2, 4 }, { 2, 4 } },
     { CRIME_RIFLE, groza4, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, a91, { 2, 4 }, { 2, 4 } },
     { CRIME_RIFLE, a91m, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, a91mProto, { 2, 4 }, { 2, 4 } },
+    { CRIME_RIFLE, an94, { 2, 4 }, { 2, 4 } },
     { CRIME_RIFLE, ump45, { 2, 4 }, { 2, 4 } },
     -- criminals with the Bizon family, as with the 9A-91 and A-91M
     { CRIME_RIFLE, bizon, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, bizon201, { 2, 4 }, { 2, 4 } },

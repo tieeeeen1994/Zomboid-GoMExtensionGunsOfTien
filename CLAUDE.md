@@ -4621,7 +4621,7 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
   handguard are simplified; the PKM's feed and the Kiparis's ejection port are painted, not modelled; no 200 / 250
   PKM boxes, no Kiparis 10-round magazine, suppressor or laser.
 
-## AN-94 (Post-93, 2026-12-04; model only, twelve remodel passes; not wired)
+## AN-94 (Post-93, 2026-12-04; twelve remodel passes, wired the same day for 3.29.0; not played)
 
 User, 2026-12-04: "Can we do 1 gun an-94 only? For this, let's iterate how you model. Do 10 passes for this so i can
 see if you're doing it correctly. Be sure to collect a lot of angles for accuracy! Assume only as last resort." Post-93
@@ -4695,9 +4695,29 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   L 624 / H 40. One scale both ways off the window's depth: that photo is shot from the front left and shortens
   lengths (window 1.3:1 there, 2.1:1 on c_002), so fitting the trace to our window's length squashed it back into
   the old slant. The trigger's look is the user's call over c_002's trace.
-- **Not done**: wiring (items, Gunworks registries with the two-round burst,
-  GoM's AK reload, the AK_Mount's ModelWeaponPart line for AN94_MOUNT and MountOn, loot, Hot Brass, icons, Workshop page). No bayonet, scope
-  bracket or GP-30.
+- **Wired** (2026-12-04, user: "script it then. the charging handle, bolts, etc. make it working"):
+  `gen_post93_guns.py an94()` (models_an94.txt, items_an94.txt, fixing_an94.txt, names; `SIGHT` from GoM's AK74),
+  `shared/GunsOfTienPost93/AN94.lua`, lines in Post-93's Loot.lua (Russian and mercenary rifles; criminals with Extend
+  Loot Areas), HotBrass.lua (the 9A-91's port values), Tooltips.lua; icon `scripts/post93/make_an94_icon.py`; Workshop
+  page preview59 (`render_ad_guns.py an94`, `make_workshop_art.py preview59`). Stats: GoM's AK-74's (same round,
+  405 mm barrel against 415), 3.85 kg, sound_model.py 167 / 48 (5.45 from 15.9"), JS14Shoot. GoM's AK-74 magazines
+  (`GROZA_MAGS['GROZA2']`, drawn at our size), GoM's "ak_rifle" reload with the magazines in the off hand
+  (HandMagazines), GoM's AK bolt swap with AN94_BOLT = the charging handle at `bolt_fired` (the handle rides on an
+  AK-type long-stroke carrier: Wikipedia "gas-operated ... long-stroke piston"), closing on the empty chamber
+  (RPK.lua's CLOSES_ON_EMPTY). Stock: one mesh, `stock` / `stock_folded` points, Gunworks' FoldingStock; found guns
+  deployed; since the numbers are the fixed-stock AK-74's, the folded state costs GoM's AKS-74U stock stats (Hit -8,
+  Aiming +4, spread / 0.75 and / 0.85). GoM's AK_Mount drawn as AN94_MOUNT on `rail_up`, every GoM optic on `scope`,
+  all appended to their MountOn at boot. No muzzle parts (the brake is fixed; suppressor page: 116 of 136).
+- **Two-round burst at 1800 rpm** (Wikipedia: the first two rounds at 1800, the rest at 600; the selector "ОД 2 АВ"
+  = Single / Burst / Auto): Gunworks has one rpm a gun, so AN94.lua wraps `RateOfFire.canFire` (Gunworks' RAF attack
+  hook looks it up on the module at each call): the interval returned after the first round of an automatic pull,
+  or for a burst's first round, is 60000 / 1800; a pull is new after 300 ms without a round. A burst calls canFire
+  only for its first round (the burst tick spaces the second by that interval), but the hook also calls it while a
+  burst runs or cools down, so Burst decides by `burstState == nil and canStartBurst`, not by a count. And
+  `RateOfFire.applySpreadOnShot` adds nothing for the pair's second round (automatic: flagged by canFire; burst: the
+  burst state exists only after the first round). `tests/an94_burst_test.py` runs it on Gunworks' real RateOfFire.lua
+  with the hook and burst tick copied in (`nowrap` breaks it). Client side only, where the attack hook runs.
+- **Not done**: no bayonet, scope bracket or GP-30.
 
 ## Fixed bayonets (2026-11-19; built, not played)
 

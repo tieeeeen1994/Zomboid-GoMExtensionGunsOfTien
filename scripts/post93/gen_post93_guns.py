@@ -44,6 +44,7 @@ GOM_EQUIVALENT = {
     'A91M': 'AK47',                                                                    # assault rifles 6-16
     'A91M_GL': 'M203_Weapon',                                                          # its launcher
     'A91MPROTO': 'FAL', 'A91MPROTO_GL': 'M203_Weapon',                                 # battle rifles 9-20; its launcher
+    'AN94': 'AK74',                                                                    # assault rifles (AK 6-16)
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -4216,6 +4217,166 @@ def a91m():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# Nikonov AN-94 (user, 2026-12-04; model: scripts/post93/build_an94.py, CLAUDE.md "AN-94"; registries:
+# shared/GunsOfTienPost93/AN94.lua). 5.45x39mm on GoM's AK-74 magazines (GROZA_MAGS['GROZA2'], drawn at our size).
+# Stats: GoM's AK-74's (same round, 405 mm barrel against 415), 3.85 kg (Izhmash / Wikipedia); its edge is the
+# two-round burst at 1800 rpm (AN94.lua), not the script numbers. Sound by sound_model.py: 5.45 from 15.9" = 167 / 48,
+# GoM's AK-74's shot. Selector single / 2 / auto ("ОД 2 АВ" on the gun): Auto / Burst / Single. The muzzle brake is
+# fixed (no muzzle parts); GoM's AK side mount on the left dovetail, drawn as AN94_MOUNT; the side-folding stock is
+# one mesh at `stock` (deployed) or `stock_folded` (turned onto the right side about its hinge pin).
+AN94 = dict(name='AN-94 Assault Rifle', min=1.3, max=1.9, crit=30.0, critmult=6.0, hit=45, aim=55, recoil=15,
+            range=50.0, jam=0.5, cond=300, cmax=15, weight=3.85, gain=2.0, radius=167, volume=48)
+AN94_PARTS = [('AN94_Integrated_Stock_Folded', None), ('AN94_Integrated_Stock_Deployed', 0.2)]
+
+
+def an94():
+    pts = load_points('an94_points.json')['AN94']
+    out = [f"module {M} {{\n", f"""
+    model AN94 {{
+        mesh     = weapons/firearms/GunsOfTienPost93_AN94|AN94_BODY,
+        texture  = {TEX}/AN94,
+        cullFace = None,
+"""]
+    for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'rail_up', 'scope', 'stock', 'stock_folded'):
+        out.append(attachment(name, pts[name]))
+    out.append("    }\n")
+    for node in ('AN94_BOLT', 'AN94_STOCK', 'AN94_MOUNT'):
+        out.append(f"""
+    model {node} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_AN94|{node},
+        texture  = {TEX}/AN94,
+        cullFace = None,
+    }}
+""")
+    out.append("}\n")
+    write(f'scripts/{M}/models_an94.txt', ''.join(out))
+
+    g = AN94
+    w = "        ModelWeaponPart              = "
+    lines = [f"{w}MarzGuns.Bolt_Lock {M}.AN94_BOLT bolt_lock bolt_lock,",
+             f"{w}MarzGuns.Bolt_Fired {M}.AN94_BOLT bolt_fired bolt_fired,",
+             f"{w}{M}.AN94_Integrated_Stock_Folded {M}.AN94_STOCK stock_folded stock_folded,",
+             f"{w}{M}.AN94_Integrated_Stock_Deployed {M}.AN94_STOCK stock stock,"]
+    lines += [f"{w}{mag} {model} magazine magazine," for mag, model in GROZA_MAGS['GROZA2']]
+    lines += [f"{w}MarzGuns.AK_Mount {M}.AN94_MOUNT rail_up rail_up,"]
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
+    items = [f"module {M} {{\n", f"""
+    item AN94 {{
+        MinDamage                    = {g['min']},
+        MaxDamage                    = {g['max']},
+        CriticalChance               = {g['crit']},
+        AimingPerkCritModifier       = 4,
+        CritDmgMultiplier            = {g['critmult']},
+        HitChance                    = {g['hit']},
+        AimingPerkHitChanceModifier  = 3,
+        Aimingtime                   = {g['aim']},
+        RecoilDelay                  = {g['recoil']},
+        MaxRange                     = {g['range']},
+        AimingPerkRangeModifier      = 0,
+        MinSightRange                = {SIGHT['AN94'][0]},
+        MaxSightRange                = {SIGHT['AN94'][1]},
+        MinRange                     = 0.61,
+        MinAngle                     = 0.965,
+        AimingPerkMinAngleModifier   = 0.01,
+        JamGunChance                 = {g['jam']},
+        ConditionLowerChanceOneIn    = {g['cond']},
+        ConditionMax                 = {g['cmax']},
+        PushBackMod                  = 0.3,
+        StopPower                    = 2.0,
+        DoorDamage                   = 6,
+        Projectilecount              = 1,
+        MaxHitCount                  = 1,
+        PiercingBullets              = false,
+        DisplayCategory              = Weapon,
+        ItemType                     = base:weapon,
+        SubCategory                  = Firearm,
+        AttachmentType               = Rifle,
+        Tags                         = base:hasmetal;base:firearm,
+        Weight                       = {g['weight']},
+        MetalValue                   = 50.0,
+        FireMode                     = Auto,
+        FireModePossibilities        = Auto/Burst/Single,
+        CyclicRateMultiplier         = 1.0,
+        IsAimedFirearm               = true,
+        Ranged                       = true,
+        AmmoType                     = swmg:bullet_545x39,
+        AmmoBox                      = MarzGuns.545x39_Box,
+        MagazineType                 = MarzGuns.545x39Magazine30_Bakelite,
+        MaxAmmo                      = 30,
+        Reloadtime                   = 25,
+        WeaponReloadType             = boltaction,
+        TwoHandWeapon                = true,
+        RequiresEquippedBothHands    = true,
+        UseEndurance                 = false,
+        MinimumSwingtime             = 0.5,
+        Swingtime                    = 0.5,
+        SwingAmountBeforeImpact      = 0.0,
+        Icon                         = GunsOfTienPost93_AN94,
+        IdleAnim                     = Idle_Weapon2,
+        RunAnim                      = Run_Weapon2,
+        SwingAnim                    = Rifle,
+        WeaponSprite                 = {M}.AN94,
+        AimReleaseSound              = M16AimRelease,
+        BreakSound                   = M16Break,
+        BringToBearSound             = M16BringToBear,
+        ClickSound                   = M16Jam,
+        DropSound                    = M16Drop,
+        EjectAmmoStartSound          = M16EjectAmmoStart,
+        EjectAmmoSound               = M16EjectAmmo,
+        EjectAmmoStopSound           = M16EjectAmmoStop,
+        EquipSound                   = M16Equip,
+        HitSound                     = BulletImpact,
+        ImpactSound                  = null,
+        InsertAmmoStartSound         = M16InsertAmmoStart,
+        InsertAmmoSound              = M16InsertAmmo,
+        InsertAmmoStopSound          = M16InsertAmmoStop,
+        RackSound                    = M16Rack,
+        ShellFallSound               = M16CartridgeFall,
+        SwingSound                   = JS14Shoot,
+        UnequipSound                 = M16UnEquip,
+        SoundGain                    = {g['gain']},
+        SoundRadius                  = {g['radius']},
+        SoundVolume                  = {g['volume']},
+        NPCSoundBoost                = 1.5,
+        MuzzleFlashModelKey          = muzzle_flash_shotgun,
+        SplatBloodOnNoDeath          = true,
+        SplatNumber                  = 3,
+        SplatSize                    = 3,
+        OnCreate                     = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(lines)}
+        KnockBackOnNoDeath           = true,
+    }}
+"""]
+    for part, weight in AN94_PARTS:
+        wl = f"        Weight          = {weight},\n        WeightModifier  = {weight},\n" if weight else ""
+        items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = StockIntegrated,
+{wl}        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+    items.append("}\n")
+    write(f'scripts/{M}/items_an94.txt', ''.join(items))
+    # GoM repairs its AKs with Aiming=3
+    write(f'scripts/{M}/fixing_an94.txt', f"""module Base {{
+    fixing Fix AN94 {{
+        Require = {M}.AN94,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    names[f'{M}.AN94'] = g['name']                                     # GoM's "AK-74 Assault Rifle"
+    names[f'{M}.AN94_Integrated_Stock_Folded'] = 'AN-94 Integrated Stock (Folded)'
+    names[f'{M}.AN94_Integrated_Stock_Deployed'] = 'AN-94 Integrated Stock (Deployed)'
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 def muzzle_devices():
     models = [f"module {M} {{\n"]
     items = [f"module {M} {{\n"]
@@ -5023,6 +5184,7 @@ if __name__ == '__main__':
     sv99()
     a91()
     a91m()
+    an94()
     kedr()
     bizon()
     muzzle_devices()

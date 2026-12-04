@@ -257,5 +257,8 @@
   "GunsOfTienPost93.223Magazine65_Mini14": "Mini-14 65Rds 5.56x45mm Drum Magazine",
   "GunsOfTienPost93.45Magazine40_DRUM": "Glock-21 40Rds .45 ACP Drum Magazine",
   "GunsOfTienPost93.9x19Magazine50_D50": "Glock-17 PMAG 50Rds 9x19mm Drum Magazine",
-  "GunsOfTienPost93.9x19Magazine100_CMAG": "Glock-17 BETA CMAG 100Rds 9x19mm Magazine"
+  "GunsOfTienPost93.9x19Magazine100_CMAG": "Glock-17 BETA CMAG 100Rds 9x19mm Magazine",
+  "GunsOfTienPost93.AN94": "AN-94 Assault Rifle",
+  "GunsOfTienPost93.AN94_Integrated_Stock_Folded": "AN-94 Integrated Stock (Folded)",
+  "GunsOfTienPost93.AN94_Integrated_Stock_Deployed": "AN-94 Integrated Stock (Deployed)"
 }

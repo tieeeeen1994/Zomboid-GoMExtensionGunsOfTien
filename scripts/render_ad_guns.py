@@ -435,6 +435,16 @@ GUNS = {
     "vsk94": {"points": "post93/a91_points.json", "points_key": "VSK94",
               "assembled": a91("VSK94_BODY", "PSO1_Scope", stock=False),
               "view": RIFLE_VIEW, "scale": A91_SCALE, "size": A91_SIZE},
+    # 2026-12-04: Post-93's AN-94 as its item script draws it: body, the charging handle forward, the stock deployed,
+    # GoM's AK-74 30 at our size, GoM's AK mount (drawn as AN94_MOUNT) on `rail_up` with GoM's PSO-1 on `scope`
+    "an94": {"points": "post93/an94_points.json", "points_key": "AN94",
+             "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_AN94.fbx"), n, os.path.join(TEX, "AN94.png"), p)
+                           for n, p in (("AN94_BODY", None), ("AN94_BOLT", None), ("AN94_STOCK", "stock"),
+                                        ("AN94_MOUNT", "rail_up"))]
+             + [(os.path.join(GOM, "models_X/weapons/magazines/assault_rifles.fbx"), "545x39Magazine30",
+                 os.path.join(GOM, "textures/weapons/magazines/assault_rifles/545x39Magazine30.png"), "magazine",
+                 0.603 / 0.645), gom_part("scopes", "PSO1_Scope", "scope")],
+             "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
     "svu": {"points": "svu_points.json",
             "assembled": [(SVU_FBX, "SVU_FD_BODY", SVU_TEX, None), (SVU_FBX, "SVU_BOLT", SVU_TEX, None),
                           (os.path.join(GOM, "models_X/weapons/magazines/semi_rifles.fbx"), "762x54Magazine10_SVD",
