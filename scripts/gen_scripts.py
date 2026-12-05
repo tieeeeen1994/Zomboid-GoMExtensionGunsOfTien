@@ -2561,7 +2561,8 @@ def sr25():
     # attached, so harmless without Post-93.
     parts += [f"{w}GunsOfTienPost93.762x51Magazine{n}_PMAG GunsOfTienPost93.762x51Magazine{n}_PMAG magazine magazine,"
               for n in (10, 20, 25, 50)]
-    # Post-93's 7.62x51mm mount device and SOCOM762-RC (MuzzleFamilies.lua), likewise only strings without it
+    # the 7.62x51mm mount device (the main mod's since 2026-12-06, nato762_mount()) and Post-93's SOCOM762-RC
+    # (MuzzleFamilies.lua; the can only strings without Post-93)
     parts += canon_lines(w, [f"GunsOfTienPost93.{p} GunsOfTienPost93.{p}"
                              for p in ('SCARH_Muzzle_Mount_Device', 'SCARH_Suppressor')])
     parts += MD.model_lines(w, f"{MODULE}.SR25")             # SureFire's devices (Post-93), strings without it
@@ -4737,6 +4738,53 @@ def ammo_57x28():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+def nato762_mount():
+    """The 7.62x51mm mount device, moved from Post-93 on 2026-12-06 (players: the M14 / G3 showed muzzle device slots
+    but nothing installed without Post-93, the only mod that had the mount). Kept under module GunsOfTienPost93 and its
+    name so saved guns and loose mounts keep loading, as the 5.7x28mm items. MountOn lists Post-93's guns (strings
+    without it); the main mod's and GoM's 7.62x51mm guns are added by MuzzleFamilies.lua (NATO762). Its mesh sits in
+    Post-93's GunsOfTienPost93_SCAR_parts.fbx (build_scar.py), so that file, the texture and the icon are copied here
+    at the same paths: with both mods on, Post-93's identical copy overrides."""
+    import shutil
+    part = 'SCARH_Muzzle_Mount_Device'
+    items = f"""module {M93} {{
+    imports {{ Base }}
+
+    item {part} {{
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = {M93}_{part},
+        Weight           = 0.5,
+        WeightModifier   = 0.5,
+        MountOn          = {M93}.SCARH;{M93}.MDR308;{M93}.MK11;{M93}.HK417;{M93}.HK417S,
+        PartType         = CanonMount,
+        WorldStaticModel = {M93}.{part},
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }}
+}}
+"""
+    write('scripts/GunsOfTien/items_762x51_mount.txt', items)
+    write('scripts/GunsOfTien/models_762x51_mount.txt', f"""module {M93} {{
+
+    model {part} {{
+        mesh     = weapons/parts/{M93}_SCAR_parts|{part},
+        texture  = weapons/{M93}/{part},
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+    }}
+}}
+""")
+    post93 = os.path.join(ROOT, '..', '..', '..', 'GoMExtensionGunsOfTienPost93', '42', 'media')
+    for rel in (f'models_X/weapons/parts/{M93}_SCAR_parts.fbx', f'textures/weapons/{M93}/{part}.png',
+                f'textures/item_{M93}_{part}.png'):
+        os.makedirs(os.path.dirname(os.path.join(ROOT, rel)), exist_ok=True)
+        shutil.copyfile(os.path.join(post93, rel), os.path.join(ROOT, rel))
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    names[f'{M93}.{part}'] = '7.62x51mm Family Muzzle Mounting Device'
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 # ==================================================================================================
 # .22 LR (user, 2026-11-13: the round first, for the HK416 .22 LR Pistol and later .22 guns). Neither vanilla, Gunworks
 # nor GoM has one (GoM ships only the 22_Round / 22_Casing meshes), so it is a calibre of its own in the main mod:
@@ -6084,6 +6132,7 @@ if __name__ == '__main__':
     recipes()
     translations()
     ammo_57x28()
+    nato762_mount()
     ammo_22lr()
     ammo_762x25_9x18()
     p90()

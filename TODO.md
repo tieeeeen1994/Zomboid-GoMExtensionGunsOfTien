@@ -81,9 +81,10 @@ CLAUDE.md "AN-94"; preview59; sheets docs/post93_an94_passes.png and docs/post93
 User, 2026-12-05: "why not ash 12? Let's build the round as well and the special ammunition and then ash 12
 itself". CLAUDE.md "12.7x55mm for the ASh-12.7"; preview60.
 
-- [ ] **Upload 3.29.0** (both mods at 3.29.0, changenotes.txt ready; prepared 2026-12-06): add preview57 / 58 / 59 /
-      60 and the regenerated preview34 / 36 (loot), preview41 (suppressors: 75 of 95, 117 of 137) and preview54
-      (attachments) on the Steam page.
+- [ ] **Upload 3.30.0** (3.29.0 went up 2026-12-04 with the Galils, PKM, Kiparis, AN-94 and M249 box; 3.30.0 =
+      the ASh-12 and 12.7x55mm, the 7.62x51mm mount in the main mod, the AN-94 tooltip line; both mod.info at 3.30.0,
+      changenotes.txt ready): add preview60 and replace preview34 / 36 (loot), preview41 (suppressors) and preview54
+      (attachments) on the Steam page (it has preview2-59).
 
 - [ ] **Play the ASh-12** (model approved 2026-12-05, wired: items_ash12.txt, ASH12.lua): an optic swapping the
       body to ASH12_SC (handle off) and back on removal, the FAMAS reload with our magazines in the off hand (their

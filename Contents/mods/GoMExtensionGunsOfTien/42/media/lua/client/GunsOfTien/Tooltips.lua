@@ -138,6 +138,12 @@ for mount, m in pairs(KINDS.mounts) do
         "Needs Wrench to install or remove.",
     }
 end
+-- the 7.62x51mm mount, the main mod's since 2026-12-06 under its Post-93 id (gen_scripts.py nato762_mount())
+lines["GunsOfTienPost93.SCARH_Muzzle_Mount_Device"] = {
+    "No Direct Stat Changes",
+    "Enables 7.62x51mm Muzzle Attachments",
+    "Needs Wrench to install or remove.",
+}
 for device, effect in pairs({ ["MarzGuns.LR2_Compensator"] = "Sound Radius reduced by 15 and Volume by 4",
     ["MarzGuns.LX_Flashhider"] = "Sound Radius reduced by 10 and Volume by 2",
     ["MarzGuns.Trix42_Muzzlebreak"] = "Sound Radius reduced by 10 and Volume by 2" }) do

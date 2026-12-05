@@ -1192,19 +1192,6 @@ module GunsOfTienPost93 {
         CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }
 
-    item SCARH_Muzzle_Mount_Device {
-        DisplayCategory  = WeaponPart,
-        ItemType         = base:weaponpart,
-        Icon             = GunsOfTienPost93_SCARH_Muzzle_Mount_Device,
-        Weight           = 0.5,
-        WeightModifier   = 0.5,
-        MountOn          = GunsOfTienPost93.SCARH;GunsOfTienPost93.MDR308;GunsOfTienPost93.MK11;GunsOfTienPost93.HK417;GunsOfTienPost93.HK417S,
-        PartType         = CanonMount,
-        WorldStaticModel = GunsOfTienPost93.SCARH_Muzzle_Mount_Device,
-        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
-        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
-    }
-
     item UMP45 {
         MinDamage                    = 1.1,
         MaxDamage                    = 1.8,

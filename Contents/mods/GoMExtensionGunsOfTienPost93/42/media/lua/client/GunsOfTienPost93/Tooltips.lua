@@ -241,7 +241,7 @@ end
 -- the mount devices keep the wrench (part type CanonMount); a can fitted on one needs no tool (GoM's November 2026
 -- update, its OnCreate/AttachAndDetach.lua)
 for part, calibre in pairs({ MP7_Muzzle_Mount_Device = "4.6x30mm", P90_Muzzle_Mount_Device = "5.7x28mm",
-    SCARH_Muzzle_Mount_Device = "7.62x51mm", ["9A91_Muzzle_Mount_Device"] = "9x39mm",
+    ["9A91_Muzzle_Mount_Device"] = "9x39mm",                  -- the 7.62x51mm one: the main mod's Tooltips.lua
     ASH12_Muzzle_Mount_Device = "12.7x55mm" }) do
     lines[M .. part] = {
         "No Direct Stat Changes",

@@ -5,7 +5,8 @@
 
     Families: GoM's AR (5.56: mount, LR2 compensator, LX flash hider, Trix42 brake, MKI and NDR cans), AK (5.45 and
     7.62x39: mount, PBS-1), .45 (mount, P45), the 9x19mm mount (GoM's, Suppressors.lua: M&P and Shh9 pistol cans, the
-    Mk9, every one on every 9mm gun) and Post-93's 7.62x51mm mount with the SOCOM762-RC. The flash hider, compensator and brake go on
+    Mk9, every one on every 9mm gun) and the 7.62x51mm mount (the main mod's since 2026-12-06, under its Post-93 id)
+    with Post-93's SOCOM762-RC. The flash hider, compensator and brake go on
     every gun of their family; a can only where the real gun takes one (threaded, a known adapter, or routine
     gunsmith threading), checked on 2026-11-23:
     - AUG A1 (M13x1 LH, Rat Worx / Dead Air mounts), Model 70 (threaded by a gunsmith), XM177 (its moderator screws
@@ -19,7 +20,7 @@
       9mm gun with the mount since 2026-11-23 (Suppressors.lua: the same stats on all three
       apart).
     - SR-25, FAL, G3, M14 (SureFire SF3P-762 / SFMB-762 devices for each), Remington 700, M24 and PSG-1 (threaded by
-      a gunsmith, as the Model 70): the SOCOM762-RC (Post-93; every line and MountOn here is a no-op without it).
+      a gunsmith, as the Model 70): the mount and the SOCOM762-RC (Post-93; its lines and MountOn are no-ops without it).
     No mount at all where nothing would fit: MP5SD (integral can). Revolvers take no suppressor (the cylinder gap):
     the Colt Single Action Army has GoM's .45 mount for the TB / TC / TF-45 only since 2026-12-01 (user: "give the
     other devices on colt single"), the other revolvers their own mounts and the -9 / -45 parts less the TS cans.
@@ -236,3 +237,7 @@ for device, kind in pairs(KINDS.gom) do
 end
 CSA.RegisterMultipleParts(stats)
 require("WeaponSystems/Utils/AttachmentsDurability").RegisterAttachment(cans)
+
+-- GoMAttachments' first apply() ran at its file load, before the muzzle entries above were in its tables, so a mod
+-- that read MountOn / model lines between then and OnGameBoot missed every muzzle part (player report, 2026-12-06)
+pcall(GoMAttachments.apply)

@@ -426,8 +426,14 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   and devices but no rifle can (real M249 cans are machine-gun cans); FNC and Mini-14 the devices GoM left off; SKS
   the AK mount and PBS-1 (its kits cut the AK's 14x1 LH thread); Thompson and Camp Carbine the .45 mount and P45; TEC-9 the 9x19mm mount (drawn
   as our adapter at the shroud's front), every 9mm can (the Mk9 on the MAC's 3/4x10 thread); SR-25, FAL, G3, M14,
-  M24, PSG-1 and Remington 700 Post-93's 7.62x51mm mount and SOCOM762-RC (lines and MountOn are no-ops without
-  Post-93). **No mount where nothing of the family fits** (a mount that enables nothing): RPD and M60 (belt fed, no
+  M24, PSG-1 and Remington 700 the 7.62x51mm mount and Post-93's SOCOM762-RC (the can's lines and MountOn are no-ops
+  without Post-93). **The 7.62x51mm mount moved to the main mod** (2026-12-06, player reports: without Post-93, the
+  only mod that had it, the M14 / G3 / SR-25... showed muzzle slots but nothing could go on): still
+  `GunsOfTienPost93.SCARH_Muzzle_Mount_Device` (saves keep it), written by gen_scripts.py `nato762_mount()`
+  (items / models_762x51_mount.txt under `module GunsOfTienPost93`, as the 5.7x28mm items), which also copies
+  Post-93's `GunsOfTienPost93_SCAR_parts.fbx`, the texture and the icon to the same paths in the main mod (rerun it
+  after build_scar.py / make_scar_art.py); its tooltip lines are the main Tooltips.lua's. Same day: MuzzleFamilies.lua
+  ends with `GoMAttachments.apply()` again, since its file-load apply ran before the muzzle entries were in its tables. **No mount where nothing of the family fits** (a mount that enables nothing): RPD and M60 (belt fed, no
   machine-gun can in either family; since 2026-12-01 they have their own LMG line, see "Invented parts"), AUG HBAR
   (Steyr's 7.62x39mm AUG, an AUG and never an AK part, user 2026-12-01: "AUG HBAR is part of the AUG family which is
   not russian"; it takes the AUGs' AR mount since then), MP5SD (integral); no revolver takes a can (cylinder gap; user 2026-12-01), the Colt SAA has GoM's .45 mount for

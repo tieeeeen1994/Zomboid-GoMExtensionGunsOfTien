@@ -205,4 +205,6 @@ pcall(apply)
 GoMAttachments.POINTS = POINTS
 GoMAttachments.LINES = LINES
 GoMAttachments.MOUNT_ADD = MOUNT_ADD
+-- MuzzleFamilies.lua calls it again once it has filled them (every step is idempotent)
+GoMAttachments.apply = apply
 return GoMAttachments

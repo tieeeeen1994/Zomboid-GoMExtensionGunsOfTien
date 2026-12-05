@@ -236,7 +236,8 @@ def models(mp7, mp7a2, p90, fiveseven, ucp, scarl, scarh, ump):
                                                                        'FIVESEVEN_Muzzle_Mount_Device')]
     parts += [('UCP_Muzzle_Mount_Device', 'parts/GunsOfTienPost93_UCP_parts')]
     parts += [(f'762x51Magazine{n}_SCARH', 'magazines/GunsOfTienPost93_SCARH_magazines') for n in (20, 10, 50)]
-    parts += [(p, 'parts/GunsOfTienPost93_SCAR_parts') for p in ('SCARH_Suppressor', 'SCARH_Muzzle_Mount_Device')]
+    # the 7.62x51mm mount device's model is the main mod's (gen_scripts.py nato762_mount(), 2026-12-06)
+    parts += [('SCARH_Suppressor', 'parts/GunsOfTienPost93_SCAR_parts')]
     parts += [(m, 'magazines/GunsOfTienPost93_UMP_magazines') for m in UMP_MAGS]
     # the pistol magazines in the reload's off hand: Gunworks draws them at Bip01_Prop2 through their own point of that
     # name (build_mp7.py bip01_prop2(), each points file's _extras.prop2; the long one shares its gun's 20's)
@@ -1018,7 +1019,9 @@ def scar_items():
 """)
     # GoM's weights: its heaviest suppressors 1.2 for the 7.62 can (38 x 190 mm); every mount device 0.5. The MDRx .308
     # takes both (5/8x24, as the SCAR-H; user, 2026-11-04).
-    for part, ptype, weight in (('SCARH_Suppressor', 'Canon', 1.2), ('SCARH_Muzzle_Mount_Device', 'CanonMount', 0.5)):
+    # The mount device moved to the main mod on 2026-12-06 (gen_scripts.py nato762_mount(): the main mod's SR-25 and
+    # GoM's M14, G3, FAL... take it, and without Post-93 they had no mount for their devices)
+    for part, ptype, weight in (('SCARH_Suppressor', 'Canon', 1.2),):
         out.append(f"""
     item {part} {{{can_durability(part)}
         DisplayCategory  = WeaponPart,
@@ -4702,8 +4705,6 @@ def translations():
         f'{M}.SCAR_Integrated_Rail_Left': 'SCAR Integrated Rail (Left)',
         f'{M}.SCAR_Integrated_Rail_Right': 'SCAR Integrated Rail (Right)',
         f'{M}.SCARH_Suppressor': 'SOCOM762-RC Suppressor (7.62x51mm Weapons)',
-        # generic since the Mk 11 Mod 0 takes it too (user, 2026-11-12), as the 4.6x30mm / 5.7x28mm mount devices
-        f'{M}.SCARH_Muzzle_Mount_Device': '7.62x51mm Family Muzzle Mounting Device',
         # GoM: "MP5 Submachine Gun", "MP5 30Rds 9x19mm Magazine", "Thompson 20Rds .45 ACP Magazine", "G36 30Rds
         # 5.56x45mm Translucent Magazine" (the UMP45's are smoked translucent polymer)
         f'{M}.UMP45': 'UMP45 Submachine Gun',
@@ -4776,7 +4777,7 @@ def translations():
         f'{M}.MDR308_Integrated_Bipod_Folded': 'MDRx .308 ALX Bipod (Folded)',
         f'{M}.MDR308_Integrated_Bipod_Deployed': 'MDRx .308 ALX Bipod (Deployed)',
     })
-    for moved in ('57x28Magazine50_P90',):    # the main mod's now
+    for moved in ('57x28Magazine50_P90', 'SCARH_Muzzle_Mount_Device'):    # the main mod's now
         names.pop(f'{M}.{moved}', None)
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
     # the gun tooltip's row for the MP7A1's folding grip (Tooltip_weapon_<PartType>), named like GoM's "Stock (Integrated)"

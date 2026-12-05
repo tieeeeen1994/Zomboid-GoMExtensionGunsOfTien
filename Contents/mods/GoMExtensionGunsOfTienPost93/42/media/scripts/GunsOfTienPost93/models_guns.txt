@@ -647,12 +647,6 @@ module GunsOfTienPost93 {
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 
-    model SCARH_Muzzle_Mount_Device {
-        mesh     = weapons/parts/GunsOfTienPost93_SCAR_parts|SCARH_Muzzle_Mount_Device,
-        texture  = weapons/GunsOfTienPost93/SCARH_Muzzle_Mount_Device,
-        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
-    }
-
     model 9x19Magazine30_UMP {
         mesh     = weapons/magazines/GunsOfTienPost93_UMP_magazines|9x19Magazine30_UMP,
         texture  = weapons/GunsOfTienPost93/9x19Magazine30_UMP,

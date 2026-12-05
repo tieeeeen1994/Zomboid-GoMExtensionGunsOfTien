@@ -1,0 +1,8 @@
+module GunsOfTienPost93 {
+
+    model SCARH_Muzzle_Mount_Device {
+        mesh     = weapons/parts/GunsOfTienPost93_SCAR_parts|SCARH_Muzzle_Mount_Device,
+        texture  = weapons/GunsOfTienPost93/SCARH_Muzzle_Mount_Device,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+}
