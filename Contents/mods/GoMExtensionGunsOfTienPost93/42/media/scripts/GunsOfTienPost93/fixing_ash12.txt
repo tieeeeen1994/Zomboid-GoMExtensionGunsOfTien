@@ -1,0 +1,6 @@
+module Base {
+    fixing Fix ASH12 {
+        Require = GunsOfTienPost93.ASH12,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

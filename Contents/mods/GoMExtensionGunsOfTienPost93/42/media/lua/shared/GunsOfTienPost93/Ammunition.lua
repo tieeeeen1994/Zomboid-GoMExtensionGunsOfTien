@@ -99,6 +99,14 @@ Ammo.RegisterMultipleAmmoFamilies({
     ["12Gauge"] = {
         { type = M .. "12Gauge_Shell_DragonsBreath", enum = T.SHELL_12G_DragonsBreath, profile = "GunsOfTienPost93_12GaugeDragonsBreath" },
     },
+    -- 12.7x55mm, the ASh-12.7's (2026-12-05): the PS-12 heavy subsonic first (the reload default), then its loads;
+    -- the magazines join where the gun is defined
+    ["12.7x55mm"] = {
+        { type = M .. "127x55_Bullet", enum = T.BULLET_127x55, profile = "GunsOfTienPost93_127x55PS12" },
+        { type = M .. "127x55_Bullet_PS12A", enum = T.BULLET_127x55_PS12A, profile = "GunsOfTienPost93_127x55PS12A" },
+        { type = M .. "127x55_Bullet_PS12B", enum = T.BULLET_127x55_PS12B, profile = "GunsOfTienPost93_127x55PS12B" },
+        { type = M .. "127x55_Bullet_PD12", enum = T.BULLET_127x55_PD12, profile = "GunsOfTienPost93_127x55PD12" },
+    },
 })
 
 local function pierce(targets)
@@ -241,6 +249,44 @@ Ammo.RegisterMultipleAmmoStats({
         local a, b = pierce(3)
         return {
             SF.Multiply("MaxDamage", 0.9), SF.Multiply("MinDamage", 0.9),
+            a, b,
+        }
+    end)(),
+    -- 12.7x55mm (2026-12-05). The gun's script carries the plain PS-12 (33 g heavy subsonic lead bullet: quiet,
+    -- short reach, two targets); the loads below are Modern Firearms' / Wikipedia's descriptions in GoM's terms.
+    ["GunsOfTienPost93_127x55PS12"] = standard(),
+    -- PS-12A: a 7 g aluminium-cored bullet in a sabot, supersonic: flatter and further, but the crack of a
+    -- supersonic round (GoM's subsonic 5.56 is x0.5 of its plain; this goes the other way, x1.5) and a light hit
+    -- that stops in the first target
+    ["GunsOfTienPost93_127x55PS12A"] = (function()
+        local a, b = pierce(1)
+        return {
+            SF.Multiply("MaxDamage", 0.7), SF.Multiply("MinDamage", 0.7),
+            SF.Multiply("MaxRange", 1.4),
+            SF.Multiply("SoundRadius", 1.5), SF.Multiply("SoundVolume", 1.5),
+            a, b,
+        }
+    end)(),
+    -- PS-12B: an 18 g bullet with a steel penetrator: the calibre's best penetrator, so the AP numbers above
+    ["GunsOfTienPost93_127x55PS12B"] = (function()
+        local a, b = pierce(5)
+        return {
+            SF.Multiply("MaxDamage", 0.85), SF.Multiply("MinDamage", 0.85),
+            SF.Multiply("CritDmgMultiplier", 0.95),
+            SF.Multiply("CriticalChance", 0.9),
+            a, b,
+        }
+    end)(),
+    -- PD-12: two 17 g bullets in line, each about half the plain one: two projectiles a shot, each x0.6, opening a
+    -- little (GoM's tightest shotgun spread is 0.6) and stopping in their first target
+    ["GunsOfTienPost93_127x55PD12"] = (function()
+        local a, b = pierce(1)
+        return {
+            SF.Set("ProjectileCount", 2),
+            SF.Multiply("MaxDamage", 0.6), SF.Multiply("MinDamage", 0.6),
+            function(weapon)
+                weapon:setProjectileSpread(math.max(weapon:getProjectileSpread(), 0.15))
+            end,
             a, b,
         }
     end)(),

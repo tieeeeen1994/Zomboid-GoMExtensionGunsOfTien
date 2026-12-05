@@ -20,7 +20,7 @@ preview43.png (1024x1024, Post-93's A-91M 39 and A-91M 54 Prototype, the same),
 preview44.png (1024x1024, the Tokarev TT-33 and the PPSh-41, the same),
 preview45.png (1024x1024, the Skorpion vz. 82, the same), preview46.png (Post-93's PP-91 Kedr), preview47.png
 (the main mod's ammunition of 3.25.0: two calibres and eleven special loads), preview48.png (Post-93's thirteen
-later loads), preview59.png (Post-93's AN-94); the main mod and the add-on each get pages of their own (user, 2026-11-26),
+later loads), preview59.png (Post-93's AN-94), preview60.png (Post-93's ASh-12 and its 12.7x55mm); the main mod and the add-on each get pages of their own (user, 2026-11-26),
 preview39 / 40 (the real muzzle devices, one page per mod), preview50 / 51 (the real suppressors, one per mod),
 preview52 (the made-up TS / TB / TC / TF line), preview53 (the shotgun chokes),
 preview38.png (1024x1024, the Ammo Maker part cartons and crates,
@@ -1291,6 +1291,23 @@ def preview59(path, W=1024):
     save_under(page.convert("RGB"), path)
 
 
+def preview60(path, W=1024):
+    """Post-93's ASh-12 and its 12.7x55mm (2026-12-06), one gun on its page as preview59: the carrying handle up, its
+    own 20, the 12.7x55 mount with its compact can (render_ad_guns.py "ash12"), then a slot row and what plays."""
+    page = background((W, W)).convert("RGBA")
+    title(page, "ASH-12", 34, "OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION")
+    caption(page, 86, "12.7X55MM BULLPUP  ·  650 RPM", big=True)
+    single_gun(page, "ash12", 104, max_h=240, bottom=386)
+    post = lambda n: os.path.join(POST, "item_GunsOfTienPost93_%s.png" % n)
+    slot_row(page, [post("ASH12"), post("127x55Magazine20_ASH12"), post("127x55Magazine10_ASH12"),
+                    post("ASH12_Muzzle_Mount_Device"), post("ASH12_Suppressor"), post("ASH12_Suppressor_Long"),
+                    post("ASH12_Muzzle_Brake"), post("127x55_Box_PS12"), post("127x55_Box_PS12B")],
+             256, 398, "ITS OWN 10 AND 20  ·  CANS AND BRAKE ON THE 12.7X55 MOUNT")
+    caption(page, 462, "AUTOMATIC OR SINGLE  ·  ANY OPTIC TAKES THE CARRYING HANDLE OFF")
+    caption(page, 478, "FOUR LOADS IN BOXES OF 10  ·  FOUND WITH THE RUSSIAN GUNS")
+    save_under(page.convert("RGB"), path)
+
+
 def preview26(path, W=1024):
     """Post-93's four Grozas (3.13.0): one scale for all (render_ad_guns.py "groza1" / "grozagl" / "groza2" /
     "groza4"), two by two, each under its name and calibre; then a slot row and what plays."""
@@ -2260,6 +2277,8 @@ if __name__ == "__main__":
         preview58(os.path.join(ROOT, "preview58.png"))   # the main mod's PKM and Kiparis (2026-12-02)
     if want("preview59"):
         preview59(os.path.join(ROOT, "preview59.png"))   # Post-93's AN-94 (2026-12-04)
+    if want("preview60"):
+        preview60(os.path.join(ROOT, "preview60.png"))   # Post-93's ASh-12 and 12.7x55mm (2026-12-06)
     if want("preview55"):
         preview55(os.path.join(ROOT, "preview55.png"))   # the main mod's M3 and Makarov PM (2026-12-02)
     if want("preview56"):

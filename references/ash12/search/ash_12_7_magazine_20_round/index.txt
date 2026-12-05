@@ -1,0 +1,17 @@
+# bing: ASh-12.7 magazine 20 round
+01.jpg	720x496	https://cdn-fastly.thefirearmblog.com/media/2025/03/07/10462/the-heavy-hitting-subsonic-12-7mm-shak-12-assault-rifle.jpg?size=720x845&nocrop=1
+02.webp	512x350	https://static.eft.su/img/inspectImage/5caf1109ae9215753c44119f-image.webp
+03.png	700x342	https://upload.wikimedia.org/wikipedia/commons/b/b2/ASh-12_Bullpup_assault_rifle.png
+04.jpg	722x542	https://cdn.classicfirearms.com/media/catalog/product/cache/1/image/722x542/9df78eab33525d08d6e5fb8d27136e95/1/2/12ga-20-rd-drum-mag-blk_1.png
+05.webp	800x600	http://topwar.ru/uploads/posts/2012-08/1345638481_1323112873.jpg
+06.jpg	1000x630	https://gununiversity.com/wp-content/uploads/2025/04/Best-AR15-Mag.jpg
+07.jpg	3825x2130	https://image.invaluable.com/housePhotos/ejsauction/25/811725/H8897-L435369901_original.jpg
+08.jpg	1280x853	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/1280x1280/products/3624/28935/20-308-SS-BM-B-ASC_03__40765__19374.1697131335.jpg?c=2
+09.jpg	320x320	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/small_image/320x/9df78eab33525d08d6e5fb8d27136e95/1/2/125800.jpg
+10.jpg	700x315	https://i.pinimg.com/originals/4d/67/65/4d6765d4cf9f17d382d0d1830985fc76.jpg
+11.jpg	1000x1000	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/1000x/9df78eab33525d08d6e5fb8d27136e95/4/a/4aacbdfcd9c4872a68070fd330d4d7c8.jpg
+12.png	1000x630	https://gununiversity.com/wp-content/uploads/2025/07/Rattlesnake-Tactical-Magazine-Review.png
+13.jpg	400x400	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/400x/9df78eab33525d08d6e5fb8d27136e95/4/a/4aacbdfcd9c4872a68070fd330d4d7c8_2.jpg
+14.jpg	4281x2408	https://gununiversity.com/wp-content/uploads/2023/06/357-10mm-lineup.jpg
+15.jpg	1000x1000	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/1000x/9df78eab33525d08d6e5fb8d27136e95/8/c/8ce8bae7dac5f249e57251896fce757e.jpg
+16.png	1000x630	https://gununiversity.com/wp-content/uploads/2023/10/Prvi-Partizan-7mm-Remington-Magnum-140-grain-Pointed-Soft-Point.png

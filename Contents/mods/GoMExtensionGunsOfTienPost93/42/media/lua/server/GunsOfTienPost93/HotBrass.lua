@@ -1,6 +1,6 @@
 --[[
     Guns of Tien - Post-93 -- Hot Brass (spent casing ejection) for the MP7A1 / A2, P90 TR, Five-seveN, UCP, SCAR-L and SCAR-H,
-    UMP45 and UMP9, Steyr AUG A3, Para and HBAR, KRISS Vector .45 and 9mm, MDRx .223 and .308, the HK416 .22 pistol, the HK417s, the PP-19 Bizon family, the AN-94
+    UMP45 and UMP9, Steyr AUG A3, Para and HBAR, KRISS Vector .45 and 9mm, MDRx .223 and .308, the HK416 .22 pistol, the HK417s, the PP-19 Bizon family, the AN-94, the ASh-12
 
     Casings by round item key, ejection by gun full type (falls back to a default per reload type), pressure by the
     Gunworks ammo profile name. Hot Brass ships the casings HBVCEF.46x30_Casing / 57x28_Casing. Only with Hot Brass (HBVCEFb42).
@@ -32,6 +32,11 @@ SpentCasingPhysics.RegisterCasingToAmmo({
     ["GunsOfTienPost93.50_Bullet_HollowPoint"] = "HBVCEF.50_Casing",
     ["GunsOfTienPost93.12Gauge_Shell_DragonsBreath"] = "HBVCEF.12Gauge_Hull_Red",
     ["GunsOfTienPost93.9x39_Bullet_PAB9"] = "HBVCEF.9x39_Casing",
+    -- 12.7x55mm (Hot Brass has none): the .45-70's, the nearest long straight case, as its round mesh
+    ["GunsOfTienPost93.127x55_Bullet"] = "HBVCEF.4570_Casing",
+    ["GunsOfTienPost93.127x55_Bullet_PS12A"] = "HBVCEF.4570_Casing",
+    ["GunsOfTienPost93.127x55_Bullet_PS12B"] = "HBVCEF.4570_Casing",
+    ["GunsOfTienPost93.127x55_Bullet_PD12"] = "HBVCEF.4570_Casing",
 })
 
 -- Hot Brass launches a casing from a point in front of the shooter (forward / side / height, tiles and levels from
@@ -277,6 +282,12 @@ SpentCasingPhysics.RegisterWeaponParams({
         heightSpread  = 75,
         ejectAngle    = 45,
         spinForce     = { 64, 128 },
+    },
+    -- The ASh-12 throws its long cases to the right from the port behind the grip (a bullpup's, L 381-450): the
+    -- Groza-4's place, a rifle case's throw a little harder (the heavier 12.7x55)
+    ["GunsOfTienPost93.ASH12"] = {
+        forwardOffset = 0.10, sideOffset = 0.10, heightOffset = 0.47, shellForce = 1.0,
+        sideSpread = 60, heightSpread = 75, ejectAngle = 45, spinForce = { 64, 128 },
     },
     ["GunsOfTienPost93.VSK94"] = {
         forwardOffset = 0.35,

@@ -80,6 +80,10 @@ GunLines.MLOK = {
 GunLines.RULES = {
     ["GunsOfTien.M249"] = { "Jam Chance doubled with STANAG magazines" },
     ["GunsOfTien.PPK"] = { "Fits an ankle holster" },
+    -- Post-93's ASh-12 (its ASH12.lua): any optic takes the carrying handle off and folds the front sight
+    ["GunsOfTienPost93.ASH12"] = { "Any optic replaces the carrying handle" },
+    -- Post-93's AN-94 (its AN94.lua): the fast pair
+    ["GunsOfTienPost93.AN94"] = { "Burst and the first two rounds on Automatic at 1800 rpm" },
     ["MarzGuns.DETECTIVE_38"] = { "Compatible with 6-round speedloader" },
     ["MarzGuns.PYTHON"] = { "Compatible with 6-round speedloader" },
     ["MarzGuns.RHINO"] = { "Compatible with 6-round speedloader" },

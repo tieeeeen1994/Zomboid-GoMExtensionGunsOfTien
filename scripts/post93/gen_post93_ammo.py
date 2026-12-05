@@ -40,22 +40,32 @@ CALIBRES = {
     '12Gauge': dict(name='12 Gauge', weight='0.031', mesh='12Gauge_Shell', scale='0.012', per_box=25, box_w='0.698',
                     carton_w='6.701', crate_w='21.443', box_mesh='WorldItems/BoxOfShotGunShells', box_scale='0.6',
                     shell=True),
+    # the ASh-12.7's own calibre (2026-12-05): KBP's short 12.7x55mm (PS-12 family, 73 mm long, straight 54.9 mm
+    # case), not the VKS's 97 mm STs-130. Weight a guess on GoM's scale: about 53 g (33 g bullet + case and powder;
+    # no published cartridge weight found). GoM's .45-70 mesh, the nearest straight rifle case, drawn at 73 / 64.8.
+    # 10-round boxes as the real one (user, 2026-12-06: "boxes only contain 10 rounds", "let's make our own model";
+    # аш_12_магазин_10_патронов/24.jpg: kraft card opening at the top, ten upright in a 2 x 5 divider), our own model
+    # (build_127x55_box.py, at the gun's scale, so no model scale) resting on the floor by its bounds as the main
+    # mod's link boxes; prints and icons make_127x55_art.py.
+    '127x55': dict(name='12.7x55mm', weight='0.037', mesh='4570_Round', scale='0.0169', per_box=10,
+                   box_mesh='weapons/parts/GunsOfTienPost93_127x55_Box|GunsOfTienPost93_127x55_Box',
+                   box_bounds='127x55_box_bounds.json'),
 }
 ROUNDS_PER_BOX, BOXES_PER_CARTON, CARTONS_PER_CRATE = 50, 12, 4
 
 
-def packed_weights(round_w):
+def packed_weights(round_w, per_box=ROUNDS_PER_BOX):
     """GoM's packing bonus (its ammo_boxes.txt): a box weighs 0.9 of its rounds, a carton 0.8 of its boxes and a
     crate 0.8 of its cartons, each rounded to 3 decimals from the rounded step before, so every step down is lighter
     per round (user, 2026-10-25: packing must always pay)."""
-    box = round(float(round_w) * ROUNDS_PER_BOX * 0.9, 3)
+    box = round(float(round_w) * per_box * 0.9, 3)
     carton = round(box * BOXES_PER_CARTON * 0.8, 3)
     crate = round(carton * CARTONS_PER_CRATE * 0.8, 3)
     return dict(box_w=f"{box:g}", carton_w=f"{carton:g}", crate_w=f"{crate:g}")
 
 
 for _c in CALIBRES.values():
-    for _k, _v in packed_weights(_c['weight']).items():
+    for _k, _v in packed_weights(_c['weight'], _c.get('per_box', ROUNDS_PER_BOX)).items():
         _c.setdefault(_k, _v)                 # GoM's calibres keep GoM's own box weights
 
 # (calibre, item suffix ('' = the standard round), art suffix, ammo type id, English variant name)
@@ -80,10 +90,17 @@ ROUNDS = [
     ('50', '_HollowPoint', 'HP', 'bullet_50_hollow_point', 'Hollow Point'),
     ('12Gauge', '_DragonsBreath', 'DragonsBreath', 'shell_12g_dragons_breath', "Dragon's Breath"),
     ('9x39', '_PAB9', 'PAB9', 'bullet_9x39_pab9', 'PAB-9'),
+    # 12.7x55mm for the ASh-12.7 (2026-12-05; user: "only do ash 12 for now"): the PS-12 family (Wikipedia's
+    # 12.7x55mm STs-130 page; Modern Firearms' ASh-12.7 page lists the same four loads without names)
+    ('127x55', '', 'PS12', 'bullet_127x55', 'PS-12'),
+    ('127x55', '_PS12A', 'PS12A', 'bullet_127x55_ps12a', 'PS-12A'),
+    ('127x55', '_PS12B', 'PS12B', 'bullet_127x55_ps12b', 'PS-12B'),
+    ('127x55', '_PD12', 'PD12', 'bullet_127x55_pd12', 'PD-12'),
 ]
 
 # GoM's naming, a real load name followed by its use in parentheses (as GoM's 'MKI Suppressor (5.56mm Rifles)').
-USAGE = {'_SB193': 'Subsonic', '_SS197SR': 'Hollow Point', '_RG028': 'Armor Piercing', '_7N13': 'Armor Piercing',
+USAGE = {'_PS12A': 'Light Bullet', '_PS12B': 'Armor Piercing', '_PD12': 'Duplex',
+'_SB193': 'Subsonic', '_SS197SR': 'Hollow Point', '_RG028': 'Armor Piercing', '_7N13': 'Armor Piercing',
          '_7N22': 'Armor Piercing', '_7N21': 'Armor Piercing', '_FTX': 'Polymer Tip', '_DragonsBreath': 'Incendiary', '_PAB9': 'Armor Piercing'}
 
 
@@ -125,7 +142,7 @@ def items():
         ItemType           = base:normal,
         Weight             = {c['box_w']},
         Icon               = {n['box_art']},
-        MetalValue         = {dict({20: '40.0', 25: '24.0'}).get(per, '30.0')},
+        MetalValue         = {dict({10: '20.0', 20: '40.0', 25: '24.0'}).get(per, '30.0')},
         PlaceMultipleSound = {sounds[0]},
         PlaceOneSound      = {sounds[1]},
         StaticModel        = {MODULE}.{n['box_art']},
@@ -166,6 +183,18 @@ def items():
     write('scripts/GunsOfTienPost93/items_ammo.txt', ''.join(out))
 
 
+def box_placement(c):
+    """A vanilla box mesh's scale; our own box model (drawn at scale) rests on the floor by its bounds instead: the
+    main mod's floor_point (gen_scripts.py), GoM's floor rotation for parts, which stands it on its +x."""
+    if 'box_bounds' not in c:
+        return f"        scale   = {c.get('box_scale', '0.4')},\n"
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), c['box_bounds'])
+    bounds = next(iter(json.load(open(path)).values()))
+    (x0, y0, z0), (x1, y1, z1) = bounds['min'], bounds['max']
+    return (f"        attachment world {{ offset = {x0:.4f} {(y0 + y1) / 2:.4f} {(z0 + z1) / 2:.4f}, "
+            f"rotate = 90.0000 0.0000 -90.0000, }}\n")
+
+
 def models():
     out = [f"module {MODULE} {{\n"]
     for cal, suffix, art, _, _ in ROUNDS:
@@ -180,14 +209,13 @@ def models():
     model {n['box_art']} {{
         mesh    = {c.get('box_mesh', 'WorldItems/HandGunAmmoBox')},
         texture = worlditems/GunsOfTienPost93/Boxes/{n['box_art']},
-        scale   = {c.get('box_scale', '0.4')},
-    }}
+{box_placement(c)}    }}
 """)
     out.append("}\n")
     write('scripts/GunsOfTienPost93/models_ammo.txt', ''.join(out))
 
 
-BOX_SIZES = (20, 25, 50)
+BOX_SIZES = (10, 20, 25, 50)
 
 
 def box_recipes(per, action, rows, q, mapper):
@@ -235,7 +263,8 @@ def recipes():
     rows = [names(cal, suffix, art) for cal, suffix, art, _, _ in ROUNDS]
     q = lambda name: f"{MODULE}.{name}"
     out = ["module Base {\n"]
-    # one open / pack pair per box size (GoM's boxes: 20 rifle rounds, 25 shells or .50 AE, 50 pistol rounds)
+    # one open / pack pair per box size (GoM's boxes: 20 rifle rounds, 25 shells or .50 AE, 50 pistol rounds; 10 the
+    # 12.7x55's)
     for per in BOX_SIZES:
         sized = [names(cal, suffix, art) for cal, suffix, art, _, _ in ROUNDS
                  if CALIBRES[cal].get('per_box', ROUNDS_PER_BOX) == per]
@@ -320,6 +349,10 @@ AMMOMAKER_TYPES = [
     ('50AEHP', '.50 AE HP', '.50 Action Express HP hollow point round'),
     ('12DragonsBreath', "12 bore dragon's breath", "12 bore dragon's breath (aka. 12-gauge) - 18.5mm"),
     ('9x39PAB9', '9x39mm PAB-9', '9x39mm PAB-9 armour piercing round - 1995'),
+    # the plain PS-12 is Ammo Maker's own 127x55 type
+    ('127x55PS12A', '12.7x55mm PS-12A', '12.7x55mm PS-12A light supersonic round - 2011'),
+    ('127x55PS12B', '12.7x55mm PS-12B', '12.7x55mm PS-12B armour piercing round - 2011'),
+    ('127x55PD12', '12.7x55mm PD-12', '12.7x55mm PD-12 two-bullet round - 2011'),
 ]
 
 

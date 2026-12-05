@@ -1,0 +1,20 @@
+# bing: ASh-12 12.7x55 bullpup right side
+01.png	700x342	https://upload.wikimedia.org/wikipedia/commons/b/b2/ASh-12_Bullpup_assault_rifle.png
+02.jpg	720x496	https://cdn-fastly.thefirearmblog.com/media/2025/03/07/10462/the-heavy-hitting-subsonic-12-7mm-shak-12-assault-rifle.jpg?size=720x845&nocrop=1
+03.jpg	600x338	https://p.turbosquid.com/ts-thumb/lO/rdx9XY/Zr/ash12.7s1/png/1661774491/600x600/fit_q87/e5da426375d946f9b9d8f42af1ac6b4a55ec77c3/ash12.7s1.jpg
+04.jpg	720x643	https://cdn-fastly.thefirearmblog.com/media/2024/05/15/14049985/new-russian-tskib-ash-12-50-cal-12-7x55mm-bullpup-rifle.jpg?size=720x845&nocrop=1
+05.webp	512x350	https://assets.tarkov.dev/ash12silenced00000000001-image.webp
+06.jpg	547x365	https://pbs.twimg.com/media/G_8OrTdX0AACltX.jpg
+07.jpg	1097x748	https://mensmagazines.ru/assets/manager/img/article/895/ash-12.jpg
+08.webp	512x350	https://assets.tarkov.dev/ash12tac0000000000000001-image.webp
+09.jpg	720x327	https://cdn-fastly.thefirearmblog.com/media/2024/05/16/14220058/russia-s-big-bore-bullpup.jpg?size=720x845&nocrop=1
+10.webp	797x912	https://cdn.wikiwiki.jp/to/w/eft/img/::ref/ASh-12_12.7x55_assault_rifle-summary_EN.jpg.webp?rev=60997a61435d47325ae506dc74f64235&t=20240531141434
+11.jpg	995x400	https://sadefensejournal.com/wp-content/uploads/2017/08/08112017.jpg
+12.png	2000x1000	https://deltaforcewiki.vasdgame.com/playerhub/40001/object/18010000012.png
+13.jpg	1200x563	https://mf.b37mrtl.ru/rbthmedia/images/2021.09/original/6141abca15e9f9368733e522.jpg
+14.jpg	636x410	https://gununiversity.com/wp-content/uploads/2021/09/TS-12-Shotgun-Review-1.jpg
+15.jpg	1200x800	https://external-preview.redd.it/GrwXfoihnoE0DyFYmUbJNAdiuw5R8xkrZBolnaeywJ0.jpg?auto=webp&s=f1ec3100c392b45ba0efb8519b4201b383ecdd88
+16.jpg	1024x1024	https://booth.pximg.net/1def6533-9bf4-4a44-848a-1c9a2b2590e2/i/2562233/0cd267b5-e9a7-4ed7-8be6-455a64f42f82_base_resized.jpg
+17.jpg	450x450	https://www.selwayarmory.com/wp-content/uploads/2025/12/132094-450x450.jpg
+18.jpg	1920x1080	https://p.turbosquid.com/ts-thumb/lO/rdx9XY/eJ/ash12.7s3/png/1661774504/1920x1080/fit_q87/0a18f1532efc1447dbbb7d9a186ef773107d0835/ash12.7s3.jpg
+19.jpg	700x615	https://pbs.twimg.com/media/G_8OrTdXgAIoazu.jpg

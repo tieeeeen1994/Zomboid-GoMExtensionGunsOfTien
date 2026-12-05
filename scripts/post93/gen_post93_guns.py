@@ -45,6 +45,7 @@ GOM_EQUIVALENT = {
     'A91M_GL': 'M203_Weapon',                                                          # its launcher
     'A91MPROTO': 'FAL', 'A91MPROTO_GL': 'M203_Weapon',                                 # battle rifles 9-20; its launcher
     'AN94': 'AK74',                                                                    # assault rifles (AK 6-16)
+    'ASH12': 'ASVAL',                                                                  # short carbines 4-13
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -804,8 +805,9 @@ STANAG_MODEL = {s['item']: s['model'] for s in GOM_STANAGS}
 # (fixing_guns.txt, GoM's fixing.txt numbers). Each by GoM's can of its class: the pistol-calibre cans as its M&P
 # (100 / 15), the 7.62x51mm SOCOM762-RC as its MKI (60 / 15). The Groza-4's integral can is part of the gun.
 CAN_DURABILITY = {'MP7_Suppressor': (100, 15), 'P90_Suppressor': (100, 15), 'FIVESEVEN_Suppressor': (100, 15),
-                  'SCARH_Suppressor': (60, 15), '9A91_Suppressor': (75, 10)}      # the 9x39mm can as GoM's PBS-1
-
+                  'SCARH_Suppressor': (60, 15), '9A91_Suppressor': (75, 10),      # the 9x39mm can as GoM's PBS-1
+                  'ASH12_Suppressor': (60, 10), 'ASH12_Suppressor_Long': (75, 10)}  # the ASh-12's: as the 9A-91's,
+                                                                                    # the compact one a little less
 
 def can_durability(part):
     """The durability lines of a suppressor item ("" for any other part)."""
@@ -4377,6 +4379,242 @@ def an94():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# KBP's ASh-12 (user, 2026-12-05: "ash-12 pls", the 2011 gun; model: scripts/post93/build_ash12.py, CLAUDE.md
+# "12.7x55mm for the ASh-12.7"; registries: shared/GunsOfTienPost93/ASH12.lua). 12.7x55mm (the PS-12 family, Post-93's
+# "12.7x55mm" ammunition family) from its own 10 and 20 round magazines (the 20 by default). Two bodies: ASH12 (the
+# carrying handle with its rail, both iron sights up) and ASH12_SC (no handle, the front sight folded: user, "when you
+# install a scope in Ash 12, the carry handle is removed and the iron sights undeployed"), switched by Gunworks'
+# ConditionalModel from the Scope slot (ASH12.lua); each model has its own `scope` point. Muzzle: its own compact and
+# long cans and brake (P1L's real parts), each needing the "12.7x55mm Family Muzzle Mounting Device" (user, GoM's
+# rule); the gun spawns bare (user: "suppressor is optional"). GoM's foregrips on the bottom rail. Stats (user,
+# 2026-12-05: "Hits like 7.62x51, short range"): our HK417's damage and crits, range 40 (the 9A-91's class: a heavy
+# subsonic bullet, sighted to 300 m on the museum placard), GoM's AS VAL's sight window, more kick than the HK417
+# (RecoilDelay 18, the SVU's), 5.2 kg (Modern Firearms, without can). Sound by sound_model.py's formula: 12.7x55 PS-12
+# as 30 grains (a guess: 33 g at about 290 m/s is twice the 9x39's energy, the 9x39 being 15) from its own barrel, no
+# crack = 131 / 37, GoM's AK shot; the cans in ASH12.lua. Selector "ОД / АВ": Auto / Single.
+ASH12 = dict(name='ASh-12 Assault Rifle', min=1.3, max=1.8, crit=30.0, critmult=5.0, hit=48, aim=50, recoil=18,
+             range=40.0, jam=0.8, cond=250, cmax=15, weight=5.2, gain=2.0, radius=131, volume=37)
+# (item, rounds, weight): a guess from the 9A-91's 20 (0.25) and the round's 53 g
+ASH12_MAGS = [('127x55Magazine20_ASH12', 20, 0.35), ('127x55Magazine10_ASH12', 10, 0.2)]
+# (item, PartType, weight, name): the weights are guesses (no published masses)
+ASH12_MUZZLE = [('ASH12_Suppressor', 'Canon', 0.7, 'ASh-12 Compact Suppressor (12.7x55mm Weapons)'),
+                ('ASH12_Suppressor_Long', 'Canon', 1.2, 'ASh-12 Long Suppressor (12.7x55mm Weapons)'),
+                ('ASH12_Muzzle_Brake', 'Canon', 0.4, 'ASh-12 Muzzle Brake (12.7x55mm Weapons)'),
+                ('ASH12_Muzzle_Mount_Device', 'CanonMount', 0.3, '12.7x55mm Family Muzzle Mounting Device')]
+# the rails modelled in the body as hidden integrated parts, the parents GoM's optics and foregrips need (GoM's rule:
+# attachment_audit.py found them unfittable without; the HK416's way)
+ASH12_RAILS = [('ASH12_Integrated_Rail_Up', 'RailUp', 'ASh-12 Integrated Rail (Up)'),
+               ('ASH12_Integrated_Rail_Down', 'RailDown', 'ASh-12 Integrated Rail (Down)')]
+
+
+def ash12():
+    allpts = load_points('ash12_points.json')
+    prop2 = allpts['_mag_prop2']
+    out = [f"module {M} {{\n"]
+    for model, body, tex in (('ASH12', 'ASH12_BODY', 'ASH12'), ('ASH12_SC', 'ASH12_BODY_SC', 'ASH12_SC')):
+        pts = allpts[model]
+        out.append(f"""
+    model {model} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_ASH12|{body},
+        texture  = {TEX}/{tex},
+        cullFace = None,
+""")
+        for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'rail_up', 'scope', 'canon', 'foregrip'):
+            out.append(attachment(name, pts[name]))
+        out.append("    }\n")
+    out.append(f"""
+    model ASH12_BOLT {{
+        mesh     = weapons/firearms/GunsOfTienPost93_ASH12|ASH12_BOLT,
+        texture  = {TEX}/ASH12,
+        cullFace = None,
+    }}
+""")
+    for mag, _, _ in ASH12_MAGS:
+        o, r = prop2[mag]['offset'], prop2[mag]['rotate']
+        out.append(f"""
+    model {mag} {{
+        mesh     = weapons/magazines/GunsOfTienPost93_ASH12_magazines|{mag},
+        texture  = {TEX}/ASH12_parts,
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+        attachment Bip01_Prop2 {{ offset = {o[0]:.4f} {o[1]:.4f} {o[2]:.4f}, rotate = {r[0]:.4f} {r[1]:.4f} {r[2]:.4f}, }}
+    }}
+""")
+    for part, _, _, _ in ASH12_MUZZLE:
+        out.append(f"""
+    model {part} {{
+        mesh     = weapons/parts/GunsOfTienPost93_ASH12_parts|{part},
+        texture  = {TEX}/ASH12_parts,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+    }}
+""")
+    out.append("}\n")
+    write(f'scripts/{M}/models_ash12.txt', ''.join(out))
+
+    g = ASH12
+    w = "        ModelWeaponPart              = "
+    lines = [f"{w}MarzGuns.Bolt_Lock {M}.ASH12_BOLT bolt_lock bolt_lock,",
+             f"{w}MarzGuns.Bolt_Fired {M}.ASH12_BOLT bolt_fired bolt_fired,"]
+    lines += [f"{w}{M}.{mag} {M}.{mag} magazine magazine," for mag, _, _ in ASH12_MAGS]
+    lines += [f"{w}{M}.{part} {M}.{part} canon canon," for part, _, _, _ in ASH12_MUZZLE]
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
+    lines += [f"{w}MarzGuns.{f} MarzGuns.{f} foregrip foregrip," for f in FOREGRIPS]
+    items = [f"module {M} {{\n", f"""
+    item ASH12 {{
+        MinDamage                    = {g['min']},
+        MaxDamage                    = {g['max']},
+        CriticalChance               = {g['crit']},
+        AimingPerkCritModifier       = 4,
+        CritDmgMultiplier            = {g['critmult']},
+        HitChance                    = {g['hit']},
+        AimingPerkHitChanceModifier  = 3,
+        Aimingtime                   = {g['aim']},
+        RecoilDelay                  = {g['recoil']},
+        MaxRange                     = {g['range']},
+        AimingPerkRangeModifier      = 0,
+        MinSightRange                = {SIGHT['ASH12'][0]},
+        MaxSightRange                = {SIGHT['ASH12'][1]},
+        MinRange                     = 0.61,
+        MinAngle                     = 0.965,
+        AimingPerkMinAngleModifier   = 0.01,
+        JamGunChance                 = {g['jam']},
+        ConditionLowerChanceOneIn    = {g['cond']},
+        ConditionMax                 = {g['cmax']},
+        PushBackMod                  = 0.4,
+        StopPower                    = 3.0,
+        DoorDamage                   = 8,
+        Projectilecount              = 1,
+        MaxHitCount                  = 2,
+        PiercingBullets              = true,
+        DisplayCategory              = Weapon,
+        ItemType                     = base:weapon,
+        SubCategory                  = Firearm,
+        AttachmentType               = Rifle,
+        Tags                         = base:hasmetal;base:firearm,
+        Weight                       = {g['weight']},
+        MetalValue                   = 60.0,
+        FireMode                     = Auto,
+        FireModePossibilities        = Auto/Single,
+        CyclicRateMultiplier         = 1.0,
+        IsAimedFirearm               = true,
+        Ranged                       = true,
+        AmmoType                     = gunsoftienpost93:bullet_127x55,
+        AmmoBox                      = {M}.127x55_Box,
+        MagazineType                 = {M}.{ASH12_MAGS[0][0]},
+        MaxAmmo                      = {ASH12_MAGS[0][1]},
+        Reloadtime                   = 25,
+        WeaponReloadType             = boltaction,
+        TwoHandWeapon                = true,
+        RequiresEquippedBothHands    = true,
+        UseEndurance                 = false,
+        MinimumSwingtime             = 0.5,
+        Swingtime                    = 0.5,
+        SwingAmountBeforeImpact      = 0.0,
+        Icon                         = GunsOfTienPost93_ASH12,
+        IdleAnim                     = Idle_Weapon2,
+        RunAnim                      = Run_Weapon2,
+        SwingAnim                    = Rifle,
+        WeaponSprite                 = {M}.ASH12,
+        AimReleaseSound              = M16AimRelease,
+        BreakSound                   = M16Break,
+        BringToBearSound             = M16BringToBear,
+        ClickSound                   = M16Jam,
+        DropSound                    = M16Drop,
+        EjectAmmoStartSound          = M16EjectAmmoStart,
+        EjectAmmoSound               = M16EjectAmmo,
+        EjectAmmoStopSound           = M16EjectAmmoStop,
+        EquipSound                   = M16Equip,
+        HitSound                     = BulletImpact,
+        ImpactSound                  = null,
+        InsertAmmoStartSound         = M16InsertAmmoStart,
+        InsertAmmoSound              = M16InsertAmmo,
+        InsertAmmoStopSound          = M16InsertAmmoStop,
+        RackSound                    = M16Rack,
+        ShellFallSound               = M16CartridgeFall,
+        SwingSound                   = JS14Shoot,
+        UnequipSound                 = M16UnEquip,
+        SoundGain                    = {g['gain']},
+        SoundRadius                  = {g['radius']},
+        SoundVolume                  = {g['volume']},
+        NPCSoundBoost                = 1.5,
+        MuzzleFlashModelKey          = muzzle_flash_shotgun,
+        SplatBloodOnNoDeath          = true,
+        SplatNumber                  = 3,
+        SplatSize                    = 3,
+        OnCreate                     = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(lines)}
+        KnockBackOnNoDeath           = true,
+    }}
+"""]
+    for mag, rounds, weight in ASH12_MAGS:
+        items.append(f"""
+    item {mag} {{
+        AmmoType         = gunsoftienpost93:bullet_127x55,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTienPost93_{mag},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = {rounds},
+        MountOn          = {M}.ASH12,
+        PartType         = Clip,
+        Tags             = base:riflemagazine,
+        Weight           = {weight},
+        WeightModifier   = {weight},
+        StaticModel      = {M}.{mag},
+        WorldStaticModel = {M}.{mag},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+""")
+    for part, ptype, weight, _ in ASH12_MUZZLE:
+        items.append(f"""
+    item {part} {{{can_durability(part)}
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTienPost93_{part},
+        Weight           = {weight},
+        WeightModifier   = {weight},
+        MountOn          = {M}.ASH12,
+        PartType         = {ptype},
+        WorldStaticModel = {M}.{part},
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }}
+""")
+    for part, ptype, _ in ASH12_RAILS:
+        items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = {ptype},
+        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+    items.append("}\n")
+    write(f'scripts/{M}/items_ash12.txt', ''.join(items))
+    # GoM repairs its AKs and SVD with Aiming=3 (the cans' repairs are in fixing_guns.txt, can_fixing())
+    write(f'scripts/{M}/fixing_ash12.txt', """module Base {
+    fixing Fix ASH12 {
+        Require = %s.ASH12,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}
+""" % M)
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    names[f'{M}.ASH12'] = g['name']
+    names[f'{M}.127x55Magazine20_ASH12'] = 'ASh-12 20Rds 12.7x55mm Magazine'
+    names[f'{M}.127x55Magazine10_ASH12'] = 'ASh-12 10Rds 12.7x55mm Magazine'
+    for part, _, _, name in ASH12_MUZZLE:
+        names[f'{M}.{part}'] = name
+    for part, _, name in ASH12_RAILS:
+        names[f'{M}.{part}'] = name
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 def muzzle_devices():
     models = [f"module {M} {{\n"]
     items = [f"module {M} {{\n"]
@@ -5185,6 +5423,7 @@ if __name__ == '__main__':
     a91()
     a91m()
     an94()
+    ash12()
     kedr()
     bizon()
     muzzle_devices()

@@ -918,4 +918,220 @@ module GunsOfTienPost93 {
         Tags               = base:hasmetal;base:ignorezombiedensity;gunsoftienpost93:ammocrate,
         DoubleClickRecipe  = GunsOfTienPost93_OpenCrateOfBoxesOfAmmo,
     }
+
+    item 127x55_Bullet {
+        DisplayCategory  = Ammo,
+        ItemType         = base:normal,
+        Weight           = 0.037,
+        Icon             = GunsOfTienPost93_127x55_Round_PS12,
+        count            = 5,
+        MetalValue       = 1.0,
+        WorldStaticModel = GunsOfTienPost93.GunsOfTienPost93_127x55_Round_PS12,
+        Tags             = base:ammo,
+        AmmoType         = gunsoftienpost93:bullet_127x55,
+    }
+
+    item 127x55_Box {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 0.333,
+        Icon               = GunsOfTienPost93_127x55_Box_PS12,
+        MetalValue         = 20.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        StaticModel        = GunsOfTienPost93.GunsOfTienPost93_127x55_Box_PS12,
+        WorldStaticModel   = GunsOfTienPost93.GunsOfTienPost93_127x55_Box_PS12,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenBoxOf10Bullets,
+        Tags               = base:hasmetal;base:ignorezombiedensity;base:ammo;gunsoftienpost93:ammobox10;gunsoftienpost93:ammobox,
+    }
+
+    item 127x55_Carton {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 3.197,
+        Icon               = Parcel_Medium_Ammo,
+        AlwaysWelcomeGift  = true,
+        MetalValue         = 400.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        WorldStaticModel   = Parcel_Ammo_Medium,
+        Tags               = base:hasmetal;base:ignorezombiedensity;gunsoftienpost93:ammocarton,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenCartonOfBoxesOfAmmo,
+    }
+
+    item 127x55_Crate {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 10.23,
+        Icon               = Ammo_Crate,
+        AlwaysWelcomeGift  = true,
+        MetalValue         = 400.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        WorldStaticModel   = MarzGuns.Ammo_Crate,
+        Tags               = base:hasmetal;base:ignorezombiedensity;gunsoftienpost93:ammocrate,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenCrateOfBoxesOfAmmo,
+    }
+
+    item 127x55_Bullet_PS12A {
+        DisplayCategory  = Ammo,
+        ItemType         = base:normal,
+        Weight           = 0.037,
+        Icon             = GunsOfTienPost93_127x55_Round_PS12A,
+        count            = 5,
+        MetalValue       = 1.0,
+        WorldStaticModel = GunsOfTienPost93.GunsOfTienPost93_127x55_Round_PS12A,
+        Tags             = base:ammo,
+        AmmoType         = gunsoftienpost93:bullet_127x55_ps12a,
+    }
+
+    item 127x55_Box_PS12A {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 0.333,
+        Icon               = GunsOfTienPost93_127x55_Box_PS12A,
+        MetalValue         = 20.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        StaticModel        = GunsOfTienPost93.GunsOfTienPost93_127x55_Box_PS12A,
+        WorldStaticModel   = GunsOfTienPost93.GunsOfTienPost93_127x55_Box_PS12A,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenBoxOf10Bullets,
+        Tags               = base:hasmetal;base:ignorezombiedensity;base:ammo;gunsoftienpost93:ammobox10;gunsoftienpost93:ammobox,
+    }
+
+    item 127x55_Carton_PS12A {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 3.197,
+        Icon               = Parcel_Medium_Ammo,
+        AlwaysWelcomeGift  = true,
+        MetalValue         = 400.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        WorldStaticModel   = Parcel_Ammo_Medium,
+        Tags               = base:hasmetal;base:ignorezombiedensity;gunsoftienpost93:ammocarton,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenCartonOfBoxesOfAmmo,
+    }
+
+    item 127x55_Crate_PS12A {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 10.23,
+        Icon               = Ammo_Crate,
+        AlwaysWelcomeGift  = true,
+        MetalValue         = 400.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        WorldStaticModel   = MarzGuns.Ammo_Crate,
+        Tags               = base:hasmetal;base:ignorezombiedensity;gunsoftienpost93:ammocrate,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenCrateOfBoxesOfAmmo,
+    }
+
+    item 127x55_Bullet_PS12B {
+        DisplayCategory  = Ammo,
+        ItemType         = base:normal,
+        Weight           = 0.037,
+        Icon             = GunsOfTienPost93_127x55_Round_PS12B,
+        count            = 5,
+        MetalValue       = 1.0,
+        WorldStaticModel = GunsOfTienPost93.GunsOfTienPost93_127x55_Round_PS12B,
+        Tags             = base:ammo,
+        AmmoType         = gunsoftienpost93:bullet_127x55_ps12b,
+    }
+
+    item 127x55_Box_PS12B {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 0.333,
+        Icon               = GunsOfTienPost93_127x55_Box_PS12B,
+        MetalValue         = 20.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        StaticModel        = GunsOfTienPost93.GunsOfTienPost93_127x55_Box_PS12B,
+        WorldStaticModel   = GunsOfTienPost93.GunsOfTienPost93_127x55_Box_PS12B,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenBoxOf10Bullets,
+        Tags               = base:hasmetal;base:ignorezombiedensity;base:ammo;gunsoftienpost93:ammobox10;gunsoftienpost93:ammobox,
+    }
+
+    item 127x55_Carton_PS12B {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 3.197,
+        Icon               = Parcel_Medium_Ammo,
+        AlwaysWelcomeGift  = true,
+        MetalValue         = 400.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        WorldStaticModel   = Parcel_Ammo_Medium,
+        Tags               = base:hasmetal;base:ignorezombiedensity;gunsoftienpost93:ammocarton,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenCartonOfBoxesOfAmmo,
+    }
+
+    item 127x55_Crate_PS12B {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 10.23,
+        Icon               = Ammo_Crate,
+        AlwaysWelcomeGift  = true,
+        MetalValue         = 400.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        WorldStaticModel   = MarzGuns.Ammo_Crate,
+        Tags               = base:hasmetal;base:ignorezombiedensity;gunsoftienpost93:ammocrate,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenCrateOfBoxesOfAmmo,
+    }
+
+    item 127x55_Bullet_PD12 {
+        DisplayCategory  = Ammo,
+        ItemType         = base:normal,
+        Weight           = 0.037,
+        Icon             = GunsOfTienPost93_127x55_Round_PD12,
+        count            = 5,
+        MetalValue       = 1.0,
+        WorldStaticModel = GunsOfTienPost93.GunsOfTienPost93_127x55_Round_PD12,
+        Tags             = base:ammo,
+        AmmoType         = gunsoftienpost93:bullet_127x55_pd12,
+    }
+
+    item 127x55_Box_PD12 {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 0.333,
+        Icon               = GunsOfTienPost93_127x55_Box_PD12,
+        MetalValue         = 20.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        StaticModel        = GunsOfTienPost93.GunsOfTienPost93_127x55_Box_PD12,
+        WorldStaticModel   = GunsOfTienPost93.GunsOfTienPost93_127x55_Box_PD12,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenBoxOf10Bullets,
+        Tags               = base:hasmetal;base:ignorezombiedensity;base:ammo;gunsoftienpost93:ammobox10;gunsoftienpost93:ammobox,
+    }
+
+    item 127x55_Carton_PD12 {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 3.197,
+        Icon               = Parcel_Medium_Ammo,
+        AlwaysWelcomeGift  = true,
+        MetalValue         = 400.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        WorldStaticModel   = Parcel_Ammo_Medium,
+        Tags               = base:hasmetal;base:ignorezombiedensity;gunsoftienpost93:ammocarton,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenCartonOfBoxesOfAmmo,
+    }
+
+    item 127x55_Crate_PD12 {
+        DisplayCategory    = Ammo,
+        ItemType           = base:normal,
+        Weight             = 10.23,
+        Icon               = Ammo_Crate,
+        AlwaysWelcomeGift  = true,
+        MetalValue         = 400.0,
+        PlaceMultipleSound = BoxOfRoundsPlaceAll,
+        PlaceOneSound      = BoxOfRoundsPlaceOne,
+        WorldStaticModel   = MarzGuns.Ammo_Crate,
+        Tags               = base:hasmetal;base:ignorezombiedensity;gunsoftienpost93:ammocrate,
+        DoubleClickRecipe  = GunsOfTienPost93_OpenCrateOfBoxesOfAmmo,
+    }
 }

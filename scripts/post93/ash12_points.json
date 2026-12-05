@@ -1,0 +1,359 @@
+{
+  "ASH12": {
+    "muzzle": {
+      "offset": [
+        0.0,
+        0.1793,
+        0.0211
+      ],
+      "rotate": [
+        -90.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.1793,
+        0.0211
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "magazine": {
+      "offset": [
+        0.0,
+        -0.0491,
+        0.0139
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rail_up": {
+      "offset": [
+        0.0,
+        0.0338,
+        0.0733
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "scope": {
+      "offset": [
+        0.0,
+        0.0368,
+        0.0733
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bolt_fired": {
+      "offset": [
+        0.0,
+        -0.0724,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "foregrip": {
+      "offset": [
+        0.0,
+        0.1393,
+        -0.0045
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "world": {
+      "offset": [
+        0.0186,
+        0.1206,
+        0.0
+      ],
+      "rotate": [
+        180.0,
+        0.0,
+        180.0
+      ]
+    }
+  },
+  "ASH12_SC": {
+    "muzzle": {
+      "offset": [
+        0.0,
+        0.1793,
+        0.0211
+      ],
+      "rotate": [
+        -90.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.1793,
+        0.0211
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "magazine": {
+      "offset": [
+        0.0,
+        -0.0491,
+        0.0139
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rail_up": {
+      "offset": [
+        0.0,
+        0.0187,
+        0.0458
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "scope": {
+      "offset": [
+        0.0,
+        0.0217,
+        0.0458
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bolt_fired": {
+      "offset": [
+        0.0,
+        -0.0724,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "foregrip": {
+      "offset": [
+        0.0,
+        0.1393,
+        -0.0045
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "world": {
+      "offset": [
+        0.0186,
+        0.1206,
+        0.0
+      ],
+      "rotate": [
+        180.0,
+        0.0,
+        180.0
+      ]
+    }
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the pistol grip (photo L 301, H 65)",
+    "magazine": "our 127x55Magazine10_ASH12 / 20, origin at the feed lips' front, the tilt modelled in",
+    "canon": "the handguard's front face (L 3.6) on the bore: the brake and both cans are modelled about it, each with a plug into the opening",
+    "foregrip": "none: the vertical grip on the photos is a rail accessory, not the gun's (user, 2026-12-05); the bottom rail takes GoM's foregrips at `foregrip`",
+    "rail_up": "the carrying handle's rail (mounting face)"
+  },
+  "_extras": {
+    "photo_origin_mm": [
+      301.0,
+      65.0
+    ],
+    "bore_mm": 100.0,
+    "k": 0.000603,
+    "half_width_mm": 28.0
+  },
+  "_bounds": {
+    "ASH12_BODY": {
+      "min": [
+        -0.0208,
+        -0.2237,
+        -0.0563
+      ],
+      "max": [
+        0.0208,
+        0.1797,
+        0.0808
+      ],
+      "tris": 6556
+    },
+    "ASH12_BODY_SC": {
+      "min": [
+        -0.0208,
+        -0.2237,
+        -0.0563
+      ],
+      "max": [
+        0.0208,
+        0.1797,
+        0.0561
+      ],
+      "tris": 5540
+    },
+    "ASH12_BOLT": {
+      "min": [
+        -0.0175,
+        0.0832,
+        0.0314
+      ],
+      "max": [
+        -0.0145,
+        0.0973,
+        0.0558
+      ],
+      "tris": 92
+    },
+    "127x55Magazine10_ASH12": {
+      "min": [
+        -0.0109,
+        -0.0478,
+        -0.0839
+      ],
+      "max": [
+        0.0109,
+        0.015,
+        0.0006
+      ],
+      "tris": 320
+    },
+    "127x55Magazine20_ASH12": {
+      "min": [
+        -0.0109,
+        -0.0478,
+        -0.1551
+      ],
+      "max": [
+        0.0109,
+        0.0327,
+        0.0006
+      ],
+      "tris": 828
+    },
+    "ASH12_Muzzle_Brake": {
+      "min": [
+        -0.0103,
+        -0.0338,
+        -0.0103
+      ],
+      "max": [
+        0.0103,
+        0.0482,
+        0.0103
+      ],
+      "tris": 1360
+    },
+    "ASH12_Suppressor": {
+      "min": [
+        -0.019,
+        -0.0585,
+        -0.019
+      ],
+      "max": [
+        0.019,
+        0.1025,
+        0.019
+      ],
+      "tris": 1080
+    },
+    "ASH12_Suppressor_Long": {
+      "min": [
+        -0.0265,
+        -0.0494,
+        -0.0265
+      ],
+      "max": [
+        0.0265,
+        0.2364,
+        0.0265
+      ],
+      "tris": 1236
+    },
+    "ASH12_Muzzle_Mount_Device": {
+      "min": [
+        -0.0094,
+        -0.0187,
+        -0.0094
+      ],
+      "max": [
+        0.0094,
+        0.0005,
+        0.0094
+      ],
+      "tris": 280
+    }
+  },
+  "_mag_prop2": {
+    "127x55Magazine10_ASH12": {
+      "offset": [
+        0.0322,
+        0.0447,
+        -0.0135
+      ],
+      "rotate": [
+        -94.96,
+        23.43,
+        -89.82
+      ]
+    },
+    "127x55Magazine20_ASH12": {
+      "offset": [
+        0.0402,
+        0.0835,
+        -0.0168
+      ],
+      "rotate": [
+        -94.96,
+        23.43,
+        -89.82
+      ]
+    }
+  }
+}

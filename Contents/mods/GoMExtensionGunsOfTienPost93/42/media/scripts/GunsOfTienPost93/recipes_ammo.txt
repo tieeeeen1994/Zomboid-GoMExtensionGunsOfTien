@@ -1,5 +1,46 @@
 module Base {
 
+    craftRecipe GunsOfTienPost93_OpenBoxOf10Bullets {
+        timedAction = OpenAmmoBox,
+        time        = 15,
+        category    = Packing,
+        recipeGroup = OpenBox,
+        canWalk     = true,
+        Tags        = InHandCraft;CanBeDoneInDark;CanBeDoneWhileWalking,
+        inputs {
+            item 1 tags[gunsoftienpost93:ammobox10] mappers[ammoType] flags[Prop2;AllowFavorite;InheritFavorite],
+        }
+        outputs {
+            item 10 mapper:ammoType,
+        }
+        itemMapper ammoType {
+            GunsOfTienPost93.127x55_Bullet       = GunsOfTienPost93.127x55_Box,
+            GunsOfTienPost93.127x55_Bullet_PS12A = GunsOfTienPost93.127x55_Box_PS12A,
+            GunsOfTienPost93.127x55_Bullet_PS12B = GunsOfTienPost93.127x55_Box_PS12B,
+            GunsOfTienPost93.127x55_Bullet_PD12  = GunsOfTienPost93.127x55_Box_PD12,
+        }
+    }
+
+    craftRecipe GunsOfTienPost93_Place10BulletsInBox {
+        timedAction = PlaceAmmoInBox,
+        time        = 15,
+        category    = Packing,
+        canWalk     = true,
+        Tags        = InHandCraft;CanBeDoneWhileWalking,
+        inputs {
+            item 10 [GunsOfTienPost93.127x55_Bullet;GunsOfTienPost93.127x55_Bullet_PS12A;GunsOfTienPost93.127x55_Bullet_PS12B;GunsOfTienPost93.127x55_Bullet_PD12] mappers[ammoType] flags[AllowFavorite;InheritFavorite;IsExclusive],
+        }
+        outputs {
+            item 1 mapper:ammoType,
+        }
+        itemMapper ammoType {
+            GunsOfTienPost93.127x55_Box       = GunsOfTienPost93.127x55_Bullet,
+            GunsOfTienPost93.127x55_Box_PS12A = GunsOfTienPost93.127x55_Bullet_PS12A,
+            GunsOfTienPost93.127x55_Box_PS12B = GunsOfTienPost93.127x55_Bullet_PS12B,
+            GunsOfTienPost93.127x55_Box_PD12  = GunsOfTienPost93.127x55_Bullet_PD12,
+        }
+    }
+
     craftRecipe GunsOfTienPost93_OpenBoxOf20Bullets {
         timedAction = OpenAmmoBox,
         time        = 15,
@@ -163,6 +204,10 @@ module Base {
             GunsOfTienPost93.50_Box_HollowPoint        = GunsOfTienPost93.50_Carton_HollowPoint,
             GunsOfTienPost93.12Gauge_Box_DragonsBreath = GunsOfTienPost93.12Gauge_Carton_DragonsBreath,
             GunsOfTienPost93.9x39_Box_PAB9             = GunsOfTienPost93.9x39_Carton_PAB9,
+            GunsOfTienPost93.127x55_Box                = GunsOfTienPost93.127x55_Carton,
+            GunsOfTienPost93.127x55_Box_PS12A          = GunsOfTienPost93.127x55_Carton_PS12A,
+            GunsOfTienPost93.127x55_Box_PS12B          = GunsOfTienPost93.127x55_Carton_PS12B,
+            GunsOfTienPost93.127x55_Box_PD12           = GunsOfTienPost93.127x55_Carton_PD12,
         }
     }
 
@@ -196,6 +241,10 @@ module Base {
             GunsOfTienPost93.50_Carton_HollowPoint        = GunsOfTienPost93.50_Box_HollowPoint,
             GunsOfTienPost93.12Gauge_Carton_DragonsBreath = GunsOfTienPost93.12Gauge_Box_DragonsBreath,
             GunsOfTienPost93.9x39_Carton_PAB9             = GunsOfTienPost93.9x39_Box_PAB9,
+            GunsOfTienPost93.127x55_Carton                = GunsOfTienPost93.127x55_Box,
+            GunsOfTienPost93.127x55_Carton_PS12A          = GunsOfTienPost93.127x55_Box_PS12A,
+            GunsOfTienPost93.127x55_Carton_PS12B          = GunsOfTienPost93.127x55_Box_PS12B,
+            GunsOfTienPost93.127x55_Carton_PD12           = GunsOfTienPost93.127x55_Box_PD12,
         }
     }
 
@@ -229,6 +278,10 @@ module Base {
             GunsOfTienPost93.50_Carton_HollowPoint        = GunsOfTienPost93.50_Crate_HollowPoint,
             GunsOfTienPost93.12Gauge_Carton_DragonsBreath = GunsOfTienPost93.12Gauge_Crate_DragonsBreath,
             GunsOfTienPost93.9x39_Carton_PAB9             = GunsOfTienPost93.9x39_Crate_PAB9,
+            GunsOfTienPost93.127x55_Carton                = GunsOfTienPost93.127x55_Crate,
+            GunsOfTienPost93.127x55_Carton_PS12A          = GunsOfTienPost93.127x55_Crate_PS12A,
+            GunsOfTienPost93.127x55_Carton_PS12B          = GunsOfTienPost93.127x55_Crate_PS12B,
+            GunsOfTienPost93.127x55_Carton_PD12           = GunsOfTienPost93.127x55_Crate_PD12,
         }
     }
 
@@ -262,6 +315,10 @@ module Base {
             GunsOfTienPost93.50_Crate_HollowPoint        = GunsOfTienPost93.50_Carton_HollowPoint,
             GunsOfTienPost93.12Gauge_Crate_DragonsBreath = GunsOfTienPost93.12Gauge_Carton_DragonsBreath,
             GunsOfTienPost93.9x39_Crate_PAB9             = GunsOfTienPost93.9x39_Carton_PAB9,
+            GunsOfTienPost93.127x55_Crate                = GunsOfTienPost93.127x55_Carton,
+            GunsOfTienPost93.127x55_Crate_PS12A          = GunsOfTienPost93.127x55_Carton_PS12A,
+            GunsOfTienPost93.127x55_Crate_PS12B          = GunsOfTienPost93.127x55_Carton_PS12B,
+            GunsOfTienPost93.127x55_Crate_PD12           = GunsOfTienPost93.127x55_Carton_PD12,
         }
     }
 }

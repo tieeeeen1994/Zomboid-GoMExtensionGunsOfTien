@@ -76,6 +76,24 @@ CLAUDE.md "AN-94"; preview59; sheets docs/post93_an94_passes.png and docs/post93
       magazines in the off hand, the stock folding to the right side, GoM's AK mount on the left rail with the
       optics, Hot Brass, its kit with the Russian guns.
 
+### 6. ASh-12.7 and its 12.7x55mm (Post-93; round built 2026-12-05, gun modelled and wired the same day for 3.29.0, not played)
+
+User, 2026-12-05: "why not ash 12? Let's build the round as well and the special ammunition and then ash 12
+itself". CLAUDE.md "12.7x55mm for the ASh-12.7"; preview60.
+
+- [ ] **Upload 3.29.0** (both mods at 3.29.0, changenotes.txt ready; prepared 2026-12-06): add preview57 / 58 / 59 /
+      60 and the regenerated preview34 / 36 (loot), preview41 (suppressors: 75 of 95, 117 of 137) and preview54
+      (attachments) on the Steam page.
+
+- [ ] **Play the ASh-12** (model approved 2026-12-05, wired: items_ash12.txt, ASH12.lua): an optic swapping the
+      body to ASH12_SC (handle off) and back on removal, the FAMAS reload with our magazines in the off hand (their
+      Bip01_Prop2 is GoM's FAMAS 25's moved by the meshes' centres: check the hand), the charging handle's travel, the
+      cans' and brake's stats and the mount rule, foregrips on the bottom rail, the found-gun table, Hot Brass, loot.
+      Guesses to confirm in play: sound 131 / 37 (30 grains), the compact can 30 / 8, magazine and part weights.
+- [ ] Play the rounds with the gun: the four loads' numbers, the PD-12's two projectiles, Hot Brass, the boxes'
+      open / pack recipes (10s), Ammo Maker's four recipes; the new box model (build_127x55_box.py) on the floor
+      (standing upright, resting on its base, its size beside the gun) and in the hand.
+
 ### 3. Four guns of 1993 (main mod; uploaded in 3.28.0 on 2026-12-02, remodel in 3.28.1 on 2026-12-03, not played)
 
 User, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635". CLAUDE.md "Makarov PM, M3, Colt 635 and AC-556";

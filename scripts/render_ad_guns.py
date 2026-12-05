@@ -445,6 +445,17 @@ GUNS = {
                  os.path.join(GOM, "textures/weapons/magazines/assault_rifles/545x39Magazine30.png"), "magazine",
                  0.603 / 0.645), gom_part("scopes", "PSO1_Scope", "scope")],
              "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    # 2026-12-06: Post-93's ASh-12 with its carrying handle and sights up, its own 20 at `magazine`, the 12.7x55 mount
+    # with its compact can on `canon`, as the user's reference photos show it
+    "ash12": {"points": "post93/ash12_points.json", "points_key": "ASH12",
+              "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_ASH12.fbx"), n, os.path.join(TEX, "ASH12.png"),
+                             None) for n in ("ASH12_BODY", "ASH12_BOLT")]
+              + [(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_ASH12_magazines.fbx"),
+                  "127x55Magazine20_ASH12", os.path.join(TEX, "ASH12_parts.png"), "magazine")]
+              + [(os.path.join(MEDIA, "models_X/weapons/parts/GunsOfTienPost93_ASH12_parts.fbx"), n,
+                  os.path.join(TEX, "ASH12_parts.png"), "canon")
+                 for n in ("ASH12_Muzzle_Mount_Device", "ASH12_Suppressor")],
+              "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
     "svu": {"points": "svu_points.json",
             "assembled": [(SVU_FBX, "SVU_FD_BODY", SVU_TEX, None), (SVU_FBX, "SVU_BOLT", SVU_TEX, None),
                           (os.path.join(GOM, "models_X/weapons/magazines/semi_rifles.fbx"), "762x54Magazine10_SVD",

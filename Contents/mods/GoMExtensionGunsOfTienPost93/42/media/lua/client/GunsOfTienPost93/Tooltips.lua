@@ -132,7 +132,7 @@ end
 -- The 9A-91 and VSK-94 (shared/GunsOfTienPost93/9A91.lua): the 9A-91's folding stock with GoM's AKS-74U stock stats
 -- (the UMP's lines: the same values and spread)
 -- The AN-94 (shared/GunsOfTienPost93/AN94.lua): its folded stock costs the AKS-74U stock's stats
-lines[M .. "AN94"] = { "Uses 5.45x39mm rounds", "Burst and the first two rounds on Automatic at 1800 rpm" }
+lines[M .. "AN94"] = { "Uses 5.45x39mm rounds" }     -- the 1800 rpm line: the main mod's GunLines.RULES
 GunsOfTien_TooltipStates[M .. "AN94_Integrated_Stock_Folded"] = {
     "Folding stock folded:",
     "Aiming Time increased by 4",
@@ -141,6 +141,14 @@ GunsOfTien_TooltipStates[M .. "AN94_Integrated_Stock_Folded"] = {
 lines[M .. "9A91"] = { "Uses 9x39mm rounds" }
 lines[M .. "VSK94"] = { "Uses 9x39mm rounds" }
 lines[M .. "9x39Magazine20_9A91"] = { "Uses 9x39mm rounds." }
+-- The ASh-12 (shared/GunsOfTienPost93/ASH12.lua); its "Any optic replaces the carrying handle" is the main mod's
+-- GunLines.RULES (gun lines are rebuilt from the registries there, keeping only this "Uses" line)
+lines[M .. "ASH12"] = { "Uses 12.7x55mm rounds" }
+lines[M .. "127x55Magazine20_ASH12"] = { "Uses 12.7x55mm rounds." }
+lines[M .. "127x55Magazine10_ASH12"] = { "Uses 12.7x55mm rounds." }
+-- its brake: the main mod's brake lines (muzzle_devices.py KINDS / BONUS, GoM's wording)
+lines[M .. "ASH12_Muzzle_Brake"] = { "Requires 12.7x55mm Muzzle Mount", "Sound Radius reduced by 10 and Volume by 2",
+    "Aiming Time reduced by 5", "Automatic fire spread reduced by 5%", "Removes Muzzle Flash", "Can be mounted on" }
 GunsOfTien_TooltipStates[M .. "9A91_Integrated_Stock_Deployed"] = GunsOfTien_TooltipStates[M .. "UMP_Integrated_Stock_Deployed"]
 -- The PP-91 Kedr (shared/GunsOfTienPost93/Kedr.lua): its folding stock with GoM's MAC-10 stock stats, as the main
 -- mod's Mini and Micro Uzi
@@ -215,6 +223,14 @@ for part, can in pairs({
     ["9A91_Suppressor"] = { "9x39mm",
         "Sound Radius reduced by 85 and Volume by 24",
         "Min Damage reduced by 0.1 and Max Damage by 0.15" },
+    -- the ASh-12's 131 / 37 down to 30 / 8 (compact) and the AS VAL's 22 / 6 (long; ASH12.lua), 1.3-1.8 x0.9 (cuts
+    -- 0.13 / 0.18, to 0.05 as every can's line)
+    ASH12_Suppressor = { "12.7x55mm",
+        "Sound Radius reduced by 100 and Volume by 29",
+        "Min Damage reduced by 0.15 and Max Damage by 0.2" },
+    ASH12_Suppressor_Long = { "12.7x55mm",
+        "Sound Radius reduced by 110 and Volume by 31",
+        "Min Damage reduced by 0.15 and Max Damage by 0.2" },
 }) do
     local t = { "Requires " .. can[1] .. " Muzzle Mount", can[2] }
     if can[3] then t[#t + 1] = can[3] end
@@ -225,7 +241,8 @@ end
 -- the mount devices keep the wrench (part type CanonMount); a can fitted on one needs no tool (GoM's November 2026
 -- update, its OnCreate/AttachAndDetach.lua)
 for part, calibre in pairs({ MP7_Muzzle_Mount_Device = "4.6x30mm", P90_Muzzle_Mount_Device = "5.7x28mm",
-    SCARH_Muzzle_Mount_Device = "7.62x51mm", ["9A91_Muzzle_Mount_Device"] = "9x39mm" }) do
+    SCARH_Muzzle_Mount_Device = "7.62x51mm", ["9A91_Muzzle_Mount_Device"] = "9x39mm",
+    ASH12_Muzzle_Mount_Device = "12.7x55mm" }) do
     lines[M .. part] = {
         "No Direct Stat Changes",
         "Enables " .. calibre .. " Muzzle Attachments",
@@ -336,6 +353,27 @@ lines[M .. "9x39_Bullet_PAB9"] = {
     "Damage to targets decreased by 10%",
     "Piercing targets",
     "Able to hit up to 3 targets",
+}
+-- 12.7x55mm, the ASh-12.7's (2026-12-05; Ammunition.lua)
+lines[M .. "127x55_Bullet"] = { "Heavy subsonic lead bullet", "Piercing targets", "Able to hit up to 2 targets" }
+lines[M .. "127x55_Bullet_PS12A"] = {
+    "Light supersonic bullet, aluminium core",
+    "Damage to targets decreased by 30%",
+    "Range increased by 40%",
+    "Sound radius and volume increased by 50%",
+    "Does not pierce",
+}
+lines[M .. "127x55_Bullet_PS12B"] = {
+    "Damage to targets decreased by 15%",
+    "Critical Damage decreased by 5%",
+    "Critical Chance decreased by 10%",
+    "Piercing targets",
+    "Able to hit up to 5 targets",
+}
+lines[M .. "127x55_Bullet_PD12"] = {
+    "Two bullets a shot",
+    "Damage of each decreased by 40%",
+    "Does not pierce",
 }
 lines[M .. "12Gauge_Shell_DragonsBreath"] = {
     "Damage to targets decreased by 85%",

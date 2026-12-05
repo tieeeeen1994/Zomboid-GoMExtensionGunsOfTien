@@ -1,0 +1,25 @@
+# bing: АШ-12 магазин 10 патронов
+01.jpg	1097x748	https://mensmagazines.ru/assets/manager/img/article/895/ash-12.jpg
+02.jpg	960x450	https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/ShAK-12_battle_rifle.jpg/960px-ShAK-12_battle_rifle.jpg
+03.jpg	700x450	https://novate.ru/files/u34476/dvenaciativ5.jpg
+04.jpg	800x368	https://topwar.ru/uploads/posts/2022-02/shak-12-5.jpg
+05.png	700x342	https://upload.wikimedia.org/wikipedia/commons/b/b2/ASh-12_Bullpup_assault_rifle.png
+06.jpg	980x735	https://cs10.pikabu.ru/post_img/big/2018/09/09/5/1536476744199886237.jpg
+07.png	810x1080	https://bazatactical.ru/assets/images/products/3883/533938ec9a299cf61d37fb69d919e9c5-1.png
+08.jpg	980x693	https://cs7.pikabu.ru/post_img/big/2018/09/09/5/153647679018497912.jpg
+09.jpg	700x315	https://topwar.ru/uploads/posts/2023-09/shak-12-2.jpg
+10.jpg	1200x630	https://novate.ru/preview/60026s3.jpg
+11.jpg	600x424	https://cs11.pikabu.ru/post_img/2018/09/09/5/1536476838179926579.jpg
+12.jpg	700x588	https://novate.ru/files/u37559/avtomatshturmovoi3.jpg
+13.jpg	800x485	https://img-fotki.yandex.ru/get/6503/167229822.0/0_9b76d_bcdffbf8_-2-XL.jpg
+14.png	2000x996	https://i.pinimg.com/originals/6e/54/87/6e548786f7fd8155df50e8547f1daaec.png
+15.jpg	700x700	https://cs11.pikabu.ru/post_img/2018/09/09/5/1536476798180099702.jpg
+16.png	500x500	https://forum-cdn.exbo.net/2024-09-05/1725560225-603541-2.png
+17.jpg	1100x460	https://cs8.pikabu.ru/post_img/big/2017/04/20/7/1492686447199523670.jpg
+18.jpg	1200x1050	https://cs8.pikabu.ru/post_img/big/2017/04/20/7/1492687033177445652.jpg
+19.jpg	800x388	https://img-fotki.yandex.ru/get/6503/167229822.0/0_9b76c_10b7b6d0_-1-XL.jpg
+20.jpg	700x541	https://sun9-53.userapi.com/impf/c847120/v847120014/6c6da/sRV2UUyMfPc.jpg?size=700x541&quality=96&proxy=1&sign=8a35d7a0df8469db3cf00b0557acffbf&type=album
+21.png	919x800	https://i.postimg.cc/1zjgWzjk/Ash12.png
+22.jpg	800x600	https://grand-oxota.ru/assets/images/zapchasti/66_397_magazin_saiga_12_prozrachniy_10_mest.jpg
+23.png	1512x750	https://forum-cdn.exbo.net/2024-07-22/1721688928-281920-image.png
+24.jpg	700x450	https://novate.ru/files/u41837/4_avtkall.jpg

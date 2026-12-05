@@ -42,5 +42,13 @@
   "Make9x39PAB9": "Make 9x39mm PAB-9",
   "Produce9x39PAB9": "Produce 9x39mm PAB-9",
   "GunsOfTienPost93_MakeVityazDualMag": "Make Vityaz Dual Magazine",
-  "GunsOfTienPost93_SeparateVityazDualMag": "Separate Vityaz Dual Magazine"
+  "GunsOfTienPost93_SeparateVityazDualMag": "Separate Vityaz Dual Magazine",
+  "Make127x55PS12A": "Make 12.7x55mm PS-12A",
+  "Produce127x55PS12A": "Produce 12.7x55mm PS-12A",
+  "Make127x55PS12B": "Make 12.7x55mm PS-12B",
+  "Produce127x55PS12B": "Produce 12.7x55mm PS-12B",
+  "Make127x55PD12": "Make 12.7x55mm PD-12",
+  "Produce127x55PD12": "Produce 12.7x55mm PD-12",
+  "GunsOfTienPost93_OpenBoxOf10Bullets": "Open Box (10 Bullets)",
+  "GunsOfTienPost93_Place10BulletsInBox": "Pack Ammo in Box (10 Bullets)"
 }

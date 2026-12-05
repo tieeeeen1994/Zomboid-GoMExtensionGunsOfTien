@@ -31,6 +31,11 @@ local NEW_TYPES = {
     ["50AEHP"] = { "50AE", { bulletType = "ammomaker.ammomaker_BulletHandgunLHP" } },
     ["12DragonsBreath"] = { "12Dragon", {} },
     ["9x39PAB9"] = { "9x39AP", {} },
+    -- 12.7x55mm (2026-12-05): the plain PS-12 is Ammo Maker's own 127x55 (large rifle bullet, large straight
+    -- casing); the light load on its small rifle bullet, the AP on its large AP bullet, the duplex two medium ones
+    ["127x55PS12A"] = { "127x55", { bulletType = "ammomaker.ammomaker_BulletRifleS" } },
+    ["127x55PS12B"] = { "127x55", { bulletType = "ammomaker.ammomaker_BulletRifleLAP" } },
+    ["127x55PD12"] = { "127x55", { bulletType = "ammomaker.ammomaker_BulletRifleM", bulletCount = 2 } },
 }
 
 if type(ammoMakerAmmoData) ~= "table" then
@@ -75,6 +80,10 @@ local MAP = {
     { modId = MOD, itemType = "GunsOfTienPost93.50_Bullet_HollowPoint", ammoType = "50AEHP" },
     { modId = MOD, itemType = "GunsOfTienPost93.12Gauge_Shell_DragonsBreath", ammoType = "12DragonsBreath" },
     { modId = MOD, itemType = "GunsOfTienPost93.9x39_Bullet_PAB9", ammoType = "9x39PAB9" },
+    { modId = MOD, itemType = "GunsOfTienPost93.127x55_Bullet", ammoType = "127x55" },
+    { modId = MOD, itemType = "GunsOfTienPost93.127x55_Bullet_PS12A", ammoType = "127x55PS12A" },
+    { modId = MOD, itemType = "GunsOfTienPost93.127x55_Bullet_PS12B", ammoType = "127x55PS12B" },
+    { modId = MOD, itemType = "GunsOfTienPost93.127x55_Bullet_PD12", ammoType = "127x55PD12" },
 }
 MAP.gunsOfTienPost93 = true
 

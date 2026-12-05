@@ -164,6 +164,8 @@ local a91m = kit({ M .. "A91M" }, { "MarzGuns.762x39Magazine30" }, { "MarzGuns.7
 local a91mProto = kit({ M .. "A91MPROTO" }, { M .. "762x54Magazine20_SV98" }, { "MarzGuns.762x54_Box" })
 -- the AN-94 with GoM's AK-74 30 and 5.45 box, as the Groza-2
 local an94 = kit({ M .. "AN94" }, { "MarzGuns.545x39Magazine30_Bakelite" }, { "MarzGuns.545x39_Box" })
+-- the ASh-12 with its 20 and the PS-12 box (its rounds loot only with the gun: CLAUDE.md "12.7x55mm for the ASh-12.7")
+local ash12 = kit({ M .. "ASH12" }, { M .. "127x55Magazine20_ASH12" }, { M .. "127x55_Box" })
 -- the Kedr with its magazines and the main mod's 9x18mm box (the round has no loot of its own)
 local kedr = kit({ M .. "KEDR" }, { M .. "9x18Magazine20_KEDR", M .. "9x18Magazine30_KEDR" }, { "GunsOfTien.9x18_Box" })
 -- the PP-19 Bizon family with their standard magazines and their rounds' boxes (the main mod's 9x18 and 7.62x25, GoM's 9x19)
@@ -230,6 +232,8 @@ local GUNS = {
     { RUSSIAN_RIFLE, a91m, 6, 6 }, { MERC_RIFLE, a91m, { 2, 4 }, { 4, 8 } },
     { RUSSIAN_RIFLE, a91mProto, 6, 6 }, { MERC_RIFLE, a91mProto, { 2, 4 }, { 4, 8 } },
     { RUSSIAN_RIFLE, an94, 6, 6 }, { MERC_RIFLE, an94, { 2, 4 }, { 4, 8 } },
+    -- the ASh-12's boxes hold 10: twice the boxes, the same rounds as the others
+    { RUSSIAN_RIFLE, ash12, 6, 12 }, { MERC_RIFLE, ash12, { 2, 4 }, { 8, 16 } },
     -- the Bizon family, rifle-held and two-handed (user, 2026-11-27): with the Russian guns, as the 9A-91 (never with
     -- the holstered short SMGs, where the one-handed Kedr goes with Extend Loot Areas)
     { RUSSIAN_RIFLE, bizon, 6, 6 }, { RUSSIAN_RIFLE, bizon201, 6, 6 }, { RUSSIAN_RIFLE, bizon207, 6, 6 },
@@ -302,7 +306,7 @@ local EXTENDED_GUNS = {
     { CRIME_RIFLE, groza1, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, groza2, { 2, 4 }, { 2, 4 } },
     { CRIME_RIFLE, groza4, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, a91, { 2, 4 }, { 2, 4 } },
     { CRIME_RIFLE, a91m, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, a91mProto, { 2, 4 }, { 2, 4 } },
-    { CRIME_RIFLE, an94, { 2, 4 }, { 2, 4 } },
+    { CRIME_RIFLE, an94, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, ash12, { 2, 4 }, { 4, 8 } },     -- ASh-12: boxes of 10
     { CRIME_RIFLE, ump45, { 2, 4 }, { 2, 4 } },
     -- criminals with the Bizon family, as with the 9A-91 and A-91M
     { CRIME_RIFLE, bizon, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, bizon201, { 2, 4 }, { 2, 4 } },
@@ -348,6 +352,9 @@ local PART_ALTERNATIVES = {
         M .. "P90_Muzzle_Mount_Device" },
     { "MarzGuns.World_Suppressor_Spawner", { M .. "SCARH_Suppressor" }, M .. "SCARH_Muzzle_Mount_Device" },
     { "MarzGuns.World_Suppressor_Spawner", { M .. "9A91_Suppressor" }, M .. "9A91_Muzzle_Mount_Device" },
+    { "MarzGuns.World_Suppressor_Spawner", { M .. "ASH12_Suppressor", M .. "ASH12_Suppressor_Long" },
+        M .. "ASH12_Muzzle_Mount_Device" },
+    { "MarzGuns.World_Muzzle_Device_Spawner", { M .. "ASH12_Muzzle_Brake" }, M .. "ASH12_Muzzle_Mount_Device" },
     { "MarzGuns.World_Muzzle_Device_Spawner",
         { M .. "SF3P_Flash_Hider", M .. "SFMB_Muzzle_Brake", M .. "WarComp_Flash_Hider" }, M .. "SCARH_Muzzle_Mount_Device" },
     -- the real devices that filled calibre gaps (2026-12-01), each with the mount it needs
@@ -365,7 +372,7 @@ local PART_ALTERNATIVES = {
 -- Parts added to the item list of a GoM vanilla attachment replacement's first alternative.
 local VANILLA_ATTACHMENTS = {
     { "Base.ChokeTubeImproved", { M .. "MP7_Muzzle_Mount_Device", M .. "P90_Muzzle_Mount_Device",
-        M .. "SCARH_Muzzle_Mount_Device", M .. "9A91_Muzzle_Mount_Device" } },
+        M .. "SCARH_Muzzle_Mount_Device", M .. "9A91_Muzzle_Mount_Device", M .. "ASH12_Muzzle_Mount_Device" } },
 }
 
 local added = {}

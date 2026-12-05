@@ -1,0 +1,25 @@
+# bing: АШ-12 дульный тормоз
+01.webp	512x350	https://static.eft.su/img/inspectImage/5caf17c9ae92150b30006be1-image.webp
+02.jpg	800x363	https://topwar.ru/uploads/posts/2023-09/shak-12-1.jpg
+03.jpg	800x368	https://topwar.ru/uploads/posts/2023-09/shak-12-3.jpg
+04.jpg	1200x630	https://novate.ru/preview/60026s3.jpg
+05.png	1200x800	https://line-f.ru/i/galleries/cache/73/f6/73f6dbda1acf5d91509b83f0a32740b7.png
+06.png	700x342	https://upload.wikimedia.org/wikipedia/commons/b/b2/ASh-12_Bullpup_assault_rifle.png
+07.jpg	640x480	https://static.insales-cdn.com/images/products/1/3370/183741738/68781.JPG
+08.jpg	960x450	https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/ShAK-12_battle_rifle.jpg/960px-ShAK-12_battle_rifle.jpg
+09.gif	380x303	https://opticdevices.ru/img_tov/guns/dtk-saiga-12.gif
+10.jpg	500x332	https://for-gun.ru/public/uploads/forgun_tt_20027_l1.jpg
+11.jpg	900x1200	https://ir.ozone.ru/s3/multimedia-1-b/9792446519.jpg
+12.jpg	2048x2730	https://ir.ozone.ru/s3/multimedia-1-x/8842087797.jpg
+13.jpg	500x450	https://for-gun.ru/public/images/products/forgun_tt_20027_l.jpg
+14.webp	800x600	https://topwar.ru/uploads/posts/2018-08/1535076043_dtk.jpg
+15.jpg	500x495	https://for-gun.ru/public/images/products/extra/forgun_tt_20065_l5.jpg
+16.jpg	500x482	https://for-gun.ru/public/images/products/extra/forgun_tt_20065_l6.jpg
+17.png	2000x1334	https://opis-cdn.tinkoffjournal.ru/mercury/brakes-basics-5desk.z7ujb5..png
+18.jpg	500x302	https://for-gun.ru/public/images/products/forgun_tt_20065_l.jpg
+19.jpg	900x900	https://static.insales-cdn.com/images/products/1/6360/880613592/grad_ak-12.jpg
+20.jpg	1097x748	https://mensmagazines.ru/assets/image-cache/manager/img/article/322/ash-12.001e1c9f.w0h0q80.jpg
+21.jpg	1200x862	https://avatars.dzeninfra.ru/get-zen_doc/271828/pub_686c06158643fb42457ceaf6_686c066db5e20c53cbc232e6/scale_1200
+22.jpg	1200x800	https://cs11.pikabu.ru/post_img/big/2018/09/09/5/1536476822142777769.jpg
+23.jpg	512x690	https://static.tildacdn.com/stor3862-3662-4838-a166-663338316265/91505778.jpg
+24.jpg	960x960	https://st.aestatic.net/items-img-9/R/8/H/L/e89967d7fa9f3fa509585a53c9d5c2ed.jpg_960x960.jpg

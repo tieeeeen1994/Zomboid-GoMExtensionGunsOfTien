@@ -1,0 +1,76 @@
+module GunsOfTienPost93 {
+
+    model ASH12 {
+        mesh     = weapons/firearms/GunsOfTienPost93_ASH12|ASH12_BODY,
+        texture  = weapons/GunsOfTienPost93/ASH12,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1793 0.0211, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 -0.0491 0.0139, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0724 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0338 0.0733, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0368 0.0733, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1793 0.0211, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.1393 -0.0045, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model ASH12_SC {
+        mesh     = weapons/firearms/GunsOfTienPost93_ASH12|ASH12_BODY_SC,
+        texture  = weapons/GunsOfTienPost93/ASH12_SC,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1793 0.0211, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 -0.0491 0.0139, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0724 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0187 0.0458, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0217 0.0458, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1793 0.0211, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.1393 -0.0045, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model ASH12_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_ASH12|ASH12_BOLT,
+        texture  = weapons/GunsOfTienPost93/ASH12,
+        cullFace = None,
+    }
+
+    model 127x55Magazine20_ASH12 {
+        mesh     = weapons/magazines/GunsOfTienPost93_ASH12_magazines|127x55Magazine20_ASH12,
+        texture  = weapons/GunsOfTienPost93/ASH12_parts,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0402 0.0835 -0.0168, rotate = -94.9600 23.4300 -89.8200, }
+    }
+
+    model 127x55Magazine10_ASH12 {
+        mesh     = weapons/magazines/GunsOfTienPost93_ASH12_magazines|127x55Magazine10_ASH12,
+        texture  = weapons/GunsOfTienPost93/ASH12_parts,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0322 0.0447 -0.0135, rotate = -94.9600 23.4300 -89.8200, }
+    }
+
+    model ASH12_Suppressor {
+        mesh     = weapons/parts/GunsOfTienPost93_ASH12_parts|ASH12_Suppressor,
+        texture  = weapons/GunsOfTienPost93/ASH12_parts,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model ASH12_Suppressor_Long {
+        mesh     = weapons/parts/GunsOfTienPost93_ASH12_parts|ASH12_Suppressor_Long,
+        texture  = weapons/GunsOfTienPost93/ASH12_parts,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model ASH12_Muzzle_Brake {
+        mesh     = weapons/parts/GunsOfTienPost93_ASH12_parts|ASH12_Muzzle_Brake,
+        texture  = weapons/GunsOfTienPost93/ASH12_parts,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model ASH12_Muzzle_Mount_Device {
+        mesh     = weapons/parts/GunsOfTienPost93_ASH12_parts|ASH12_Muzzle_Mount_Device,
+        texture  = weapons/GunsOfTienPost93/ASH12_parts,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+}

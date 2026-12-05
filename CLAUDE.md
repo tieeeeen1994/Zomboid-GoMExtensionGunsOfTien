@@ -4719,6 +4719,173 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   with the hook and burst tick copied in (`nowrap` breaks it). Client side only, where the attack hook runs.
 - **Not done**: no bayonet, scope bracket or GP-30.
 
+## 12.7x55mm for the ASh-12.7 (Post-93, 2026-12-05; built, not played; the gun is next)
+
+- **What** (user, 2026-12-05: "why not ash 12? Let's build the round as well and the special ammunition and then
+  ash 12 itself"; on the loads: "Let's only do ash 12 for now"): the ASh-12.7 / ShAK-12 (TsKIB SOO of KBP Tula,
+  FSB from 2011) fires KBP's **short** 12.7x55mm (PS-12 family, 73 mm long), not the VKS / Vykhlop's 97.3 mm
+  STs-130 (STs-130PT / PT2 / VPS / PU, 59-76 g bullets), which no source puts in the ASh; those wait for a VKS.
+  Sources: Wikipedia "12.7x55mm STs-130" (its PS-12 table; cites vpk.name's photo of PD-12 / PS-12B rounds) and
+  "ShAK-12"; Modern Firearms' ASh-12.7 page (the same four loads without designations). The PS-12 / PS-12A names
+  rest on Wikipedia alone (Tarkov uses the same).
+- **Loads** (gen_post93_ammo.py `127x55`; family "12.7x55mm" in Post-93's Ammunition.lua): PS-12 heavy subsonic
+  33 g = the plain round (`GunsOfTienPost93.127x55_Bullet`, its profile `standard()`, 2 targets; the gun's script
+  carries its numbers: user, "Hits like 7.62x51, short range"); PS-12A light supersonic 7 g aluminium core (x0.7,
+  range x1.4, sound x1.5, 1 target); PS-12B AP 18 g (the AP numbers: x0.85, 5 targets); PD-12 duplex 2 x 17 g
+  (`ProjectileCount` 2, x0.6 each, spread at least 0.15, 1 target; ProjectileSpread is in the main mod's restore
+  set). Every load is Post-93 (2011), none loot except with the gun (decided with the gun).
+- **Real rounds and boxes** (found after the build, 2026-12-05): a photo of the four rounds beside engraved labels
+  (`references/ash12/search/аш_12_магазин_10_патронов/09.jpg`: "с лёгкой пулей", "двухпульный", "с тяжёлой пулей",
+  "с бронебойной пулей") settles the paint: heavy plain copper round nose, light a grey steel point over copper,
+  AP a small black tip, duplex the whole bullet grey (make_127x55_art.py follows it). The KBP placard beside the
+  museum АШ-12 (`аш_12_автомат_выставка/03.jpg`) lists PD-12, PS-12A, PS-12B; the ShAK-12's expo placard
+  (`шак_12_армия_2018/19.jpg`) adds STs-177 and STs-178, which no source explains (not built). The real box
+  (`аш_12_магазин_10_патронов/24.jpg`) is plain kraft card of 10, stamped "ПД-12 / АШ-12РШ" in blue; ours hold 10
+  too (user, 2026-12-06), see "Boxes".
+- **Guesses** (named to the user): the round weight 0.037 (about 53 g; no published cartridge weight).
+- **Models**: GoM's `4570_Round` mesh at 0.0169 (73 / 64.8 of the .45-70; rimmed and shoulderless, a stand-in) with
+  its Pistol_Standard texture, bullets in GoM's copper; Hot Brass `HBVCEF.4570_Casing`. Ammo Maker: the plain
+  round is its own `127x55`; `127x55PS12A` (small rifle bullet), `127x55PS12B` (large AP), `127x55PD12` (two medium).
+- **Boxes**: 10 rounds (user, 2026-12-06: "boxes only contain 10 rounds", as the real one; was 20), with their own
+  `OpenBoxOf10Bullets` / `Place10BulletsInBox` recipes and `gunsoftienpost93:ammobox10` tag; the ASh-12 kits carry
+  twice the boxes (12, merc 8-16) so the rounds stay the same. **Our own model** of the real box (user: "let's make
+  our own model"; GoM's handgun box with its tray of many heads, and GoM's closed rifle carton (its 5.56 box), were
+  the alternatives): `scripts/post93/build_127x55_box.py` (Blender), a kraft carton 36 x 87 x 80 mm opening at the
+  top, four flaps standing open at uneven angles, a 2 x 5 card divider (17 mm slots), ten rounds bullet up, tips
+  7 mm under the rim (sizes read off 24.jpg against the 73 mm round: guesses within a few mm; case 15.6 mm a guess),
+  at Post-93's gun scale (no model scale), resting on the floor by its bounds (`attachment world`, as the main mod's
+  link boxes). One FBX node, one 256 px texture per load (the printed outer faces get 3x the texel density). Print
+  (`make_127x55_art.py`, canvases in box_art/, "make the boxes good looking though like what we have right now"):
+  kraft card, maker ROSOMAKHA (Russian for wolverine, user's pick) on a printed navy panel with `draw_wolverine`
+  (original art; a first draft read as a bear: ears made small and low, the head flat, the pale side band wide;
+  Brown Bear is a real brand), the load in a blue stamped frame with "x10", a broad stripe in the load's colour;
+  the ends the calibre and load in blue. A single-ink stamped wolverine was tried and read as a blob. The print
+  reads mirrored unless each face's u runs as in `paint` (checked on make_mp7_art.py's renderer). Icons: that
+  renderer, the model turned upright ((y, z, x)), yaw 330 pitch 60 so the slots and tips show. Run order:
+  make_127x55_art.py, the Blender script, make_127x55_art.py --icons. Sheet docs/post93_127x55_art_sheet.png.
+- **Fixed on the way**: Post-93's `gunsoftienpost93:ammobox20` / `ammobox25` tags (its GoM-calibre 20 / 25 boxes
+  since the special rounds audit) were never registered; registries.lua registers them now.
+  `packed_weights` takes the box size (it assumed 50).
+- **The gun, decided** (user, 2026-12-05): the **2011 ASh-12** ("ash-12 pls"), not the later ShAK-12 (muzzle brake,
+  shorter rails): carrying handle with a top rail, quad-rail handguard, vertical grip, suppressors; magazines **10
+  and 20** (the 10 goes with the short suppressor in Modern Firearms); **no** underbarrel grenade launcher for now.
+- **Reference sweep** (2026-12-05, `references/ash12/search/`, 9 queries, English and Russian): many hits are game
+  renders (Payday 2, Tarkov, CGI on blue / white) and are not references. Real photos so far: expo wall shots at 2048
+  px, both sides (`шак_12_армия_2018` 18, 19, 27; `аш_12_автомат_выставка` 21, 22), 3/4 top-down on a table
+  (`шак_12_армия_2018` 03, 06; `аш_12_автомат_выставка` 05, 06), KBP's 2011 side shot "Штурмовой автомат АШ-12 обр.
+  2011 г." (`аш_12_автомат_выставка` 08 = `шак_12_армия_2018` 12), a parts layout with both suppressors, magazine
+  and muzzle pieces (`shak_12_rifle_left_side` 03), Kalashnikov.ru's with both suppressors (`шак_12_армия_2018` 01).
+  No straight top or front / rear view yet: the coverage table comes next, before pass 0.
+- **Model, passes 0-2** (2026-12-05, user: "Model now. I'm busy"; `scripts/post93/build_ash12.py`, `render_ash12.py
+  -- DIR [mag10|mag20] [can|long|brake|none]`, sheet docs/post93_ash12_pass2.png; coverage docs/ash12_coverage.md):
+  measured on K1 at 2.305 px a mm (the body's 1556 px against Modern Firearms' 675 mm; the 10-round magazine's
+  depth then reads 81 mm against 82 beside a 73 mm round), frame L back from the handguard's front face (x 1578), bore
+  H 100 at row 325, origin the grip's rear-top (L 301, H 65). K1 carries the **10-round** magazine and the compact can.
+  P1 (the parts layout) gives the long can 389 x 83, the compact 172 x 60, the brake 135 with a 44 x 36 slotted head.
+  The user's two pictures (kept in references/ash12/): a real front view of a ShAK-12 at an expo settled the width
+  (handguard about 56 mm, rails out to about 80, the underside narrowing, a recessed 35 mm muzzle opening); a CGI
+  ShAK-12 render, used only for shared parts. Pass 1: Picatinny ends must be passed in rising game y (`sorted`),
+  else the base is inside-out and no teeth are made. Pass 2: `openings.py` flagged the guard window; the grip's
+  front edge is L 249 and the window top H 68.5. Outline on K1 fits throughout (`photo_overlay.py ... --flip
+  --mirror`: the review scene is the gun's mirror). Open: the handguard front's oval shape and lugs, texture detail
+  (the blued handguard panel), wiring.
+- **Pass 3** (user: "These look terrible"): the body in layers (core 1.8 mm in; the top cover proud above the seam
+  at H 119; the handguard's upper band, its sunk bluish panel H 84-108 and a lower band with seven slanted grooves
+  cut to the core; the magazine housing and the butt as raised pieces), low rails on a riser, the handle's three
+  windows, tones a step lighter; docs/post93_ash12_pass3.png beside the museum / felt photos (review renders flipped
+  left-right: the scene is the gun's mirror). **Pass 4** (user: "What in the world is the fin between the supposed
+  iron sight and carry handle?"): that fin is the **charging handle**, not a front sight: it stands at the front of
+  the slot along the receiver's upper right (K1's bright strip L 164-342, H 117-122; the user's render), rising past
+  the cover's edge, and runs back under the carry handle as a FAMAS's. Now `ASH12_BOLT`, on the right edge,
+  `bolt_fired` 120 mm back (a guess). The iron sights are the diopter at the handle's rear and the block at the
+  rail's front (the front sight, folded on K1, raised on the museum gun).
+- **No foregrip of its own** (user, 2026-12-05: "the foregrip is not actually part of the gun"): the vertical grip on
+  K1, G1 and T1 is a rail accessory; the model has none, and the bottom rail takes GoM's foregrips (and bipods) in game.
+- **Suppressors are separate parts on a 12.7x55mm mount** (user, 2026-12-05: "the suppressor on Ash 12 should be
+  separate ... ash 12 gets a muzzle mount as well (the 12xSomething mount family thing)"): no can is part of the gun
+  model; wiring adds a `12.7x55mm Family Muzzle Mounting Device` to `scripts/muzzle_devices.py` `MOUNTS` (drawn as
+  `Muzzle_Mount_Device_Short` at the gun's `canon`, the handguard's front face), required by both cans and the brake.
+  **The suppressor is optional** (user, 2026-12-05): the gun spawns and is reviewed bare (the handguard's recessed
+  muzzle), the cans and the brake are attachments found as parts.
+- **Pass 9** (user: "q_left has nearly no details"): the +X side (no housing plate) detailed from the museum
+  gun's same side (M1 / M3): the cover's lower edge steps down 9 mm from L 423 to the butt, two slotted pin heads
+  at the step, the selector's short lever pointing up (K1's side keeps the long one), two pins over the magazine,
+  the butt's big round latch button and a flat latch at its front seam, the serial on the cover, "П" and the
+  selector plate's outline (paint); both sides: the handguard's three oblong slots (L 112-188). The real side is
+  mostly flat (M3); these are all it shows.
+- **Muzzle parts seated** (user, 2026-12-05: "They're not attached. Some of them have spaces in between the muzzle
+  and the device"): pass 3 moved the handguard's face to L 3.6 but `canon` stayed at L 0, so every part floated
+  3.6 mm ahead. `canon` and `muzzle` are now both at the face (`FACE`), and the brake and both cans carry a plug
+  (r 17.5, 25 mm) into the 35 mm opening, as the real parts slide into the handguard onto the barrel (P1). Checked
+  with the `mz_*` close-ups in render_ash12.py (both sides, three 3/4 views).
+- **Real muzzle parts** (user, 2026-12-05: "Base the real parts on reality"): all three measured on the parts
+  layout's large copy (P1L = аш_12_дульный_тормоз/20.jpg, 1097 px, 1.114 px a mm from the gun's 675 mm; a round
+  reads 72.4 mm against 73), each with the neck that goes into the handguard over the barrel. Compact can 263 mm: a
+  97 mm neck r 15 (inside when fitted: P1L's fitted can and K1 show only the body), the body 170 x 63 with a wider
+  27 mm ring at each end; the old model's slimmer rear was a misreading. Long can 474: an 82 mm neck with a
+  six-notch crowned collar, the body 392 x 88. Brake 135: collar, 56 mm neck (30 mm shows when fitted, G1), the
+  head 49 x 34 a step wider, two see-through windows side to side (which way they face fitted: a guess, sideways).
+  render_ash12.py's `part_alone` renders each at 2 px a mm for the side-by-side with the photo.
+- **Magazine housing plate on both sides** (user, 2026-12-05, with a crop of it: "This detail should be on the other
+  side as well"): pass 8 put it on -X only from M3; mirrored onto +X.
+- **The magazines are curved** (user, 2026-12-05: "Is the mag of ash 12 straight?", then "we need our models to be as
+  close to realistic.... where did you get the straight one? Did you invent this?"): yes, passes 0-9 drew a straight
+  box and nobody checked it. Every real photo shows the ribs fanning down the magazine (P1L's loose 20: 21 to 27.5
+  degrees top rib to bottom; M1: about 7 to 11) and P1L's rear edge bows about 4 mm over 147 mm: read as one even bend
+  of about 7 degrees over the 20's 240 mm, foot curling forward (`MAG_BEND`, an estimate from photos). The front edge
+  leaves the lips at MAG_TILT less half the 10's own turn, so the 10 keeps K1's outline (overlay checked); the ribs sit
+  square to the bend. Lesson: check every part's shape on the photos, not only its sizes.
+- **Trigger and guard front** (user, 2026-12-05: "Can i see the trigger comparison", "Straighten the curves", "Rework
+  it. It's bad. The trigger guard also doesnt touch the gun on the front end", then of the first K1 trace "I like
+  this, but make it shorter, and make it more look like a '('"): the blade keeps the first trace's taper (9.6 mm deep
+  at the root to 1.6 at the tip) on an even circular arc (`_trigger`), both ends forward and the middle bowed 4 mm
+  back, the tip at H 43 (K1: 36). Tried and dropped on the way: half the bow with that taper ("bad"), and an even
+  3.5 mm blade on K1's centreline (all photos show an even-width C; the user preferred the taper). The guard's front
+  post (L 196.5) used to stand in a gap where the underside sloped up from L 190 to 196.5, H 68.5: the body now comes
+  back to L 198.5 at H 58-60 (K1 at 1 mm: the post rises into it), the guard's front corner rounded to the photo.
+  Close-ups: render_ash12.py's `tg_*` views; overlay on K1 at the photo's own scale.
+- **An optic takes the carry handle off** (user, 2026-12-05: "when you install a scope in Ash 12, the carry handle
+  is removed and the iron sights undeployed"): two bodies in GunsOfTienPost93_ASH12.fbx, `ASH12_BODY` (handle, both
+  sights up) and `ASH12_BODY_SC` (no handle, so no rear sight; the top rail bare end to end; the front sight folded
+  back as K1's block; own texture `ASH12_SC.png`), switched as the HK416's sight states (Gunworks' ConditionalModel
+  on the Scope slot, `IronSights.lua`), but one state for **every** optic, red dots included. Points: `ASH12_SC` in
+  ash12_points.json = ASH12's with `scope` / `rail_up` on the receiver rail (L 265 / 270, H 141). Review:
+  `render_ash12.py -- DIR mag20 none LR4X_Scope` (any GoM parts/scopes name). Wiring still has to run fit_audit for
+  every optic against the charging handle (it rises to H 157.5 at L 140-163, ahead of the optics).
+- **Pass 8** (user, 2026-12-05: "The carrying handle DOES NOT SIT on top of the rails. By default, iron sights are
+  up"; "the mag should fit on the gun's mag hole thing"; every part re-checked on K1 overlays, M1-M3, T1 and the
+  user's two pictures):
+  - **Handle**: its feet stand on the receiver's top (H 132) and straddle the top rail, which runs on through the
+    window (K1, M1, the user's render); 27 mm wide (a guess: half the handguard on the front photo), a screw low on
+    each foot. Its own rail is only the bar's front part (L 185-298); behind it the elevation screw and the leaf.
+  - **Sights up**: the rear leaf on the handle's rear end to H 199 (M1: about 22 mm over the handle) with a painted
+    aperture; the front sight raised at the rail's front (M1: about 17 mm long, its top 48 mm over the rail): base
+    with a knob, stem, two ears round the post (the front photo). K1 shows it folded back as the block L 8.6-61.6.
+  - **Magazine**: a box **rotated** 11 degrees, foot forward, its floor square to its sides (K1's 10: the floor's
+    front corner 19 mm above its rear; M1's 20 ribs slope the same), not the sheared box with a level floor of passes
+    0-7. Lips at L 382.5 / H 88; 10 = 123 mm along the front edge (to H -33 on K1), 20 = 240 (P1's loose 239). The
+    10 is plain (K1), the 20 has five ribs (M1).
+  - **Magazine well**: the receiver's bottom runs straight from behind the grip (L 374, H 65) down to behind the
+    magazine (L 468, H 41) and the magazine goes up into it (M3, the other side: no plate). Only K1's side (-X) has
+    the cover plate (T1: a separate plate with screws), its front edge sweeping down and back to H 35, reaching in
+    to the magazine's side; passes 0-7 had a full-width block on both sides with a thin magazine under it.
+- **Wired** (user, 2026-12-05: "script it now"; for 3.29.0, which was not uploaded yet): gen_post93_guns.py `ash12()`
+  (models_ash12.txt, items_ash12.txt, fixing_ash12.txt, names), `shared/GunsOfTienPost93/ASH12.lua`, icons
+  `scripts/post93/make_ash12_art.py`. Stats "hits like 7.62x51, short range": our HK417's damage (1.3-1.8, crits 30 x5),
+  range 40, GoM's AS VAL's sight window, RecoilDelay 18, Hit 48, 5.2 kg, 2 targets (the PS-12 profile's), 650 rpm
+  with GoM's AKS-74U spread. Sound by sound_model.py with the PS-12 as 30 grains (a guess: twice the 9x39's energy)
+  from its own barrel, no crack = 131 / 37; long can the AS VAL's 22 / 6, compact 30 / 8 (a guess), both x0.9
+  damage, GoM's can shot, worn as the 9A-91's (CAN_DURABILITY); the brake the main mod's brake numbers (KINDS /
+  BONUS). All three need `ASH12_Muzzle_Mount_Device` ("12.7x55mm Family Muzzle Mounting Device": a 31 mm collar in
+  the opening, 0.8 mm proud; each part's neck covers it). Optics: every GoM optic, red dots too, swaps the body to
+  ASH12_SC through ConditionalModel (ASH12.lua, IronSights.RED_DOTS + SCOPES), whose own `scope` point is on the
+  receiver's rail; fit_audit.py on both bodies (the SC case by a copy with the sprite swapped): every optic within
+  0-1.6 x 0.001 of the rail, none into the charging handle. GoM's foregrips at `foregrip` (L 70, 5 mm over the bottom
+  rail's teeth). Reload GoM's FAMAS reload (bullpup, as the A-91M) with our magazines' own Bip01_Prop2 (GoM's FAMAS
+  25's point moved by the meshes' centres, kit.bip01_prop2). Loot: RUSSIAN_RIFLE 6 / 6 and MERC_RIFLE with its 20 and
+  the PS-12 box; cans and brake in GoM's suppressor / muzzle device spawners with the mount. GoM's SMG stance
+  (GripStances.lua). Hot Brass: the Groza-4's place, force 1.0.
+
 ## Fixed bayonets (2026-11-19; built, not played)
 
 User, 2026-11-19: bayonet stabs never raised Spear; asked for a rework "using the underbarrel design" (a mode the gun
