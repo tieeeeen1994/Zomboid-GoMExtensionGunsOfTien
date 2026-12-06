@@ -1,0 +1,22 @@
+module GunsOfTienPost93 {
+    imports { Base }
+
+    /* Dragon's Breath sparks (lua/shared/GunsOfTienPost93/DragonsBreathSparks.lua draws them with Render3DItem):
+       a thin rifle round's mesh, white (the Lua tints each spark), unlit with the main mod's laser
+       shader, never spawned or listed (Hidden) */
+    model GunsOfTienPost93_DragonsBreathSpark {
+        mesh    = Worlditems/Ammunition/Rounds|3006_Round,
+        texture = worlditems/GunsOfTienPost93/Effects/GunsOfTienPost93_DragonsBreathSpark,
+        shader  = gunsoftien_laser,
+        scale   = 0.03,
+    }
+
+    item DragonsBreathSpark {
+        DisplayCategory  = Ammo,
+        ItemType         = base:normal,
+        Weight           = 0.0,
+        Hidden           = true,
+        Icon             = GunsOfTienPost93_12Gauge_Shell_DragonsBreath,
+        WorldStaticModel = GunsOfTienPost93.GunsOfTienPost93_DragonsBreathSpark,
+    }
+}

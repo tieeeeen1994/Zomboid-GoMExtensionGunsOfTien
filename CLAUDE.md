@@ -2630,14 +2630,14 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   x1.15), .50 AE hollow point, 9x39 PAB-9 (x0.95, pierce 2: a worse penetrator than the SP-6's x0.9 / 3). Rule (user, 2026-11-25:
   "whatever has a higher pierce tech will get more pierces but lower damage of the family"): within a
   calibre, more penetration = more targets and less damage; so 7N13 x0.85 / 4 above the B-32's x0.9 / 3,
-  7N21 x0.9 like the pistol AP. GoM's own 5.56 Overpressured (x1.5, 2 targets) breaks it; 12 gauge Dragon's Breath (2026-12-07, matched to reality: x0.05, range x0.75, spread x2.5, wear x0.7 + Incendiary.lua).
+  7N21 x0.9 like the pistol AP. GoM's own 5.56 Overpressured (x1.5, 2 targets) breaks it; 12 gauge Dragon's Breath (2026-12-07, matched to reality: x0.01 (user, after play: "Make it 0.01"), range x0.75, spread x2.5, wear x0.7 + Incendiary.lua; sparks + orange light in Post-93's DragonsBreathSparks.lua: vanilla's per-ammo tracers read only the game folder's media/effects, so the sparks are a hidden item drawn with Render3DItem, unlit by the laser shader (the model renderer lights by square otherwise; rotation >= 0 skips the lit world item atlas), tinted per draw to cool from white-yellow to red, turned along the flight by a yaw offset of 90 (the round mesh already lies flat); the lights are vanilla's muzzle flash kind, IsoLightSource with a life = native temp light that fades and removes itself (a muzzle flash, then a glow travelling with each half of the spark cloud every 100 ms, ~10 a shot: every new light relights, so none per spark) (a plain addLamppost + removeLamppost did not show); relayed by the server to other players).
   Post-93 lines are hand-written in its Tooltips.lua; the main mod's come from gen_round_tooltips.py (NOTES for the
   7U1, .44 Special, B-32).
 - **Ammo Maker**: every load has its own type (copies; AP loads copy Ammo Maker's AP types, since its own type may
   carry another mod's round and one recipe serves one type), mapped in each mod's AmmoMaker.lua.
 - **Incendiary** (`shared/GunsOfTien/Incendiary.lua`, user: "We can add incendiary rounds then"; traced in the 42.22
   jar): a hit (OnHitZombie, the shooter's machine only) with a gun whose AmmoType is the B-32 (25 %, 3 s) or Dragon's
-  Breath (per pellet 40 % at 3 tiles or closer, falling to 5 % at the gun's MaxRange; 12 s) lights the zombie. `SetOnFire` must run on the zombie's owner: the owner's ZombiePacket
+  Breath (per pellet 80 % at 3 tiles or closer, falling to 50 % at the gun's MaxRange; 12 s) lights the zombie. `SetOnFire` must run on the zombie's owner: the owner's ZombiePacket
   flag IsOnFire lights or puts out every other copy (NetworkZombieVariables.setBooleanVariables), so a client
   sends `GunsOfTien/ignite {id}`, the server checks the sender's gun and 80 tiles, marks the zombie and
   broadcasts `burn {id, ms}`. The burns are the server's (user: "Can we not make the burns owned by the

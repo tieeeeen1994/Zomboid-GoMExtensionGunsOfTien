@@ -235,7 +235,7 @@ Ammo.RegisterMultipleAmmoStats({
     -- ~30 m (x0.75 = 15 tiles), corrosive residue (wears the gun faster); the fire, hotter up close, is the main
     -- mod's Incendiary.lua
     ["GunsOfTienPost93_12GaugeDragonsBreath"] = {
-        SF.Multiply("MaxDamage", 0.05), SF.Multiply("MinDamage", 0.05),
+        SF.Multiply("MaxDamage", 0.01), SF.Multiply("MinDamage", 0.01),
         SF.Multiply("CriticalChance", 0.3),
         SF.Multiply("CritDmgMultiplier", 0.5),
         SF.Multiply("MaxRange", 0.75),

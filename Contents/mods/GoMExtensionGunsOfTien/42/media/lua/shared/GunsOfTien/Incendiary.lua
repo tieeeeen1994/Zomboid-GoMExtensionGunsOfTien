@@ -51,10 +51,10 @@ local NEAR_TILES = 3
 local T, P = GunsOfTien_AmmoTypes, GunsOfTienPost93_AmmoTypes
 if T and T.BULLET_762x54_B32 then ROUNDS[T.BULLET_762x54_B32] = { near = 0.25, far = 0.25, ms = BURN_MS } end
 -- Dragon's breath (user, 2026-12-07: "it feels wrong" -> made to match reality): burning magnesium shards, hottest
--- at the muzzle and cooling over the ~30 m jet, so per pellet 40 % up close down to 5 % at max range; a lit zombie
+-- at the muzzle and cooling over the ~30 m jet, so per pellet 80 % up close down to 50 % at max range (user, 2026-12-07: "min to 50%"; was 40 / 5); a lit zombie
 -- burns 12 s (user: "we can make it 12 seconds burn"), = 4 burns at BURN_RATE, so one lighting kills a normal one
 if P and P.SHELL_12G_DragonsBreath then
-    ROUNDS[P.SHELL_12G_DragonsBreath] = { near = 0.4, far = 0.05, ms = 12000 }
+    ROUNDS[P.SHELL_12G_DragonsBreath] = { near = 0.8, far = 0.5, ms = 12000 }
 end
 
 local function chanceAt(round, weapon, wielder, zombie)
