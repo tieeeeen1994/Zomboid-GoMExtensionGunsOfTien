@@ -821,7 +821,7 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   `FirearmCritRule` (1 Default = 42.22 per shot / 2 Old = 42.21 per target / 3 Enhanced = per target led by the
   shot),
   `FirearmCritLead` (0-100, default 50), see "Firearm crits per target", `FirearmMinimumDamage` (0-100 %,
-  default 0), see "Minimum firearm damage", `FixedBayonets` ("Toggle Bayonet Usage", default off, read live), see "Fixed bayonets", and `MigrateSavedParts2` ("Update Parts on Saved Guns", default on, read live by `server/GunsOfTien/RemovedParts.lua`: off = no chunk, player or vehicle checks; user, 2026-11-23). **Versioned key** (user, 2026-12-01: "MigrateSavedParts2 ... because this may happen again soon"): every time parts are removed or merged again, bump the number in sandbox-options.txt and `OPTION` in RemovedParts.lua (translation key `GunsOfTien_MigrateSavedParts` stays), so it is on again on every server; tell admins in forum.txt's option line. 1 was `UpdateSavedParts` (until 2026-12-01), 2 the Clark merge. `RescaleGuns` ("[BETA] Resize Guns of Marz",
+  default 0), see "Minimum firearm damage", `FixedBayonets` ("Toggle Bayonet Usage", default off, read live), see "Fixed bayonets", and `MigrateSavedParts2` ("Update Parts on Saved Guns", default on, read live by `server/GunsOfTien/RemovedParts.lua`: off = no chunk, player or vehicle checks; user, 2026-11-23). **Versioned key** (user, 2026-12-01: "MigrateSavedParts2 ... because this may happen again soon"): every time parts are removed or merged again, bump the number in sandbox-options.txt and `OPTION` in RemovedParts.lua (translation key `GunsOfTien_MigrateSavedParts` stays), so it is on again on every server; tell admins in forum.txt's option line. 1 was `UpdateSavedParts` (until 2026-12-01), 2 the Clark merge, 3 the ASh-12's side rails (2026-12-07: `GunsOfTien_AddedParts`, gun -> built-in parts a saved gun lacks, fitted by RemovedParts.lua). `RescaleGuns` ("[BETA] Resize Guns of Marz",
   `GunScale.lua`) was removed on 2026-10-26 (user: "remove that option for now"); a server that had it keeps no
   value (its data and where the code is kept: `docs/gom_gun_scale.md`).
 - **Art** (all generated, deterministic): rounds and boxes recoloured from GoM's renders / textures
@@ -4891,6 +4891,18 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   25's point moved by the meshes' centres, kit.bip01_prop2). Loot: RUSSIAN_RIFLE 6 / 6 and MERC_RIFLE with its 20 and
   the PS-12 box; cans and brake in GoM's suppressor / muzzle device spawners with the mount. GoM's SMG stance
   (GripStances.lua). Hot Brass: the Groza-4's place, force 1.0.
+- **Side rails wired** (user, 2026-12-07: "our model looks like it has rails tho?"): the handguard's short side rails
+  (`rail_side`, L 6.6-105.6, H 99.4-120.4, crossbar faces at W + 5.0, both sides since pass 3) had no parts.
+  `ASH12_Integrated_Rail_Left / _Right` (hidden, as the HK417's), GoM's BrightPoint-5 / SR7 at `light_left` and
+  AimRight / LRX-7 (+ our beams) at `laser_right`, mid-rail (L 56, H 109.9), the HK417's offsets from the crossbar
+  face; same points on ASH12_SC. fit_audit: lights 0.1-0.4 in, lasers 0-0.5 gap (GoM's own 0.3-1.0 in), none
+  flagged. Not played. Known: a laser beam starts 37 mm off the bore, inside the long can's 44 mm radius, so with
+  the long can fitted the beam passes through it.
+- **rail_audit.py** (2026-12-07, user: "can we audit each gun for the same error?"): `blender -b --factory-startup -P
+  scripts/rail_audit.py -- out.txt` finds tooth rows (4+ equal loose blocks evenly spaced along Y) in every body of
+  both mods and flags rows no part's point uses; checked rows sit in its `KNOWN` table. First run: only the ASh-12
+  had the error. Bodies whose teeth are welded, or rails that are part models (main mod's build_rails.py, GoM's
+  optional rails), show no rows; their wiring was checked by slot lists instead (all fine).
 
 ## Fixed bayonets (2026-11-19; built, not played)
 

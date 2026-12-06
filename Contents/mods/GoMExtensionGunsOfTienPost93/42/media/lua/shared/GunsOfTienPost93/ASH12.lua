@@ -18,8 +18,9 @@
       compact (a guess: a shorter can a step louder); worn and repaired as the 9A-91's. The brake: a brake's numbers
       in the main mod's muzzle device table (muzzle_devices.py KINDS / BONUS: Sound Radius -10, Volume -2, no flash,
       Aiming Time -5, automatic spread x0.95);
-    - the rails are hidden integrated parts (ASH12_Integrated_Rail_Up / _Down), the parents GoM's optics and
-      foregrips need, as the HK416's;
+    - the rails are hidden integrated parts (ASH12_Integrated_Rail_Up / _Down / _Left / _Right), the parents GoM's
+      optics, foregrips, lights (left) and lasers (right, beams in the item script) need, as the HK416's; the side
+      ones are the handguard's short rails at the front (the model's since pass 3, wired 2026-12-07);
     - a found gun: the bolt, the rails, its 20 (50%) or 10 (30%), now and then an optic. No
       cans, brake or mount device: GoM's found guns never come with one.
 --]]
@@ -53,6 +54,10 @@ local BRAKE = M .. "ASH12_Muzzle_Brake"
 local MOUNT = M .. "ASH12_Muzzle_Mount_Device"
 local RAIL_UP = M .. "ASH12_Integrated_Rail_Up"
 local RAIL_DOWN = M .. "ASH12_Integrated_Rail_Down"
+local RAIL_LEFT = M .. "ASH12_Integrated_Rail_Left"
+local RAIL_RIGHT = M .. "ASH12_Integrated_Rail_Right"
+local LIGHTS = { "MarzGuns.BrightPoint-5_Light", "MarzGuns.SR7_Light" }
+local LASERS = { "MarzGuns.AimRight_Laser", "MarzGuns.LRX-7_Laser" }
 
 -------------------------------------------------
 -- Magazines
@@ -119,15 +124,22 @@ require("WeaponSystems/Utils/AttachmentsDurability").RegisterAttachment({ CAN, C
 RequiredAttachment.RegisterRequired(optics, { RAIL_UP })
 RequiredAttachment.RegisterRequired({ "MarzGuns.Stub_Foregrip", "MarzGuns.MKC_Foregrip", "MarzGuns.MK2_Foregrip" },
     { RAIL_DOWN })
-CSA.RegisterMultipleParts({ [RAIL_UP] = {}, [RAIL_DOWN] = {} })
-PreventRemoval.Register({ RAIL_UP, RAIL_DOWN })
+RequiredAttachment.RegisterRequired(LIGHTS, { RAIL_LEFT })
+RequiredAttachment.RegisterRequired(LASERS, { RAIL_RIGHT })
+CSA.RegisterMultipleParts({ [RAIL_UP] = {}, [RAIL_DOWN] = {}, [RAIL_LEFT] = {}, [RAIL_RIGHT] = {} })
+PreventRemoval.Register({ RAIL_UP, RAIL_DOWN, RAIL_LEFT, RAIL_RIGHT })
+-- guns found under 3.30.0 have no side rail parts: the main mod's RemovedParts.lua (MigrateSavedParts3) fits them
+GunsOfTien_AddedParts = GunsOfTien_AddedParts or {}
+GunsOfTien_AddedParts[ASH12] = { RAIL_LEFT, RAIL_RIGHT }
 
 -------------------------------------------------
--- GoM's optics and foregrips: appended to their MountOn (DoParam replaces the list, so it is read and written back
+-- GoM's optics, foregrips, lights and lasers: appended to their MountOn (DoParam replaces the list, so it is read and written back
 -- whole, as 9A91.lua does)
 -------------------------------------------------
 local PARTS = { "MarzGuns.Stub_Foregrip", "MarzGuns.MKC_Foregrip", "MarzGuns.MK2_Foregrip" }
-for _, o in ipairs(optics) do PARTS[#PARTS + 1] = o end
+for _, list in ipairs({ optics, LIGHTS, LASERS }) do
+    for _, o in ipairs(list) do PARTS[#PARTS + 1] = o end
+end
 
 local function appendMountOn(partType)
     local script = ScriptManager.instance:getItem(partType)
@@ -171,8 +183,9 @@ if spawnTable then
     for _, o in ipairs({ "PSO1_Scope", "LR4X_Scope", "TA28_Scope", "ElcanX2_Scope" }) do
         out[#out + 1] = "MarzGuns." .. o .. ":1"
     end
-    spawnTable[ASH12] = { required = { "MarzGuns.Bolt_Lock", RAIL_UP, RAIL_DOWN }, optionals = out }
+    spawnTable[ASH12] = { required = { "MarzGuns.Bolt_Lock", RAIL_UP, RAIL_DOWN, RAIL_LEFT, RAIL_RIGHT },
+        optionals = out }
 end
 
 GunsOfTienPost93_ASH12 = { GUN = ASH12, MAGS = { MAG20, MAG10 }, CAN = CAN, CAN_LONG = CAN_LONG, BRAKE = BRAKE,
-    MOUNT = MOUNT, RAIL_UP = RAIL_UP, RAIL_DOWN = RAIL_DOWN }
+    MOUNT = MOUNT, RAIL_UP = RAIL_UP, RAIL_DOWN = RAIL_DOWN, RAIL_LEFT = RAIL_LEFT, RAIL_RIGHT = RAIL_RIGHT }

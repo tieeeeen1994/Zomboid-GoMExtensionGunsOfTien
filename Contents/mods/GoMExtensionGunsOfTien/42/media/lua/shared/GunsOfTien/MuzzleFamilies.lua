@@ -210,7 +210,7 @@ for device, d in pairs(DEVICES) do
     RequiredAttachment.RegisterRequired({ device }, d.mounts)
     if d.replacedBy then
         -- merged into one item (2026-12-01): swapped on saved guns and loose by server/GunsOfTien/RemovedParts.lua
-        -- while the sandbox option MigrateSavedParts2 is on; until then the old one keeps working as before
+        -- while the sandbox option MigrateSavedParts3 is on; until then the old one keeps working as before
         GunsOfTien_ReplacedParts = GunsOfTien_ReplacedParts or {}
         GunsOfTien_ReplacedParts[device] = d.replacedBy
     end

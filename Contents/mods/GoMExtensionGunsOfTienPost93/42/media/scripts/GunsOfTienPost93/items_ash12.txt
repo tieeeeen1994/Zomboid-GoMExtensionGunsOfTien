@@ -107,6 +107,12 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = MarzGuns.Stub_Foregrip MarzGuns.Stub_Foregrip foregrip foregrip,
         ModelWeaponPart              = MarzGuns.MKC_Foregrip MarzGuns.MKC_Foregrip foregrip foregrip,
         ModelWeaponPart              = MarzGuns.MK2_Foregrip MarzGuns.MK2_Foregrip foregrip foregrip,
+        ModelWeaponPart              = MarzGuns.AimRight_Laser MarzGuns.AimRight_Laser laser_right laser_right,
+        ModelWeaponPart              = MarzGuns.LRX-7_Laser MarzGuns.LRX-7_Laser laser_right laser_right,
+        ModelWeaponPart              = GunsOfTien.LaserBeam_AimRight_Laser GunsOfTien.LaserBeam_AimRight_Laser laser_right laser_right,
+        ModelWeaponPart              = GunsOfTien.LaserBeam_LRX7_Laser GunsOfTien.LaserBeam_LRX7_Laser laser_right laser_right,
+        ModelWeaponPart              = MarzGuns.BrightPoint-5_Light MarzGuns.BrightPoint-5_Light light_left light_left,
+        ModelWeaponPart              = MarzGuns.SR7_Light MarzGuns.SR7_Light light_left light_left,
         KnockBackOnNoDeath           = true,
     }
 
@@ -218,6 +224,24 @@ module GunsOfTienPost93 {
         DisplayCategory = WeaponPart,
         MountOn         = MarzGuns.FakeItem,
         PartType        = RailDown,
+        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }
+
+    item ASH12_Integrated_Rail_Left {
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = RailLeft,
+        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }
+
+    item ASH12_Integrated_Rail_Right {
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = RailRight,
         CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
         CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
     }

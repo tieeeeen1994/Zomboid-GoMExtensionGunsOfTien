@@ -284,5 +284,7 @@
   "GunsOfTienPost93.ASH12_Muzzle_Brake": "ASh-12 Muzzle Brake (12.7x55mm Weapons)",
   "GunsOfTienPost93.ASH12_Muzzle_Mount_Device": "12.7x55mm Family Muzzle Mounting Device",
   "GunsOfTienPost93.ASH12_Integrated_Rail_Up": "ASh-12 Integrated Rail (Up)",
-  "GunsOfTienPost93.ASH12_Integrated_Rail_Down": "ASh-12 Integrated Rail (Down)"
+  "GunsOfTienPost93.ASH12_Integrated_Rail_Down": "ASh-12 Integrated Rail (Down)",
+  "GunsOfTienPost93.ASH12_Integrated_Rail_Left": "ASh-12 Integrated Rail (Left)",
+  "GunsOfTienPost93.ASH12_Integrated_Rail_Right": "ASh-12 Integrated Rail (Right)"
 }

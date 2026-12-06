@@ -12,6 +12,8 @@ module GunsOfTienPost93 {
         attachment scope { offset = 0.0000 0.0368 0.0733, rotate = 0.0000 0.0000 0.0000, }
         attachment canon { offset = 0.0000 0.1793 0.0211, rotate = 0.0000 0.0000 0.0000, }
         attachment foregrip { offset = 0.0000 0.1393 -0.0045, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0206 0.1477 0.0271, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0217 0.1477 0.0263, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model ASH12_SC {
@@ -26,6 +28,8 @@ module GunsOfTienPost93 {
         attachment scope { offset = 0.0000 0.0217 0.0458, rotate = 0.0000 0.0000 0.0000, }
         attachment canon { offset = 0.0000 0.1793 0.0211, rotate = 0.0000 0.0000 0.0000, }
         attachment foregrip { offset = 0.0000 0.1393 -0.0045, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0206 0.1477 0.0271, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0217 0.1477 0.0263, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model ASH12_BOLT {

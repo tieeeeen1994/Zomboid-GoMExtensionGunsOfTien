@@ -4407,7 +4407,9 @@ ASH12_MUZZLE = [('ASH12_Suppressor', 'Canon', 0.7, 'ASh-12 Compact Suppressor (1
 # the rails modelled in the body as hidden integrated parts, the parents GoM's optics and foregrips need (GoM's rule:
 # attachment_audit.py found them unfittable without; the HK416's way)
 ASH12_RAILS = [('ASH12_Integrated_Rail_Up', 'RailUp', 'ASh-12 Integrated Rail (Up)'),
-               ('ASH12_Integrated_Rail_Down', 'RailDown', 'ASh-12 Integrated Rail (Down)')]
+               ('ASH12_Integrated_Rail_Down', 'RailDown', 'ASh-12 Integrated Rail (Down)'),
+               ('ASH12_Integrated_Rail_Left', 'RailLeft', 'ASh-12 Integrated Rail (Left)'),
+               ('ASH12_Integrated_Rail_Right', 'RailRight', 'ASh-12 Integrated Rail (Right)')]
 
 
 def ash12():
@@ -4422,7 +4424,8 @@ def ash12():
         texture  = {TEX}/{tex},
         cullFace = None,
 """)
-        for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'rail_up', 'scope', 'canon', 'foregrip'):
+        for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'rail_up', 'scope', 'canon', 'foregrip',
+                     'light_left', 'laser_right'):
             out.append(attachment(name, pts[name]))
         out.append("    }\n")
     out.append(f"""
@@ -4462,6 +4465,11 @@ def ash12():
     lines += [f"{w}{M}.{part} {M}.{part} canon canon," for part, _, _, _ in ASH12_MUZZLE]
     lines += [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
     lines += [f"{w}MarzGuns.{f} MarzGuns.{f} foregrip foregrip," for f in FOREGRIPS]
+    # GoM's lights and lasers on the handguard's short side rails (the model has had them since pass 3)
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} laser_right laser_right," for o in LASERS]
+    lines += [f"{w}GunsOfTien.LaserBeam_{o.replace('-', '')} GunsOfTien.LaserBeam_{o.replace('-', '')} "
+              f"laser_right laser_right," for o in LASERS]
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} light_left light_left," for o in LIGHTS]
     items = [f"module {M} {{\n", f"""
     item ASH12 {{
         MinDamage                    = {g['min']},

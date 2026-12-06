@@ -120,7 +120,7 @@ DEVICES = [
     # on by 1993, and the 1911
     # One Clark item for both calibres since 2026-12-01 (user: "merge some devices across calibres"); the two old ones
     # (3.20.0) stay defined, out of loot, and are swapped for it on saved guns and loose (`replaced_by`,
-    # server/GunsOfTien/RemovedParts.lua, sandbox option MigrateSavedParts2)
+    # server/GunsOfTien/RemovedParts.lua, sandbox option MigrateSavedParts3)
     dict(node='Clark_Compensator', mod='main', kind='comp', name='Clark Compensator (9mm and .45 Pistols)',
          mounts=[NINE_MOUNT, OLD_NINE_MOUNT, ACP45_MOUNT], family='9x19mm or .45 ACP',
          guns=['MarzGuns.M92FS', 'MarzGuns.HIPOWER', 'MarzGuns.P226', 'MarzGuns.M1911'], scale=0.00071, turned=True,

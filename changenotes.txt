@@ -1,0 +1,6 @@
+3.30.1
+A fix for the ASh-12 in the Post-93 add-on.
+
+Fixes
+- ASh-12: the short rails on both sides of its handguard now take Guns of Marz's lights (left) and lasers (right). They were on the model but took nothing.
+- ASh-12s found before this update get their side rails fitted when their area, your inventory or their vehicle loads (sandbox option Update Parts on Saved Guns, on by default). Server admins: that option has a new key, so it is on again on every server. Turn it off again once your world has been played through.

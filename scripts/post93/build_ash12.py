@@ -662,6 +662,13 @@ def points(bounds):
         # GoM's foregrips on the bottom rail (its mounting face H 58.5, teeth to H 52.5): 5 mm over the teeth's
         # bottom as the SCARs' and HK416's points, under the handguard's front half (the photos' grip at about L 70)
         "foregrip": {"offset": gp(70.0, 57.5), "rotate": ZERO},
+        # GoM's lights (left, +X) and lasers (right) on the handguard's short side rails (rail_side: L 6.6-105.6,
+        # H 99.4-120.4, crossbar faces at W + 5.0), mid-rail; 0.0007 / 0.0018 out and the laser 0.0008 down from
+        # the crossbar face, as the HK417's
+        "light_left": {"offset": [round((W + 5.0) * K + 0.0007, 4), gp(56.0, 0)[1], gp(0, 109.9)[2]],
+                       "rotate": ZERO},
+        "laser_right": {"offset": [round(-(W + 5.0) * K - 0.0018, 4), gp(56.0, 0)[1],
+                                   round(gp(0, 109.9)[2] - 0.0008, 4)], "rotate": ZERO},
         "world": {"offset": [round(0.02 * K / K_OLD, 4), round(0.13 * K / K_OLD, 4), 0.0],
                   "rotate": [180.0, 0.0, 180.0]},
     }}

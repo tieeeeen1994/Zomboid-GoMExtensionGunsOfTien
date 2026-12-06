@@ -14,6 +14,9 @@
     the old part's MountOn names) the old part is detached and a new one attached in its place; a loose one is taken
     out of its container (or off the floor) and a new one put in the same place. The old item stays defined and works
     as the new one meanwhile, so anything this misses still works.
+    GunsOfTien_AddedParts (gun full type -> part full types), filled by the files that give a gun a new built-in part
+    (shared/GunsOfTienPost93/ASH12.lua: the side rails' hidden integrated parts, 3.30.1): a gun saved without one gets
+    it fitted, so the parts that need it as parent (lights, lasers) go on guns found before.
 
     Sandbox option MigrateSavedParts<N> ("Update Parts on Saved Guns", on by default; user, 2026-11-23: "let's just add
     a sandbox option that turns it off"), read live: off, nothing is checked (old parts keep working). Its key carries
@@ -21,7 +24,7 @@
     whenever parts are removed or merged again, bump OPTION here and the option's name in sandbox-options.txt (its
     translation key GunsOfTien_MigrateSavedParts stays), so every server has it on again, the old key is dropped by
     the game and admins who had turned it off get the new work done. 1 = UpdateSavedParts (bipods, the 9mm SMG mount),
-    2 = the Clark compensators merged (MuzzleFamilies.lua), 2026-12-01.
+    2 = the Clark compensators merged (MuzzleFamilies.lua), 2026-12-01; 3 = the ASh-12's side rails added, 2026-12-07.
 
     When, on the server and in single player:
     - every chunk as it loads (LoadChunk, at the end of the chunk's load): its objects' containers, corpses and floor
@@ -53,7 +56,11 @@ local function replacedParts()
     return GunsOfTien_ReplacedParts or {}
 end
 
-local OPTION = "MigrateSavedParts2"            -- bump with sandbox-options.txt when parts are removed or merged again
+local function addedFor(gunType)
+    return GunsOfTien_AddedParts and GunsOfTien_AddedParts[gunType]
+end
+
+local OPTION = "MigrateSavedParts3"            -- bump with sandbox-options.txt when parts are removed, merged or added
 
 local function isEnabled()
     local vars = SandboxVars and SandboxVars.GunsOfTien
@@ -61,7 +68,8 @@ local function isEnabled()
 end
 
 local function anyWork()
-    return isEnabled() and (hasAny(GunsOfTien_RemovedParts) or hasAny(GunsOfTien_ReplacedParts))
+    return isEnabled() and (hasAny(GunsOfTien_RemovedParts) or hasAny(GunsOfTien_ReplacedParts)
+        or hasAny(GunsOfTien_AddedParts))
 end
 
 -- old part -> the gun full types its MountOn names (read once per world: scripts are rebuilt on leaving a game, and
@@ -101,25 +109,30 @@ local function log(text, item, square)
     print("[GunsOfTien] removed parts: " .. text .. " at " .. (okWhere and place or "?"))
 end
 
---- Takes the parts this gun no longer takes off it, beside it, and swaps merged parts for their replacement.
+--- Takes the parts this gun no longer takes off it, beside it, swaps merged parts for their replacement and fits
+--- the built-in parts it lacks.
 --- `sync`: nil (nobody has the gun yet), "owner" (`owner`'s inventory) or "nearby" (a vehicle's container, sent to
 --- the players near it).
 local function strip(gun, sync, owner)
     local drop = {}
     for _, part in ipairs(removedFor(gun:getFullType()) or {}) do drop[part] = true end
     local replace = replacedParts()
-    local parts, swaps = {}, {}
+    local parts, swaps, has, adds = {}, {}, {}, {}
     local fitted = gun:getAllWeaponParts()
     for i = 0, fitted:size() - 1 do
         local part = fitted:get(i)
         local partType = part and part:getFullType()
+        if partType then has[partType] = true end
         if partType and drop[partType] then
             parts[#parts + 1] = part
         elseif partType and replace[partType] then
             swaps[#swaps + 1] = part
         end
     end
-    if #parts == 0 and #swaps == 0 then return 0 end
+    for _, partType in ipairs(addedFor(gun:getFullType()) or {}) do
+        if not has[partType] then adds[#adds + 1] = partType end
+    end
+    if #parts == 0 and #swaps == 0 and #adds == 0 then return 0 end
 
     local worldItem = gun:getWorldItem()
     local square = worldItem and worldItem:getSquare()
@@ -144,6 +157,14 @@ local function strip(gun, sync, owner)
                 .. " (id " .. tostring(gun:getID()) .. ")", gun, square)
         end
     end
+    for _, partType in ipairs(adds) do
+        local new = instanceItem(partType)
+        if new then
+            gun:attachWeaponPart(new)
+            log("fitted " .. partType .. " on " .. gun:getFullType() .. " (id " .. tostring(gun:getID()) .. ")", gun,
+                square)
+        end
+    end
     if StatsFactory and StatsFactory.ReapplyAllModifiers then StatsFactory.ReapplyAllModifiers(gun) end
 
     if isServer() and container then
@@ -156,7 +177,7 @@ local function strip(gun, sync, owner)
             for _, part in ipairs(parts) do sendAddItemToContainer(container, part) end
         end
     end
-    return #parts + #swaps
+    return #parts + #swaps + #adds
 end
 
 --- A loose merged part in a container: out, its replacement in, in the same container.
@@ -178,6 +199,7 @@ local function checkContainer(container, sync, owner)
     if not container then return end
     local gunTypes = {}
     for gunType in pairs(GunsOfTien_RemovedParts or {}) do gunTypes[gunType] = true end
+    for gunType in pairs(GunsOfTien_AddedParts or {}) do gunTypes[gunType] = true end
     for partType in pairs(replacedParts()) do
         for _, gunType in ipairs(gunsTaking(partType)) do gunTypes[gunType] = true end
         if container:containsTypeRecurse(partType) then

@@ -76,7 +76,7 @@ option GunsOfTien.ExtendLootAreas {
     translation = GunsOfTien_ExtendLootAreas,
 }
 
-option GunsOfTien.MigrateSavedParts2 {
+option GunsOfTien.MigrateSavedParts3 {
     type        = boolean,
     default     = true,
     page        = GunsOfTien,

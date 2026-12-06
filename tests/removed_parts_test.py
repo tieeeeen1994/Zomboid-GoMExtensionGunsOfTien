@@ -7,7 +7,7 @@
   poll changes nothing.
 - On a server: the owner gets syncHandWeaponFields and sendAddItemToContainer; a vehicle's container gets
   sendReplaceItemInContainer and sendAddItemToContainer.
-- Sandbox option MigrateSavedParts2 off: a chunk load and a new player change nothing.
+- Sandbox option MigrateSavedParts3 off: a chunk load and a new player change nothing.
 - Replaced parts (the main mod's old 9x19mm SMG mount device -> GoM's 9mm mount): on a chunk load the old mount on a
   Glock 17 in a crate and on an Uzi in a bag is swapped (the Uzi's Mk9 stays), a loose one in the crate and one on
   the floor (same offsets, not transmitted) too, a gun its MountOn does not name is left alone, nothing is sent; on
@@ -31,7 +31,7 @@ local now = 0
 function getTimestampMs() return now end
 function ADVANCE(ms) now = now + ms end
 SERVER = false
-SandboxVars = { GunsOfTien = { MigrateSavedParts2 = true } }
+SandboxVars = { GunsOfTien = { MigrateSavedParts3 = true } }
 function isClient() return false end
 function isServer() return SERVER end
 SENT = {}
@@ -266,7 +266,7 @@ check("a second poll changes nothing", len(list(lua.eval('SENT').values())) == n
 
 # --- the option off: nothing is touched
 lua.execute(r'''
-SandboxVars.GunsOfTien.MigrateSavedParts2 = false
+SandboxVars.GunsOfTien.MigrateSavedParts3 = false
 SENT = {}
 crateOff = Container("crateOff")
 sqOff = SQUARE(50, 60, 0)
@@ -285,7 +285,7 @@ ADVANCE(11000) FIRE("OnTick")
 ''')
 check("option off: a loading chunk's gun keeps its part", lua.eval('#m4Off.parts == 1 and #crateOff.items == 1'))
 check("option off: a player's gun keeps its part, nothing sent", lua.eval('#gunOff.parts == 1 and #SENT == 0'))
-lua.execute('SandboxVars.GunsOfTien.MigrateSavedParts2 = true PLAYERS = { player, player2 }')
+lua.execute('SandboxVars.GunsOfTien.MigrateSavedParts3 = true PLAYERS = { player, player2 }')
 
 # --- replaced parts: the old 9mm mount becomes GoM's
 OLD = "GunsOfTien.SMG9_Muzzle_Mount_Device"
@@ -372,6 +372,47 @@ check("merged: the M1911's old .45 Clark swapped, its mount stays",
 check("merged: both loose old Clarks swapped in the crate", lua.eval(
     'loose9.container == nil and loose45.container == nil') and lua.eval('types(crate4.items)').split(',').count(CLARK) == 2)
 check("merged: the old 9mm mount entry still applies", lua.eval('GunsOfTien_ReplacedParts["GunsOfTien.SMG9_Muzzle_Mount_Device"]') == NEW)
+
+# --- added parts: the ASh-12's side rails on guns found before 3.30.1 (2026-12-07)
+L, R = "GunsOfTienPost93.ASH12_Integrated_Rail_Left", "GunsOfTienPost93.ASH12_Integrated_Rail_Right"
+UP, DOWN = "GunsOfTienPost93.ASH12_Integrated_Rail_Up", "GunsOfTienPost93.ASH12_Integrated_Rail_Down"
+lua.execute(r'''
+SERVER = false
+SENT = {}
+GunsOfTien_AddedParts = { ["GunsOfTienPost93.ASH12"] = { "GunsOfTienPost93.ASH12_Integrated_Rail_Left",
+    "GunsOfTienPost93.ASH12_Integrated_Rail_Right" } }
+crate5 = Container("crate5")
+sq5 = SQUARE(70, 80, 0)
+sq5.objects = { OBJECT({ crate5 }) }
+oldAsh = GUN("GunsOfTienPost93.ASH12", { PART("GunsOfTienPost93.ASH12_Integrated_Rail_Up"),
+    PART("GunsOfTienPost93.ASH12_Integrated_Rail_Down") })
+newAsh = GUN("GunsOfTienPost93.ASH12", { PART("GunsOfTienPost93.ASH12_Integrated_Rail_Up"),
+    PART("GunsOfTienPost93.ASH12_Integrated_Rail_Down"), PART("GunsOfTienPost93.ASH12_Integrated_Rail_Left"),
+    PART("GunsOfTienPost93.ASH12_Integrated_Rail_Right") })
+crate5:AddItem(oldAsh)
+crate5:AddItem(newAsh)
+FIRE("LoadChunk", CHUNK({ ["0,0"] = sq5 }))
+''')
+ALL = ",".join(sorted([DOWN, L, R, UP]))
+check("added: an old ASh-12 gets both side rails", lua.eval('types(oldAsh.parts)') == ALL)
+check("added: re-applied, nothing put in the crate", lua.eval('oldAsh.reapplied == 1 and #crate5.items == 2'))
+check("added: a gun that has them is left alone", lua.eval('types(newAsh.parts)') == ALL
+      and lua.eval('newAsh.reapplied == nil'))
+lua.execute(r'''
+SERVER = true
+inv6 = Container("inventory6")
+player6 = { getInventory = function() return inv6 end, getUsername = function() return "p6" end }
+inv6.character = player6
+PLAYERS = { player, player2, player3, player6 }
+heldAsh = GUN("GunsOfTienPost93.ASH12", { PART("GunsOfTienPost93.ASH12_Integrated_Rail_Up") })
+inv6:AddItem(heldAsh)
+ADVANCE(6000) FIRE("OnTick")
+ADVANCE(11000) FIRE("OnTick")
+''')
+sent = list(lua.eval('SENT').values())
+check("added, server: the player's ASh-12 fitted and synced, no part sent loose",
+      lua.eval('types(heldAsh.parts)') == ",".join(sorted([L, R, UP])) and 'sync GunsOfTienPost93.ASH12' in sent
+      and not any(x.startswith('add GunsOfTienPost93.ASH12_Integrated') for x in sent))
 
 print("%d failed" % failed if failed else "all passed")
 sys.exit(1 if failed else 0)
