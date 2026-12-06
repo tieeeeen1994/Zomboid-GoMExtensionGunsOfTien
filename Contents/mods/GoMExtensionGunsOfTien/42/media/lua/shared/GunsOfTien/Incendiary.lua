@@ -16,7 +16,8 @@
       fire on its square when the zombie died burning. Zombies lit here get spread 0 and a mark; `OnZombieDead`
       fires before the corpse is made (`IsoGameCharacter.die` -> `Kill` -> `onKilled` -> OnZombieDead, then
       `becomeCorpse`), so the mark puts it out first and gives the spread back (zombie objects are reused).
-    - It burns 3 s from the last hit (BURN_MS) at BURN_RATE (4 burns kill a normal zombie), then goes out and gets
+    - It burns from the last hit for the round's time (B-32 3 s, Dragon's Breath 12 s) at BURN_RATE (4 burns of 3 s
+      kill a normal zombie), then goes out and gets
       vanilla's rate back; the machine running it puts it out, and its next ZombiePacket puts out the other copies.
       The spread comes back too, once the server's copy is out (or 1 s later), so a zombie that survived is a
       normal zombie again for the next fire.
@@ -43,12 +44,26 @@ local BURN_MS = 3000
 local BURN_RATE = 0.068
 local VANILLA_RATE = 0.0038
 
--- AmmoType -> chance a hit lights the target (Gunworks sets the gun's AmmoType to the round it fires)
-local CHANCE = {}
+-- AmmoType -> { near = chance a hit lights the target at NEAR_TILES or closer, far = at the gun's MaxRange
+-- (straight line between), ms = how long it burns } (Gunworks sets the gun's AmmoType to the round it fires)
+local ROUNDS = {}
+local NEAR_TILES = 3
 local T, P = GunsOfTien_AmmoTypes, GunsOfTienPost93_AmmoTypes
-if T and T.BULLET_762x54_B32 then CHANCE[T.BULLET_762x54_B32] = 0.25 end
--- per pellet: nine pellets a shot, so most shots that hit light the target
-if P and P.SHELL_12G_DragonsBreath then CHANCE[P.SHELL_12G_DragonsBreath] = 0.2 end
+if T and T.BULLET_762x54_B32 then ROUNDS[T.BULLET_762x54_B32] = { near = 0.25, far = 0.25, ms = BURN_MS } end
+-- Dragon's breath (user, 2026-12-07: "it feels wrong" -> made to match reality): burning magnesium shards, hottest
+-- at the muzzle and cooling over the ~30 m jet, so per pellet 40 % up close down to 5 % at max range; a lit zombie
+-- burns 12 s (user: "we can make it 12 seconds burn"), = 4 burns at BURN_RATE, so one lighting kills a normal one
+if P and P.SHELL_12G_DragonsBreath then
+    ROUNDS[P.SHELL_12G_DragonsBreath] = { near = 0.4, far = 0.05, ms = 12000 }
+end
+
+local function chanceAt(round, weapon, wielder, zombie)
+    local range = weapon:getMaxRange()
+    local dx, dy = zombie:getX() - wielder:getX(), zombie:getY() - wielder:getY()
+    local t = (math.sqrt(dx * dx + dy * dy) - NEAR_TILES) / math.max(1, range - NEAR_TILES)
+    t = math.max(0, math.min(1, t))
+    return round.near + (round.far - round.near) * t
+end
 
 local touched = {}          -- zombie object -> its burn key: objects whose rate or spread this machine changed
 
@@ -170,14 +185,14 @@ end)
 -- the hit, on the shooter's machine only (OnHitZombie also fires on the server and on clients replaying the hit)
 Events.OnHitZombie.Add(function(zombie, wielder, bodyPart, weapon)
     if isServer() or not weapon or not instanceof(wielder, "IsoPlayer") or not wielder:isLocalPlayer() then return end
-    local chance = weapon.getAmmoType and CHANCE[weapon:getAmmoType()]
-    if not chance or zombie:isDead() or ZombRandFloat(0, 1) >= chance then return end
+    local round = weapon.getAmmoType and ROUNDS[weapon:getAmmoType()]
+    if not round or zombie:isDead() or ZombRandFloat(0, 1) >= chanceAt(round, weapon, wielder, zombie) then return end
     if zombie:isOnFire() and not burns[MP and zombie:getOnlineID() or zombie] then return end   -- not ours
     if isClient() then
         sendClientCommand(wielder, MODULE, IGNITE, { id = zombie:getOnlineID() })
     else
         contain(zombie, zombie)
-        start(zombie, BURN_MS)
+        start(zombie, round.ms)
         zombie:SetOnFire()
         zombie:setFireKillRate(BURN_RATE)
     end
@@ -187,14 +202,15 @@ if isServer() then
     Events.OnClientCommand.Add(function(module, command, player, args)
         if module ~= MODULE or command ~= IGNITE or type(args) ~= "table" or type(args.id) ~= "number" then return end
         local weapon = player:getPrimaryHandItem()
-        if not instanceof(weapon, "HandWeapon") or not CHANCE[weapon:getAmmoType()] then return end
+        local round = instanceof(weapon, "HandWeapon") and ROUNDS[weapon:getAmmoType()]
+        if not round then return end
         local zombie = findZombie(args.id)
         if not zombie or zombie:isDead() then return end
         if zombie:isOnFire() and not burns[args.id] then return end   -- another fire burns it: that one wins
         if math.abs(zombie:getX() - player:getX()) > 80 or math.abs(zombie:getY() - player:getY()) > 80 then return end
         contain(zombie, args.id)
-        start(args.id, BURN_MS)
-        sendServerCommand(MODULE, BURN, { id = args.id, ms = BURN_MS })     -- every client: whoever runs it now or later
+        start(args.id, round.ms)
+        sendServerCommand(MODULE, BURN, { id = args.id, ms = round.ms })    -- every client: whoever runs it now or later
     end)
 elseif isClient() then
     Events.OnServerCommand.Add(function(module, command, args)

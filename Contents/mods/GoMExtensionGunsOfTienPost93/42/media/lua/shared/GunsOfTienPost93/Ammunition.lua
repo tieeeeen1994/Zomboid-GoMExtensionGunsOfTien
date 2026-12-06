@@ -230,13 +230,16 @@ Ammo.RegisterMultipleAmmoStats({
             a, b,
         }
     end)(),
-    -- Dragon's breath: burning magnesium sparks, almost no hitting power and a short reach; the fire is the main
+    -- Dragon's breath (2026-12-07, made to match reality): burning magnesium shards, too light to hurt much (at x0.15
+    -- nine pellets did ~2.5, a normal zombie's whole health, so the impact killed before the fire), a jet reaching
+    -- ~30 m (x0.75 = 15 tiles), corrosive residue (wears the gun faster); the fire, hotter up close, is the main
     -- mod's Incendiary.lua
     ["GunsOfTienPost93_12GaugeDragonsBreath"] = {
-        SF.Multiply("MaxDamage", 0.15), SF.Multiply("MinDamage", 0.15),
+        SF.Multiply("MaxDamage", 0.05), SF.Multiply("MinDamage", 0.05),
         SF.Multiply("CriticalChance", 0.3),
         SF.Multiply("CritDmgMultiplier", 0.5),
-        SF.Multiply("MaxRange", 0.4),
+        SF.Multiply("MaxRange", 0.75),
+        SF.Multiply("ConditionLowerChanceOneIn", 0.7),
         function(weapon)
             weapon:setProjectileSpread(math.max(0.3, weapon:getProjectileSpread() * 2.5))
         end,

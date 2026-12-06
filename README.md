@@ -452,7 +452,7 @@ Enable *GoM Extension: Guns of Tien - Post-93* as well.
 - 4.6x30mm DM21 (a soft-cored ball beside the DM11)
 - Later loads for older calibres: 7.62x25mm Tokarev Hollow Point; 9x18mm Makarov PMM (hot) and RG028 (Armor Piercing); 9x19mm 7N21 (Armor Piercing); 5.45x39mm 7N22 (Armor Piercing); 7.62x39mm Hollow Point; 7.62x54mmR Soft Point and 7N13 (Armor Piercing); 9x39mm PAB-9 (Armor Piercing, a cheaper and weaker penetrator than the SP-6); .30-30 FTX (Polymer Tip, reaches further); .50 AE Hollow Point
 - 12.7x55mm PS-12 (heavy subsonic, the ASh-12's standard round, hits 2 targets), PS-12A (light and supersonic: weaker, reaches further, louder), PS-12B (Armor Piercing, up to 5 targets) and PD-12 (two bullets a shot), found only with the ASh-12
-- 12 Gauge Dragon's Breath (Incendiary): almost no hitting power, but 1 pellet hit in 5 sets a zombie on fire for 3 seconds (4 burns kill); the fire stays on the zombie, never on the ground; any other fire (a Molotov, burning ground) takes over
+- 12 Gauge Dragon's Breath (Incendiary): almost no hitting power, but each pellet hit can set a zombie on fire (40% up close, 5% at max range) for 12 seconds, enough to kill most zombies; wears the gun faster; the fire stays on the zombie, never on the ground; any other fire (a Molotov, burning ground) takes over
 
 ### Where Post-93's guns are found
 

@@ -376,12 +376,13 @@ lines[M .. "127x55_Bullet_PD12"] = {
     "Does not pierce",
 }
 lines[M .. "12Gauge_Shell_DragonsBreath"] = {
-    "Damage to targets decreased by 85%",
+    "Damage to targets decreased by 95%",
     "Critical Damage decreased by 50%",
     "Critical Chance decreased by 70%",
-    "Range reduced by 60%",
+    "Range reduced by 25%",
     "Pellet spread wider by 150%",
-    "1 pellet hit in 5 sets the target on fire",
-    "Burns for 3 seconds, 4 burns kill",
+    "Chance to degrade weapon condition increased by 43%",
+    "Each pellet hit sets the target on fire: 40% up close, 5% at max range",
+    "Burns for 12 seconds, enough to kill most zombies",
     "The fire stays on the target",
 }
