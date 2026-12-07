@@ -650,6 +650,43 @@ GUNS = {
             "9x18Magazine20_KIPARIS", os.path.join(MAIN_TEX, "9x18Magazine20_KIPARIS.png"), "magazine")],
         "view": TMP_VIEW, "scale": KIPARIS_SCALE, "size": MAKAROV_SIZE,
     },
+    # preview61 / 62 (2026-12-08): the Sa vz. 26 (stock open) and vz. 24 with their 32 at one scale (the Kiparis's view,
+    # scaled to their 686 mm); the PM-63 with its stock out, foregrip down and its 25, and the APS with its
+    # holster-stock on (583 and 540 mm, one scale)
+    "sa26": {
+        "points": "sa26_points.json", "upright": True, "centre_on_assembled": True,
+        "assembled": [(os.path.join(MAIN_FIRE, "GunsOfTien_SA26.fbx"), n, os.path.join(MAIN_TEX, "SA26.png"), None)
+                      for n in ("SA26_BODY", "SA26_BOLT", "SA26_STOCK_DEPLOYED")]
+        + [(os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_SA26_magazines.fbx"),
+            "762x25Magazine32_SA26", os.path.join(MAIN_TEX, "762x25Magazine32_SA26.png"), "magazine")],
+        "view": TMP_VIEW, "scale": round(KIPARIS_SCALE * 686 / 590, 3), "size": MAKAROV_SIZE,
+    },
+    "sa24": {
+        "points": "sa26_points.json", "upright": True, "centre_on_assembled": True,
+        "assembled": [(os.path.join(MAIN_FIRE, "GunsOfTien_SA24.fbx"), "SA24_BODY", os.path.join(MAIN_TEX, "SA24.png"), None),
+                      (os.path.join(MAIN_FIRE, "GunsOfTien_SA26.fbx"), "SA26_BOLT", os.path.join(MAIN_TEX, "SA26.png"), None),
+                      (os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_SA26_magazines.fbx"),
+                       "762x25Magazine32_SA26", os.path.join(MAIN_TEX, "762x25Magazine32_SA26.png"), "magazine")],
+        "view": TMP_VIEW, "scale": round(KIPARIS_SCALE * 686 / 590, 3), "size": MAKAROV_SIZE,
+    },
+    "pm63": {
+        "points": "pm63_points.json", "upright": True, "centre_on_assembled": True,
+        "assembled": [(os.path.join(MAIN_FIRE, "GunsOfTien_PM63.fbx"), n, os.path.join(MAIN_TEX, "PM63.png"), None)
+                      for n in ("PM63_BODY", "PM63_SLIDE", "PM63_DEPLOYED")]
+        + [(os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_PM63_magazines.fbx"),
+            "9x18Magazine25_PM63", os.path.join(MAIN_TEX, "9x18Magazine15_PM63.png"), "magazine")],
+        "view": TMP_VIEW, "scale": KIPARIS_SCALE, "size": MAKAROV_SIZE,
+    },
+    "aps": {
+        "points": "aps_points.json", "upright": True, "centre_on_assembled": True,
+        "assembled": [(os.path.join(MAIN_FIRE, "GunsOfTien_APS.fbx"), n, os.path.join(MAIN_TEX, "APS.png"), None)
+                      for n in ("APS_BODY", "APS_SLIDE")]
+        + [(os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_APS_magazines.fbx"), "9x18Magazine20_APS",
+            os.path.join(MAIN_TEX, "9x18Magazine20_APS.png"), None),
+           (os.path.join(MAIN_MEDIA, "models_X/weapons/parts/GunsOfTien_APS_Stock.fbx"), "APS_STOCK",
+            os.path.join(MAIN_TEX, "APS_Stock.png"), "stock")],
+        "view": TMP_VIEW, "scale": KIPARIS_SCALE, "size": MAKAROV_SIZE,
+    },
     # the main mod's Uzis (preview10): (gun, stock folded, magazine)
     "uzi": {"uzi": ("UZI", True, "9x19Magazine32_UZI"), "view": UZI_VIEW, "scale": UZI_SCALE, "size": UZI_SIZE},
     "miniuzi": {"uzi": ("MINIUZI", False, "9x19Magazine20_UZI"), "view": UZI_VIEW, "scale": UZI_SCALE,

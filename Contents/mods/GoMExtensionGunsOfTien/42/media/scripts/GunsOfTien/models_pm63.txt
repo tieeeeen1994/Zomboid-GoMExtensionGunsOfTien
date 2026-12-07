@@ -1,0 +1,42 @@
+module GunsOfTien {
+
+    model PM63 {
+        mesh     = weapons/firearms/GunsOfTien_PM63|PM63_BODY,
+        texture  = weapons/GunsOfTien/PM63,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1176 -0.0177, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = -0.0209 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment magazine { offset = 0.0000 0.0127 -0.0048, rotate = -180.0000 0.0000 -180.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0335 0.0000, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model PM63_SLIDE {
+        mesh     = weapons/firearms/GunsOfTien_PM63|PM63_SLIDE,
+        texture  = weapons/GunsOfTien/PM63,
+        cullFace = None,
+    }
+
+    model PM63_FOLDED {
+        mesh     = weapons/firearms/GunsOfTien_PM63|PM63_FOLDED,
+        texture  = weapons/GunsOfTien/PM63,
+        cullFace = None,
+    }
+
+    model PM63_DEPLOYED {
+        mesh     = weapons/firearms/GunsOfTien_PM63|PM63_DEPLOYED,
+        texture  = weapons/GunsOfTien/PM63,
+        cullFace = None,
+    }
+
+    model 9x18Magazine15_PM63 {
+        mesh     = weapons/magazines/GunsOfTien_PM63_magazines|9x18Magazine15_PM63,
+        texture  = weapons/GunsOfTien/9x18Magazine15_PM63,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model 9x18Magazine25_PM63 {
+        mesh     = weapons/magazines/GunsOfTien_PM63_magazines|9x18Magazine25_PM63,
+        texture  = weapons/GunsOfTien/9x18Magazine15_PM63,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+}

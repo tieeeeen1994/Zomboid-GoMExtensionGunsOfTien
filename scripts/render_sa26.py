@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 MEDIA = os.path.join(ROOT, "Contents/mods/GoMExtensionGunsOfTien/42/media")
 TEX = os.path.join(MEDIA, "textures/weapons/GunsOfTien")
-OUT = sys.argv[sys.argv.index("--") + 1]
+OUT = os.path.abspath(sys.argv[sys.argv.index("--") + 1])      # Blender on Windows resolves a relative path at the drive root
 
 
 def load(path, texture, keep):
@@ -44,13 +44,16 @@ def load(path, texture, keep):
     return found
 
 
+UPRIGHT = Matrix.Diagonal((-1.0, 1.0, -1.0, 1.0))      # the guns are exported upside down (held like a pistol)
+
+
 def place(o, point=None):
     mat = Matrix.Identity(4)
     if point:
         rx, ry, rz = [math.radians(a) for a in point.get("rotate", [0, 0, 0])]
         mat = (Matrix.Translation(Vector(point["offset"])) @ Matrix.Rotation(rx, 4, 'X')
                @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Rotation(rz, 4, 'Z'))
-    o.matrix_world = mat @ Matrix.Diagonal((1.0, 1.0, -1.0, 1.0))
+    o.matrix_world = UPRIGHT @ mat @ Matrix.Diagonal((1.0, 1.0, -1.0, 1.0))
 
 
 def show_only(objs):
@@ -125,6 +128,18 @@ def main():
         cL = (ph["x0"] - 1280.0) / s_px                       # the photo's middle column, as L
         cH = bore + (ph["y0"] - 853.5) / s_px                 # the photo's middle row, as H
         render("sa26_photo_right" + tag, (1, 0, 0), Vector((0.0, (L0 - cL) * k, (cH - H0) * k)), 2560 / s_px * k, w, h)
+    # the vz. 24: the same views, and the Prague museum photo's frame (left side, 1201 x 1200 at 1.704 px a mm, L 0
+    # at x 22.8 with the builder's 3 mm shift, the bore at y 486)
+    b24 = load(fbx.replace("SA26", "SA24"), os.path.join(TEX, "SA24.png"), "SA24_BODY")
+    place(b24)
+    show_only([b24, bolt, mag])
+    c24 = Vector((0.0, (L0 - 345.0) * k, (40.0 - H0) * k))
+    for name, d, s in VIEWS:
+        render("sa24_" + name, d, c24, (740 if s == 1.0 else 880) * k * s, 1600, 760 if name in ("left", "right", "top") else 950)
+    render("sa24_rear", (0, 1, 0), Vector((0.0, 0.0, (40.0 - H0) * k)), 300 * k, 900, 900)
+    s24 = 1.704
+    render("sa24_photo_left", (-1, 0, 0), Vector((0.0, (L0 - (600.5 - 22.8) / s24) * k, (bore - (600.0 - 486.0) / s24 - H0) * k)),
+           1201 / s24 * k, 2402, 2400)
 
 
 main()

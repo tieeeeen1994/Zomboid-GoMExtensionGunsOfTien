@@ -1,4 +1,4 @@
-"""Sa vz. 26 submachine gun model and textures for GoM Extension: Guns of Tien (Blender 5.2, headless).
+"""Sa vz. 26 and vz. 24 submachine gun models and textures for GoM Extension: Guns of Tien (Blender 5.2, headless).
 
     blender -b --factory-startup -P scripts/build_sa26.py -- [--size 1024] [--samples 48]
 
@@ -7,6 +7,8 @@ Writes (M = Contents/mods/GoMExtensionGunsOfTien/42/media):
                                                                SA26_STOCK_FOLDED
     M/models_X/weapons/magazines/GunsOfTien_SA26_magazines.fbx 762x25Magazine32_SA26
     M/textures/weapons/GunsOfTien/SA26.png                      512
+    M/models_X/weapons/firearms/GunsOfTien_SA24.fbx            SA24_BODY (the same receiver with the wooden stock)
+    M/textures/weapons/GunsOfTien/SA24.png                      512
     M/textures/weapons/GunsOfTien/762x25Magazine32_SA26.png     128
     scripts/sa26_points.json                                   attachment points (game space)
 
@@ -27,6 +29,14 @@ Profiles in (L, H) mm: L back from the muzzle, H up with the bore at 100, read o
 ... 2355 634.5 3.308 ... --flip; references/sa26/grids/g_*.png). Widths from the top view raw/mz_002.jpg and the 3/4
 views (docs/tok_mak_coverage.md): the stock folds along the LEFT side (raw/mz_004.jpg), the port is on the right.
 Guesses, named: the frame 38, grip 29 and magazine 22.5 wide, the butt plate 12 thick.
+
+The vz. 24 (SA24_BODY) is the same receiver, frame and block under the tube's rear (the Prague museum's photo shows
+the block on the wooden-stocked gun too: the stock butts against its back) without the hinge pin, with the wooden
+stock, its through bolt, the sling slot with its bar and the steel butt plate. Read off
+references/sa26/search/samopal_vz_24_wooden_stock/02.jpg (left side, 1201 px, 1.704 px a mm from its 686 mm) on
+references/sa26/grids/v24_stock.png and v24_socket.png, moved 3 mm back to sit against this model's block (that
+photo's receiver reads 1.5 % longer than the measuring photo's: the gun then comes to 682 mm). Guesses, named: the
+stock 34 mm wide and its right side, top and rear, which no photo shows (built as the left mirrored).
 """
 
 import sys as _sys
@@ -42,6 +52,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "post93"))
 import build_mp7 as kit  # noqa: E402
+from mathutils import Matrix  # noqa: E402
 
 MEDIA = os.path.join(kit.ROOT, "Contents/mods/GoMExtensionGunsOfTien/42/media")
 TEX_DIR = os.path.join(MEDIA, "textures/weapons/GunsOfTien")
@@ -53,7 +64,7 @@ MAG = "762x25Magazine32_SA26"
 K = 0.000603
 K_OLD = 0.00065
 kit.K = K
-MATS = ["steel", "metal", "dark", "mag", "brown", "block", "bolt"]
+MATS = ["steel", "metal", "dark", "mag", "brown", "block", "bolt", "wood"]
 kit.MATS[:] = MATS
 
 BORE = 100.0
@@ -61,7 +72,8 @@ R_TUBE, R_CAP, R_BARREL = 19.2, 21.5, 5.75
 REAR = 445.5                                # the rear cap's dome
 TUBE_REAR, TUBE_FRONT = 420.0, 103.0
 TRIGGER_L = 262.0
-L0, H0 = TRIGGER_L + 57.5, BORE - 16.0      # GoM's M24 rule for a straight stock (build_ppsh41.py, build_m3.py)
+L0, H0 = 335.6, 67.5                        # the rear-top of the grip: both guns are held like the Uzi (user, 2026-12-08:
+                                            # "Both Sa held like Uzi"), built upright and turned at export (build_uzi.py)
 LEAN = math.radians(5.0)                    # the grip and magazine lean forward going down
 FRAME_HALF, FOREND_HALF, GRIP_HALF, HOUSING_HALF, MAG_HALF = 19.0, 17.0, 14.5, 12.6, 11.25
 PORT = (322.0, 281.0, 18.0, 82.0)           # ejection port, upper right: L rear, L front, angles from level (degrees)
@@ -141,46 +153,80 @@ FOREND = [(116, 81), (116, 55), (118, 51.5), (219, 51.5), (221, 53.5), (221, 81)
 FRONT_PLATE = [(114.5, 80.5), (114.5, 58), (116, 56.5), (131.5, 56.5), (131.5, 80.5)]   # the loader's bracket (right)
 FOREND_LEFT = [(105, 81), (105, 63), (107.5, 56.5), (112, 52.8), (118, 51.5), (131, 51.5), (131, 81)]
 FRONT_BLOCK = [(105, 80.5), (105, 73.5), (115, 73.5), (115, 80.5)]
-HOUSING_TOP = [(220, 81), (220, 52), (225.5, 51), (226.5, 62), (229, 66), (235, 67.5), (279, 67.5), (283, 69.5),
-               (300, 67.2), (336, 65.5), (338, 68), (338, 81)]
+HOUSING_TOP = [(218, 81), (218, 51.6), (225.5, 51), (226.5, 62), (229, 66), (235, 67.5), (279, 67.5), (283, 69.5),
+               (300, 67.2), (334, 65.6), (336, 63.4), (339, 63.4), (339, 81)]      # its rear end inside the block
 LOADER = [(131, 80.2), (131, 60), (133.5, 56), (219.5, 56), (219.5, 80.2)]      # the clip loader's steel plate (right)
-GUARD = [(225.5, 52), (227, 46.5), (230, 42), (235, 39.5), (241, 38.8), (269, 38.8), (274, 40), (277.5, 44),
-         (279.2, 50), (280, 58), (280.5, 64)]
+# the guard's rear leg lies on the housing's front face and runs up into the frame (references/sa26/grids/
+# guard_housing_5x.png; user, 2026-12-08: "how about the Sa trigger guard?" - it ended 3.5 mm short, in mid-air)
+GUARD = [(225.5, 52), (227, 46.5), (230, 42), (235, 39.5), (241, 38.8), (262, 39.0), (268, 39.2), (271.0, 40.2),
+         (273.0, 41.8), (274.5, 43.6), (275.7, 45.4), (276.3, 47.2), (277.3, 51), (277.9, 56), (278.1, 62),
+         (278.1, 68.5)]            # the leg's middle = the photo's inner edge by row (scripts/gap_scan.py's rows) + 0.65
 # the trigger: a crescent of even width, its middle behind its top and its tip (read at 6x: references/sa26/grids/trigger_6x_pass4.jpg)
 TRIGGER = [(264.7, 68.5), (266.3, 61.5), (267.1, 56.0), (266.3, 50.6), (263.0, 45.2), (259.2, 42.4), (257.0, 42.0),
            (256.4, 42.9), (257.6, 43.8), (260.9, 47.9), (262.8, 52.8), (263.0, 57.1), (261.9, 61.5), (259.8, 68.5)]
-SAFETY = [(268.2, 68.5), (268.4, 61), (270, 58.6), (275.5, 58.2), (277.4, 60.5), (277.6, 68.5)]
-MAG_HOUSING = [(281.5, 66), (275.6, -8.0), (291.5, -8.5), (299.5, 66)]
+SAFETY = [(265.6, 68.5), (265.8, 61), (267.5, 58.6), (275.5, 58.2), (278.0, 60.2), (278.2, 68.5)]     # from the trigger to the guard's leg
+# the housing's front: upright, with a step forward at the guard's foot (not one slanted line, as first built).
+# Its top runs up into the frame (underside H 67.2-69.5 here): at 66 the magazine's lighter top and a hole showed
+# between housing and frame (user, 2026-12-08: "cover the whole thing with the darker one")
+MAG_HOUSING = [(278.6, 72), (278.4, 58), (277.3, 51), (276.3, 47.2), (275.0, 44.4), (274.4, 42.5), (274.4, 39.6),
+               (274.6, 20), (275.0, 0), (275.2, -8.0),    # under the guard's leg the front follows the leg: no slit
+               (291.5, -8.5), (299.5, 66), (299.5, 72)]
 GRIP = [(297.2, 67.5), (335.6, 67.5), (335.2, 63.5), (333.2, 55), (330.8, 46), (329.2, 40.5), (328, 35), (327.2, 28), (328, 21),
         (331, 18), (335, 16.5), (336.6, 10), (336.6, 2), (334.5, -4), (329.5, -9.2), (322, -11.5), (306, -12.6),
         (291.5, -12), (290, -8)]
 GRIP_CATCH = [(326.2, 36.5), (329.4, 36), (331, 18.8), (327.6, 18)]
-HINGE_TOP = [(340, 93), (340, 80), (376, 80), (376, 93)]
-HINGE_BLOCK = [(340, 81), (340, 63.6), (373, 61), (375, 62.2), (375, 81)]
+HINGE_TOP = [(337, 93), (337, 80), (376, 80), (376, 93)]
+# the block's front lies on the housing's rear (photo: L 338, no gap; first built at 340 against a housing that
+# ended at 338: daylight between them; user, 2026-12-08: "join this together as well")
+HINGE_BLOCK = [(337, 81), (337, 63.6), (373, 61), (375, 62.2), (375, 81)]
 REAR_BASE = [(353.5, 109), (353.5, 119.5), (355, 121.2), (368, 123.6), (373, 126), (376, 126), (377.5, 123.5),
              (377.5, 109)]
 REAR_LEAF = [(373.5, 125.8), (374, 131.8), (370, 131.8), (361, 129.2), (356.5, 127.3), (355.6, 125), (357, 121.8)]
 HANDLE = [(221.5, 118), (221.8, 124), (223.8, 133.4), (228.4, 134), (229, 125), (229, 118)]
-HOOP_EAR = [(104, 115.5), (104.6, 124), (103.4, 130), (100.5, 133.8), (96, 134.4), (93, 132.6), (89.5, 126.5),
-            (86.6, 120.5), (85.8, 115.5)]                    # the front sight's hoop from the side: wide at the tube, narrow over the post
-HOOP = (101.5, 92.0, 121.5, 12.6, 2.4)      # its top: L rear, L front, centre H, outer radius, thick
-ARM_TOP = [(376, 77.5), (450, 70), (540, 56), (600, 45.5), (628, 40.5), (636, 41)]
-ARM_BOTTOM = [(636, 24.5), (628, 26), (600, 36), (540, 46.5), (450, 58.5), (376, 66)]
-PLATE = [(664, 34), (663, 37.5), (659, 40.5), (655, 44), (646.5, 44.5), (641, 41), (636.5, 38), (634.5, 34),
-         (634.5, 0), (633, -25), (631.5, -41), (633.5, -45.5), (638, -47.5), (650, -48), (658, -47), (662.5, -43.5),
-         (664, -36), (663.5, 0), (663, 20)]
-SLOTS = [15.0, 6.5, -2.0, -11.0, -19.5, -28.0, -36.5]
+# the front sight's hoop: a steel strip bent into an upside-down U across the front cap, its two legs straight and
+# its top round (the measuring photo's columns, scripts/sa26_edges.py: the top at H 134 from L 88 to 102, square
+# ends; the muzzle close-up search/..._muzzle_front_view_barrel_nut/19.jpg): L rear, L front, the round top's
+# centre H, outer radius, thick, the legs' feet
+HOOP = (103.5, 85.7, 121.5, 12.6, 2.4, 107.5)
+# the stock's arm, 12.7 mm tall all along: two rails with a sunk web between them on both faces (the measuring
+# photo and the museum's left side), bending down behind the rear cap. Its top edge, read by column.
+ARM_TOP = [(376, 77.3), (416, 73.2), (440, 70.6), (452, 69.0), (500, 60.2), (548, 51.5), (596, 42.7), (620, 38.5),
+           (636, 37.4)]
+ARM_TALL, ARM_RAIL, ARM_WEB = 12.7, 2.6, 0.9
+# the butt plate, read by row and column: a flat top with a notch at its rear corner and a low tab on it, the
+# front edge straight, the rear one a little hollow
+PLATE = [(663.3, 35.5), (659.4, 35.5), (659.2, 39.0), (657.6, 41.0), (653.4, 41.6), (652.3, 43.6), (651.2, 44.5),
+         (646.2, 44.5), (644.8, 43.2), (643.4, 41.8), (640, 40.9), (637, 39.3), (634.2, 37.2), (632.2, 33),
+         (631.2, 18), (630.9, 0), (630.3, -12), (630.0, -24), (630.3, -36), (631, -42), (632.6, -45.6), (636, -47.9),
+         (644, -48.9), (652, -48.5), (656.5, -47.4), (659.8, -45), (661.4, -41), (661.4, -36), (660.8, -24),
+         (660.5, -12), (660.8, 0), (661.4, 12), (662.6, 24), (663.2, 30)]
+# the vz. 24's wooden stock (left side, the museum photo): top under the tube and cap, the comb, the wood's end at
+# the butt plate, the belly back up to the block. Its top runs 3 mm up into the tube (underside H 81): the photo's
+# wood lies tight against the tube and cap, and at 78.5 daylight showed between stock and gun (user, 2026-12-08)
+WOOD = [(373, 84), (424, 84), (428.5, 80.5), (431, 75.2), (434, 73.5), (443, 69), (450, 66), (458, 63.8), (465, 62.4),
+        (480, 61.3), (495, 60.1), (510, 58.9), (525, 57.8), (555, 56.2), (600, 54.3), (630, 52.7), (673.2, 50.2), (663.7, -68.5), (645, -61.7), (600, -41.7), (540, -15.9), (480, 9.3), (420, 35.2),
+        (384, 51.0), (377.2, 55.4), (375.7, 58.5), (375.3, 60.5), (373, 62.5)]       # the belly by its bright edge: the shadow under it is not stock
+WOOD_PLATE = [(673.2, 50.6), (679, 49.6), (681.6, 47.5), (682.2, 44), (680.9, 30), (676.2, 0), (673.8, -30),
+              (672.1, -55), (671.0, -66), (669.5, -69.3), (663.7, -69.3)]
+# the sling's mortise, painted (blind: the photo shows its dark floor, not the wall behind the gun): the deep
+# pocket, the bar across it, the shallow bed behind the bar; each L, L, H, H
+SLING_SLOT = (614.0, 643.6, -10.2, 18.5)
+SLING_BAR = (643.6, 646.8, -15.0, 21.0)
+SLING_BED = (646.8, 667.0, -13.0, 14.7)
+WOOD_BOLT = (408.0, 59.5, 8.5)                                                  # the through bolt's head: L, H, radius
+WOOD_HALF = 17.0
+SLOTS = [14.4, 5.7, -2.9, -11.7, -20.0, -28.8, -37.7]
 
 
 def slot(c, taper):
-    """One of the butt plate's slots: 21 x 4.2 mm with round ends."""
-    a, z, r = 637.0 - taper + 2.1, 658.0 - taper - 2.1, 2.1
+    """One of the butt plate's slots: 17.8 x 3.6 mm with round ends."""
+    a, z, r = 638.6 - taper + 1.8, 656.4 - taper - 1.8, 1.8
     right = [(z + r * math.sin(math.radians(t)), c + r * math.cos(math.radians(t))) for t in range(0, 181, 36)]
     left = [(a - r * math.sin(math.radians(t)), c - r * math.cos(math.radians(t))) for t in range(0, 181, 36)]
     return right + left
 
 
-def build_body():
+def build_body(name="SA26_BODY", wooden=False):
     b = kit.Builder()
     # the receiver tube, its knurled rear cap, the barrel nut's band and latch, the front cap, the barrel
     lathe_y(b, BORE, [(TUBE_REAR + 0.5, 0.0), (TUBE_REAR + 0.5, R_TUBE), (TUBE_FRONT, R_TUBE), (TUBE_FRONT, 0.0)], seg=32)
@@ -191,17 +237,23 @@ def build_body():
                           (rf, R_TUBE + 0.2), (rf, 0.0)], seg=32)
     b.lathe("x", (0.0, L0 - 112.6, 108.6 - H0), [(-R_TUBE - 2.4, 0.0), (-R_TUBE - 2.4, 1.8), (-R_TUBE - 1.6, 2.6),
                                                   (-R_TUBE + 2.0, 2.6), (-R_TUBE + 2.0, 0.0)], seg=10, mat="metal")
-    lathe_y(b, BORE, [(103.5, 0.0), (103.5, 18.6), (86.4, 18.6), (86.0, 17.0), (85.4, 17.8), (80.4, 17.8),
-                      (79.2, 16.6), (78.2, 12.5), (76.2, 7.0), (75.5, 6.2), (75.5, 0.0)], seg=28)
+    # ahead of the tube: a shoulder down to the collar the hoop stands on, then the nut's flange (the flange's top at
+    # H 115.6 in the measuring photo; the collar lower than the tube in the muzzle close-up, the hoop's wall down to H 113.5)
+    lathe_y(b, BORE, [(103.6, 0.0), (103.6, 18.6), (102.4, 16.6), (101.2, 14.9), (100.2, 14.4), (86.2, 14.4),
+                      (85.6, 15.6), (80.6, 15.6), (79.4, 14.6), (78.4, 12.6), (77.0, 10.7), (76.2, 7.0), (75.5, 6.2),
+                      (75.5, 0.0)], seg=28)
     lathe_y(b, BORE, [(76.5, 0.0), (76.5, 5.2), (70.5, 5.2), (70.5, 0.0)], seg=18, mat="metal")
     lathe_y(b, BORE, [(71.0, 0.0), (71.0, R_BARREL), (1.0, R_BARREL), (0.0, R_BARREL - 1.0), (0.0, 0.0)], seg=18,
             mat="metal")
-    slab(b, [(86.5, 86.5), (78.5, 86.5), (78.5, 83.4), (86.5, 83.4)], half=2.6, bevel=0.6)      # the cap's lug
+    slab(b, [(81.0, 87.0), (77.6, 87.0), (77.6, 83.8), (81.0, 83.8)], half=2.6, bevel=0.6)      # the cap's lug
     # the front sight: a hoop across the tube round the post
-    hr, hf, hH, ro, th = HOOP
-    for s in (1, -1):
-        slab(b, HOOP_EAR, half=th / 2, bevel=0.5, x0=s * (ro - th / 2 - 0.4))
-    arc_band(b, hr, hf, ro - th, ro, 22.0, 158.0, H=hH, steps=12, bevel=0.5)
+    hr, hf, hH, ro, th, foot = HOOP
+
+    def u_bend(r, n=16):
+        return [(r * math.cos(math.radians(180.0 * i / n)), hH - H0 + r * math.sin(math.radians(180.0 * i / n)))
+                for i in range(n + 1)]
+    b.prism("y", [(ro, foot - H0)] + u_bend(ro) + [(-ro, foot - H0), (th - ro, foot - H0)] + u_bend(ro - th)[::-1]
+            + [(ro - th, foot - H0)], L0 - hr, L0 - hf, mat="steel", bevel=0.7)
     slab(b, [(97, 118), (97, 128.5), (94, 128.5), (94, 118)], half=1.1, bevel=0.3, mat="metal")
     # the rear sight: its saddle on the tube and the four-position leaf
     slab(b, REAR_BASE, half=11.5, bevel=2.0, res=1)
@@ -229,11 +281,18 @@ def build_body():
     # the stock's hinge block under the tube's rear, its pin on the left
     slab(b, HINGE_TOP, half=R_TUBE + 1.2, bevel=1.2, res=0, mat="block")
     slab(b, HINGE_BLOCK, half=16.5, bevel=1.2, res=0, mat="block")
-    pL, pH, px = PIN
-    b.lathe("z", (px, L0 - pL, 0.0), [(61.0 - H0, 0.0), (61.0 - H0, 3.2), (82.0 - H0, 3.2), (82.0 - H0, 0.0)],
-            seg=10, mat="metal")
-    b.box(16.0, px + 3.4, L0 - 376.0, L0 - 366.0, 63.0 - H0, 80.0 - H0, mat="block", bevel=0.8)
-    return b.to_object("SA26_BODY")
+    if wooden:
+        slab(b, WOOD, half=WOOD_HALF, bevel=5.0, res=2, mat="wood")
+        slab(b, WOOD_PLATE, half=WOOD_HALF + 0.5, bevel=1.6, res=1, mat="steel")
+        bL, bH, br = WOOD_BOLT
+        b.lathe("x", (0.0, L0 - bL, bH - H0), [(-WOOD_HALF - 0.6, 0.0), (-WOOD_HALF - 0.6, br), (WOOD_HALF + 0.6, br),
+                                                (WOOD_HALF + 0.6, 0.0)], seg=14, mat="metal")
+    else:
+        pL, pH, px = PIN
+        b.lathe("z", (px, L0 - pL, 0.0), [(61.0 - H0, 0.0), (61.0 - H0, 3.2), (82.0 - H0, 3.2), (82.0 - H0, 0.0)],
+                seg=10, mat="metal")
+        b.box(16.0, px + 3.4, L0 - 376.0, L0 - 366.0, 63.0 - H0, 80.0 - H0, mat="block", bevel=0.8)
+    return b.to_object(name)
 
 
 def build_bolt():
@@ -264,18 +323,22 @@ def hanging(L, H):
 
 def build_stock(name, fold):
     b = kit.Builder()
-    arm = ARM_TOP + ARM_BOTTOM
+    def rail(d0, d1):
+        return [(L, H - d0) for L, H in ARM_TOP] + [(L, H - d1) for L, H in ARM_TOP][::-1]
+    arm = [(rail(0.0, ARM_RAIL), ARM_HALF), (rail(ARM_TALL - ARM_RAIL, ARM_TALL), ARM_HALF),
+           (rail(ARM_RAIL - 0.4, ARM_TALL - ARM_RAIL + 0.4), ARM_WEB)]
     plate = PLATE
-    slots = [slot(c, 0.045 * (15.0 - c)) for c in SLOTS]
+    slots = [slot(c, 0.03 * (SLOTS[0] - c)) for c in SLOTS]
     bolt = PLATE_BOLT
     x_arm = ARM_X_OPEN
     if fold:
-        arm = [folded(L, H) for L, H in arm][::-1]
+        arm = [([folded(L, H) for L, H in o][::-1], half) for o, half in arm]
         plate = [hanging(L, H) for L, H in plate][::-1]
         slots = [[hanging(L, H) for L, H in s][::-1] for s in slots]
         bolt = folded(*bolt)
         x_arm = ARM_X_FOLDED
-    slab(b, arm, half=ARM_HALF, bevel=0.8, res=0, mat="steel", x0=x_arm)
+    for outline, half in arm:
+        slab(b, outline, half=half, bevel=0.6 if half > 1.0 else 0.0, res=0, mat="steel", x0=x_arm)
     slab(b, plate, slots, half=PLATE_HALF, bevel=0.8, res=0, mat="steel", x0=x_arm)
     c = (0.0, L0 - bolt[0], bolt[1] - H0)
     b.lathe("x", c, [(x_arm - PLATE_HALF - 0.8, 0.0), (x_arm - PLATE_HALF - 0.8, 7.0), (x_arm + PLATE_HALF + 0.8, 7.0),
@@ -305,7 +368,7 @@ def build_magazine():
 
 
 BASE = {"steel": (80, 85, 90), "metal": (60, 62, 64), "dark": (70, 72, 74), "mag": (98, 97, 90),
-        "brown": (108, 62, 40), "block": (116, 117, 114), "bolt": (150, 147, 138)}
+        "brown": (108, 62, 40), "block": (116, 117, 114), "bolt": (150, 147, 138), "wood": (160, 104, 44)}
 
 
 def common(maps, col, mat):
@@ -336,7 +399,7 @@ def paint(maps, kind):
         rr = np.hypot(x, H - BORE)
         ang = np.degrees(np.arctan2(H - BORE, -x))          # up from level, on the right side
         # the rear cap's knurled band, the bore, the barrel nut's band
-        col[steel & (L > 434.0) & (L < 440.2) & (rr > R_CAP - 0.6) & (np.mod(np.degrees(np.arctan2(H - BORE, x)), 4.0) < 1.8)] *= 0.5
+        col[steel & (L > 434.0) & (L < 440.2) & (rr > R_CAP - 0.6) & (np.mod(np.degrees(np.arctan2(H - BORE, x)), 7.5) < 3.4)] *= 0.5
         col[steel & (L > 434.0) & (L < 440.2) & (rr > R_CAP - 0.6)] *= 1.35
         col[metal & side & (L > 355.5) & (L < 374.0) & (H > 122.0) & (np.mod(L, 2.2) < 0.9)] *= 0.55      # the rear sight's ribs
         col[metal & (rr < 3.9) & (L < 1.6)] = 8
@@ -379,6 +442,21 @@ def paint(maps, kind):
         col[metal & (np.abs(n[..., 1]) > 0.6) & (L > 354.0) & (L < 374.5) & (np.abs(x) < 1.1) & (H > 128.2)] = 12
         col[steel & (x < 0) & (rr > R_TUBE - 0.5) & (rr < R_TUBE + 0.3) & (L > 385.0) & (L < 396.5) & (np.abs(H - 87.0) < 0.8)] = 14
         col[steel & (L > 419.0) & (L < 422.5) & (rr > R_CAP - 0.5) & (np.abs(H - 101.0) < 5.0) & (x < 0)] *= 1.5
+        # the vz. 24's stock: grain along it, the bolt head's slot, the sling bed behind the bar
+        wood = mat == MATS.index("wood")
+        if wood.any():
+            q = p * np.array([1.0, 0.1, 0.6], np.float32)
+            grain = kit.vnoise(q, 1.1, 11) * 0.6 + kit.vnoise(q, 0.45, 12) * 0.4
+            col[wood] *= (0.72 + 0.56 * grain)[wood][..., None]
+            col[wood & (kit.vnoise(q, 0.3, 13) > 0.78)] *= 1.25           # light flecks
+            bL, bH, br = WOOD_BOLT
+            d = np.hypot(L - bL, H - bH)
+            col[metal & side & (d < br) & (np.abs(H - bH) < 0.8)] = 20
+            col[metal & side & (d < br)] *= 1.25
+            for (b0, b1, h0, h1), shade in ((SLING_BED, 0.5), (SLING_SLOT, 0.22)):
+                col[wood & side & (L > b0) & (L < b1) & (H > h0) & (H < h1)] *= shade
+            b0, b1, h0, h1 = SLING_BAR
+            col[wood & side & (L > b0) & (L < b1) & (H > h0) & (H < h1)] = (70, 72, 74)
     elif kind == "stock":
         st = mat == MATS.index("steel")
         col[st] *= (0.9 + 0.2 * kit.vnoise(p, 8.0, 7))[st][..., None]
@@ -418,18 +496,27 @@ def points(bounds):
         "canon": {"offset": gp(0.0, BORE), "rotate": ZERO},
         "magazine": {"offset": gp(*MAG_TOP), "rotate": ZERO},
         "bolt_fired": {"offset": [0.0, round(-BOLT_TRAVEL * K, 4), 0.0], "rotate": ZERO},
-        "world": {"offset": [round(0.02 * K / K_OLD, 4), round(0.13 * K / K_OLD, 4), 0.0],
-                  "rotate": [180.0, 0.0, 180.0]},
     }
+    # held like a pistol (build_uzi.py): everything turned with the gun, the upright magazine gets TURN, GoM's
+    # MP5K / MAC-10 floor pose, and on the back (Rifle On Back) its own points turn it upright again
+    pts = {k: kit.turned(v) for k, v in pts.items()}
+    pts["magazine"]["rotate"] = list(kit.TURN)
+    pts["world"] = {"offset": [round(-0.025 * K / 0.00072, 4), 0.0, 0.0], "rotate": ZERO}   # scaled from GoM's 0.72 SMGs
+    for name in ("rifle_back", "rifle_back_bag"):
+        pts[name] = {"offset": [0.0, 0.0, 0.0], "rotate": list(kit.TURN)}
     pts["_notes"] = {
-        "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = GoM's M24 rule for a "
-                 "straight stock: the trigger 57.5 mm ahead, the bore 16 mm over it (photo L %.1f, H %.0f)" % (L0, H0),
+        "units": "game units (0.603 of real size); +Y muzzle; held like a pistol, so modelled upside down as GoM's "
+                 "MP5K / MAC-10 and our Uzi: +Z the gun's BOTTOM, +X its RIGHT; origin = the rear-top of the grip "
+                 "(photo L %.1f, H %.1f)" % (L0, H0),
+        "rifle_back": "rifle_back / rifle_back_bag turn the upside-down model upright when it hangs in the back slot",
         "magazine": "%s, origin at the middle of its top, modelled leaning 5 degrees as it sits in the grip" % MAG,
         "stock": "SA26_STOCK_DEPLOYED / _FOLDED are modelled in place in the gun's space (GoM's MAC-10 way): no "
                  "point, drawn at the origin",
         "bolt_fired": "SA26_BOLT (the bolt in the ejection port) back %.0f mm" % BOLT_TRAVEL,
+        "sa24": "SA24_BODY (GunsOfTien_SA24.fbx, SA24.png) has the same origin and points; its stock is part of the "
+                "body, its bolt and magazine are the vz. 26's",
     }
-    pts["_extras"] = {"photo_origin_mm": [L0, H0], "bore_mm": BORE, "k": K,
+    pts["_extras"] = {"handgun_hold": True, "photo_origin_mm": [L0, H0], "bore_mm": BORE, "k": K,
                       "photo": {"file": "references/sa26/search/samopal_vz_26_top_view/02.jpg", "x0": 2355.0,
                                 "y0": 634.5, "px_per_mm": 3.308}}
     pts["_bounds"] = bounds
@@ -449,20 +536,26 @@ def main():
     body, bolt = build_body(), build_bolt()
     deployed, fold = build_stock("SA26_STOCK_DEPLOYED", False), build_stock("SA26_STOCK_FOLDED", True)
     mag = build_magazine()
+    body24 = build_body("SA24_BODY", wooden=True)
     gun = [body, bolt, deployed, fold]
     kit.unwrap(gun, 0.004)
+    kit.unwrap([body24], 0.004)
     kit.unwrap([mag], 0.01)
     os.makedirs(TEX_DIR, exist_ok=True)
     texture(gun, [[body, bolt], [body, bolt], [deployed], [fold]], ["body", "bolt", "stock", "stock"], 512,
             os.path.join(TEX_DIR, "SA26.png"))
     texture([mag], [[mag]], ["mag"], 128, os.path.join(TEX_DIR, MAG + ".png"))
-    bounds = {o.name: kit.bounds_of(o) for o in gun + [mag]}
+    texture([body24], [[body24, bolt]], ["body"], 512, os.path.join(TEX_DIR, "SA24.png"))
+    for o in gun + [body24]:                           # held like a pistol: turned 180 degrees about the bore
+        o.data.transform(Matrix.Diagonal((-1.0, 1.0, -1.0, 1.0)))
+    bounds = {o.name: kit.bounds_of(o) for o in gun + [mag, body24]}
     pts = points(bounds)
     with open(POINTS_JSON, "w") as fh:
         json.dump(pts, fh, indent=2)
         fh.write("\n")
     kit.export(gun, FBX_GUN)
     kit.export([mag], FBX_MAGS)
+    kit.export([body24], FBX_GUN.replace("SA26", "SA24"))
     for name, bd in bounds.items():
         print("%-24s tris %5d  min %s  max %s" % (name, bd["tris"], bd["min"], bd["max"]))
 

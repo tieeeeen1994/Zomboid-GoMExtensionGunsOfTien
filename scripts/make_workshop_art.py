@@ -1693,6 +1693,31 @@ def preview58(path, W=1024):
 LABEL_PKM = 0.42         # the PKM's name under its box, clear of the bipod (mirrored: the muzzle on the right)
 
 
+def preview61(path, W=1024):
+    """The main mod's Sa vz. 26 and vz. 24 (2026-12-08), as gun_pair at one scale (render_ad_guns.py "sa26": stock
+    open, "sa24"; both with the 32)."""
+    main = lambda n: os.path.join(MAIN, "item_GunsOfTien_%s.png" % n)
+    gun_pair(path, (("sa26", "SA VZ. 26", "7.62X25MM TOKAREV  ·  650 RPM  ·  FOLDING STOCK"),
+                    ("sa24", "SA VZ. 24", "7.62X25MM TOKAREV  ·  650 RPM  ·  WOODEN STOCK")),
+             [main("SA26"), main("SA24"), main("762x25Magazine32_SA26"), main("762x25_Box")],
+             "ONE 32-ROUND MAGAZINE FOR BOTH",
+             ("HELD LIKE THE UZI  ·  FOUND WITH THE RUSSIAN LOOT",), W, bottom=384, slot_y=398, gap=14,
+             header="GUNS OF MARZ EXTENSION")
+
+
+def preview62(path, W=1024):
+    """The main mod's PM-63 RAK and APS Stechkin (2026-12-08), as gun_pair at one scale (render_ad_guns.py "pm63":
+    stock out, foregrip down, its 25; "aps": with its holster-stock on)."""
+    main = lambda n: os.path.join(MAIN, "item_GunsOfTien_%s.png" % n)
+    gun_pair(path, (("pm63", "PM-63 RAK", "9X18MM MAKAROV  ·  650 RPM"),
+                    ("aps", "APS STECHKIN", "9X18MM MAKAROV  ·  SINGLE OR 750 RPM")),
+             [main("PM63"), main("9x18Magazine15_PM63"), main("9x18Magazine25_PM63"), main("APS"),
+              main("9x18Magazine20_APS"), main("APS_Holster_Stock"), main("9x18_Box")],
+             "15, 25 AND 20-ROUND MAGAZINES  ·  THE APS'S HOLSTER-STOCK",
+             ("THE PM-63'S STOCK AND FOREGRIP OPEN TOGETHER", "FOUND WITH THE RUSSIAN LOOT"), W, bottom=384,
+             slot_y=398, gap=14, header="GUNS OF MARZ EXTENSION")
+
+
 def long_over_pistol(path, heading, long_spec, pistol_spec, slots, slot_label, lines, W=1024):
     """A long gun across the top and a pistol under it at their real sizes (preview44's layout). long_spec = (render,
     its camera's game units across the render, name, numbers, where its name stands across it); pistol_spec = (render,
@@ -2275,6 +2300,10 @@ if __name__ == "__main__":
         preview57(os.path.join(ROOT, "preview57.png"))   # the main mod's Galil ARM and SAR (2026-12-02)
     if want("preview58"):
         preview58(os.path.join(ROOT, "preview58.png"))   # the main mod's PKM and Kiparis (2026-12-02)
+    if want("preview61"):
+        preview61(os.path.join(ROOT, "preview61.png"))   # the main mod's Sa vz. 26 and vz. 24 (2026-12-08)
+    if want("preview62"):
+        preview62(os.path.join(ROOT, "preview62.png"))   # the main mod's PM-63 RAK and APS Stechkin (2026-12-08)
     if want("preview59"):
         preview59(os.path.join(ROOT, "preview59.png"))   # Post-93's AN-94 (2026-12-04)
     if want("preview60"):

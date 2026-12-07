@@ -1,0 +1,6 @@
+module Base {
+    fixing Fix APS {
+        Require = GunsOfTien.APS,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

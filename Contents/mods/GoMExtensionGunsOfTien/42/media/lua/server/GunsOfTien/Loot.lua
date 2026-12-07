@@ -254,6 +254,33 @@ local KIPARIS_KIT = {
 }
 UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Russian_Rifle_Spawner", KIPARIS_KIT, "lore" }
 UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Short_SMG_Spawner", KIPARIS_KIT, "extended" }
+-- The PM-63 RAK, the Sa vz. 26 / vz. 24 and the APS Stechkin (2026-12-08) by the same rule: Warsaw Pact service guns
+-- that no American shop sold in 1993 (lore: with GoM's Russian guns; extended: the PM-63 with the short SMGs, the Sa
+-- guns with the wartime ones, the APS with the imported pistols, now and then with its holster-stock)
+local PM63_KIT = {
+    { items = { "GunsOfTien.PM63" }, maxAmountChance = 1 },
+    { items = { "GunsOfTien.9x18Magazine15_PM63", "GunsOfTien.9x18Magazine25_PM63" }, maxAmountChance = 6 },
+    { items = { "GunsOfTien.9x18_Box" }, maxAmountChance = 6 },
+}
+UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Russian_Rifle_Spawner", PM63_KIT, "lore" }
+UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Short_SMG_Spawner", PM63_KIT, "extended" }
+for _, gun in ipairs({ "SA26", "SA24" }) do
+    local kit = {
+        { items = { "GunsOfTien." .. gun }, maxAmountChance = 1 },
+        { items = { "GunsOfTien.762x25Magazine32_SA26" }, maxAmountChance = 6 },
+        { items = { "GunsOfTien.762x25_Box" }, maxAmountChance = 6 },
+    }
+    UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Russian_Rifle_Spawner", kit, "lore" }
+    UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Oldies_Spawner", kit, "extended" }
+end
+local APS_KIT = {
+    { items = { "GunsOfTien.APS" }, maxAmountChance = 1 },
+    { items = { "GunsOfTien.9x18Magazine20_APS" }, maxAmountChance = 6 },
+    { items = { "GunsOfTien.APS_Holster_Stock" }, maxAmountChance = 1 },
+    { items = { "GunsOfTien.9x18_Box" }, maxAmountChance = 6 },
+}
+UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Russian_Rifle_Spawner", APS_KIT, "lore" }
+UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_Import_Pistol_Spawner", APS_KIT, "extended" }
 UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_HighCap_Tactical_Magazine_Spawner", {
     { items = { "GunsOfTien.9x18Magazine30_SKORPION" }, maxAmountChance = 1 },
     { items = { "GunsOfTien.9x18_Box" }, maxAmountChance = 2 },

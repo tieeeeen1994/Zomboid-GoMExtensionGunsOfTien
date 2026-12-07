@@ -29,6 +29,7 @@ GOM_EQUIVALENT = {
     'GALIL_ARM': 'FNC', 'GALIL_SAR': 'XM177',                                           # 2026-12-02
     'PKM': 'M60',
     'KIPARIS': 'MAC10',
+    'SA26': 'THOMPSON', 'SA24': 'THOMPSON', 'PM63': 'MAC10', 'APS': 'M1911',             # 2026-12-08
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -6126,6 +6127,342 @@ def kiparis():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# Sa vz. 26 / vz. 24, PM-63 RAK, APS Stechkin (user, 2026-12-07: "let's add more tokarev and makarov chambered
+# guns"; wired 2026-12-08; meshes and points: scripts/build_sa26.py, build_pm63.py, build_aps.py; registries:
+# shared/GunsOfTien/SaVz.lua, PM63.lua, APS.lua). The three submachine guns on the Kiparis's pattern (its item block
+# with their own numbers): held like a pistol on GoM's MP5K reload, the model turned, the bolt on GoM's Bolt swap,
+# hidden integrated parts for what folds.
+# - Sa vz. 26 / vz. 24 (7.62x25mm, 284 mm barrel, 650 rpm, 3.27 / 3.5 kg, one 32-round magazine; "Both Sa held like
+#   Uzi", user 2026-12-08: the Uzi's back slot, M16 handling sounds and Reloadtime 25). Damage the PPSh-41's
+#   (0.9-1.45, crit 18, RecoilDelay 14: the same round from a 269 mm barrel), the Uzi's handling (Hit 50, Aimingtime
+#   40, range 30, knock 4), weights by the Uzi's ratio (2.7 for 3.5 kg): 2.5 and 2.7; sound a little under the
+#   PPSh-41's 97 / 28 for the longer barrel: 96 / 28. The vz. 26's stock folds (GoM's MAC-10 stock stats while open);
+#   the vz. 24's wooden stock is fixed, so its numbers are the vz. 26's with the stock open (Hit 54, Aimingtime 37).
+# - PM-63 RAK (9x18mm, 152 mm barrel, 650 rpm, 1.6 kg, 15 and 25 rounds): the Kiparis's numbers (156 mm barrel,
+#   1.57 kg) with Hit 47 (it fires from an open slide that carries the sights). One toggle opens the stock and
+#   swings the foregrip down together (PM63_FOLDED / PM63_DEPLOYED, one hidden part each; the real ones move
+#   separately).
+# - APS Stechkin (9x18mm, 140 mm barrel, 20 rounds, 1.02 kg, single shots or 750 rpm): the Makarov's pattern (body
+#   + slide on GoM's Slide swap, the magazine in the gun's space). Over the Makarov (0.7-1.0, Hit 44, Aimingtime 26,
+#   RecoilDelay 13, range 18): the longer barrel and sight radius and the weight give 0.75-1.05, Hit 46, RecoilDelay
+#   12, range 20, a big gun slower to raise (Aimingtime 28); 1.02 drawn as GoM's M1911 is (1.1 for 1105 g); sound
+#   from the Makarov's 106 / 30 by sound_model.py's barrel term (5.5" against 3.7": -1.7 dB): 87 / 25. Its bakelite
+#   holster-stock is a part (PartType Stock, at the gun's `stock` point) on GoM's Beretta stock's numbers.
+NEW_SMGS = {
+    'SA26': dict(name='Sa vz. 26 Submachine Gun', file='SA26', tex='SA26', bolt='SA26_BOLT', points='sa26_points.json',
+                 cal='762x25', attach='Rifle', snd='M16', reload=25, mode='Auto', wear=200,
+                 mags=[('762x25Magazine32_SA26', 32, 0.15, 'Sa vz. 26 32Rds 7.62x25mm Magazine')], mag_file='SA26',
+                 mag_mount='SA26;SA24', stocks=('SA26_STOCK_FOLDED', 'SA26_STOCK_DEPLOYED'), stock_name='Sa vz. 26',
+                 stats=dict(min=0.9, max=1.45, crit=18.0, hit=50, aim=40, recoil=14, range=30.0, stop=2.0, weight=2.5,
+                            radius=96, volume=28, sight=SIGHT['SA26'], angle=(0.965, 0.01), knock=4.0, mag=32)),
+    'SA24': dict(name='Sa vz. 24 Submachine Gun', file='SA24', tex='SA24', bolt='SA26_BOLT', points='sa26_points.json',
+                 cal='762x25', attach='Rifle', snd='M16', reload=25, mode='Auto', wear=200,
+                 mags=[('762x25Magazine32_SA26', 32, 0.15, None)], mag_file=None, mag_mount=None, stocks=None,
+                 stats=dict(min=0.9, max=1.45, crit=18.0, hit=54, aim=37, recoil=14, range=30.0, stop=2.0, weight=2.7,
+                            radius=96, volume=28, sight=SIGHT['SA24'], angle=(0.965, 0.01), knock=4.0, mag=32)),
+    'PM63': dict(name='PM-63 RAK Submachine Gun', file='PM63', tex='PM63', bolt='PM63_SLIDE', points='pm63_points.json',
+                 cal='9x18', attach='Holster', snd='M9', reload=30, mode='Auto', wear=220,
+                 mags=[('9x18Magazine15_PM63', 15, 0.07, 'PM-63 RAK 15Rds 9x18mm Magazine'),
+                       ('9x18Magazine25_PM63', 25, 0.11, 'PM-63 RAK 25Rds 9x18mm Magazine')], mag_file='PM63',
+                 mag_mount='PM63', stocks=('PM63_FOLDED', 'PM63_DEPLOYED'), stock_name='PM-63 RAK',
+                 stats=dict(min=0.55, max=0.9, crit=25.0, hit=47, aim=24, recoil=10, range=24.0, stop=3.5, weight=1.2,
+                            radius=61, volume=17, sight=SIGHT['PM63'], angle=(0.95, 0.05), knock=2.0, mag=15)),
+}
+APS_MAG, APS_STOCK = '9x18Magazine20_APS', 'APS_Holster_Stock'
+
+
+def new_smgs():
+    here = os.path.dirname(os.path.abspath(__file__))
+    tex = 'weapons/GunsOfTien'
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    for gun, g in NEW_SMGS.items():
+        pts = json.load(open(os.path.join(here, g['points'])))
+        s = g['stats']
+        low = gun.lower()
+        models = [f"module {MODULE} {{\n", f"""
+    model {gun} {{
+        mesh     = weapons/firearms/GunsOfTien_{g['file']}|{gun}_BODY,
+        texture  = {tex}/{g['tex']},
+        cullFace = None,
+"""]
+        for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'rifle_back', 'rifle_back_bag'):
+            if name in pts:
+                models.append(m249_attachment(name, pts[name]))
+        models.append("    }\n")
+        own = [g['bolt']] if g['bolt'].startswith(gun) else []
+        for node in own + list(g['stocks'] or ()):
+            models.append(f"""
+    model {node} {{
+        mesh     = weapons/firearms/GunsOfTien_{g['file']}|{node},
+        texture  = {tex}/{g['tex']},
+        cullFace = None,
+    }}
+""")
+        if g['mag_file']:
+            for mag, _, _, _ in g['mags']:
+                models.append(f"""
+    model {mag} {{
+        mesh     = weapons/magazines/GunsOfTien_{g['mag_file']}_magazines|{mag},
+        texture  = {tex}/{g['mags'][0][0]},
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+    }}
+""")
+        models.append("}\n")
+        write(f'scripts/GunsOfTien/models_{low}.txt', ''.join(models))
+
+        w = "        ModelWeaponPart              = "
+        parts = [f"{w}MarzGuns.Bolt_Lock {MODULE}.{g['bolt']} bolt_lock bolt_lock,",
+                 f"{w}MarzGuns.Bolt_Fired {MODULE}.{g['bolt']} bolt_fired bolt_fired,"]
+        hidden = []
+        if g['stocks']:
+            hidden = [(f'{gun}_Integrated_Stock_Folded', None, f"{g['stock_name']} Integrated Stock (Folded)"),
+                      (f'{gun}_Integrated_Stock_Deployed', 0.2, f"{g['stock_name']} Integrated Stock (Deployed)")]
+            parts += [f"{w}{MODULE}.{hidden[0][0]} {MODULE}.{g['stocks'][0]} stock stock,",
+                      f"{w}{MODULE}.{hidden[1][0]} {MODULE}.{g['stocks'][1]} stock stock,"]
+        parts += [f"{w}{MODULE}.{mag} {MODULE}.{mag} magazine magazine," for mag, _, _, _ in g['mags']]
+        items = [f"module {MODULE} {{\n", f"""
+    item {gun} {{
+        MinDamage                    = {s['min']},
+        MaxDamage                    = {s['max']},
+        CriticalChance               = {s['crit']},
+        AimingPerkCritModifier       = 6,
+        CritDmgMultiplier            = 4.0,
+        HitChance                    = {s['hit']},
+        AimingPerkHitChanceModifier  = 4,
+        Aimingtime                   = {s['aim']},
+        RecoilDelay                  = {s['recoil']},
+        MaxRange                     = {s['range']},
+        AimingPerkRangeModifier      = 0,
+        MinSightRange                = {s['sight'][0]},
+        MaxSightRange                = {s['sight'][1]},
+        MinRange                     = 0.61,
+        MinAngle                     = {s['angle'][0]},
+        AimingPerkMinAngleModifier   = {s['angle'][1]},
+        JamGunChance                 = 1,
+        ConditionLowerChanceOneIn    = {g['wear']},
+        ConditionMax                 = 10,
+        PushBackMod                  = 0.3,
+        StopPower                    = {s['stop']},
+        DoorDamage                   = 5,
+        Projectilecount              = 1,
+        MaxHitcount                  = 1,
+        PiercingBullets              = false,
+        DisplayCategory              = Weapon,
+        ItemType                     = base:weapon,
+        SubCategory                  = Firearm,
+        Tags                         = base:hasmetal;base:firearm,
+        Weight                       = {s['weight']},
+        MetalValue                   = 20.0,
+        FireMode                     = {g['mode']},
+        FireModePossibilities        = Auto/Single,
+        CyclicRateMultiplier         = 1.0,
+        IsAimedFirearm               = true,
+        Ranged                       = true,
+        AmmoType                     = gunsoftien:bullet_{g['cal']},
+        AmmoBox                      = {MODULE}.{g['cal']}_Box,
+        ClipSize                     = {s['mag']},
+        MagazineType                 = {MODULE}.{g['mags'][0][0]},
+        MaxAmmo                      = {s['mag']},
+        Reloadtime                   = {g['reload']},
+        AttachmentType               = {g['attach']},
+        WeaponReloadType             = handgun,
+        SwingAnim                    = Handgun,
+        MuzzleFlashModelKey          = muzzle_flash_handgun,
+        UseEndurance                 = false,
+        MinimumSwingtime             = 0.5,
+        Swingtime                    = 0.5,
+        SwingAmountBeforeImpact      = 0.0,
+        Icon                         = GunsOfTien_{gun},
+        RunAnim                      = Run_Weapon2,
+        WeaponSprite                 = {MODULE}.{gun},
+        AimReleaseSound              = {g['snd']}AimRelease,
+        BreakSound                   = {g['snd']}Break,
+        BringToBearSound             = {g['snd']}BringToBear,
+        ClickSound                   = {g['snd']}Jam,
+        DropSound                    = M9Drop,
+        EjectAmmoStartSound          = M9EjectAmmoStart,
+        EjectAmmoSound               = M9EjectAmmo,
+        EjectAmmoStopSound           = M9EjectAmmoStop,
+        EquipSound                   = {g['snd']}Equip,
+        HitSound                     = BulletImpact,
+        ImpactSound                  = null,
+        InsertAmmoStartSound         = M9InsertAmmoStart,
+        InsertAmmoSound              = M9InsertAmmo,
+        InsertAmmoStopSound          = M9InsertAmmoStop,
+        RackSound                    = {g['snd']}Rack,
+        ShellFallSound               = M9CartridgeFall,
+        SwingSound                   = M9Shoot,
+        UnequipSound                 = {g['snd']}UnEquip,
+        SoundGain                    = 1.5,
+        SoundRadius                  = {s['radius']},
+        SoundVolume                  = {s['volume']},
+        NPCSoundBoost                = 1.5,
+        SplatBloodOnNoDeath          = true,
+        SplatNumber                  = 3,
+        SplatSize                    = 3,
+        OnCreate                     = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(parts)}
+        KnockBackOnNoDeath           = true,
+        KnockdownMod                 = {s['knock']},
+        MultipleHitConditionAffected = false,
+        ToHitModifier                = 1.5,
+    }}
+"""]
+
+        if g['mag_mount']:
+            mount = ';'.join(f'{MODULE}.{m}' for m in g['mag_mount'].split(';'))
+            for mag, r, weight, _ in g['mags']:
+                items.append(f"""
+    item {mag} {{
+        AmmoType         = gunsoftien:bullet_{g['cal']},
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTien_{mag},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = {r},
+        MountOn          = {mount},
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:riflemagazine,
+        Weight           = {weight},
+        WeightModifier   = {weight},
+        StaticModel      = {MODULE}.{mag},
+        WorldStaticModel = {MODULE}.{mag},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+""")
+        for part, weight, _ in hidden:
+            wl = f"        Weight          = {weight},\n        WeightModifier  = {weight},\n" if weight else ''
+            items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = StockIntegrated,
+{wl}        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+        items.append("}\n")
+        write(f'scripts/GunsOfTien/items_{low}.txt', ''.join(items))
+        write(f'scripts/GunsOfTien/fixing_{low}.txt', f"""module Base {{
+    fixing Fix {gun} {{
+        Require = {MODULE}.{gun},
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+        names[f'{MODULE}.{gun}'] = g['name']
+        for mag, _, _, name in g['mags']:
+            if name:
+                names[f'{MODULE}.{mag}'] = name
+        for part, _, name in hidden:
+            names[f'{MODULE}.{part}'] = name
+    names[f'{MODULE}.APS'] = 'APS Stechkin Automatic Pistol'
+    names[f'{MODULE}.{APS_MAG}'] = 'APS Stechkin 20Rds 9x18mm Magazine'
+    names[f'{MODULE}.{APS_STOCK}'] = 'APS Stechkin Holster-Stock'
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
+def aps():
+    pts = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'aps_points.json')))
+    prop2 = pts['_extras']['mag_prop2']
+    p2o = ' '.join('%.4f' % v for v in prop2['offset'])
+    p2r = ' '.join('%.4f' % v for v in prop2['rotate'])
+    tex = 'weapons/GunsOfTien'
+    models = [f"module {MODULE} {{\n", f"""
+    model APS {{
+        mesh     = weapons/firearms/GunsOfTien_APS|APS_BODY,
+        texture  = {tex}/APS,
+        cullFace = None,
+"""]
+    for name in ('muzzle', 'slide_fired', 'stock', 'world'):
+        models.append(m249_attachment(name, pts[name]))
+    models.append(f"""    }}
+
+    model APS_SLIDE {{
+        mesh     = weapons/firearms/GunsOfTien_APS|APS_SLIDE,
+        texture  = {tex}/APS,
+        cullFace = None,
+    }}
+
+    model {APS_MAG} {{
+        mesh     = weapons/magazines/GunsOfTien_APS_magazines|{APS_MAG},
+        texture  = {tex}/{APS_MAG},
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+        attachment Bip01_Prop2 {{ offset = {p2o}, rotate = {p2r}, }}
+    }}
+
+    model {APS_STOCK} {{
+        mesh     = weapons/parts/GunsOfTien_APS_Stock|APS_STOCK,
+        texture  = {tex}/APS_Stock,
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0600 0.0000, rotate = 0.0000 90.0000 0.0000, }}
+    }}
+}}
+""")
+    write('scripts/GunsOfTien/models_aps.txt', ''.join(models))
+    w = "        ModelWeaponPart              = "
+    parts = [f"{w}MarzGuns.Slide_Lock {MODULE}.APS_SLIDE slide_Lock slide_Lock,",
+             f"{w}MarzGuns.Slide_Fired {MODULE}.APS_SLIDE slide_fired slide_fired,",
+             f"{w}{MODULE}.{APS_MAG} {MODULE}.{APS_MAG} magazine magazine,",
+             f"{w}{MODULE}.{APS_STOCK} {MODULE}.{APS_STOCK} stock stock,"]
+    mk = makarov_item_text()
+    for a, c in (("item MAKAROV {{", "item APS {{"), ("MinDamage                    = 0.7,", "MinDamage                    = 0.75,"),
+                 ("MaxDamage                    = 1.0,", "MaxDamage                    = 1.05,"),
+                 ("HitChance                    = 44,", "HitChance                    = 46,"),
+                 ("Aimingtime                   = 26,", "Aimingtime                   = 28,"),
+                 ("RecoilDelay                  = 13,", "RecoilDelay                  = 12,"),
+                 ("MaxRange                     = 18.0,", "MaxRange                     = 20.0,"),
+                 ("SIGHT['MAKAROV']", "SIGHT['APS']"),
+                 ("FireMode                     = Single,\n        FireModePossibilities        = Single,",
+                  "FireMode                     = Single,\n        FireModePossibilities        = Auto/Single,\n        CyclicRateMultiplier         = 1.0,"),
+                 ("AttachmentType               = HolsterSmall,", "AttachmentType               = Holster,"),
+                 ("Weight                       = 0.73,", "Weight                       = 1.02,"),
+                 ("{MAKAROV_MAG}", "{APS_MAG}"), ("MaxAmmo          = 8,", "MaxAmmo          = 20,"),
+                 ("MountOn          = {MODULE}.MAKAROV,", "MountOn          = {MODULE}.APS,"),
+                 ("Weight           = 0.05,\n        WeightModifier   = 0.05,", "Weight           = 0.1,\n        WeightModifier   = 0.1,")):
+        assert a in mk, a
+        mk = mk.replace(a, c)
+    mk = mk.replace("MAKAROV", "APS").replace("ClipSize                     = 8,", "ClipSize                     = 20,")
+    mk = mk.replace("MaxAmmo                      = 8,", "MaxAmmo                      = 20,")
+    mk = mk.replace("SoundRadius                  = 106,", "SoundRadius                  = 87,").replace("SoundVolume                  = 30,", "SoundVolume                  = 25,")
+    item = eval('f"""' + mk + '"""', dict(globals(), parts=parts, APS_MAG=APS_MAG))
+    item = item.rstrip().rstrip('}') + f"""
+    item {APS_STOCK} {{
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_{APS_STOCK},
+        Weight           = 0.5,
+        WeightModifier   = 0.5,
+        MountOn          = {MODULE}.APS,
+        PartType         = Stock,
+        WorldStaticModel = {MODULE}.{APS_STOCK},
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }}
+}}
+"""
+    write('scripts/GunsOfTien/items_aps.txt', item)
+    write('scripts/GunsOfTien/fixing_aps.txt', f"""module Base {{
+    fixing Fix APS {{
+        Require = {MODULE}.APS,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+
+
+def makarov_item_text():
+    """The Makarov's item template (makarov()'s f-string source, unformatted), for the APS to be written from."""
+    src = open(os.path.abspath(__file__), encoding='utf-8').read()
+    a = src.index('    item = f"""module {MODULE} {{\n\n    item MAKAROV {{')
+    z = src.index('"""\n    write(\'scripts/GunsOfTien/items_makarov.txt\', item)', a)
+    return src[a + len('    item = f"""'):z]
+
+
 if __name__ == '__main__':
     items()
     models()
@@ -6160,6 +6497,8 @@ if __name__ == '__main__':
     galil()
     pkm()
     kiparis()
+    new_smgs()
+    aps()
     ppsh41()
     rpk()
     rpd()

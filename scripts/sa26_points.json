@@ -2,8 +2,8 @@
   "muzzle": {
     "offset": [
       0.0,
-      0.1927,
-      0.0096
+      0.2024,
+      -0.0196
     ],
     "rotate": [
       -90.0,
@@ -14,8 +14,8 @@
   "canon": {
     "offset": [
       0.0,
-      0.1927,
-      0.0096
+      0.2024,
+      -0.0196
     ],
     "rotate": [
       0.0,
@@ -26,13 +26,13 @@
   "magazine": {
     "offset": [
       0.0,
-      0.0098,
-      0.0
+      0.0195,
+      -0.0099
     ],
     "rotate": [
+      -180.0,
       0.0,
-      0.0,
-      0.0
+      -180.0
     ]
   },
   "bolt_fired": {
@@ -49,26 +49,53 @@
   },
   "world": {
     "offset": [
-      0.0186,
-      0.1206,
+      -0.0209,
+      0.0,
       0.0
     ],
     "rotate": [
-      180.0,
       0.0,
-      180.0
+      0.0,
+      0.0
+    ]
+  },
+  "rifle_back": {
+    "offset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotate": [
+      -180.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "rifle_back_bag": {
+    "offset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotate": [
+      -180.0,
+      0.0,
+      -180.0
     ]
   },
   "_notes": {
-    "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = GoM's M24 rule for a straight stock: the trigger 57.5 mm ahead, the bore 16 mm over it (photo L 319.5, H 84)",
+    "units": "game units (0.603 of real size); +Y muzzle; held like a pistol, so modelled upside down as GoM's MP5K / MAC-10 and our Uzi: +Z the gun's BOTTOM, +X its RIGHT; origin = the rear-top of the grip (photo L 335.6, H 67.5)",
+    "rifle_back": "rifle_back / rifle_back_bag turn the upside-down model upright when it hangs in the back slot",
     "magazine": "762x25Magazine32_SA26, origin at the middle of its top, modelled leaning 5 degrees as it sits in the grip",
     "stock": "SA26_STOCK_DEPLOYED / _FOLDED are modelled in place in the gun's space (GoM's MAC-10 way): no point, drawn at the origin",
-    "bolt_fired": "SA26_BOLT (the bolt in the ejection port) back 20 mm"
+    "bolt_fired": "SA26_BOLT (the bolt in the ejection port) back 20 mm",
+    "sa24": "SA24_BODY (GunsOfTien_SA24.fbx, SA24.png) has the same origin and points; its stock is part of the body, its bolt and magazine are the vz. 26's"
   },
   "_extras": {
+    "handgun_hold": true,
     "photo_origin_mm": [
-      319.5,
-      84.0
+      335.6,
+      67.5
     ],
     "bore_mm": 100.0,
     "k": 0.000603,
@@ -82,55 +109,55 @@
   "_bounds": {
     "SA26_BODY": {
       "min": [
-        -0.0135,
-        -0.076,
-        -0.0582
+        -0.0138,
+        -0.0663,
+        -0.0401
       ],
       "max": [
-        0.0138,
-        0.1927,
-        0.0304
+        0.0135,
+        0.2024,
+        0.0483
       ],
-      "tris": 4264
+      "tris": 4644
     },
     "SA26_BOLT": {
       "min": [
-        -0.011,
-        0.0112,
-        0.0135
+        0.0019,
+        0.0209,
+        -0.0311
       ],
       "max": [
-        -0.0019,
-        0.023,
-        0.0212
+        0.011,
+        0.0327,
+        -0.0234
       ],
       "tris": 84
     },
     "SA26_STOCK_DEPLOYED": {
       "min": [
-        0.0047,
-        -0.2077,
-        -0.0796
+        -0.0158,
+        -0.1976,
+        -0.0059
       ],
       "max": [
-        0.0158,
-        -0.0341,
-        -0.0039
+        -0.0047,
+        -0.0244,
+        0.0702
       ],
-      "tris": 1020
+      "tris": 1396
     },
     "SA26_STOCK_FOLDED": {
       "min": [
-        0.0089,
-        -0.0292,
-        -0.0454
+        -0.02,
+        -0.0195,
+        -0.0205
       ],
       "max": [
-        0.02,
-        0.1497,
-        0.0106
+        -0.0089,
+        0.1583,
+        0.0359
       ],
-      "tris": 1020
+      "tris": 1396
     },
     "762x25Magazine32_SA26": {
       "min": [
@@ -144,6 +171,19 @@
         0.001
       ],
       "tris": 100
+    },
+    "SA24_BODY": {
+      "min": [
+        -0.0135,
+        -0.209,
+        -0.0401
+      ],
+      "max": [
+        0.0135,
+        0.2024,
+        0.0825
+      ],
+      "tris": 5188
     }
   }
 }

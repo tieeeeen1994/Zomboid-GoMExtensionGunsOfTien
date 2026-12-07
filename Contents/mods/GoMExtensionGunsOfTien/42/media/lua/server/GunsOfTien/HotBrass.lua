@@ -275,6 +275,48 @@ SpentCasingPhysics.RegisterWeaponParams({
         ejectAngle    = 60,
         spinForce     = { 20, 30 },
     },
+    -- The PM-63 RAK (2026-12-08): the Kiparis's throw (the same round, a port on the right ahead of the rear sight)
+    ["GunsOfTien.PM63"] = {
+        forwardOffset = 0.50,
+        sideOffset    = 0.06,
+        heightOffset  = 0.52,
+        shellForce    = 0.55,
+        sideSpread    = 50,
+        heightSpread  = 30,
+        ejectAngle    = 60,
+        spinForce     = { 20, 30 },
+    },
+    -- The Sa vz. 26 / vz. 24 (2026-12-08): our Uzi's throw (pistol-held, the port on the upper right)
+    ["GunsOfTien.SA26"] = {
+        forwardOffset = 0.543,
+        sideOffset    = 0.06,
+        heightOffset  = 0.53,
+        shellForce    = 0.65,
+        sideSpread    = 50,
+        heightSpread  = { 80, 100 },
+        ejectAngle    = 80,
+        spinForce     = { 24, 34 },
+    },
+    ["GunsOfTien.SA24"] = {
+        forwardOffset = 0.543,
+        sideOffset    = 0.06,
+        heightOffset  = 0.53,
+        shellForce    = 0.65,
+        sideSpread    = 50,
+        heightSpread  = { 80, 100 },
+        ejectAngle    = 80,
+        spinForce     = { 24, 34 },
+    },
+    -- The APS Stechkin (2026-12-08): the Makarov's throw
+    ["GunsOfTien.APS"] = {
+        forwardOffset = 0.40,
+        sideOffset    = 0.0,
+        heightOffset  = 0.50,
+        shellForce    = 0.55,
+        sideSpread    = 45,
+        heightSpread  = 90,
+        spinForce     = { 14, 20 },
+    },
     -- The AC-556 (2026-12-02): GoM's Mini-14's throw (the same port, the bolt's right side)
     ["GunsOfTien.AC556"] = {
         forwardOffset = 0.37,

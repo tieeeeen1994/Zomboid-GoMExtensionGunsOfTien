@@ -1,0 +1,140 @@
+{
+  "muzzle": {
+    "offset": [
+      0.0,
+      0.129,
+      -0.027
+    ],
+    "rotate": [
+      -90.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "slide_fired": {
+    "offset": [
+      0.0,
+      -0.0271,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "stock": {
+    "offset": [
+      0.0,
+      -0.0008,
+      0.0265
+    ],
+    "rotate": [
+      -180.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "world": {
+    "offset": [
+      -0.0075,
+      0.0519,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle; modelled upside down as GoM's pistols are: +Z the gun's BOTTOM, +X its RIGHT; origin = the web of the grip under the tang (photo L 214.0, H 90)",
+    "magazine": "no magazine point: 9x18Magazine20_APS is modelled in the gun's space and drawn at its origin",
+    "slide_fired": "APS_SLIDE back 45 mm real (a guess)",
+    "stock": "APS_STOCK (GunsOfTien_APS_Stock.fbx, upright) with its origin here: the back strap at the slot's middle (photo L 215.3, H 46); the holster's long edge rises 3 degrees to the rear"
+  },
+  "_extras": {
+    "handgun_hold": true,
+    "photo_origin_mm": [
+      214.0,
+      90.0
+    ],
+    "k": 0.000603,
+    "photo": {
+      "file": "references/aps/grids/l3_level.jpg",
+      "x0": 36.0,
+      "y0": 994.0,
+      "px_per_mm": 6.289,
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    "mag_prop2": {
+      "offset": [
+        -0.0149,
+        -0.0029,
+        -0.0548
+      ],
+      "rotate": [
+        7.4929,
+        -4.9199,
+        -40.7737
+      ]
+    }
+  },
+  "_bounds": {
+    "APS_BODY": {
+      "min": [
+        -0.0103,
+        -0.0066,
+        -0.0341
+      ],
+      "max": [
+        0.0103,
+        0.129,
+        0.0513
+      ],
+      "tris": 2660
+    },
+    "APS_SLIDE": {
+      "min": [
+        -0.008,
+        -0.0051,
+        -0.0382
+      ],
+      "max": [
+        0.0069,
+        0.1278,
+        -0.0183
+      ],
+      "tris": 1280
+    },
+    "9x18Magazine20_APS": {
+      "min": [
+        -0.0069,
+        0.0092,
+        -0.0164
+      ],
+      "max": [
+        0.0069,
+        0.0392,
+        0.0542
+      ],
+      "tris": 348
+    },
+    "APS_STOCK": {
+      "min": [
+        -0.0118,
+        -0.196,
+        -0.0126
+      ],
+      "max": [
+        0.0118,
+        0.0049,
+        0.0548
+      ],
+      "tris": 748
+    }
+  }
+}

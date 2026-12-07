@@ -111,7 +111,7 @@ pages preview55 / preview56.
       foregrip, light and laser; police
       rifle kits.
 
-### 7. More Tokarev and Makarov guns (main mod; picked 2026-12-07; references swept, the vz. 26 modelled, nothing wired)
+### 7. More Tokarev and Makarov guns (main mod; picked 2026-12-07; references swept, both Sa guns modelled, the PM-63 at pass 1, nothing wired)
 
 User, 2026-12-07: "let's add more tokarev and makarov chambered guns", picked from a list: **Sa vz. 24 and vz. 26**
 (7.62x25mm; both, as two guns on one receiver), **APS Stechkin** and **PM-63 RAK** (9x18mm). All four predate 1993.
@@ -121,44 +121,42 @@ docs/tok_mak_coverage.md. Nothing of 2026-12-07 was committed by Claude: commit 
 sheet a pass were copied to `references/sa26/grids/` and `passes/`, only its render folders stay behind).
 
 Waiting on the user:
-- [ ] **Look at the vz. 26** (docs/sa26_passes.png: model beside the photos, six passes) and say what is wrong.
-- [ ] **The hold of both Sa guns**: rifle-held as the M3 and PPSh-41 (built that way, recommended: the vz. 24's
-      fixed wooden stock only makes sense shouldered), or the vz. 26 pistol-held as our full-size Uzi.
-- [ ] **The APS holster-stock in wood (early guns) or brown bakelite** (the common one; recommended, one is
-      photographed from every side).
+- [x] The three models approved from their sheets (user, 2026-12-08: "Ok i like the three sheets"): vz. 26,
+      vz. 24, PM-63 RAK (docs/sa26_passes.png, sa24_passes.png, pm63_passes.png). No more passes unless asked.
+- [x] Decided (user, 2026-12-08): **both Sa guns held like the Uzi** (pistol-held; the builder exports upright
+      with the rifle origin: to be turned), **the APS holster-stock in brown bakelite**.
 - [ ] On the Mac only: Steam listed the Workshop items as installed with the content folder empty (CLAUDE.md, "GoM
       on the Mac"): Properties > Installed Files > Verify integrity, or resubscribe GoM, Gunworks, Ammo Maker and
       Hot Brass. The Windows PC has them, so the wiring can be done there.
 
 Then, in this order:
-- [ ] **vz. 26, after the user's answer**: fix what they name; its known weak spots are the faceted front sight
-      hoop, the stock arm without its groove, the faint knurling on the rear cap, the butt plate's peaked top.
-      Rebuild: `blender -b --factory-startup -P scripts/build_sa26.py` (add `-- --samples 8` while iterating),
+- [ ] **vz. 26 and vz. 24, after the user's answer**: fix what they name (pass 7 of 2026-12-07 did the hoop, the
+      stock arm, the butt plate and the knurling; left: the arm's fork at the hinge, the plate's pressed rim; the
+      vz. 24's stock width and its unseen sides are guesses).
+      Rebuild (Windows: `"C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"`, `py -I`): `blender -b --factory-startup -P scripts/build_sa26.py` (add `-- --samples 8` while iterating),
       `... -P scripts/render_sa26.py -- DIR`, `python -I scripts/sa26_photo_compare.py DIR [x0 y0 x1 y1 zoom]`,
-      `python -I scripts/sa26_review_sheets.py DIR`, `python -I scripts/make_sa26_passes.py DIR`.
-- [ ] **Sa vz. 24**: the same receiver without the hinge block, with the wooden stock and its steel socket.
-      Measure the Prague museum photo (`references/sa26/search/samopal_vz_24_wooden_stock/02.jpg`, left side) with
-      `scripts/photo_grid.py` at its own scale (445 mm from the muzzle to the rear cap; 686 mm overall). The
-      stock's right side, top and rear were found in no photo: built as the left mirrored, named as a guess.
-      One builder for both guns (build_sa26.py, a second FBX), one magazine.
-- [ ] **PM-63 RAK**: coverage table first against the four search sets not gone through yet
-      (`references/pm63/search/pistolet_maszynowy_wz_63_rak`, `..._slide_compensator_closeup`,
-      `..._rear_view_stock_folded`, `..._holster_kabura`); measuring photos `raw/sally_000 / 001 / 004`
-      (2560 px, both sides, stock open and in), top `raw/sally_005 / 007`, rear `raw/fw_008`. Scale from 333 mm
-      (stock in) and check it on 583 mm (open). Its slide is the Bolt part (open bolt, the slide runs back);
-      stock and foregrip fold.
-- [ ] **APS Stechkin** and its holster-stock as a separate part: left measuring photo
-      `search/stechkin_aps_pistol_left_side/25.jpg`, stock fitted flat in
-      `search/апс_стечкин_с_пристегнутой_кобурой_прикладом/01.jpg`. Gaps still open: the bare stock slot in the
-      grip's back, a straight top view of the slide's front half, a large right-side photo (docs/tok_mak_coverage.md).
-- [ ] **Wiring, all four** (needs GoM on disk): items and models (`gen_scripts.py`), magazines and their hand
-      points, Gunworks registrations (profiles "7.62x25mm Sa 26", "9x18mm APS", "9x18mm PM-63" in the two families
-      that exist; rpm 650 / 750 / 650; Auto / Single on all four: the Sa guns and the PM-63 by trigger pull, the
-      APS by its selector), the folding stocks, the APS stock part and its stats, loot (the PM-63 with the Russian
-      guns by Extend Loot Areas; the Sa guns and the APS to decide: Oldies or import spawners), Hot Brass,
-      tooltips, sounds from sound_model.py, design tables in docs/design.md (4t onward).
-- [ ] Icons, preview pages, README / forum / mod.info, changenotes, version bump in both mod.info. The Dragon's
-      Breath rework (10 s burn, each hit restarts it; committed, unreleased, not played) goes out with them.
+      `python -I scripts/sa26_review_sheets.py DIR`, `python -I scripts/make_sa26_passes.py DIR`,
+      `python -I scripts/sa24_review.py DIR` (the vz. 24's sheet), `python -I scripts/sa26_edges.py DIR 380 668 12`
+      (photo against render, edge by edge).
+- [ ] **Every new gun, before showing it**: `py -I scripts/gap_scan.py SIDE_RENDER.png PX_PER_MM` (thin
+      see-through slits between parts that should meet; the user found four on the Sa guns by eye on 2026-12-08).
+      The guns built before it (the M3, PPSh-41, Uzi and the rest) have not been scanned.
+- [ ] **APS Stechkin: the user looks at it** (docs/aps_passes.png: the pistol and its bakelite holster-stock,
+      built 2026-12-08, CLAUDE.md "APS Stechkin model"; preview62.png shows it with the stock on).
+- [x] Wired, all four (2026-12-08; 3.31.0, both mod.info; CLAUDE.md "Wiring of 2026-12-08"): `gen_scripts.py`
+      `new_smgs()` + `aps()`, `shared/GunsOfTien/SaVz.lua`, `PM63.lua`, `APS.lua`, their tooltips, Hot Brass, loot,
+      icons (`make_tokmak_art.py`), preview61 / 62 (`render_ad_guns.py` sa26 sa24 pm63 aps, `make_workshop_art.py`),
+      README, forum.txt, mod.info, changenotes.txt. `check_refs.py` clean, the Lua parses and runs against stubs.
+- [ ] **Play them** (nothing of 3.31.0 has been in the game): each gun held and holstered / on the back (the Sa
+      guns turned upright there), the MP5K reload with every magazine, the bolt / slide moving on a shot, the
+      vz. 26's stock and the PM-63's stock + foregrip toggling, the APS's selector and its holster-stock going on
+      with a screwdriver (does it sit on the grip's back, rising to the rear?), Hot Brass casings (borrowed
+      throws: the Kiparis's, the Uzi's, the Makarov's), loot in both Extend Loot Areas settings, the icons.
+- [ ] **Mine to confirm with the user** (decided alone on 2026-12-08, each said in the report): the stats (CLAUDE.md
+      "Wiring of 2026-12-08"), the loot places, the PM-63's one toggle for stock and foregrip, the spreads, the
+      APS stock on GoM's Beretta stock numbers and 0.5 weight.
+- [ ] Not done: the design tables in docs/design.md for these four; Steam page (the user adds preview61 / 62, replaces
+      preview35, 36 and 41, regenerated 2026-12-08 with the four guns, and pastes changenotes.txt).
 - [ ] Wikimedia Commons answered 429 during the sweep (1 file for the Sa guns, 10 for the PM-63):
       `ref_hunt.py search sa26 commons "Sa vz. 26 samopal"` and the PM-63's again another day.
 

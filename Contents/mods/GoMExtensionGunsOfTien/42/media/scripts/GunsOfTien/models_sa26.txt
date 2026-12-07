@@ -1,0 +1,38 @@
+module GunsOfTien {
+
+    model SA26 {
+        mesh     = weapons/firearms/GunsOfTien_SA26|SA26_BODY,
+        texture  = weapons/GunsOfTien/SA26,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.2024 -0.0196, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = -0.0209 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment magazine { offset = 0.0000 0.0195 -0.0099, rotate = -180.0000 0.0000 -180.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0121 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rifle_back { offset = 0.0000 0.0000 0.0000, rotate = -180.0000 0.0000 -180.0000, }
+        attachment rifle_back_bag { offset = 0.0000 0.0000 0.0000, rotate = -180.0000 0.0000 -180.0000, }
+    }
+
+    model SA26_BOLT {
+        mesh     = weapons/firearms/GunsOfTien_SA26|SA26_BOLT,
+        texture  = weapons/GunsOfTien/SA26,
+        cullFace = None,
+    }
+
+    model SA26_STOCK_FOLDED {
+        mesh     = weapons/firearms/GunsOfTien_SA26|SA26_STOCK_FOLDED,
+        texture  = weapons/GunsOfTien/SA26,
+        cullFace = None,
+    }
+
+    model SA26_STOCK_DEPLOYED {
+        mesh     = weapons/firearms/GunsOfTien_SA26|SA26_STOCK_DEPLOYED,
+        texture  = weapons/GunsOfTien/SA26,
+        cullFace = None,
+    }
+
+    model 762x25Magazine32_SA26 {
+        mesh     = weapons/magazines/GunsOfTien_SA26_magazines|762x25Magazine32_SA26,
+        texture  = weapons/GunsOfTien/762x25Magazine32_SA26,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+}

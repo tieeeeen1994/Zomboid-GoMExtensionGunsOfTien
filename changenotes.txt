@@ -1,0 +1,9 @@
+3.31.0
+
+Four more guns in the two Soviet pistol calibres:
+- Sa vz. 26 and Sa vz. 24 (7.62x25mm Tokarev): Czechoslovak submachine guns, one 32-round magazine for both. The vz. 26 has a folding steel stock, the vz. 24 a fixed wooden one. Held like the Uzi.
+- PM-63 RAK (9x18mm Makarov): Polish machine pistol with 15 and 25-round magazines. One action pulls the stock out and swings the foregrip down.
+- APS Stechkin (9x18mm Makarov): automatic pistol with a 20-round magazine, single shots or bursts. Its brown bakelite holster-stock is a part of its own.
+- All four are found with Guns of Marz's Russian guns; with Extend Loot Areas the PM-63 beside the short SMGs, the Sa guns beside the wartime guns, the APS beside the imported pistols.
+
+12 Gauge Dragon's Breath: a zombie set on fire burns for 10 seconds, and each new hit starts the 10 seconds again.

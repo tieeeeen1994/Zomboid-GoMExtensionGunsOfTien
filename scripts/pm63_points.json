@@ -1,0 +1,260 @@
+{
+  "muzzle": {
+    "offset": [
+      0.0,
+      0.1176,
+      -0.0177
+    ],
+    "rotate": [
+      -90.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "magazine": {
+    "offset": [
+      0.0,
+      0.0127,
+      -0.0048
+    ],
+    "rotate": [
+      -180.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "bolt_fired": {
+    "offset": [
+      0.0,
+      -0.0335,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "world": {
+    "offset": [
+      -0.0209,
+      0.0,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle; held like a pistol, so modelled upside down as GoM's MP5K / MAC-10 and our Skorpion and Kiparis: +Z the gun's BOTTOM, +X its RIGHT; origin = the hollow under the frame's tail (photo L 256, H 84)",
+    "muzzle": "the barrel's mouth in the slide's front face, 61.0 mm behind the spoon's tip",
+    "magazine": "9x18Magazine15 / 25_PM63 hang straight down from here (their tops)",
+    "bolt_fired": "PM63_SLIDE (the whole slide with its sights and spoon) back 56 mm real",
+    "stocks": "PM63_STOCK_FOLDED / _DEPLOYED are drawn in place (no point): the rails along the frame with the plate under it, or 246 mm back, hanging 6.5 degrees about the knob, the plate down",
+    "toggle": "PM63_FOLDED / PM63_DEPLOYED = the stock and foregrip of each state joined: the nodes the game draws",
+    "foregrips": "PM63_FOREGRIP_FOLDED / _DEPLOYED are drawn in place (no point): lying back under the frame, or swung 88.3 degrees down about its pivot"
+  },
+  "_extras": {
+    "handgun_hold": true,
+    "photo_origin_mm": [
+      256.0,
+      84.0
+    ],
+    "bore_mm": 100.0,
+    "k": 0.000603,
+    "photo": {
+      "file": "references/pm63/grids/sally_004_level.jpg",
+      "x0": 122.0,
+      "y0": 728.0,
+      "px_per_mm": 7.096
+    },
+    "photos": {
+      "a0": [
+        "a0_level.jpg",
+        2560,
+        1244,
+        314.7,
+        358.0,
+        3.5922,
+        false,
+        true,
+        true,
+        15,
+        false
+      ],
+      "a1": [
+        "a1_level.jpg",
+        2560,
+        1244,
+        2372.3,
+        340.6,
+        3.6518,
+        true,
+        true,
+        true,
+        15,
+        false
+      ],
+      "e10": [
+        "e10_level.jpg",
+        1975,
+        765,
+        -48.3,
+        179.0,
+        3.3085,
+        false,
+        true,
+        true,
+        25,
+        true
+      ],
+      "w3": [
+        "w3_level.jpg",
+        1417,
+        1417,
+        1440.7,
+        395.9,
+        4.1854,
+        true,
+        false,
+        false,
+        25,
+        false
+      ]
+    }
+  },
+  "_bounds": {
+    "PM63_BODY": {
+      "min": [
+        -0.0106,
+        -0.0422,
+        -0.0212
+      ],
+      "max": [
+        0.0106,
+        0.1197,
+        0.0482
+      ],
+      "tris": 1668
+    },
+    "PM63_SLIDE": {
+      "min": [
+        -0.0078,
+        -0.0407,
+        -0.0336
+      ],
+      "max": [
+        0.0078,
+        0.1542,
+        -0.0064
+      ],
+      "tris": 1192
+    },
+    "PM63_STOCK_FOLDED": {
+      "min": [
+        -0.0096,
+        -0.0473,
+        -0.0172
+      ],
+      "max": [
+        0.0096,
+        0.1197,
+        -0.0049
+      ],
+      "tris": 300
+    },
+    "PM63_STOCK_DEPLOYED": {
+      "min": [
+        -0.0096,
+        -0.2093,
+        -0.016
+      ],
+      "max": [
+        0.0096,
+        -0.028,
+        0.0364
+      ],
+      "tris": 356
+    },
+    "PM63_FOREGRIP_FOLDED": {
+      "min": [
+        -0.0081,
+        0.055,
+        0.0034
+      ],
+      "max": [
+        0.0081,
+        0.1103,
+        0.0211
+      ],
+      "tris": 284
+    },
+    "PM63_FOREGRIP_DEPLOYED": {
+      "min": [
+        -0.0081,
+        0.1117,
+        0.0037
+      ],
+      "max": [
+        0.0081,
+        0.1281,
+        0.0593
+      ],
+      "tris": 284
+    },
+    "PM63_FOLDED": {
+      "min": [
+        -0.0096,
+        -0.0473,
+        -0.0172
+      ],
+      "max": [
+        0.0096,
+        0.1197,
+        0.0211
+      ],
+      "tris": 584
+    },
+    "PM63_DEPLOYED": {
+      "min": [
+        -0.0096,
+        -0.2093,
+        -0.016
+      ],
+      "max": [
+        0.0096,
+        0.1281,
+        0.0593
+      ],
+      "tris": 640
+    },
+    "9x18Magazine15_PM63": {
+      "min": [
+        -0.0066,
+        -0.0093,
+        -0.0564
+      ],
+      "max": [
+        0.0066,
+        0.0109,
+        0.0
+      ],
+      "tris": 72
+    },
+    "9x18Magazine25_PM63": {
+      "min": [
+        -0.0066,
+        -0.0093,
+        -0.0962
+      ],
+      "max": [
+        0.0066,
+        0.0109,
+        0.0
+      ],
+      "tris": 72
+    }
+  }
+}

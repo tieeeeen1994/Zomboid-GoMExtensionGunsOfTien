@@ -1,0 +1,6 @@
+module Base {
+    fixing Fix PM63 {
+        Require = GunsOfTien.PM63,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

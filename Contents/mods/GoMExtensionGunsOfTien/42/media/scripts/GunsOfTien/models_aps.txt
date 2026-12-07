@@ -1,0 +1,32 @@
+module GunsOfTien {
+
+    model APS {
+        mesh     = weapons/firearms/GunsOfTien_APS|APS_BODY,
+        texture  = weapons/GunsOfTien/APS,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1290 -0.0270, rotate = -90.0000 0.0000 -180.0000, }
+        attachment slide_fired { offset = 0.0000 -0.0271 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0000 -0.0008 0.0265, rotate = -180.0000 0.0000 -180.0000, }
+        attachment world { offset = -0.0075 0.0519 0.0000, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model APS_SLIDE {
+        mesh     = weapons/firearms/GunsOfTien_APS|APS_SLIDE,
+        texture  = weapons/GunsOfTien/APS,
+        cullFace = None,
+    }
+
+    model 9x18Magazine20_APS {
+        mesh     = weapons/magazines/GunsOfTien_APS_magazines|9x18Magazine20_APS,
+        texture  = weapons/GunsOfTien/9x18Magazine20_APS,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = -0.0149 -0.0029 -0.0548, rotate = 7.4929 -4.9199 -40.7737, }
+    }
+
+    model APS_Holster_Stock {
+        mesh     = weapons/parts/GunsOfTien_APS_Stock|APS_STOCK,
+        texture  = weapons/GunsOfTien/APS_Stock,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0600 0.0000, rotate = 0.0000 90.0000 0.0000, }
+    }
+}

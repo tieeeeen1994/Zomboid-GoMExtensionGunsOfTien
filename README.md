@@ -41,7 +41,7 @@ A new calibre, .22 Long Rifle, the small rimfire round of plinkers and small gam
 ## 7.62x25mm Tokarev and 9x18mm Makarov
 
 Two Soviet pistol calibres. The Tokarev TT-33 and the PPSh-41 (below) fire the first, the Makarov PM, the Skorpion
-vz. 82, the Kiparis and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-2-07 fires the Tokarev and the PP-19 Bizon the Makarov too.
+vz. 82, the Kiparis, the PM-63 RAK, the APS Stechkin and Post-93's PP-91 Kedr the second; the Sa vz. 26 and vz. 24 fire the first too; with Post-93 the Bizon-2-07 fires the Tokarev and the PP-19 Bizon the Makarov too.
 
 - 7.62x25mm Tokarev, the fast, hard-hitting round of the Tokarev pistols and Soviet submachine guns, in boxes of 50, cartons and crates; with its Steel Core load (armour piercing, up to 5 targets) and a heavy Subsonic load (quieter, a little weaker)
 - 9x18mm Makarov, the Soviet police and army pistol round, in boxes of 50, cartons and crates
@@ -394,6 +394,30 @@ vz. 82, the Kiparis and Post-93's PP-91 Kedr the second; with Post-93 the Bizon-
 - Its threaded barrel takes the 9x18mm muzzle mount and the 9x18mm muzzle parts
 - A smuggled gun in 1993: found with Guns of Marz's Russian guns (with Extend Loot Areas, in the short SMG places
   beside the Skorpion), with 9x18mm boxes
+
+## Sa vz. 26 and vz. 24
+
+- Czechoslovakia's 7.62x25mm Tokarev submachine guns of 1951, the first with the bolt wrapped round the barrel and the magazine in the grip: the vz. 26 with a folding steel stock whose pierced butt plate hangs under the barrel as a foregrip, the vz. 24 with a fixed wooden stock
+- One 32-round magazine for both; automatic at 650 rounds a minute or single shots
+- Held like a pistol and carried on the back, as the Uzi; reloaded as Guns of Marz's MP5K
+- The vz. 26's stock opens for a steadier aim; the vz. 24 has that steadiness always and weighs a little more
+- Cold War army guns: found with Guns of Marz's Russian guns (with Extend Loot Areas, beside its wartime guns), with 7.62x25mm boxes
+
+## PM-63 RAK
+
+- Poland's 9x18mm Makarov machine pistol of 1963: it fires from an open slide that carries both sights and ends in a spoon-shaped compensator, the magazine sits in the grip
+- Its own 15 and 25-round magazines; automatic at 650 rounds a minute or single shots
+- Held like a pistol and holstered, as the Kiparis; reloaded as Guns of Marz's MP5K
+- One action pulls the stock out and swings the foregrip down, for a steadier aim; the stock hangs low when out, as the real one does
+- A Warsaw Pact service gun: found with Guns of Marz's Russian guns (with Extend Loot Areas, in the short SMG places beside the Skorpion and Kiparis), with 9x18mm boxes
+
+## APS Stechkin
+
+- Igor Stechkin's 9x18mm Makarov automatic pistol of 1951: a big service pistol that fires single shots or bursts at 750 rounds a minute, chequered red-brown grips
+- Its own 20-round magazine
+- Its brown bakelite holster-stock clips onto the back of the grip (a screwdriver, as Guns of Marz's pistol stocks): steadier and quicker to aim, as Guns of Marz's Beretta stock
+- A little more damage and range than the Makarov PM from its longer barrel, slower to raise; automatic fire from a pistol spreads wide
+- A Soviet service pistol: found with Guns of Marz's Russian guns (with Extend Loot Areas, beside its imported pistols), with 9x18mm boxes and now and then its holster-stock
 
 ## Ammo Maker (optional)
 

@@ -29,6 +29,17 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
   Commons API when Bing gives nothing; never past a captcha): one numbered contact sheet per query in
   `references/<gun>/search/`. Expect noise (other guns' stocks, AI images, game renders, CGI scenes): only real
   photos are references; game models and CGI are not, however clean they look.
+- **No gaps between parts that meet** (user, 2026-12-08, after pointing out four on the Sa guns one by one: "can
+  you make it a rule in modeling that parts need to be enclosed as such and not have stupid gaps?"): a model is
+  closed. Where two parts touch on the real gun (stock and receiver, guard and frame, housing and frame, block
+  and housing, slide and frame, foregrip and frame), one runs **2 mm or more into the other**; a part never ends
+  at the other part's drawn edge, since bevels and reading errors then leave daylight. Nothing ends in mid-air: a
+  guard's leg, a strap or a lever runs into what holds it. No part's lighter inside (a magazine's top) shows
+  through a joint. Before any render goes to the user: `py -I scripts/gap_scan.py SIDE_RENDER.png PX_PER_MM` on
+  the side render of every state (stock in and out, slide back, each magazine), every spot it lists either
+  closed or named as a real opening that a photo shows (a trigger's pocket, a sling slot); and the 3/4 renders
+  looked over for the same, since the scan only sees through-holes from the side. Holds for every gun, old ones
+  when they are next touched.
 - **One entry per key in a Lua table** (found 2026-12-01, a player: "birdshot no longer works"): a key written
   twice in one table constructor is set twice, the later value replacing the earlier with no error. 3.25.0 added
   the special rounds as second `["12Gauge"]`, `[".30-06"]`, `["7.62x51mm"]` entries in the main mod's
@@ -5828,7 +5839,7 @@ HB = `W/3610677934/mods/Hot_Brass_Visible_Casing_Ejection_Framework/42.15/media`
   recipes, so packed ones can still be opened. Checked in lupa with mocked recipes (on / off / no Ammo Maker,
   a missing box skipped, a second load adds nothing).
 
-## Sa vz. 24 / 26, APS Stechkin, PM-63 RAK (main mod, picked 2026-12-07; the vz. 26 modelled, nothing wired)
+## Sa vz. 24 / 26, APS Stechkin, PM-63 RAK (main mod, picked 2026-12-07; the vz. 26, vz. 24 and PM-63 models approved by the user 2026-12-08; the APS built; all four wired as 3.31.0, not played)
 
 User, 2026-12-07: "let's add more tokarev and makarov chambered guns", after the 9x21mm Gyurza guns (SR-1 Vektor,
 SR-2 Veresk, Udav: all Post-93) were looked at and dropped "for now". Picked from a list (the others offered and not
@@ -5847,7 +5858,7 @@ taken: PPS-43, CZ 52, PPD-40; PB, CZ 82 / P-64 / PA-63). All four predate 1993: 
   Erenfeicht's Forgotten Weapons set (`raw/fw_*`: field strip, rear view, butt plate hinge, slides). **Half the
   "vz. 26" hits are the 9mm vz. 23 / 25**: theirs stand the grip and magazine square, ours lean forward. Rock
   Island Auction has no lot of any of the four (one APS holster in lot 5005/412, `raw/ria5005_*`).
-- **Sa vz. 26 model** (2026-12-07, six remodel passes, not seen by the user yet; sheet `docs/sa26_passes.png`):
+- **Sa vz. 26 model** (2026-12-07, seven remodel passes, not seen by the user yet; sheet `docs/sa26_passes.png`):
   `scripts/build_sa26.py` (Blender, 3 minutes at 48 samples, 45 s with `-- --samples 8` while iterating:
   `GunsOfTien_SA26.fbx` SA26_BODY / _BOLT / _STOCK_DEPLOYED / _STOCK_FOLDED, `GunsOfTien_SA26_magazines.fbx`
   762x25Magazine32_SA26, `SA26.png` 512, the magazine 128, `scripts/sa26_points.json`), `render_sa26.py -- DIR`,
@@ -5872,18 +5883,169 @@ taken: PPS-43, CZ 52, PPD-40; PB, CZ 82 / P-64 / PA-63). All four predate 1993: 
     (brown forend to the front, the bracket on the right only), the folded arm's height; 4 lighter blue-grey steel
     and magazine, the hinge block all grey; 5 **the trigger** (read at 6x: a crescent of even width with its
     middle behind its top and tip; passes 0-4 had a forward-leaning spike), the safety's lump; 6 the butt plate
-    (round-ended slots cut through, washers and hex ends, a smaller bevel).
-  - **Weak still**: the front sight's hoop is faceted (a curled band in the photos), the stock arm has no groove
-    between its two rails, the rear cap's knurling barely shows at 512, the butt plate's top is peaked where the
-    photo's is flat with a notch. Widths are guesses named in the builder's header (frame 38, grip 29, magazine
-    22.5, butt plate 12 thick): no photo gives them.
-  - **Open for the wiring** (ask): the hold. The builder exports upright with the rifle rule's origin (GoM's M24
+    (round-ended slots cut through, washers and hex ends, a smaller bevel); 7 (on the Windows PC) the four weak
+    spots of pass 6, **measured, not read by eye** (`scripts/sa26_edges.py DIR L0 L1 STEP [H0 H1]` prints the
+    photo's and the render's top / bottom edge by column in the builder's mm): the stock arm was up to 3.6 mm too
+    high and 3 mm too thin (now 12.7 mm tall all along, two rails and a sunk web on both faces, bending behind
+    the cap; within 0.6 mm), the butt plate (flat top with a rear notch and a low tab, 30.5 mm wide, slots
+    17.8 x 3.6 by the photo's own holes), the hoop (a strip bent into an upside-down U, 17.8 mm along the barrel,
+    square ends: it was two leaning ears and a narrow top), and under it a **collar narrower than the tube**
+    (r 14.4, then the nut's flange r 15.6: the old front cap was the tube's size), coarser knurling on the cap.
+    A steel underside over the orange backdrop reads as backdrop in that script (the collar's bottom): trust tops.
+  - **Weak still**: the hinge end of the arm has no fork, the plate no pressed rim, the hoop's curled front lip
+    is not modelled. Widths are guesses named in the builder's header (frame 38, grip 29, magazine 22.5, butt
+    plate 12 thick): no photo gives them.
+- **Sa vz. 24 model** (2026-12-07, the same builder: `GunsOfTien_SA24.fbx` SA24_BODY, `SA24.png` 512; the bolt
+  and magazine are the vz. 26's; sheet `docs/sa24_passes.png` from `scripts/sa24_review.py DIR`, not seen by the
+  user yet). The museum photo shows **the grey block under the tube's rear on the wooden-stocked gun too** (the
+  stock butts against its back), so the body is the vz. 26's without the hinge pin and its lug, plus the stock:
+  top flat under the tube and cap, the comb, a straight belly, the through bolt's slotted head, the steel butt
+  plate (9.5 mm, its rear hollow), the sling mortise painted (blind in the photo: a deep pocket, the bar, a
+  shallow bed). Read on `references/sa26/grids/v24_stock.png` / `v24_socket.png` (photo frame: 1.704 px a mm from
+  686 mm, the bore at y 486, L 0 at x 27.9) and moved 3 mm back to meet our block: that photo's receiver reads
+  1.5 % longer than the measuring photo's (cap at 452 against 445.5), so the gun comes to 682 mm. The belly was
+  first read 5 mm high at the toe (its shadow hid the edge on the grid): taken from the luminance edge. Guesses,
+  named: 34 mm wide, and the right side, top and rear (no photo; the left mirrored).
+  - **The wood runs up into the tube** (user, 2026-12-08: "Sa 24 stock is terrible. make it attached to the gun"):
+    the first build had the wood's top at H 78.5 under a tube whose underside is H 81, so daylight showed between
+    stock and gun and the stock hung from the block's corner. The photo's wood lies tight against tube and cap.
+    Top now at H 84 (`references/sa26/passes/v24_p1_stock_joint.jpg`). Check a joint for daylight in the side
+    render before showing a model.
+  - **Sa guard and housing, pass 8** (user, 2026-12-08: "how about the Sa trigger guard?"; both guns, one body):
+  the guard's rear leg ended at H 64 in mid-air, 3.5 mm under the frame and 1-2 mm off the housing; and the
+  magazine housing's front was one slanted line (L 281.5 at H 66 to 275.6 at H -8), up to 5 mm behind the photo's.
+  The photo (`references/sa26/grids/guard_housing_5x.png`): the housing's front is **upright with a step**
+  (L 278.5 above H 44, 274.5 below H 40: the guard's foot sits on the step), and the guard's leg lies on that face
+  up into the frame. Both rebuilt (`references/sa26/passes/p8_guard_housing.jpg`). Earlier passes compared top
+  and bottom outlines by column, which never looks at an upright edge: **scan rows too** (the backdrop's runs
+  along a row, photo against render) for guards, grips and magazine housings. Left: the forend's rear lug is
+  square where the photo's is round, the trigger blade a little thin.
+    Pass 9 (user, same day, with a screenshot of a lighter strip over the housing: "cover the whole thing with
+    the darker one"): the housing's top stopped at H 66 under a frame whose underside is H 67.2-69.5, so the
+    magazine's lighter top and a see-through hole showed between them. The housing now runs up to H 72, inside
+    the frame (`references/sa26/passes/p9_housing_top.png`). Same fault three times in one day (stock, guard,
+    housing): **parts that meet must overlap by a few mm**, never end at the other part's drawn edge.
+    Pass 10 (a fourth, by screenshot: "join this together as well"): the grey block and its collar began at
+    L 340 behind a housing that ended at 338 (the photo's block front is at 338, touching). Block and collar now
+    start at 337, the housing's rear runs 2 mm into them (`references/sa26/passes/p10_block_joint.png`).
+    Then every other slit, found by **`scripts/gap_scan.py RENDER.png PX_PER_MM [MAX_MM] [OUT.png]`** (new, any
+    gun: thin runs of background with model on both sides, by row and by column, listed as spots and painted
+    magenta): the guard's leg off the housing by 0.5-1 mm (leg re-read from the photo's rows, the housing's front
+    follows it), slivers either side of the safety block (now from the trigger to the leg), the forend's rear
+    chamfer, and the vz. 24's **wood 0.5 mm behind the block** (now 2 mm into it). Left, real openings: the
+    trigger's tip over the strap, the pocket at the guard's rear corner (in the photo too), the butt plate's
+    slots, the gap under the rear sight's leaf. **Run gap_scan on the side render of every new gun before
+    showing it.**
+  - **The hold, decided** (user, 2026-12-08: "Both Sa held like Uzi"; the APS holster-stock: "brown bakelite"):
+    both guns are pistol-held on GoM's MP5K clips as our Uzi. build_sa26.py now has the origin at the grip's
+    rear-top (L 335.6, H 67.5), turns SA26_BODY / _BOLT / _STOCK_* and SA24_BODY at export, turns the points
+    (`kit.turned`, the magazine `TURN`), GoM's MP5K floor pose and the `rifle_back` / `rifle_back_bag` points that
+    turn it upright on the back; render_sa26.py turns it upright again. Wire them as the Uzi is wired.
+  - (Before the decision) The builder exported upright with the rifle rule's origin (GoM's M24
     rule, as the M3 and PPSh-41); our full-size Uzi, the nearest gun (magazine in the grip, 3.5 kg), is
     pistol-held on GoM's MP5K reload. The vz. 24's fixed wooden stock only makes sense rifle-held.
+- **PM-63 RAK model, passes 1 and 2** (2026-12-08, user: "Do more passes on PM-63 RAK"; sheet `docs/pm63_passes.png`, one
+  sheet a photo in `references/pm63/passes/p1_*.jpg`): `scripts/build_pm63.py` (the Kiparis's export: pistol-held,
+  turned at export, origin the hollow under the frame's tail at L 256, H 84; `GunsOfTien_PM63.fbx` PM63_BODY /
+  _SLIDE / _STOCK_FOLDED / _STOCK_DEPLOYED / _FOREGRIP_FOLDED / _FOREGRIP_DEPLOYED, `GunsOfTien_PM63_magazines.fbx`
+  9x18Magazine15_PM63 / 25, `PM63.png` 512, `scripts/pm63_points.json`), `render_pm63.py -- DIR`,
+  `pm63_review.py DIR [crop]` (photo | render | blend for the measuring photo and for each other level photo, the
+  other views, the outline by column). **Frame**: `raw/sally_004.jpg` (left, stock in, foregrip up) turned 0.27
+  degrees to `references/pm63/grids/sally_004_level.jpg`: the spoon's tip at x 122, the datum row (H 100) at
+  y 728, **7.096 px a mm from the 333 mm length**; grids `grids/l_*.png`. The outline is within about 1 mm of it.
+  - **More photos in the same frame**: `scripts/photo_level.py PHOTO OUT x,y,L,H ... [--flip]` (new, any gun) fits
+    scale, turn and shift to landmarks whose mm are known and writes the photo level. Landmarks read on the
+    measuring photo: the foregrip's pivot screw (71.6, 79.6), the stock knob (313.4, 107.5), the grip's round plug
+    (259.7, 12.2). `grids/a0_level.jpg` (sally_000: left, stock out, foregrip down; 3.59 px a mm, residual 1.4 mm,
+    barrel distortion at its right edge), `a1_level.jpg` (sally_001: right, the same; 0.5 mm), `e10_level.jpg`
+    (fw_010: left, **cocked**, stock out, 25-round magazine, studio white; 0.9 mm), `w3_level.jpg` (wz_63/03:
+    right, 25-round magazine; two landmarks only and about 7 % off: proportions only). Their frames and what each
+    shows are in the builder's `_extras.photos`; render_pm63.py renders each, pm63_review.py lays them side by side.
+    These photos disagree with each other by 3-6 mm at the grip's back; the measuring photo decides.
+  - **What pass 1 found**: (1) **the tube under the spoon is the recoil spring's guide, not the barrel** (pass 0
+    built it as the barrel at "bore" H 100): fw_010's cocked gun has no tube ahead of the frame and shows the real
+    barrel lying in the spoon, top at H 119.7; the patent drawing (`raw/commons_000.jpg`) has the barrel in the
+    slide with the spring under it. Now: barrel in the body at H 113.3, r 6, mouth at L 61 (the slide's front
+    face; the muzzle point is there), the guide tube part of PM63_SLIDE. H 100 stays the grids' datum. (2) **The
+    pulled stock hangs down**: 6.5 degrees about the knob in fw_010 (lying flat), 5.1 propped on a stand in
+    sally_000, and in every other photo with the stock out; the hinge pin 245 mm back. Built 246 mm back and 6.5
+    degrees down, the plate 67 degrees off the rails (65 and 70 in the two photos), 62 mm long. The pulled rails
+    show a darker lower band (15 mm in all against 10-13 pushed in): a thin flange on the pulled stock only, a
+    guess at what it is. The hinge is two serrated knuckles with a tube between them (`raw/fw_001.jpg`), not a
+    block. (3) **Slide travel 55.5 mm** (both sights in fw_010 against sally_004; was a 60 mm guess). (4) **The
+    25-round magazine ends at H -67.5** (159.5 mm long, was a 142.5 guess) and both are 30 mm deep (was 24).
+    (5) **The slide is round on top**: a flat chequered rib between round shoulders up to the port, a full round
+    back behind the rear sight (`raw/sally_005.jpg` from above, `raw/fw_002.jpg`); the spoon is an open trough.
+    Built as two arched sections; the side outline is the left shoulder's. (6) **Ejection port**: top and right,
+    L 181-211, down to H 122 on the right (sally_005, sally_001), painted; ahead of it the right shoulder stands
+    2.5 mm proud for L 137-183 (both right-side photos), a small block. (7) The trigger blade overlaid on the
+    photo: within a millimetre (`passes/p1_trigger.jpg`).
+  - **Widths** (the top view is oblique: no direct measure): slide and frame 26, across the rails 32, grip 27,
+    foregrip 27, magazine 20, spoon 17. The patent's section gives slide 25, across the rails 33, grip 26. Guesses.
+  - **Pass 2, slits only** (2026-12-08, after the Sa guns' four gaps; `scripts/gap_scan.py` on the side render):
+    a 100 mm hairline of daylight between slide and frame (the slide's underside now 0.7 mm into the frame), one
+    along the folded foregrip's top (1 mm into the fore block), the spoon's root against the slide's front face,
+    the fore block's rear against the guard's root, the folded plate against the frame's tail. Left, real: the
+    trigger's pocket, the sling loop's hole, the wedge between the cocked slide's overhang and the rail
+    (`references/pm63/passes/p2_*.jpg`).
+  - **Left for pass 3**: the right side's safety lever and catch (the left side's are built), the port as a real
+    cut, the plate's dish and grooves, the 15-round magazine's top (H 92 is a guess: only its base shows), a rear
+    view (none found: `raw/fw_008.jpg` is the grips from below). Two rear ends exist: the round knob (ours, the
+    sally gun) and a ribbed lever (wz_63/03, fw_005's lower gun).
+- **APS Stechkin model and its bakelite holster-stock, passes 0-2** (2026-12-08; sheet `docs/aps_passes.png`,
+  `references/aps/passes/p2_*.jpg`; not seen by the user): `scripts/build_aps.py` (written from build_makarov.py:
+  `GunsOfTien_APS.fbx` APS_BODY / APS_SLIDE, `GunsOfTien_APS_magazines.fbx` 9x18Magazine20_APS in the gun's space,
+  `APS.png` 512, `parts/GunsOfTien_APS_Stock.fbx` APS_STOCK upright with its origin at the gun's `stock` point,
+  `APS_Stock.png` 256, `scripts/aps_points.json`), `render_aps.py -- ABSOLUTE_DIR`, `aps_review.py DIR [crop]`
+  (photo | render | blend, the views, the outline by column **and by row**).
+  - **The three "measuring photos" of the coverage table were a game's 3D model** (`search/stechkin_aps_pistol_left_side/
+    20, 21, 25.jpg`, all "ПК818 1954": faceted muzzle and hammer, painted wear). Dropped. Measured instead on the
+    real studio photo `search/stechkin_aps_field_stripped/20.jpg` (Dockery Armory, left, 1536 px), turned 0.45
+    degrees to `references/aps/grids/l3_level.jpg`: muzzle at x 36, magazine base at y 994, 6.289 px a mm from the
+    published 225 mm. **Look for facets and painted wear before trusting a clean side view.**
+  - Outline within 1 mm of the photo by column and by row after pass 1 (the front strap had been read 3 mm back).
+    Widths: grips 34 (published), slide 23 from the muzzle-on `raw/commons_007.jpg`, frame 21 and magazine 21
+    guessed. Guesses: slide travel 45 mm, the ejection port on the right (L 150-172, no large right-side photo),
+    the magazine's body in the grip (only its base plate shows).
+  - **Holster-stock**: measured on `search/stechkin_aps_holster_stock_attached/09.jpg` levelled to
+    `grids/hb09_level.jpg` / `hb09_grid.png` in its own (s, t) mm; its length is **set (318.5 mm) so the gun with
+    the stock comes to the published 540**. **Its long edge runs almost along the barrel, 3 degrees up to the
+    rear** (user, 2026-12-08, with a photo of one on a table, `references/aps/user/stock_on_table.png`: "the angle
+    of the stock is wrong"): the first build had it 11.2 degrees up, because the museum photo's stock slope
+    (10.6) was read against the picture's level while the pistol in it is itself tilted 7.5. **An angle between
+    two parts is the difference of both slopes in the same photo, never one slope against the frame.** Its front
+    face stands over the slot (about H 26-66), the steel iron fills the wedge to the leaning back strap. Thickness
+    36 / lid 39 and the iron's shape are guesses.
+  - gap_scan: closed the pockets at the hammer, the magazine's base and the guard's root; left as real: the wedges
+    where the holster's rounded front corners meet the back strap.
+- **Wiring of 2026-12-08** (3.31.0, not played; user: "Yes do them. APS holster-stock: brown bakelite. Both Sa
+  held like Uzi."): `gen_scripts.py` `NEW_SMGS` / `new_smgs()` writes the three submachine guns from the Kiparis's
+  item block made generic (it slices `kiparis()`'s source at generation time: keep that function's item text
+  intact), `aps()` writes the APS from the Makarov's item template the same way (`makarov_item_text()`).
+  - **Numbers** (follow-GoM rule; each derived in gen_scripts.py's comment): Sa vz. 26 0.9-1.45, crit 18, Hit 50,
+    Aimingtime 40, RecoilDelay 14, range 30, weight 2.5, sound 96 / 28 (the PPSh-41's round, the Uzi's handling);
+    vz. 24 the same with the open stock counted in (Hit 54, Aimingtime 37), weight 2.7. PM-63 = the Kiparis with
+    Hit 47, mags 15 / 25 (0.07 / 0.11). APS 0.75-1.05, Hit 46, Aimingtime 28, RecoilDelay 12, range 20, 1.02,
+    87 / 25, Auto / Single (starts on Single), Holster. rpm 650 / 650 / 650 / 750; spreads 0.12 / 1.8 (Sa),
+    0.2 / 2.4 (PM-63), 0.35 / 4.0 (APS).
+  - **PM-63: one toggle.** Gunworks' FoldingStock moves one part, so build_pm63.py also exports PM63_FOLDED (stock
+    in + foregrip up) and PM63_DEPLOYED (stock out + foregrip down), joined meshes; the hidden parts are
+    PM63_Integrated_Stock_Folded / _Deployed on GoM's MAC-10 stock numbers. Its slide is the Bolt part.
+  - **Sa guns**: the Uzi's item fields (AttachmentType Rifle, M16 handling sounds, Reloadtime 25, "handgun2"
+    reload), one magazine item mounted on both, SA26_BOLT for both, the vz. 26's stock on FoldingStock.
+  - **APS holster-stock**: item `GunsOfTien.APS_Holster_Stock` (PartType Stock, `requiredTools`: Gunworks asks
+    for the tool by part type), model at the gun's `stock` point, GoM's Beretta stock numbers (Hit +5, Aimingtime
+    -2), weight 0.5, 5 in the found gun's optionals.
+  - **Loot** (decided alone, by the Kiparis's rule): all four with GoM's Russian guns (lore); with Extend Loot
+    Areas the PM-63 in the short SMG places, the Sa guns beside the wartime guns, the APS with the imported pistols.
+  - Icons `scripts/make_tokmak_art.py` (reuses make_2026_12_guns_art.py's renderer); previews 61 (Sa pair) and 62
+    (PM-63 with the APS and its stock).
 - **The sweep and the builders run on the Mac now**: `scripts/image_search.py`, `ref_hunt.py` and `photo_grid.py`
   find Edge and a font on macOS and Pillow / numpy in the hub (`~/ZomboidHub/tools/py`, `pip install --target`;
   `python3 -I` ignores PYTHONPATH, so the scripts append that folder themselves; the Mac has no `py`: use
-  `/usr/bin/python3 -I`). Blender 5.2.2 is `/opt/homebrew/bin/blender`; the builders need nothing of GoM's, the
+  `/usr/bin/python3 -I`). On the Windows PC Blender is `C:/Program Files/Blender Foundation/Blender 5.2/blender.exe`
+  (not on PATH) and it resolves a relative output folder at the drive root (`tmp/sa26` became `C:/tmp/sa26`):
+  render_sa26.py takes the absolute path now, other render scripts given a relative folder need the same. Blender 5.2.2 is `/opt/homebrew/bin/blender`; the builders need nothing of GoM's, the
   render scripts that load GoM's meshes do. Review renders go to `tmp/` (ignored, per machine); what a gun's
   builder cites is kept under its references (user, 2026-12-07: "some of the needed tmp stuff should be moved to
   references"): the gridded reading crops in `references/<gun>/grids/`, one comparison sheet a pass in

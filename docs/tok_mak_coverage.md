@@ -76,8 +76,8 @@ where they differ from the firearm.
 | id | file | what | side |
 |---|---|---|---|
 | L1 | search/stechkin_aps_pistol_left_side/25.jpg (1556x1058) | APS, studio white | left, flat |
-| L2 | search/stechkin_aps_pistol_left_side/20.jpg (1336x962) | APS with its magazine standing beside | left, flat |
-| L3 | search/stechkin_aps_field_stripped/20.jpg (1536x1024) | APS, studio white | left, flat |
+| L2 | ~~search/stechkin_aps_pistol_left_side/20.jpg~~ | **a game's 3D model, not a photo** (as 25.jpg, first listed as L1, and 21.jpg, Q1): not references | - |
+| L3 | search/stechkin_aps_field_stripped/20.jpg (1536x1024) | APS, studio white (Dockery Armory): **the measuring photo**, level as grids/l3_level.jpg | left, flat |
 | R1 | search/stechkin_aps_pistol_right_side/02.jpg (840x560), 14.jpg (612x430) | APS | right, flat (small) |
 | Q1 | search/stechkin_aps_pistol_left_side/21.jpg (2500x1900) | APS and magazine | left 3/4 front |
 | Q2 | raw/commons_006.jpg (1920x1280) | APS lying on cloth | right 3/4 front, from below |
@@ -133,7 +133,7 @@ where they differ from the firearm.
 
 | id | file | what | side |
 |---|---|---|---|
-| A0, A1 | raw/sally_000.jpg, sally_001.jpg (2560x1244) | a 1971 gun, stock open, foregrip down, holster | left, right, flat |
+| A0, A1 | raw/sally_000.jpg, sally_001.jpg (2560x1244) | a 1971 gun, stock open, foregrip down, holster; level in the builder's frame as grids/a0_level.jpg, a1_level.jpg | left, right, flat |
 | A4 | raw/sally_004.jpg (2560x1920) | stock in, foregrip up | left, flat |
 | H1 | search/pm_63_rak_submachine_gun_left_side/22.jpg (999x588) | stock in, foregrip up | right, flat |
 | A2, A3 | raw/sally_002.jpg, sally_003.jpg | markings and rear sight, trigger and guard | right, close |
@@ -145,22 +145,35 @@ where they differ from the firearm.
 | E2, E3 | raw/fw_002.jpg, fw_003.jpg | slides: sights, top, the spoon | 3/4, top / bottom |
 | E5 | raw/fw_005.jpg (1417x1263) | front of two guns, slide forward and back | front 3/4 |
 | E6 | raw/fw_006.jpg (1976x864) | two slides from below | bottom |
-| E8 | raw/fw_008.jpg (1417x1063) | three guns from behind: butt plates, rear of the slide and frame | **rear** |
-| E10 | raw/fw_010.jpg (1975x765) | stock open, foregrip down, 25-round magazine | left, flat |
+| E8 | raw/fw_008.jpg (1417x1063) | three guns' grips from below: base plates, heel catches, the grip's back (not a rear view of the gun, as first listed) | below, 3/4 |
+| E10 | raw/fw_010.jpg (1975x765) | **cocked** (slide 55.5 mm back, the barrel bare in the spoon), stock open, foregrip down, 25-round magazine; grids/e10_level.jpg | left, flat |
 | MG | search/pm_63_rak_magazine_15_25_round/02, 04, 06, 12, 15, 16, 17 | 15 and 25-round magazines | sides, edges, lips |
 | FR | search/pm_63_rak_field_stripped/17, 20, 22.jpg (1203x800) | the bare frame | both sides, 3/4 |
 | PAT | raw/commons_000.jpg (1654x1013) | the patent drawing with cross-sections | drawing |
+| R3 | search/pm_63_rak_rear_view_stock_folded/03.jpg (1848x805) | stock in, foregrip up, black and white | right, flat |
+| D11 | search/pm_63_rak_rear_view_stock_folded/11.jpg (1000x1000) | one gun twice, stock in, foregrip down | left and right, flat |
+| W3 | search/pistolet_maszynowy_wz_63_rak/03.jpg (1417x1417) | stock in, foregrip up, 25-round magazine, a ribbed lever in place of the rear knob; grids/w3_level.jpg (two landmarks, about 7 % off) | right, flat |
+| W25, W8 | search/pistolet_maszynowy_wz_63_rak/25.jpg (2048x1070), 08.jpg (1840x868) | stock in, foregrip down; the frame close | left, flat |
+| SM | search/pistolet_maszynowy_wz_63_rak/18-21, 27, 28 (800x600, 700x700) | one gun: both sides, frame and markings close | left, right, close |
+| Q | search/pistolet_maszynowy_wz_63_rak/06 (2048x1026), 14 (2500x1452), 22 (1386x698), 26 (1256x685) | stock open from the front right and the rear left; foregrip down from above; from above right | 3/4 |
+| SL | search/pm_63_rak_slide_compensator_closeup/01 (1535x1152), 02, 03, 05 (1280x960) | two slides close (rear sight, port); a slide alone: 3/4, side, underside | 3/4, side, bottom |
+| GB | search/pm_63_rak_slide_compensator_closeup/06.jpg (770x513) | the grip's base and the magazine well | 3/4 from below |
+
+The second pass (2026-12-07) went through the four sets left over: `pistolet_maszynowy_wz_63_rak`,
+`pm_63_rak_slide_compensator_closeup`, `pm_63_rak_rear_view_stock_folded` and `pm_63_rak_holster_kabura` (holsters
+and a turquoise printed dummy only: nothing for the gun). Left out there: the railed modern rebuild (compensator
+13), cutaway drawings and game renders (wz_63 02, 10, 13, 15; compensator 14, 20), the Lugers (wz_63 29, 30).
 
 ### Coverage
 
 | part | left | right | top | front / rear | 3/4 | status |
 |---|---|---|---|---|---|---|
-| slide, sights, spoon compensator | A0, A4, E10 | A1, H1 | A5, A7, E3 | E5, E8 | E2 | ok |
-| ejection port | none (right / top) | A1, H1 | A6 | none | E2 | ok |
-| frame, trigger guard, trigger | A0 | A1, A3 | none | E8 | FR | ok |
-| grip, magazine catch | A0, A4 | A1, H1 | none | E8 | FR | ok |
-| folding foregrip, down and up | A0 (down), A4 (up) | A1 (down), H1 (up) | none | E5 | none | ok |
-| stock rails, butt plate, open and in | A0, E10 (open), A4 (in) | A1 (open), H1 (in) | A5 | E8 | E1 | ok |
+| slide, sights, spoon compensator | A0, A4, E10, W25 | A1, H1, R3, W3 | A5, A7, E3 | E5, E8 | E2, SL | ok |
+| ejection port | none (right / top) | A1, H1, R3 | A6 | none | E2, SL | ok |
+| frame, trigger guard, trigger | A0, W8, SM | A1, A3, R3 | none | E8 | FR, Q | ok |
+| grip, magazine catch | A0, A4, W8 | A1, H1, W3 | none | E8 | FR, GB | ok |
+| folding foregrip, down and up | A0, W25 (down), A4 (up) | A1, D11 (down), H1, R3, W3 (up) | none | E5 | Q | ok |
+| stock rails, butt plate, open and in | A0, E10 (open), A4, W25 (in) | A1 (open), H1, R3 (in) | A5 | E8 | E1, Q | ok |
 | 15 and 25-round magazines | E10 | A1, E0 | MG | MG | MG | ok |
 | underside | n/a | n/a | n/a | A8 | n/a | ok |
 

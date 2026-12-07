@@ -1,0 +1,6 @@
+module Base {
+    fixing Fix SA24 {
+        Require = GunsOfTien.SA24,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}
