@@ -2650,6 +2650,15 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   and `OnZombieDead` (fired in `onKilled`, before `die()` makes the corpse, whose constructor starts a fire on
   its square when `isOnFire`) puts it out and gives the spread (6) back. Burns 3 s from the last hit (user)
   at fireKillRate 0.068 on the machine that lit it (user: "4 burns kill" a normal zombie, 1.8-2.1 health),
+  the round's own time since 2026-12-07 (`ROUNDS[...].ms`: B-32 3000, Dragon's Breath 10000; every lighting hit sets
+  the end to now + ms on every machine). **What the rate is worth** (42.22 `ReduceHealthWhenBurning`, traced
+  2026-12-07): a zombie loses fireKillRate / 20 x `GameTime.getMultiplier()` per update on its owner, about rate x
+  2.4 health a real second (the multiplier carries 60 / fps x 0.8), so 0.068 = 0.163 a second: 10 s = 1.63, which
+  kills a fragile zombie (0.5-0.8), not a normal one (1.8-2.1) or a tough one (3.5-3.8; random toughness 0.5-3.8);
+  the tooltip's "enough to kill most zombies" was wrong and now reads "each hit restarts it". The chance is no step:
+  `chanceAt` is a straight line (a 12-range shotgun x 0.75 = 9 tiles: 80 % to 3, 70 % at 5, 60 % at 7, 50 % at 9).
+  Players cannot be lit by it (only `OnHitZombie` starts it; fire passes from no character to another in vanilla),
+  so PvP is untouched. The user kept the timer over a burn-until-dead (2026-12-07: "let's keep the timer").
   then `StopBurning` there and vanilla's 0.0038 back; the spread comes back once the server's copy is out (or
   1 s later). **Another fire always wins** (user, 2026-11-26: "another kind of fire source ALWAYS overwrites
   it"): a zombie already burning ignores our hit, and one of ours on a square with `IsoFlagType.burning` (what
@@ -5818,6 +5827,73 @@ HB = `W/3610677934/mods/Hot_Brass_Visible_Casing_Ejection_Framework/42.15/media`
   read at world load) exists because Ammo Maker's author plans the same feature: off hides only the two packing
   recipes, so packed ones can still be opened. Checked in lupa with mocked recipes (on / off / no Ammo Maker,
   a missing box skipped, a second load adds nothing).
+
+## Sa vz. 24 / 26, APS Stechkin, PM-63 RAK (main mod, picked 2026-12-07; the vz. 26 modelled, nothing wired)
+
+User, 2026-12-07: "let's add more tokarev and makarov chambered guns", after the 9x21mm Gyurza guns (SR-1 Vektor,
+SR-2 Veresk, Udav: all Post-93) were looked at and dropped "for now". Picked from a list (the others offered and not
+taken: PPS-43, CZ 52, PPD-40; PB, CZ 82 / P-64 / PA-63). All four predate 1993: main mod.
+- **Decisions** (the user's, the same day): **both** Sa guns, two guns on one receiver (vz. 24 fixed wooden stock,
+  vz. 26 folding steel stock on Gunworks' stock key; one 32-round magazine; they differ in play by the fold, the
+  fixed stock's steadier numbers and the weight, 3.5 against 3.27 kg). The APS's holster-stock is a **separate
+  item** found in loot and fitted as a part (offered and not taken: a toggle on the gun as the Skorpion's wire
+  stock, or no stock). The PM-63's loot follows the Skorpion and Kiparis (the Russian spawner, or the short SMG one
+  with Extend Loot Areas). Still to ask: the holster-stock in wood (early) or brown bakelite (the common one).
+- **References** (`references/sa26`, `aps`, `pm63`; about 370 MB): `docs/tok_mak_coverage.md` has the photo ids, the
+  part x angle tables, published sizes and the gaps. Measuring photos: the Prague Military History Institute's
+  vz. 24 (left, 1201 px), a vz. 26 on orange (right, 2560 px) and a deactivated 1952 vz. 26 in seven 11 MP photos
+  with a straight top view (`raw/mz_*`); APS left side at 1556 px, a bakelite holster-stock from every side
+  (17 photos); PM-63: a 1971 gun in ten 2560 px photos with top and bottom views (`raw/sally_*`) and Leszek
+  Erenfeicht's Forgotten Weapons set (`raw/fw_*`: field strip, rear view, butt plate hinge, slides). **Half the
+  "vz. 26" hits are the 9mm vz. 23 / 25**: theirs stand the grip and magazine square, ours lean forward. Rock
+  Island Auction has no lot of any of the four (one APS holster in lot 5005/412, `raw/ria5005_*`).
+- **Sa vz. 26 model** (2026-12-07, six remodel passes, not seen by the user yet; sheet `docs/sa26_passes.png`):
+  `scripts/build_sa26.py` (Blender, 3 minutes at 48 samples, 45 s with `-- --samples 8` while iterating:
+  `GunsOfTien_SA26.fbx` SA26_BODY / _BOLT / _STOCK_DEPLOYED / _STOCK_FOLDED, `GunsOfTien_SA26_magazines.fbx`
+  762x25Magazine32_SA26, `SA26.png` 512, the magazine 128, `scripts/sa26_points.json`), `render_sa26.py -- DIR`,
+  `sa26_photo_compare.py DIR [crop]`, `sa26_review_sheets.py DIR` (a pass's sheets), `make_sa26_passes.py DIR`;
+  the reading grids, the level top view and the 6x trigger crop in `references/sa26/grids/`, each pass's
+  comparison sheet in `references/sa26/passes/`. build_m3.py's pattern (the kit's slabs and
+  lathes in the photo's (L, H) mm frame).
+  - **Scale**: the orange photo's muzzle at x 2355, bore y 634.5, **3.308 px a mm from the 445 mm folded length**
+    (muzzle to rear cap). The 686 mm "stock extended" the sources give is the wooden-stocked gun's: at 686 the tube
+    came to 39.4 mm and the barrel's breech behind the magazine; at 445 the tube is 38.1 mm (1.5 in) and the Prague
+    vz. 24 photo's cap sits at 0.656 of its length (450 of 686). The open vz. 26 is then 664 mm.
+  - **What the photos settled**: the stock folds along the **left** side (raw/mz_004), the ejection port is on the
+    upper right and the cocking slot on the top left (raw/mz_002, the top view); the right side of the forend is
+    the clip loader's steel plate with its bracket, the left side is plain brown plastic with one long groove; the
+    red dot behind the trigger in the museum photos is the safety's left face. Folded, the arm lies beside the
+    frame's strip (its middle 45 mm over the guard's bottom), 10 mm higher than where it leaves the hinge block
+    when open: not one rotation, so the two stock states are two nodes drawn in place (the Uzi's / GoM's MAC-10
+    way), the folded one with the butt plate hanging under the muzzle as a foregrip (raw/mz_000).
+  - **Passes**: 0 build; 1 the loader plate, the collar and flange ahead of the tube, the hoop as two ears and a
+    top, colours off the museum photos (the measuring photo is lit orange); 2 the saddle's skirts round the tube,
+    the barrel nut's two rings, the magazine housing's front edge; 3 the left side against the museum's vz. 26
+    (brown forend to the front, the bracket on the right only), the folded arm's height; 4 lighter blue-grey steel
+    and magazine, the hinge block all grey; 5 **the trigger** (read at 6x: a crescent of even width with its
+    middle behind its top and tip; passes 0-4 had a forward-leaning spike), the safety's lump; 6 the butt plate
+    (round-ended slots cut through, washers and hex ends, a smaller bevel).
+  - **Weak still**: the front sight's hoop is faceted (a curled band in the photos), the stock arm has no groove
+    between its two rails, the rear cap's knurling barely shows at 512, the butt plate's top is peaked where the
+    photo's is flat with a notch. Widths are guesses named in the builder's header (frame 38, grip 29, magazine
+    22.5, butt plate 12 thick): no photo gives them.
+  - **Open for the wiring** (ask): the hold. The builder exports upright with the rifle rule's origin (GoM's M24
+    rule, as the M3 and PPSh-41); our full-size Uzi, the nearest gun (magazine in the grip, 3.5 kg), is
+    pistol-held on GoM's MP5K reload. The vz. 24's fixed wooden stock only makes sense rifle-held.
+- **The sweep and the builders run on the Mac now**: `scripts/image_search.py`, `ref_hunt.py` and `photo_grid.py`
+  find Edge and a font on macOS and Pillow / numpy in the hub (`~/ZomboidHub/tools/py`, `pip install --target`;
+  `python3 -I` ignores PYTHONPATH, so the scripts append that folder themselves; the Mac has no `py`: use
+  `/usr/bin/python3 -I`). Blender 5.2.2 is `/opt/homebrew/bin/blender`; the builders need nothing of GoM's, the
+  render scripts that load GoM's meshes do. Review renders go to `tmp/` (ignored, per machine); what a gun's
+  builder cites is kept under its references (user, 2026-12-07: "some of the needed tmp stuff should be moved to
+  references"): the gridded reading crops in `references/<gun>/grids/`, one comparison sheet a pass in
+  `references/<gun>/passes/`. The guns before the vz. 26 left theirs in `tmp/review/<gun>` on the Windows PC. A query takes 2-4 minutes there (slow hosts, 20 s timeouts). Commons
+  answered 429 after about 25 files.
+- **GoM on the Mac** (2026-12-07): Steam listed 211 Workshop items as installed while
+  `steamapps/workshop/content/108600` was empty (all 214 had been "disabled locally" at 09:48, which removes the
+  files; enabling single items again downloaded nothing, "last update installed nothing"). Until Steam really
+  has GoM, Gunworks, Ammo Maker and Hot Brass on disk, `check_refs.py`, `gom_data.py`, `gen_scripts.py`'s GoM
+  copies and the loot pages cannot run here.
 
 ## Firearm crits per target (42.22.2, built 2026-11-11, not played)
 

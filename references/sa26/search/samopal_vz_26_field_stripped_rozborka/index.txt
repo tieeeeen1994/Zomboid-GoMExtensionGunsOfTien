@@ -1,0 +1,12 @@
+# bing: samopal vz. 26 field stripped rozborka
+01.jpg	821x467	http://www.csla.cz/zbrane/samopaly/sa2426_03.jpg
+02.jpg	600x600	https://static.naturabuy.fr/uploaded/20231209/11256115/thumbs/600h600f_00001_CZ-VZ-26-CAL-7.62X25-SAMOPAL-NEUTRALISE.jpg
+03.jpg	2560x1707	https://dobrodruzstvinastrelnici.cz/wp-content/uploads/2020/11/139_CZ_vz26-scaled.jpg
+04.jpg	1207x452	http://www.csla.cz/zbrane/samopaly/sa2426_01.jpg
+05.jpg	800x456	https://www.vhu.cz/wp-content/uploads/2013/07/Sa_26-1.jpg
+06.jpg	800x600	https://www.vhu.cz/wp-content/uploads/2018/10/100-samopal-26-2.jpg
+07.png	480x360	https://i.pinimg.com/originals/03/f5/2a/03f52ad163f092aad118768427412030.png
+08.jpg	1280x720	https://i.ytimg.com/vi/WkycgW2e_4Y/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGFYgZShhMA8=&rs=AOn4CLAHoqOV-TbsTmPdYiLiyN0twigFTQ
+09.jpg	1920x1920	https://cdna.artstation.com/p/assets/images/images/055/885/302/large/zhek-vzr1-011.jpg?1667965694
+10.jpg	1280x853	https://superpnevmat.ru/products_thumb/IMG7604_2312.jpeg
+11.jpg	700x497	https://d6scj24zvfbbo.cloudfront.net/1fb05021ab01a4dd945b2ab502b31932/200000035-7ed777f78d/predpis_samopal_24_26_2.jpg

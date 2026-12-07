@@ -20,10 +20,17 @@ import tempfile
 import urllib.parse
 import urllib.request
 
+_HUB = os.path.expanduser("~/ZomboidHub/tools/py")      # the Mac hub's Pillow (python -I ignores PYTHONPATH)
+if os.path.isdir(_HUB):
+    sys.path.append(_HUB)
+
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+EDGE = next((p for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+                         "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge") if os.path.exists(p)), None)
+FONT = next((p for p in ("C:/Windows/Fonts/arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf")
+             if os.path.exists(p)), None)
 UA = "GunsOfTien-reference-sweep/1.0 (personal modding reference)"
 
 
@@ -70,7 +77,7 @@ def sheet(items, out):
     rows = (len(items) + cols - 1) // cols
     s = Image.new("RGB", (cols * cell, rows * (cell + 24)), (46, 46, 48))
     d = ImageDraw.Draw(s)
-    f = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 20)
+    f = ImageFont.truetype(FONT, 20)
     for i, (num, im) in enumerate(items):
         t = im.convert("RGB")
         t.thumbnail((cell - 8, cell - 8))

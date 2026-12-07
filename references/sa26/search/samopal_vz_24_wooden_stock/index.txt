@@ -1,0 +1,7 @@
+# bing: samopal vz. 24 wooden stock
+01.jpg	800x480	https://media.iwm.org.uk/ciim5/1/70/496/large_FIR_010359_C.jpg
+02.jpg	1201x1200	https://vhu.cz/wp-content/uploads/2022/10/7-08-06-00.jpg
+03.jpg	1280x562	https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Sa_58-JH01.jpg/1280px-Sa_58-JH01.jpg
+04.jpg	480x360	https://i.pinimg.com/736x/03/f5/2a/03f52ad163f092aad118768427412030.jpg
+05.jpg	700x700	https://assets.catawiki.nl/assets/2020/1/28/4/e/e/4ee2f773-bc52-40cb-9240-8c9ffc7e233c.jpg
+06.jpg	700x340	https://assets.catawiki.nl/assets/2020/6/3/6/c/4/6c4a96a2-1550-43b4-86fc-5da78214edbf.jpg

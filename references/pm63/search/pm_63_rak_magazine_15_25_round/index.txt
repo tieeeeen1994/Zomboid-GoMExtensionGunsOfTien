@@ -1,0 +1,27 @@
+# bing: PM-63 RAK magazine 15 25 round
+01.jpg	900x900	https://www.robertrtg.com/images/thumbs/0071641_mag-6364-f_1195_detail.jpeg
+02.jpg	900x900	https://www.robertrtg.com/images/thumbs/0071640_mag-6364-e_1000_detail.jpeg
+03.jpg	550x550	https://www.robertrtg.com/images/thumbs/0071638_mag-6364-c_554_detail_550.jpeg
+04.jpg	1200x1200	https://www.robertrtg.com/images/thumbs/0114019_pm63-rak-15rd-magazine-vg.jpeg
+05.jpg	550x550	https://www.robertrtg.com/images/thumbs/0071639_mag-6364-d_1076_detail_550.jpeg
+06.jpg	1000x1000	https://www.victory-arms.com/image/cache/catalog/2018/2024/02/IMG_7999-1000x1000.JPG
+07.png	624x400	https://apparmsco.com/wp-content/uploads/2023/09/pm63_magazine-removebg-preview.png
+08.jpg	800x598	https://www.brunomilitaria.com/public/images/produkty/oryginalne/494-2500.jpg
+09.jpg	800x598	https://www.brunomilitaria.com/public/images/produkty/oryginalne/494-2498.jpg
+10.jpg	550x550	https://www.robertrtg.com/images/thumbs/0114018_pm63-rak-15rd-magazine-vg_550.jpeg
+11.png	2048x1536	https://apparmsco.com/wp-content/uploads/2023/03/IMG_20230330_220106-removebg-2048x1536.png
+12.jpg	2560x1702	https://genuine-militaria.com/wp-content/uploads/2026/01/11-58-scaled.jpg
+13.jpg	1800x1197	https://genuine-militaria.com/wp-content/gallery/pm-63-rak-mag-dy-35/12.JPG
+14.jpg	584x680	https://www.brunomilitaria.com/public/images/produkty/duze/495-2505.jpg
+15.jpg	2560x1702	https://genuine-militaria.com/wp-content/uploads/2026/01/11-59-scaled.jpg
+16.jpg	550x550	https://www.robertrtg.com/images/thumbs/0071635_mag-6364-nb_1976_detail_550.jpeg
+17.jpg	550x550	https://www.robertrtg.com/images/thumbs/0071637_mag-6364-b_1597_detail_550.jpeg
+18.jpg	584x680	https://www.brunomilitaria.com/public/images/produkty/duze/495-2507.jpg
+19.jpg	1800x1197	https://genuine-militaria.com/wp-content/gallery/pm-63-rak-mag-dy-35/13.JPG
+20.jpg	800x598	https://www.brunomilitaria.com/public/images/produkty/oryginalne/495-2503.jpg
+21.jpg	962x1371	https://i0.wp.com/www.forgottenweapons.com/wp-content/uploads/2013/02/017_mag.jpg
+22.jpg	1000x1000	https://www.victory-arms.com/image/cache/catalog/2018/2024/02/IMG_7998-1000x1000.JPG
+23.jpg	600x600	https://i0.wp.com/max-arms.com/wp-content/uploads/2022/02/IMG_7132-2.jpg?fit=600%2C600&ssl=1
+24.jpg	424x500	https://www.brunomilitaria.com/public/images/produkty/srednie/495-2502.jpg
+25.jpg	2560x1702	https://genuine-militaria.com/wp-content/uploads/2026/01/11-62-scaled.jpg
+26.jpg	1000x1000	https://www.victory-arms.com/image/cache/catalog/2018/2024/02/IMG_8002-1000x1000.JPG

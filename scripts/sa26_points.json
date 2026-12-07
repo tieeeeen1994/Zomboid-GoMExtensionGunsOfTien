@@ -1,0 +1,149 @@
+{
+  "muzzle": {
+    "offset": [
+      0.0,
+      0.1927,
+      0.0096
+    ],
+    "rotate": [
+      -90.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "canon": {
+    "offset": [
+      0.0,
+      0.1927,
+      0.0096
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "magazine": {
+    "offset": [
+      0.0,
+      0.0098,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "bolt_fired": {
+    "offset": [
+      0.0,
+      -0.0121,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "world": {
+    "offset": [
+      0.0186,
+      0.1206,
+      0.0
+    ],
+    "rotate": [
+      180.0,
+      0.0,
+      180.0
+    ]
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = GoM's M24 rule for a straight stock: the trigger 57.5 mm ahead, the bore 16 mm over it (photo L 319.5, H 84)",
+    "magazine": "762x25Magazine32_SA26, origin at the middle of its top, modelled leaning 5 degrees as it sits in the grip",
+    "stock": "SA26_STOCK_DEPLOYED / _FOLDED are modelled in place in the gun's space (GoM's MAC-10 way): no point, drawn at the origin",
+    "bolt_fired": "SA26_BOLT (the bolt in the ejection port) back 20 mm"
+  },
+  "_extras": {
+    "photo_origin_mm": [
+      319.5,
+      84.0
+    ],
+    "bore_mm": 100.0,
+    "k": 0.000603,
+    "photo": {
+      "file": "references/sa26/search/samopal_vz_26_top_view/02.jpg",
+      "x0": 2355.0,
+      "y0": 634.5,
+      "px_per_mm": 3.308
+    }
+  },
+  "_bounds": {
+    "SA26_BODY": {
+      "min": [
+        -0.0135,
+        -0.076,
+        -0.0582
+      ],
+      "max": [
+        0.0138,
+        0.1927,
+        0.0304
+      ],
+      "tris": 4264
+    },
+    "SA26_BOLT": {
+      "min": [
+        -0.011,
+        0.0112,
+        0.0135
+      ],
+      "max": [
+        -0.0019,
+        0.023,
+        0.0212
+      ],
+      "tris": 84
+    },
+    "SA26_STOCK_DEPLOYED": {
+      "min": [
+        0.0047,
+        -0.2077,
+        -0.0796
+      ],
+      "max": [
+        0.0158,
+        -0.0341,
+        -0.0039
+      ],
+      "tris": 1020
+    },
+    "SA26_STOCK_FOLDED": {
+      "min": [
+        0.0089,
+        -0.0292,
+        -0.0454
+      ],
+      "max": [
+        0.02,
+        0.1497,
+        0.0106
+      ],
+      "tris": 1020
+    },
+    "762x25Magazine32_SA26": {
+      "min": [
+        -0.0072,
+        -0.0122,
+        -0.1153
+      ],
+      "max": [
+        0.0072,
+        0.0216,
+        0.001
+      ],
+      "tris": 100
+    }
+  }
+}

@@ -10,6 +10,8 @@ own copy of this.
 
 import argparse
 
+import os, sys
+sys.path.append(os.path.expanduser("~/ZomboidHub/tools/py"))
 from PIL import Image, ImageDraw
 
 ap = argparse.ArgumentParser()

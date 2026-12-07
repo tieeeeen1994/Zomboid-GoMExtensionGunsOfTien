@@ -111,6 +111,57 @@ pages preview55 / preview56.
       foregrip, light and laser; police
       rifle kits.
 
+### 7. More Tokarev and Makarov guns (main mod; picked 2026-12-07; references swept, the vz. 26 modelled, nothing wired)
+
+User, 2026-12-07: "let's add more tokarev and makarov chambered guns", picked from a list: **Sa vz. 24 and vz. 26**
+(7.62x25mm; both, as two guns on one receiver), **APS Stechkin** and **PM-63 RAK** (9x18mm). All four predate 1993.
+Decisions and findings: CLAUDE.md "Sa vz. 24 / 26, APS Stechkin, PM-63 RAK"; photo ids, part x angle tables and gaps:
+docs/tok_mak_coverage.md. Nothing of 2026-12-07 was committed by Claude: commit and push before switching computers
+(`references/sa26`, `aps`, `pm63` are about 370 MB of photos; `tmp/` is ignored and does not travel: the vz. 26's reading grids and one
+sheet a pass were copied to `references/sa26/grids/` and `passes/`, only its render folders stay behind).
+
+Waiting on the user:
+- [ ] **Look at the vz. 26** (docs/sa26_passes.png: model beside the photos, six passes) and say what is wrong.
+- [ ] **The hold of both Sa guns**: rifle-held as the M3 and PPSh-41 (built that way, recommended: the vz. 24's
+      fixed wooden stock only makes sense shouldered), or the vz. 26 pistol-held as our full-size Uzi.
+- [ ] **The APS holster-stock in wood (early guns) or brown bakelite** (the common one; recommended, one is
+      photographed from every side).
+- [ ] On the Mac only: Steam listed the Workshop items as installed with the content folder empty (CLAUDE.md, "GoM
+      on the Mac"): Properties > Installed Files > Verify integrity, or resubscribe GoM, Gunworks, Ammo Maker and
+      Hot Brass. The Windows PC has them, so the wiring can be done there.
+
+Then, in this order:
+- [ ] **vz. 26, after the user's answer**: fix what they name; its known weak spots are the faceted front sight
+      hoop, the stock arm without its groove, the faint knurling on the rear cap, the butt plate's peaked top.
+      Rebuild: `blender -b --factory-startup -P scripts/build_sa26.py` (add `-- --samples 8` while iterating),
+      `... -P scripts/render_sa26.py -- DIR`, `python -I scripts/sa26_photo_compare.py DIR [x0 y0 x1 y1 zoom]`,
+      `python -I scripts/sa26_review_sheets.py DIR`, `python -I scripts/make_sa26_passes.py DIR`.
+- [ ] **Sa vz. 24**: the same receiver without the hinge block, with the wooden stock and its steel socket.
+      Measure the Prague museum photo (`references/sa26/search/samopal_vz_24_wooden_stock/02.jpg`, left side) with
+      `scripts/photo_grid.py` at its own scale (445 mm from the muzzle to the rear cap; 686 mm overall). The
+      stock's right side, top and rear were found in no photo: built as the left mirrored, named as a guess.
+      One builder for both guns (build_sa26.py, a second FBX), one magazine.
+- [ ] **PM-63 RAK**: coverage table first against the four search sets not gone through yet
+      (`references/pm63/search/pistolet_maszynowy_wz_63_rak`, `..._slide_compensator_closeup`,
+      `..._rear_view_stock_folded`, `..._holster_kabura`); measuring photos `raw/sally_000 / 001 / 004`
+      (2560 px, both sides, stock open and in), top `raw/sally_005 / 007`, rear `raw/fw_008`. Scale from 333 mm
+      (stock in) and check it on 583 mm (open). Its slide is the Bolt part (open bolt, the slide runs back);
+      stock and foregrip fold.
+- [ ] **APS Stechkin** and its holster-stock as a separate part: left measuring photo
+      `search/stechkin_aps_pistol_left_side/25.jpg`, stock fitted flat in
+      `search/апс_стечкин_с_пристегнутой_кобурой_прикладом/01.jpg`. Gaps still open: the bare stock slot in the
+      grip's back, a straight top view of the slide's front half, a large right-side photo (docs/tok_mak_coverage.md).
+- [ ] **Wiring, all four** (needs GoM on disk): items and models (`gen_scripts.py`), magazines and their hand
+      points, Gunworks registrations (profiles "7.62x25mm Sa 26", "9x18mm APS", "9x18mm PM-63" in the two families
+      that exist; rpm 650 / 750 / 650; Auto / Single on all four: the Sa guns and the PM-63 by trigger pull, the
+      APS by its selector), the folding stocks, the APS stock part and its stats, loot (the PM-63 with the Russian
+      guns by Extend Loot Areas; the Sa guns and the APS to decide: Oldies or import spawners), Hot Brass,
+      tooltips, sounds from sound_model.py, design tables in docs/design.md (4t onward).
+- [ ] Icons, preview pages, README / forum / mod.info, changenotes, version bump in both mod.info. The Dragon's
+      Breath rework (10 s burn, each hit restarts it; committed, unreleased, not played) goes out with them.
+- [ ] Wikimedia Commons answered 429 during the sweep (1 file for the Sa guns, 10 for the PM-63):
+      `ref_hunt.py search sa26 commons "Sa vz. 26 samopal"` and the PM-63's again another day.
+
 ## Release 3.25.0 (uploaded 2026-11-26, not played)
 
 - [ ] Play the new rounds: box and carton icons, open / pack recipes, Ammo Maker's Tokarev loads, Hot Brass casings.
@@ -192,6 +243,22 @@ Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and 
 - [ ] GoM's muzzle device spawner picks one family at a time, and there are many more families now, so each part
       is rarer than before. With Extend Loot Areas on, it (and every other attachment spawner) is in more places
       since 2026-12-01; off stays GoM's six places. Weigh it further only if parts are still too hard to find.
+
+## Gun ideas not picked yet (talked through 2026-12-07; none decided)
+
+Asked "what can we make more with GoT?". Check each against GoM's own list before starting (two guns a release).
+- Main mod (before 1993): **M1 Carbine** (needs .30 Carbine; common US surplus), **Ruger 10/22 and Mk II** (the
+  .22 LR has only two guns), **VSS Vintorez** (9x39, beside GoM's AS VAL), vz. 58, SIG SG 550, HK21, Sten, MP40,
+  **KS-23** (a 23x75mmR round: buckshot, slug, the "Zvezda" flash-bang).
+- Offered with the 7.62x25 / 9x18 picks and not taken: PPS-43, CZ 52, PPD-40; PB silenced pistol, CZ 82, P-64, PA-63.
+- **9x21mm Gyurza** (Post-93; dropped "for now"): SR-1 Vektor and SR-2 Veresk as the release pair; the SR-2M
+  (folding foregrip, suppressor mount) differs in play, the SR-1M does not; the Udav (2019) later. Loads SP-10
+  (armour piercing), SP-11 (lead core), SP-12 (expanding), SP-13 (tracer). Not the Italian 9x21 IMI.
+- Other Russian rounds with no gun here yet: 7.62x38R (Nagant M1895, main mod), 5.45x18 (PSM), 12.7x108 (KSVK /
+  OSV-96, Post-93), 7.62x41 SP-4 (PSS), 9.3x64 (SVDK, Post-93), the underwater 4.5x40R / 5.66x39. Dates and
+  figures here are from memory: check them before deciding the mod.
+- Post-93 ideas: PP-2000, Saiga-12 / Vepr-12, AK-12, CZ Scorpion Evo 3, Tavor / X95.
+- The bigger debt is play-testing: nearly everything since 3.25.0 above is "built, not played".
 
 ## Smaller open items
 

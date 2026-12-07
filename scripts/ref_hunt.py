@@ -31,6 +31,9 @@ import urllib.parse
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+_HUB = os.path.expanduser("~/ZomboidHub/tools/py")      # the Mac hub's Pillow (python -I ignores PYTHONPATH)
+if os.path.isdir(_HUB):
+    sys.path.append(_HUB)
 REFS = os.path.normpath(os.path.join(HERE, "..", "references"))
 UA = "ref-hunt/1.0 (reference photo contact sheets)"
 API = "https://commons.wikimedia.org/w/api.php"

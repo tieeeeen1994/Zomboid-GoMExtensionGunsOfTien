@@ -1,0 +1,24 @@
+# bing: samopal vz. 26 top view
+01.jpg	821x467	http://www.csla.cz/zbrane/samopaly/sa2426_03.jpg
+02.jpg	2560x1707	https://dobrodruzstvinastrelnici.cz/wp-content/uploads/2020/11/139_CZ_vz26-scaled.jpg
+03.jpg	600x600	https://static.naturabuy.fr/uploaded/20231209/11256115/thumbs/600h600f_00001_CZ-VZ-26-CAL-7.62X25-SAMOPAL-NEUTRALISE.jpg
+04.jpg	1207x452	http://www.csla.cz/zbrane/samopaly/sa2426_01.jpg
+05.jpg	600x427	https://i1.wp.com/www.armimilitari.it/wordpress/wp-content/uploads/2014/07/samopal-vz-24-poster.jpg?fit=600%2C427&ssl=1
+06.jpg	1000x1000	https://www.armed.cz/data/cache/thumb_1000-1000-12-0/products/160457/1600796696/4-1600796696.jpg?s=202a055bfc935623a925f6f7b2e98166
+07.webp	2000x1500	https://www.militariazone.com/upload/images/shopprod/86819/deactivated-moving-bolt-vz-26-smg-new-eu-deactivation-_86819_pic1_size4.webp
+08.jpg	1000x1000	https://www.armed.cz/data/cache/thumb_1000-1000-12-0/products/160457/1600796696/2-1600796696.jpg?s=86daff4cfec6313b67d3b1b865de5ca8
+09.jpg	888x666	https://64.media.tumblr.com/d4a8305d1ea38e0010a4dac0d4b0f25e/tumblr_oq9bdk4ZQb1vpejtho1_1280.jpg
+10.jpg	1000x1000	https://www.armed.cz/data/cache/thumb_1000-1000-12-0/products/160457/1600796696/3-1600796696.jpg?s=a4a08a6d8a94837fd10fb89aa8b3ae3d
+11.jpg	1920x1920	https://cdna.artstation.com/p/assets/images/images/055/885/302/large/zhek-vzr1-011.jpg?1667965694
+12.jpg	1024x578	https://strilejsnami.cz/wp-content/uploads/2024/06/Samopal_vz._26-Land68-CC0-prostrednictvim-Wikimedia-Commons.jpg
+13.webp	1000x1000	https://makerworld.bblmw.com/makerworld/model/DSM00000000163792/design/2024-01-31_ymk27slyt9sy.jpg?x-oss-process=image/resize,w_1000/format,webp
+14.jpg	650x650	https://www.afg-obrana.cz/sub/afg.sk/shop/product/gulovnica-vz-26-kal.762x25mm-1758.JPG
+15.jpg	1920x3638	https://cdnb.artstation.com/p/assets/images/images/055/883/523/large/zhek-vzr1.jpg?1667960058
+16.jpg	1920x1080	https://cdnb.artstation.com/p/assets/images/images/055/883/535/large/zhek-vzr1-005.jpg?1667960085
+17.jpg	700x497	https://d6scj24zvfbbo.cloudfront.net/1fb05021ab01a4dd945b2ab502b31932/200000035-7ed777f78d/predpis_samopal_24_26_2.jpg
+18.jpg	1920x1080	https://cdna.artstation.com/p/assets/images/images/055/883/538/large/zhek-vzr1-007.jpg?1667960095
+19.jpg	1920x1080	https://cdnb.artstation.com/p/assets/images/images/055/883/537/large/zhek-vzr1-006.jpg?1667960089
+20.jpg	1920x1920	https://cdnb.artstation.com/p/assets/images/images/055/883/525/large/zhek-vzr1-001.jpg?1667961102
+21.jpg	1920x1920	https://cdna.artstation.com/p/assets/images/images/055/883/530/large/zhek-vzr1-002.jpg?1667960071
+22.jpg	1920x1080	https://cdna.artstation.com/p/assets/images/images/055/883/532/large/zhek-vzr1-003.jpg?1667960077
+23.jpg	1920x1080	https://cdna.artstation.com/p/assets/images/images/055/883/520/large/zhek-vzr.jpg?1667960053
