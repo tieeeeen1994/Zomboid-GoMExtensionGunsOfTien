@@ -1,0 +1,17 @@
+MDR / MDRx reference images (collected 2026-11-04; git-ignored, not for shipping)
+
+deserttech/  Desert Tech store (deserttech.com, product galleries via /api/media/<id>/original.*; manufacturer's photos, all rights theirs)
+  mdrx-chassis_*            MDRx chassis, forward eject: left side (Black 4ac047, FDE 181ee7, 924d94), 3/4 front-left (784b47), 3/4 rear-left (c9e637)
+  c196b688*.jpg             MDRx .308 20" forward eject, FDE, full rifle left side
+  mdrx-upgrade-kit_*        side-eject cover (FE -> SE kit), forward-eject chute parts (SE -> FE kit)
+  mdrx-barrel-assembly_*    barrels with gas block / sight base: 5.56 20", .308 16" and 20" (muzzle devices)
+  mdrx-charging-handle-*    charging handle upgrade kit (handle knobs)
+  magpul-pmag-magazine_*    PMAG 10 / 20 LR/SR 7.62 (several angles), PMAG 5.56 10 / 30
+  other uuid files          handguards (standard, Micron, Reflex, BLK LBL ALX), grip, PMAG 30, case
+commons/     Wikimedia Commons, CC BY-SA 4.0 (User:FrozenIceman / User:Coldboremiracle)
+  Compliant_MDRX_in_7.62_with_20in_Barrel_and_3-15x_Scope.jpg      right side, .308 20" FE, FDE, scope + bipod
+  Compliant_Desert_Tech_MDRx_Rifle_with_3-15_Scope,_Bipod,...jpg   right side, same rifle
+  Desert_Tech_Forward_Eject_MDRX_5.56_Conversion_Kit.jpg            5.56 FE kit: barrel, bolt, chute, mag adapter
+  Coldboremiracle*.jpg                                              kit layout, top-down, small
+retail/      Midwest Gun Works product photos (left sides): MDR 5.56 16" (2017 shell), MDRx 5.56 16" FE, MDRx .308 16" FE, kits
+Missing: a straight top view and front / rear views (estimate width from the specs: 57.4 mm SE, 59.2 mm FE; height 200.4 mm).
