@@ -2637,7 +2637,7 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   carry another mod's round and one recipe serves one type), mapped in each mod's AmmoMaker.lua.
 - **Incendiary** (`shared/GunsOfTien/Incendiary.lua`, user: "We can add incendiary rounds then"; traced in the 42.22
   jar): a hit (OnHitZombie, the shooter's machine only) with a gun whose AmmoType is the B-32 (25 %, 3 s) or Dragon's
-  Breath (per pellet 80 % at 3 tiles or closer, falling to 50 % at the gun's MaxRange; 12 s) lights the zombie. `SetOnFire` must run on the zombie's owner: the owner's ZombiePacket
+  Breath (per pellet 80 % at 3 tiles or closer, falling to 50 % at the gun's MaxRange, linear between; 10 s, user 2026-12-07) lights the zombie. `SetOnFire` must run on the zombie's owner: the owner's ZombiePacket
   flag IsOnFire lights or puts out every other copy (NetworkZombieVariables.setBooleanVariables), so a client
   sends `GunsOfTien/ignite {id}`, the server checks the sender's gun and 80 tiles, marks the zombie and
   broadcasts `burn {id, ms}`. The burns are the server's (user: "Can we not make the burns owned by the

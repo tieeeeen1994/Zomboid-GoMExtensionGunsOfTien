@@ -16,7 +16,7 @@
       fire on its square when the zombie died burning. Zombies lit here get spread 0 and a mark; `OnZombieDead`
       fires before the corpse is made (`IsoGameCharacter.die` -> `Kill` -> `onKilled` -> OnZombieDead, then
       `becomeCorpse`), so the mark puts it out first and gives the spread back (zombie objects are reused).
-    - It burns from the last hit for the round's time (B-32 3 s, Dragon's Breath 12 s) at BURN_RATE (4 burns of 3 s
+    - It burns from the last hit for the round's time (B-32 3 s, Dragon's Breath 10 s) at BURN_RATE (4 burns of 3 s
       kill a normal zombie), then goes out and gets
       vanilla's rate back; the machine running it puts it out, and its next ZombiePacket puts out the other copies.
       The spread comes back too, once the server's copy is out (or 1 s later), so a zombie that survived is a
@@ -52,9 +52,10 @@ local T, P = GunsOfTien_AmmoTypes, GunsOfTienPost93_AmmoTypes
 if T and T.BULLET_762x54_B32 then ROUNDS[T.BULLET_762x54_B32] = { near = 0.25, far = 0.25, ms = BURN_MS } end
 -- Dragon's breath (user, 2026-12-07: "it feels wrong" -> made to match reality): burning magnesium shards, hottest
 -- at the muzzle and cooling over the ~30 m jet, so per pellet 80 % up close down to 50 % at max range (user, 2026-12-07: "min to 50%"; was 40 / 5); a lit zombie
--- burns 12 s (user: "we can make it 12 seconds burn"), = 4 burns at BURN_RATE, so one lighting kills a normal one
+-- burns 10 s from the last hit (user, 2026-12-07: "keep the timer. make it 10 seconds", each hit starts it again):
+-- 10 x 0.163 = 1.63 health, so one lighting kills a fragile zombie and a normal one (1.8-2.1) needs another hit
 if P and P.SHELL_12G_DragonsBreath then
-    ROUNDS[P.SHELL_12G_DragonsBreath] = { near = 0.8, far = 0.5, ms = 12000 }
+    ROUNDS[P.SHELL_12G_DragonsBreath] = { near = 0.8, far = 0.5, ms = 10000 }
 end
 
 local function chanceAt(round, weapon, wielder, zombie)
@@ -104,7 +105,7 @@ local cooling = {}          -- server / single player, key -> real time (ms): ou
                             -- once this copy has stopped burning (the owner's packet), at the latest at that time
 
 local function start(key, ms)
-    burns[key] = getTimestampMs() + ms                 -- every hit starts the 3 seconds again
+    burns[key] = getTimestampMs() + ms                 -- every hit starts the round's time again
 end
 
 local function findZombie(id)
