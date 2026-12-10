@@ -286,6 +286,29 @@ Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and 
       is rarer than before. With Extend Loot Areas on, it (and every other attachment spawner) is in more places
       since 2026-12-01; off stays GoM's six places. Weigh it further only if parts are still too hard to find.
 
+## Cheek pads / cheek risers as attachments (user, 2026-12-10: "Can we add cheekpads as attachments?"; not started)
+
+Doable with what Gunworks and GoM already have (checked 2026-12-10 in GoM 42.16 and Gunworks 42.13); GoM has no
+cheek part of its own, so the numbers are ours to decide.
+- **Slot**: a new part type (`Cheekpad`), as GoM's `Shellholder` (a part type of its own, no tool:
+  `Gunworks_AttachAndDetach.RegisterPartTools({ Cheekpad = {} })`, `CanAttach / CanDetach =
+  MarzGuns_AttachAndDetach.requiredTools`); we already ship custom types (FeedCover, ChargingHandle, LaserBeam,
+  ForegripIntegrated). Drawn by a `ModelWeaponPart` line per gun at a new `cheekpad` point on the stock's comb;
+  GoM's guns get the line and the point through `Item.DoParam` / their model scripts, as our lasers do.
+- **Stats**: `CustomStatsAttachments.RegisterPart(fullType, modifiers)`. A modifier is a plain
+  `function(weapon, base)`, so the bonus can depend on the gun's other parts (only with a magnified optic in
+  `getWeaponPart("Scope")`, as a real riser lifts the eye to the scope). Tooltip lines through GunLines.lua.
+- **Snag, folding and telescoping stocks**: a part is drawn at a fixed point on the gun, while those stocks move by
+  swapping the stock part (`FoldingStock` attachments mode: one part type) or the body (`models` mode). A pad at a
+  fixed point would hang in the air when the stock folds or slides. Fixed stocks first; for moving stocks, either
+  Gunworks' `ConditionalModel` (the body model picked by installed parts: stock state x pad, many models) or a
+  pad that hides while folded.
+- **To decide with the user**: which guns and which real pads (ideas: lace-on leather pads for the Mosin, SVD and
+  bolt rifles with a scope; Magpul MOE / CTR risers on the AR stocks; AK risers for side-mount optics; a buttstock
+  cartridge cuff with the riser for the Remington 700 / M24), the stats (Aiming Time down, Hit Chance up, only
+  with a magnified optic?), where they are found (GoM's attachment spawners, preview54), and whether guns that have
+  a cheek rest built in (Mk 14, SVD, PS90) take one.
+
 ## Gun ideas not picked yet (talked through 2026-12-07; none decided)
 
 Asked "what can we make more with GoT?". Check each against GoM's own list before starting (two guns a release).
