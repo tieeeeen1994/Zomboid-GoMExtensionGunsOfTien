@@ -123,7 +123,8 @@ CLAUDE.md "Mk 14 Mod 0 EBR"; sheets docs/post93_mk14_preview.png and docs/post93
       its flash hider, cases up and right, its kit in army storage and on army zombies.
 - No variant of it (user, 2026-12-10: "let's do no variation for this"); whether it ships alone or beside another
   gun is the user's call at release time.
-- [ ] Release work: Workshop page, loot pages 33-37, suppressor page 41, changenotes, version.
+- [x] Release work (2026-12-10, 3.32.0 with the Saiga-12K): preview63, loot pages 34 / 36, suppressor page 41,
+      changenotes, both mod.info. The Steam page: see 6c.
 
 ### 6c. Saiga-12K (Post-93; the Mk 14's companion, modelled in five passes and wired 2026-12-10, not played, model awaiting review)
 
@@ -146,7 +147,12 @@ CLAUDE.md "Saiga-12K"; sheets docs/post93_saiga12_preview.png and docs/post93_sa
       AC865 adapter is for the Saiga / Vepr thread): fit audit 1.6 in over the thread protector, render
       tmp/saiga12/salvo (not kept); look in game, and its Sound Radius / Volume on this gun.
 - [ ] The AN-94 with an optic: its mount and optics are 28 mm further forward (user, 2026-12-10).
-- [ ] Release work with the Mk 14: Workshop page, loot pages 33-37, changenotes, version.
+- [x] Release work with the Mk 14 (2026-12-10, 3.32.0): preview64 (`render_ad_guns.py mk14 saiga12`,
+      `make_workshop_art.py --renders <dir> preview63 preview64`), loot pages rebuilt (only 34 and 36 changed; 33, 35,
+      37 and 54 came out pixel for pixel the same), suppressor page 41, changenotes.txt, 3.32.0 in both mod.info.
+- [ ] **Upload 3.32.0** (branch mk14, to merge into main): add preview63 / 64 and replace preview34 / 36 (loot) and
+      preview41 (suppressors) on the Steam page, paste changenotes.txt. Not played and the models not reviewed:
+      the user's call whether that waits.
 - Not built: the Russian market gun's trigger block with the stock folded; a variant (say what differs first).
 
 ### 7. More Tokarev and Makarov guns (main mod; picked 2026-12-07; references swept, both Sa guns modelled, the PM-63 at pass 1, nothing wired)

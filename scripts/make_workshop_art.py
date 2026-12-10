@@ -20,7 +20,8 @@ preview43.png (1024x1024, Post-93's A-91M 39 and A-91M 54 Prototype, the same),
 preview44.png (1024x1024, the Tokarev TT-33 and the PPSh-41, the same),
 preview45.png (1024x1024, the Skorpion vz. 82, the same), preview46.png (Post-93's PP-91 Kedr), preview47.png
 (the main mod's ammunition of 3.25.0: two calibres and eleven special loads), preview48.png (Post-93's thirteen
-later loads), preview59.png (Post-93's AN-94), preview60.png (Post-93's ASh-12 and its 12.7x55mm); the main mod and the add-on each get pages of their own (user, 2026-11-26),
+later loads), preview59.png (Post-93's AN-94), preview60.png (Post-93's ASh-12 and its 12.7x55mm),
+preview63.png (Post-93's Mk 14 EBR), preview64.png (Post-93's Saiga-12K); the main mod and the add-on each get pages of their own (user, 2026-11-26),
 preview39 / 40 (the real muzzle devices, one page per mod), preview50 / 51 (the real suppressors, one per mod),
 preview52 (the made-up TS / TB / TC / TF line), preview53 (the shotgun chokes),
 preview38.png (1024x1024, the Ammo Maker part cartons and crates,
@@ -1693,6 +1694,41 @@ def preview58(path, W=1024):
 LABEL_PKM = 0.42         # the PKM's name under its box, clear of the bipod (mirrored: the muzzle on the right)
 
 
+def preview63(path, W=1024):
+    """Post-93's Mk 14 EBR (2026-12-10), one gun on its page as preview59: the stock out, GoM's M14 20, the
+    SOCOM762-RC, GoM's LR10X, bipod and laser on its rails (render_ad_guns.py "mk14"), then a slot row and what plays."""
+    page = background((W, W)).convert("RGBA")
+    title(page, "MK 14 EBR", 34, "OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION")
+    caption(page, 86, "7.62X51MM  ·  AUTOMATIC OR SINGLE AT 725 RPM", big=True)
+    single_gun(page, "mk14", 104, max_h=240, bottom=386)
+    post = lambda n: os.path.join(POST, "item_GunsOfTienPost93_%s.png" % n)
+    gom = lambda n: os.path.join(GOM, "item_%s.png" % n)
+    slot_row(page, [post("MK14"), gom("762x51Magazine20_M14"), gom("762x51_Box"),
+                    post("SCARH_Muzzle_Mount_Device"), post("SCARH_Suppressor"), gom("LR10X_Scope"),
+                    gom("Bipod_Deployed"), gom("AimRight_Laser")],
+             256, 398, "GUNS OF MARZ M14 MAGAZINES  ·  SOCOM762-RC")
+    caption(page, 462, "RAILS ON ALL FOUR SIDES: OPTICS, FOREGRIPS, BIPODS, LIGHTS AND LASERS")
+    caption(page, 478, "TELESCOPING STOCK  ·  FOUND WITH THE ARMY RIFLES")
+    save_under(page.convert("RGB"), path)
+
+
+def preview64(path, W=1024):
+    """Post-93's Saiga-12K (2026-12-10), one gun on its page as preview59: the stock out, MD Arms' 20-round drum, its
+    AK side mount with GoM's Kobra (render_ad_guns.py "saiga12"), then a slot row and what plays."""
+    page = background((W, W)).convert("RGBA")
+    title(page, "SAIGA-12K", 34, "OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION")
+    caption(page, 86, "12 GAUGE  ·  SEMI-AUTOMATIC", big=True)
+    single_gun(page, "saiga12", 104, max_h=240, bottom=386)
+    post = lambda n: os.path.join(POST, "item_GunsOfTienPost93_%s.png" % n)
+    gom = lambda n: os.path.join(GOM, "item_%s.png" % n)
+    slot_row(page, [post("SAIGA12"), post("12GMagazine5_SAIGA12"), post("12GMagazine8_SAIGA12"),
+                    post("12GMagazine20_SAIGA12"), gom("12Gauge_Box_Buckshot"), gom("12Gauge_Box_Slug"),
+                    gom("AK_Mount"), gom("Kobra_Sight"), post("Salvo12_Suppressor")],
+             256, 398, "ITS OWN 5 AND 8  ·  MD ARMS' 20-ROUND DRUM  ·  AK SIDE MOUNT")
+    caption(page, 462, "EVERY 12 GAUGE SHELL  ·  SIDE-FOLDING STOCK  ·  CHOKES AND THE SALVO 12")
+    caption(page, 478, "FOUND WITH THE RUSSIAN GUNS")
+    save_under(page.convert("RGB"), path)
+
 def preview61(path, W=1024):
     """The main mod's Sa vz. 26 and vz. 24 (2026-12-08), as gun_pair at one scale (render_ad_guns.py "sa26": stock
     open, "sa24"; both with the 32)."""
@@ -2308,6 +2344,10 @@ if __name__ == "__main__":
         preview59(os.path.join(ROOT, "preview59.png"))   # Post-93's AN-94 (2026-12-04)
     if want("preview60"):
         preview60(os.path.join(ROOT, "preview60.png"))   # Post-93's ASh-12 and 12.7x55mm (2026-12-06)
+    if want("preview63"):
+        preview63(os.path.join(ROOT, "preview63.png"))   # Post-93's Mk 14 EBR (2026-12-10)
+    if want("preview64"):
+        preview64(os.path.join(ROOT, "preview64.png"))   # Post-93's Saiga-12K (2026-12-10)
     if want("preview55"):
         preview55(os.path.join(ROOT, "preview55.png"))   # the main mod's M3 and Makarov PM (2026-12-02)
     if want("preview56"):

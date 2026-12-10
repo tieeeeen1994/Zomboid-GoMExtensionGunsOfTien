@@ -1,0 +1,7 @@
+3.32.0
+
+Two more guns in the Post-93 add-on:
+- Mk 14 EBR (7.62x51mm): the US Navy's M14 with an 18-inch barrel in Sage's aluminium chassis. Guns of Marz's M14 magazines, automatic or single shots at 725 rounds a minute, a telescoping stock (steadier pulled out), rails on all four sides for optics, foregrips, bipods, lights and lasers. The SOCOM762-RC and the 7.62x51mm muzzle devices fit it. Found with the army rifles.
+- Saiga-12K (12 gauge): Izhmash's semi-automatic Kalashnikov shotgun with the short barrel. Its own 5 and 8-round magazines and MD Arms' 20-round drum (rare), every 12 gauge shell, a stock that folds onto the left side, the AK side mount for optics, the 12 gauge muzzle mount with its chokes, brake, compensator and flash hider, and SilencerCo's Salvo 12. Found with the Russian guns; with Extend Loot Areas also with criminals.
+
+AN-94: its side mount and optics sit further forward over the receiver.

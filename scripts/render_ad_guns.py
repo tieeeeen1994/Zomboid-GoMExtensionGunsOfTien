@@ -287,9 +287,10 @@ def groza(body, mag_geo, mag_tex, mag_point, extra=()):
              mag_point, RPK_SCALE)] + list(extra)
 
 
-def gom_part(cat, name, point):
+def gom_part(cat, name, point, tex=None):
+    """tex: the texture's name when it is not the node's (GoM's two bipod nodes share bipods/Bipod.png)."""
     return (os.path.join(GOM, "models_X/weapons/parts/%s.fbx" % cat),
-            name, os.path.join(GOM, "textures/weapons/parts/%s/%s.png" % (cat, name)), point)
+            name, os.path.join(GOM, "textures/weapons/parts/%s/%s.png" % (cat, tex or name)), point)
 
 
 # 3.15.0 (2026-11-14): Post-93's HK416 and HK416 .22 Quad Rail Pistol (preview27) and HK417s (preview28), one view
@@ -456,6 +457,30 @@ GUNS = {
                   os.path.join(TEX, "ASH12_parts.png"), "canon")
                  for n in ("ASH12_Muzzle_Mount_Device", "ASH12_Suppressor")],
               "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    # 2026-12-10: Post-93's Mk 14 EBR fitted out as preview25's Mk 11: the stock pulled out, GoM's M14 20 at the
+    # model script's 0.945, the SOCOM762-RC on `canon`, GoM's LR10X, bipod and laser on its integrated rails
+    "mk14": {"points": "post93/mk14_points.json", "points_key": "MK14",
+             "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_MK14.fbx"), n, os.path.join(TEX, "MK14.png"), p)
+                           for n, p in (("MK14_BODY", None), ("MK14_BOLT", None), ("MK14_STOCK", "stock"))]
+             + [(os.path.join(GOM, "models_X/weapons/magazines/battle_rifles.fbx"), "762x51Magazine20_M14",
+                 os.path.join(GOM, "textures/weapons/magazines/battle_rifles/762x51Magazine20_M14.png"), "magazine",
+                 0.945)]
+             + [(SCAR_PARTS, n, os.path.join(TEX, n + ".png"), "canon")
+                for n in ("SCARH_Muzzle_Mount_Device", "SCARH_Suppressor")]
+             + [gom_part("scopes", "LR10X_Scope", "scope"), gom_part("bipods", "Bipod_Deployed", "bipod", "Bipod"),
+                gom_part("pointers", "AimRight_Laser", "laser_right")],
+             "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    # 2026-12-10: Post-93's Saiga-12K with the stock out, MD Arms' 20-round drum, its AK side mount (SAIGA12_MOUNT on
+    # `rail_up`) with GoM's Kobra on `scope`
+    "saiga12": {"points": "post93/saiga12_points.json", "points_key": "SAIGA12",
+                "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_SAIGA12.fbx"), n,
+                               os.path.join(TEX, "SAIGA12.png"), p)
+                              for n, p in (("SAIGA12_BODY", None), ("SAIGA12_BOLT", None), ("SAIGA12_STOCK", "stock"),
+                                           ("SAIGA12_MOUNT", "rail_up"))]
+                + [(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_SAIGA12_magazines.fbx"),
+                    "12GMagazine20_SAIGA12", os.path.join(TEX, "SAIGA12_drum.png"), "magazine"),
+                   gom_part("scopes", "Kobra_Sight", "scope")],
+                "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
     "svu": {"points": "svu_points.json",
             "assembled": [(SVU_FBX, "SVU_FD_BODY", SVU_TEX, None), (SVU_FBX, "SVU_BOLT", SVU_TEX, None),
                           (os.path.join(GOM, "models_X/weapons/magazines/semi_rifles.fbx"), "762x54Magazine10_SVD",
@@ -492,7 +517,7 @@ GUNS = {
     "hk417s": {"points": "post93/hk417_points.json", "points_key": "HK417S",
                "assembled": [(f, n.replace("HK417_BODY", "HK417S_BODY"), t, p)
                              for f, n, t, p in hk(HK417_FBX, "HK417", "_FD")] + [HK417_MAG20] + SCARH_MUZZLE + [
-                   gom_part("scopes", "LR10X_Scope", "scope"), gom_part("bipods", "Bipod_Deployed", "bipod"),
+                   gom_part("scopes", "LR10X_Scope", "scope"), gom_part("bipods", "Bipod_Deployed", "bipod", "Bipod"),
                    gom_part("pointers", "AimRight_Laser", "laser_right")],
                "view": RIFLE_VIEW, "scale": HK_SCALE, "size": HK_SIZE},
     # preview28: the .22 pistol with an Aimpoint (the clamped-on rear sight off: `_RD`), MKC foregrip, AimRight and
@@ -533,7 +558,7 @@ GUNS = {
              "assembled": [(MK11_FBX, n, GOM_AR15_TEX, None) for n in ("MK11_BODY", "MK11_BOLT", "MK11_CHARGING_HANDLE")]
              + [KAC20] + [(SCAR_PARTS, n, os.path.join(TEX, n + ".png"), "canon")
                           for n in ("SCARH_Muzzle_Mount_Device", "SCARH_Suppressor")] + [
-                 gom_part("scopes", "LR10X_Scope", "scope"), gom_part("bipods", "Bipod_Deployed", "bipod"),
+                 gom_part("scopes", "LR10X_Scope", "scope"), gom_part("bipods", "Bipod_Deployed", "bipod", "Bipod"),
                  gom_part("pointers", "AimRight_Laser", "laser_right")],
              "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
     "groza1": {"points": "post93/groza_points.json",

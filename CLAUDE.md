@@ -5049,8 +5049,9 @@ not re-propose the EBR-RI, Mod 1 or Mod 2. The release's second gun, if one is w
   fixed. No hold-open (GoM's M14 has none; HoldOpen.lua needs the AR-15 reload's closing stroke).
 - **Checked**: check_refs.py (10370 references), the six tests, attachment_audit.py (every part fittable, tooltip
   lines right), fit_audit.py (optics 0-1.0 off the rail, lights and lasers 0-1.3, bipods 2.4 in, none flagged).
-- **Not done**: a start in game, the user's model review, the Workshop page, loot pages 33-37 and suppressor page 41,
-  changenotes and the version bump (a release ships two or more guns).
+- **Not done**: a start in game, the user's model review. Release work done with the Saiga-12K (3.32.0): Workshop
+  page preview63 (`render_ad_guns.py mk14`: stock out, M14 20, SOCOM762-RC, LR10X, bipod, laser), loot pages 34 /
+  36, suppressor page 41, changenotes, both mod.info.
 - **This Windows PC** (2026-12-10): no `py` launcher and no modding hub drive; Python is `python` (3.14, Pillow),
   numpy and lupa went in with `python -I -m pip install numpy lupa` (plain `pip install` put them in the user
   site, which `-I` ignores). `sed -i` on a generator turned its CRLF into LF twice: edit through Python in binary.
@@ -5152,8 +5153,10 @@ with no item behind it: GoM may ship its own one day (ours is `GunsOfTienPost93.
 - **Checked**: check_refs.py (10461 references), the six tests, attachment_audit.py (every part fittable, tooltip
   lines right), fit_audit.py (optics 0-1.0 off the seat, muzzle parts 0-0.8 in, magazines 2.5 in, none flagged).
 - **Not done**: a start in game, the user's model review, the Russian market gun's trigger block with the stock
-  folded, a 12K-only muzzle part, the Workshop page, loot
-  pages 33-37, changenotes and the version bump (with the Mk 14 the release now has its two guns).
+  folded, a 12K-only muzzle part. Release work done with the Mk 14 (3.32.0): Workshop page preview64
+  (`render_ad_guns.py saiga12`: stock out, the drum, its mount with GoM's Kobra), loot, suppressor page, changenotes.
+  `render_ad_guns.py`'s `gom_part` takes the texture's name when it is not the node's: GoM 42.16 ships one
+  `bipods/Bipod.png` for both bipod nodes, so the Mk 11 / Mk 14 specs failed on `Bipod_Deployed.png`.
 
 ## Fixed bayonets (2026-11-19; built, not played)
 
