@@ -22,6 +22,7 @@
         Compatible Mounting Device: <names>         other optic mounts whose MountOn lists the gun (item names)
         Compatible Muzzle Device: <names>           muzzle mount devices whose MountOn lists the gun (item names)
         Can attach a bayonet                        Gunworks' bayonet registry
+        Can attach a cheek pad                      a cheek part (CheekPads.lua) whose MountOn lists the gun
         <RULES below>                               rules the game applies that nothing above says
 
     Each magazine in a Gunworks magazine profile gets "Fits: <guns>" (every gun registered to a profile it is in,
@@ -46,6 +47,7 @@ local Bayonet = want("WeaponSystems/Utils/Bayonet")
 local Underbarrel = want("WeaponSystems/Utils/Underbarrel")
 local Points = want("MarzWeapons/OnCreate/AttachmentPointsTable")
 local Rails = want("GunsOfTien/Rails")
+local CheekPads = want("GunsOfTien/CheekPads")
 for _, file in ipairs({ "Magazines", "AttachmentsRequiredParts", "Bayonets", "Bipods", "Underbarrel" }) do
     pcall(require, "MarzWeapons/Registries/" .. file)
 end
@@ -271,6 +273,8 @@ local function buildGun(gun)
     end
     local integratedBayonet = Bayonet and Bayonet.IntegratedBayonets[gun]
     if integratedBayonet then builtIn[#builtIn + 1] = "bayonet" end
+    local cheekRest = CheekPads and CheekPads.INTEGRATED[gun]
+    if cheekRest then builtIn[#builtIn + 1] = "cheek rest" end
     if #builtIn > 0 then out[#out + 1] = "Integrated: " .. table.concat(builtIn, ", ") end
 
     local fixed, mlok, slots = {}, {}, {}
@@ -307,6 +311,16 @@ local function buildGun(gun)
 
     local bayonets = Bayonet and Bayonet.BayonetMountableWeapons[gun]
     if bayonets and #keys(bayonets) > 0 and not integratedBayonet then out[#out + 1] = "Can attach a bayonet" end
+    for pad in pairs(CheekPads and CheekPads.PADS or {}) do
+        if mountOn(pad)[gun] then
+            out[#out + 1] = "Can attach a cheek pad"
+            break
+        end
+    end
+    if cheekRest then
+        out[#out + 1] = "Cheek rest with a magnified scope: Aiming Time reduced by " .. -CheekPads.AIMING_TIME
+            .. ", Hit Chance increased by " .. CheekPads.HIT_CHANCE .. "%"
+    end
 
     for _, text in ipairs(GunLines.RULES[gun] or {}) do out[#out + 1] = text end
     return out

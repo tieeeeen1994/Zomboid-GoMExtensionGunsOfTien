@@ -122,7 +122,7 @@ the gun kept). Permanent. A shell holder (it sits on the stock) comes off into t
   smelting, 4 crucible uses = one Steel Bar). One item per gun: the models are the pieces cut off GoM's own meshes,
   with that gun's texture.
 - Handling (flat since 2026-11-24, as GoM's attachments): Aiming Time -10 (quicker to bring up, like the sawn-off
-  barrels; both: 40 to 20); Hit Chance -8, Recoil Delay +9 (no shoulder to steady it or take the kick, so it also
+  barrels; both: 40 to 20); Hit Chance -8, Recoil Delay set to 30 (GoM's script value, since 3.32.0; it was +9 on Gunworks' RealSingle 1) (no shoulder to steady it or take the kick, so it also
   settles slower after a shot); 0.5 lighter.
 - Carry: with the sawn-off barrels too (or no barrel) the gun fits vanilla's belt and shoulder holsters; a sawn-off
   stock with full barrels stays on the back. Held two-handed as before.

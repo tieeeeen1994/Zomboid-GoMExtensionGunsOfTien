@@ -1,0 +1,9 @@
+# bing: M1D Garand leather cheek pad
+01.jpg	1200x800	https://content.osgnetworks.tv/photopacks/john-c-garand-s-rare-sniper-rifle-the-m1d-541726_541732/541736_leathercheekpad_hero_1200x800.jpg
+02.jpg	3008x2000	https://westland.nl/uploads/products/DSC_1094.JPG
+03.jpg	1800x1194	https://dygtyjqp7pi0m.cloudfront.net/i/76712/59891894_1.jpg?v=8DEB387CC007CD0
+04.jpg	726x545	https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e3421e1f-3c4b-441f-a76c-fa0ec8d9542c?rule=ecg_mp_eps$_85
+05.jpg	1650x2720	https://cdn11.bigcommerce.com/s-68ehg8csas/images/stencil/original/products/1524/27877/20231201_081409_resized__61753.1701437784.jpg?c=2&imbypass=on&imbypass=on
+06.jpg	3008x2000	https://westland.nl/uploads/products/DSC_01962.JPG
+07.jpg	500x500	https://cdn11.bigcommerce.com/s-fy9rv139a5/images/stencil/1280x1280/products/16940/39082/0004314_m1-garand-sniper-leather-cheek-pad__07955.1706100775.jpg?c=1
+08.jpg	2256x1496	https://westland.nl/uploads/products/afbeelding_5350.JPG

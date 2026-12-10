@@ -508,6 +508,7 @@ module Base {
         'Tooltip_weapon_BoosterScope': 'Magnifier',
         'Tooltip_weapon_Shellholder': 'Shell Holder',
         'Tooltip_weapon_UnderbarrelChamber': 'Underbarrel Chamber',
+        'Tooltip_weapon_Cheekpad': 'Cheek Pad',
         # GoM's own charging handle parts (animated.txt, GoM update of 2026-11-04), worded as ours
         'Tooltip_weapon_Charging_Handle': 'Charging Handle',
     })
@@ -1052,6 +1053,108 @@ def muzzle_devices():
     write('lua/shared/GunsOfTien/MuzzleDevicesTable.lua', MD.lua_table())
     write('lua/shared/GunsOfTien/MuzzleDeviceKinds.lua', MD.lua_kinds())
 
+
+
+# Cheek pads (docs/cheekpad_coverage.md, TODO.md "Cheek pads"): one item per kind of part, PartType Cheekpad (a
+# screwdriver to fit or remove it: shared/GunsOfTien/CheekPads.lua registers the tool), drawn on each gun by a model of
+# its own (built round that gun's stock by scripts/build_cheekpads.py, in the gun's own space, so it is drawn at a
+# `cheekpad` point at the gun's origin; CheekPads.lua adds the point and the model line to GoM's guns). The floor
+# model is the first gun's, lying on its plain right side (floor_point, the offcuts' rule).
+CHEEKPAD_BOUNDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cheekpad_bounds.json')
+CHEEKPADS = {
+    # item: (name, weight, node kind (CHEEKPAD_<KIND>_<GUN>, build_cheekpads.py NODE), { model node suffix: gun item })
+    # the M1D-style lace-on pad (docs/cheekpad_coverage.md "One design per family"); the item id keeps its first name
+    'Leather_Cheek_Pad': ('Lace-On Leather Cheek Pad', 0.2, 'LEATHER', {'MOSIN': 'MarzGuns.MOSIN', 'M1_GARAND': 'MarzGuns.M1_GARAND',
+                                                             'M1903': 'MarzGuns.M1903', 'M14': 'MarzGuns.M14',
+                                                             'SKS': 'MarzGuns.SKS'}),
+    # the Russian UP-1 clamp-on riser for AK stocks (a polymer bar on a steel side plate, screwed on)
+    'UP1_Cheek_Riser': ('UP-1 Cheek Riser', 0.25, 'UP1', {'AK47': 'MarzGuns.AK47', 'AK74': 'MarzGuns.AK74',
+                                                         'RPK': 'GunsOfTien.RPK', 'RPK74': 'GunsOfTien.RPK74',
+                                                         'RPD': 'GunsOfTien.RPD'}),
+    # a Tourbon-style leather cartridge cuff for the lever guns and sporting bolt rifles
+    'Cartridge_Cuff': ('Leather Cartridge Cuff', 0.25, 'CUFF', {
+        'W1894': 'MarzGuns.W1894', 'M1895': 'MarzGuns.M1895', 'W1873': 'MarzGuns.W1873',
+        'W1873_CARBINE': 'MarzGuns.W1873_CARBINE', 'MODEL_70': 'MarzGuns.MODEL_70',
+        'REMINGTON_700': 'MarzGuns.REMINGTON_700'}),
+    # the shotgun's leather shell holder cheek pad (five shells in loops)
+    'Shell_Holder_Cheek_Pad': ('Shell Holder Cheek Pad', 0.35, 'SHELL', {
+        'REMINGTON_870': 'MarzGuns.REMINGTON_870', 'MOSSBERG_590': 'MarzGuns.MOSSBERG_590',
+        'TRENCHGUN': 'MarzGuns.TRENCHGUN', 'DOUBLEBARREL': 'MarzGuns.DOUBLEBARREL',
+        'STEVENS_555': 'MarzGuns.STEVENS_555', 'TOZ34': 'MarzGuns.TOZ34'}),
+    # a Cordura cheek rest with foam inserts and a magazine pouch
+    'Nylon_Cheek_Rest': ('Nylon Cheek Rest', 0.25, 'NYLON', {
+        'M24': 'MarzGuns.M24', 'MINI_14': 'MarzGuns.MINI_14', 'AC556': 'GunsOfTien.AC556',
+        'CAMP_CARBINE': 'MarzGuns.CAMP_CARBINE', 'FAL': 'MarzGuns.FAL'}),
+    # polymer risers: the A2 fixed stocks, HK's fixed stocks, the P90 TR (Haga's), the AUGs (Tact-Wrap's, Cordura)
+    'AR_Cheek_Riser': ('A2 Stock Cheek Riser', 0.12, 'AR', {
+        'M16A1': 'MarzGuns.M16A1', 'M16A2': ['MarzGuns.M16A2', 'MarzGuns.M16A3'],
+        'M16A2_M203': 'MarzGuns.M16A2_M203', 'AR15': 'MarzGuns.AR15', 'SR25': 'GunsOfTien.SR25',
+        'MK11': 'GunsOfTienPost93.MK11'}),
+    'HK_Cheek_Piece': ('HK Cheek Piece', 0.1, 'HK', {'MP5A2': 'MarzGuns.MP5A2', 'G3': 'MarzGuns.G3'}),
+    'P90_Cheek_Riser': ('P90 Cheek Riser', 0.1, 'P90', {'P90TR': 'GunsOfTienPost93.P90TR'}),
+    'AUG_Cheek_Rest': ('AUG Cheek Rest', 0.15, 'AUG', {
+        'AUG': 'GunsOfTien.AUG', 'AUGA3': 'GunsOfTienPost93.AUGA3', 'AUGPARA': 'GunsOfTienPost93.AUGPARA',
+        'AUGHBAR': 'GunsOfTienPost93.AUGHBAR'}),
+}
+
+
+def cheekpads():
+    bounds = json.load(open(CHEEKPAD_BOUNDS))
+    models = [f"module {MODULE} {{\n"]
+    items = [f"module {MODULE} {{\n"]
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    table = []
+    for item, (name, weight, kind, guns) in CHEEKPADS.items():
+        for suffix in guns:
+            node = f"CHEEKPAD_{kind}_{suffix}"
+            models.append(f"""
+    model {node} {{
+        mesh     = weapons/parts/GunsOfTien_CheekPads|{node},
+        texture  = weapons/GunsOfTien/CHEEKPADS,
+
+        attachment world {{
+            offset = {floor_point(bounds[suffix]['bounds'])},
+            rotate = 90.0000 0.0000 -90.0000,
+        }}
+    }}
+""")
+        first = f"CHEEKPAD_{kind}_{next(iter(guns))}"
+        mount = [g for v in guns.values() for g in (v if isinstance(v, list) else [v])]
+        for suffix, gs in guns.items():
+            for gun in (gs if isinstance(gs, list) else [gs]):
+                extra = ['GunsOfTien.MOSIN_SAWNBARREL'] if gun == 'MarzGuns.MOSIN' else []   # its sawn-barrel model
+                table.append(f'    ["{MODULE}.{item}"] = T["{MODULE}.{item}"] or {{}},\n'
+                             f'    T["{MODULE}.{item}"]["{gun}"] = {{ model = "{MODULE}.CHEEKPAD_{kind}_{suffix}", '
+                             f'gunModels = {{ {", ".join(chr(34) + m + chr(34) for m in [gun] + extra)} }} }},\n')
+        items.append(f"""
+    item {item} {{
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_{item},
+        Weight           = {weight},
+        WeightModifier   = {weight},
+        MountOn          = {';'.join(mount)},
+        PartType         = Cheekpad,
+        WorldStaticModel = {MODULE}.{first},
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }}
+""")
+        names[f"{MODULE}.{item}"] = name
+    models.append("}\n")
+    items.append("}\n")
+    write('scripts/GunsOfTien/models_cheekpads.txt', ''.join(models))
+    write('scripts/GunsOfTien/items_cheekpads.txt', ''.join(items))
+    lua = ["-- Generated by scripts/gen_scripts.py cheekpads(): cheek part -> gun -> its pad model and the gun models that\n"
+           "-- draw it (CheekPads.lua adds the points and lines). Do not edit.\n", "local T = {}\n"]
+    for line in table:
+        a, b = line.split(',\n', 1)
+        key = a.split('"')[1]
+        lua.append(f'T["{key}"] = T["{key}"] or {{}}\n' + b.replace('    T[', 'T[').rstrip(',\n') + '\n')
+    lua.append("return T\n")
+    write('lua/shared/GunsOfTien/CheekPadsTable.lua', ''.join(lua))
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 # Sawn-off stocks (shared/GunsOfTien/SawnStock.lua, scripts/build_sawn_stocks.py): GoM's three break-action shotguns,
 # the guns whose barrels GoM lets you saw off, get a hidden integrated stock part (the wooden stock, fitted at spawn)
@@ -6479,6 +6582,7 @@ if __name__ == '__main__':
     sawn_stocks()
     smg_suppressor()
     muzzle_devices()
+    cheekpads()
     stanag_got()
     m249()
     belt_links()

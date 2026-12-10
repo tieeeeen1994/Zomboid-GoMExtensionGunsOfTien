@@ -699,7 +699,7 @@ M-LOK pistol is shelved (docs/shelved_hk416ml22.md). Built the same day (not pla
 |---|---|
 | Hold | like a pistol (the Vector SDP's way: turned model, GoM's handgun item lines), back slot, GoM's MP5K reload ("handgun2"; GoM's AR bolt catch rule left out: its close step needs a clip the MP5K reload has not got) |
 | Magazines | H&K's 10 / 20 / 30 (`22LRMagazine10/20/30_HK416`, 0.06 / 0.08 / 0.12), profile ".22 LR HK416", the main mod's ".22 LR" family; the 20 as standard (Walther sold it with one) |
-| Fire | semi-automatic only (2026-11-14; was Auto / Single at 900 rpm, spread 0.06 / 0.9): FireMode Single, no RateOfFire registration, pace RecoilDelay 6 |
+| Fire | semi-automatic only (2026-11-14; was Auto / Single at 900 rpm, spread 0.06 / 0.9): FireMode Single; pace RecoilDelay 6 until GoM's November 2026 update, since then registered for Gunworks' RealSingle (one shot a click, RecoilDelay Set to 1) |
 | Stats | the proposal's: 0.3-0.6, crit 25 (x3.0), HitChance 55, aiming 20, recoil 6, range 22, jam 1.0, condition 1 in 180, weight 2.2, stop power 0.8 |
 | Sound | a plain shroud after all (user, 2026-11-13: "Plain shroud, loud", over the integral suppressor decided above): .22 LR from 9", 71 / 20, its shot the main mod's .22 LR sound `GunsOfTien_22LRShoot` (every .22 LR gun's; vanilla's Trapper carbine event since 2026-11-14) at GoM's pistol gain 1.5, handgun muzzle flash; GoM's M16 handling sounds; no muzzle parts |
 | Rails | all four as hidden integrated parts: optics on top, GoM's foregrips underneath (user, 2026-11-13: "let it take a foregrip", as the pistol-held MP7A2 and Vector SDP; at 330 mm, about 60 mm ahead of the curved 30), lights left, lasers right |

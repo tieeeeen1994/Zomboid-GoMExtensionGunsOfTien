@@ -310,7 +310,8 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   GoM's lines for PBS-1, P45, M&P, Shh9 and the Mk9 (the M&P's), and the same rule on their own gun for Post-93's
   Rotex-II (MP7A1: 80 / 23, 0.1 / 0.15), SP90 (P90: 85 / 24, 0.1 / 0.15), SFN-57 (Five-seveN: 105 / 29, 0.05 /
   0.1) and SOCOM762-RC (SCAR-H: 150 / 43, 0.15 / 0.2). The sawn-off parts went flat the same day (`SawnStock.lua`:
-  stock Aiming Time -10, Hit -8, Recoil Delay +9; Mosin barrel damage -0.3 / -0.35, Hit -10, Aiming -25, Recoil +4,
+  stock Aiming Time -10, Hit -8, Recoil Delay +9, set to 30 since 3.32.0: Gunworks' RealSingle had left the
+  sawn-off guns at 1 + 9, "still shoots very fast", user, 2026-12-10; Mosin barrel damage -0.3 / -0.35, Hit -10, Aiming -25, Recoil +4,
   range -30, sound +75 / +90), and their lines (GoM's sawn-off barrels: Aiming -10, Hit +5%, spread +1.4, range -5
   tiles). attachment_audit.py: 0 ISSUE lines; GoM's update moved the AR-15 and P226 muzzle points onto the bore
   itself, so MuzzlePoints.lua no longer sets them; no GoM gun gained a `canon` point.
@@ -329,7 +330,12 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   drained 0.625 x multiplier an update; IsoPlayer fires only at 0, aiming delay recovers only once it is under
   value x Aiming / 30) and the per-shot aiming delay (`CombatConfigKey` POST_SHOT_AIMING_DELAY_RECOIL_MODIFIER 0.25
   x it + AIMING_MODIFIER 0.05 x Aiming Time, capped at Aiming Time). A layer registered after Gunworks' does add to
-  the 1: the sawn-off stock's flat +9 makes it 10 (8 at Aiming 5; the old x1.3 left it 1, i.e. 0).
+  the 1: the sawn-off stock's flat +9 made it 10 (8 at Aiming 5; the old x1.3 left it 1, i.e. 0); too fast
+  (user, 2026-12-10), so since 3.32.0 it `Set`s 30. Layer order (load order + requires, checked 2026-12-10):
+  Ammo, RateOfFire, CustomStatsAttachments, ConditionalModel, FoldingStock, FoldingBipod, then ours
+  (RealisticPiercing, M249MagazineFeed, SawnStock): any part / stock / bipod Recoil Delay change lands on the 1.
+  None exists (no GoM or Gunworks Lua and no part script touches Recoil Delay; checked 2026-12-10), and every gun
+  of both mods is registered, so a gun script's RecoilDelay sets no pace (the launchers' too: GoM's M203 style).
   CSA restores only `RegisterRestoreStats` names (GoM's list has no RecoilDelay), so an Adjust of an unlisted stat
   would pile up on every reapply.
 - **Sight windows by class**: each gun takes the Min/MaxSightRange of its closest GoM gun, read from GoM's script at
@@ -592,7 +598,7 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
     threaded end pass. Run it for every new muzzle part or mount.
   Main Loot.lua pairs a device with each of its mounts but a merged-away mount; Post-93 Loot.lua PART_ALTERNATIVES.
 - **Real parts for the calibres that had none** (2026-12-01; user: "Let's start with the real devices to build";
-  built, audited, not played; sheet `docs/muzzle_real_parts_review.jpg`: photo, model, icon). Ten parts and six
+  built, audited, played; sheet `docs/muzzle_real_parts_review.jpg`: photo, model, icon). Ten parts and six
   family mounts, all in `scripts/muzzle_devices.py`:
   - **Mounts** (`MOUNTS`, main mod items so either mod's parts can name them; GoM's mount as icon and floor model):
     `762x54R_` (Mosin, SV-98), `3006_` (M1903, M1 Garand), `12G_` (Remington 870, Mossberg 590, Benelli M4),
@@ -647,7 +653,7 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
     same day against muzzle_audit.py: all 16 `muzzle` points of MuzzlePoints.lua and all 21 `canon` points we add
     to GoM's guns sit where they were measured (to 0.0001); only the sawn Mosin copies are behind.
 - **Invented parts: every calibre has all four kinds** (2026-12-01; user: "At least each calibre gets a suppressor,
-  muzzle break, compensator and a flash hider", then "We can merge stuff"; built, audited, not played; the user approved
+  muzzle break, compensator and a flash hider", then "We can merge stuff"; built, audited, played; the user approved
   the shapes and the names from docs/muzzle_invented_review.jpg before the icons were made). `muzzle_devices.py FAMILIES` (one row per calibre family:
   mounts, guns, bore, scale, sizes) and `CLASSES` (bore classes) expand into DEVICES: **19 items, one per kind and
   class**, all in the main mod: `TS / TB / TC / TF` + `6` (.22, 4.6, 5.45, 5.7), `9` (9x19, 9x18, 9x39, .38 / .357),
@@ -693,7 +699,7 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   - **The AUG HBAR is an AUG** (user: "AUG HBAR is part of the AUG family which is not russian"): never AK parts or
     the AK mount; it takes the AUGs' AR mount.
   - **Shotgun chokes** (user, 2026-12-01: "shotgun chokes, one that make pellets tighter and spreadier"; "chokes
-    and compensator etc on canon. U only get to choose one"; built, not played): `muzzle_devices.py CHOKES`, kind
+    and compensator etc on canon. U only get to choose one"; built, played): `muzzle_devices.py CHOKES`, kind
     `choke`, PartType Canon on the 12 gauge mount, every 12G gun: Full (spread -0.4, range +2) and Improved Cylinder
     (-0.2, +1) as vanilla's tubes, Spreader (+0.4, -2). Script `ProjectileSpreadModifier` / `MaxRangeModifier` do the
     work: `HandWeapon.attachWeaponPart` adds both, Gunworks' `GetBaseStatsWithAttachments` attaches parts on its base
@@ -2665,7 +2671,7 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   the load, the sticker in GoM's colours for it; the plain box and round are byte-identical to before. Regenerating
   RoundTooltips.lua also added the SS190's lines (piercing, up to 2), which it had lacked since the 11-03 move.
 
-## Special rounds audit (both mods, 2026-11-25; built the same day, not played)
+## Special rounds audit (both mods, 2026-11-25; built the same day, played)
 
 - **What** (user, 2026-11-25: "can we audit all calibres? Can we see if we all have missing special rounds for
   each?", then "Why did you list them if you don't know it exists? Confirm pls." and "Can we implement all?"):
@@ -2743,7 +2749,7 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   "let's make the flechette icon properly"): four finned darts in Ammo Maker's arrow-head chrome, box lid without
   the birdshot's shot size.
 
-## 7.62x25mm Tokarev and 9x18mm Makarov (main mod, 2026-11-25; built overnight, not played)
+## 7.62x25mm Tokarev and 9x18mm Makarov (main mod, 2026-11-25; built overnight, played)
 
 - **What** (user, 2026-11-25: "implement the Tokarev and Makarov ammunition. Be sure to design the ammo boxes and
   bullets properly", ahead of the TT-30 / PPSh-41 release and the 9x18 guns): calibres of their own in the main mod
@@ -2847,9 +2853,11 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
 
 - **What**: `GunsOfTienPost93.MDR223` "MDRx .223 Semi-Automatic Rifle" (black, 16", side eject) and `MDR308` "MDRx .308
   Semi-Automatic Rifle" (flat dark earth, 20", forward eject), semi-automatic only (FireMode Single, no
-  FireModePossibilities and no RateOfFire registration, as GoM's AR-15 / M14), GoM's FAMAS reload. Semi-auto pace
-  is RecoilDelay alone (the next shot waits for the player's recoil delay = `getRecoilDelay(owner)` to count down
-  0.625 x multiplier per update, ~30 a second); user, 2026-11-11 "fire faster": .223 13 -> 10, .308 16 -> 12. Magazines: the .223
+  FireModePossibilities, as GoM's AR-15 / M14), GoM's FAMAS reload. Semi-auto pace was RecoilDelay alone (the next
+  shot waits for the player's recoil delay = `getRecoilDelay(owner)` to count down 0.625 x multiplier per update,
+  ~30 a second); user, 2026-11-11 "fire faster": .223 13 -> 10, .308 16 -> 12. Since GoM's November 2026 update both
+  are registered for Gunworks' RealSingle (Post-93 RealSingleFire.lua, 600 rpm), which Sets RecoilDelay 1: one shot
+  a click, the script's 10 / 12 no longer pace them. Kept that way (user, 2026-12-10: "MDRx are good now"). Magazines: the .223
   GoM's STANAGs through the main mod's `_GoT` models and its `_Hand` items (HandMagazines, as the SCAR-L); the .308
   `762x51Magazine10/20/25/50_PMAG` ("PMAG 20Rds 7.62x51mm Magazine", the 50 Magpul's D-50, a drum facing front and back: built first facing the sides as Magpul's real D-60 / D-50 do, and the user corrected it, "again", as for the SCAR-H's drum: **every drum in this mod faces front and back**, its axis along the barrel),
   profile "7.62x51mm SR-25", in GoM's 7.62x51mm ammo family (Ammunition.lua), modelled about the feed lips with GoM's
@@ -3000,7 +3008,8 @@ User: both generations ("WHY NOT BOTH??? MP5 series has a lot of variations itse
 "let's use walther's": only Walther's gen 1 (`HK416QR22`) ships; H&K USA's M-LOK gen 2 is shelved
 (docs/shelved_hk416ml22.md; its code stays in the builder, `GENS`). As decided: pistol-held, Auto + Single (then
 **semi-automatic only**, user 2026-11-14: "make HK416 pistol semi automatic": FireMode Single, no
-FireModePossibilities, no RateOfFire registration, as the MDRs; pace = RecoilDelay 6, about 5 shots a second),
+FireModePossibilities, as the MDRs; pace was RecoilDelay 6, about 5 shots a second, until it was registered for
+Gunworks' RealSingle with GoM's November 2026 update: one shot a click, RecoilDelay Set to 1),
 named by their rails, gen 2 in HK bronze, gen 1's can-like shroud an integral suppressor (then, the same day, a plain
 loud shroud as on the real gun: "Plain shroud, loud"; sound 71 / 20 on GoM's pistol lines), no suppressor part
 (docs/post93_design.md "H&K HK416 .22 LR pistols"). References first: `references/hk416_22/` (SOURCES.txt, contact
@@ -3869,7 +3878,7 @@ adds bloat"), no full stops.
   (Kuzmin's gun) as an alternative look; the VSK-94's 10-round magazine; the folded stock is a simple channel on the
   cover with the butt at its front (Kuzmin 01 / 15), not the real stamped strut turned over.
 
-## A-91M (Post-93, 2026-11-25; rebuilt the same day in eight remodel passes; model accepted: "this is good enough"; not played)
+## A-91M (Post-93, 2026-11-25; rebuilt the same day in eight remodel passes; model accepted: "this is good enough"; played)
 
 - **Names in the game** (user, 2026-11-25: "let's name these A-91M 39 and A-91M 54 Prototype"): "A-91M 39 Assault Rifle" (`A91M`)
   and "A-91M 54 Prototype Battle Rifle" (`A91MPROTO`), their launchers "A-91M 39 / A-91M 54 Prototype Grenade
@@ -3991,7 +4000,7 @@ adds bloat"), no full stops.
 Not built, by the user's word (2026-11-25, "no"): the 1998 leaflet's shorter two-grip A-91M as a third gun, and
 the aluminium SV-98.
 
-## A-91M Prototype (Post-93, 2026-11-25; three remodel passes, the user's corrections, then rechambered; not played)
+## A-91M Prototype (Post-93, 2026-11-25; three remodel passes, the user's corrections, then rechambered; played)
 
 - **What**: `GunsOfTienPost93.A91MPROTO` "A-91M 54 Prototype Battle Rifle" (names: section "A-91M"): the body of the first A-91M, its 40 mm
   launcher OVER the barrel (user: "GoT A-91 7.62 version with the launcher on top"), which in the game is a
@@ -4093,7 +4102,7 @@ the aluminium SV-98.
   top of the opening until it was made 22 mm): the same check shows it as an opening that shrank.
 - **Not done**: playing it; a Workshop preview; the left side is a guess; texture at 512 like the A-91M.
 
-## Tokarev TT-33 (main mod, 2026-11-25; model built in six passes and wired the same day; not played)
+## Tokarev TT-33 (main mod, 2026-11-25; model built in six passes and wired the same day; played)
 
 - **What**: the Tokarev release's pistol (TODO.md "Next guns"), `GunsOfTien.TT33` "Tokarev TT-33" with
   `762x25Magazine8_TT33`; design and numbers: docs/design.md 4q. Files: `scripts/build_tt.py` (Blender, ~2 min:
@@ -4159,7 +4168,7 @@ the aluminium SV-98.
   gunOnBackBountyHunter), so a pistol kit does not go there; `World_Oldies_Spawner` and the import pistols do.
 - **Not done**: playing it.
 
-## PPSh-41 (main mod, 2026-11-25; built and wired the same day; not played)
+## PPSh-41 (main mod, 2026-11-25; built and wired the same day; played)
 
 - **What**: the Tokarev release's submachine gun, `GunsOfTien.PPSH41` "PPSh-41 Submachine Gun" with
   `762x25Drum71_PPSH41` and `762x25Magazine35_PPSH41`; design and numbers: docs/design.md 4r. Files:
@@ -4225,7 +4234,7 @@ the aluminium SV-98.
 - **Not done**: playing it; the right side's plate differs a little from the left's on the real gun and is not
   modelled; the drum's cover catch and the box's lips are plain.
 
-## Skorpion vz. 82 (main mod, 2026-11-26; built and wired in one sitting; not played, model not seen by the user)
+## Skorpion vz. 82 (main mod, 2026-11-26; built and wired in one sitting; played, model passed)
 
 - **What** (user, 2026-11-26: "For makarov guns, let's add Skorpion and Kedr"): `GunsOfTien.SKORPION` "Skorpion vz. 82
   Machine Pistol" with `9x18Magazine12 / 24 / 30_SKORPION`, the first main-mod gun for the 9x18mm round; design and
@@ -4290,7 +4299,7 @@ the aluminium SV-98.
   was found; the Rock Island pistols show the same slot and knob); the magazines' catch notch and witness holes are
   plain; the selector's digits are dabs.
 
-## PP-91 Kedr (Post-93, 2026-11-26; built and wired the same sitting; not played, model not seen by the user)
+## PP-91 Kedr (Post-93, 2026-11-26; built and wired the same sitting; played, model passed)
 
 - **What**: `GunsOfTienPost93.KEDR` "PP-91 Kedr Submachine Gun" with `9x18Magazine20 / 30_KEDR`; design and numbers:
   docs/post93_design.md "PP-91 Kedr". **Post-93 because** Wikipedia gives production and service from 1994 and every
@@ -4336,7 +4345,7 @@ the aluminium SV-98.
 - **Not done**: playing it; the right side's markings (АВ / ОД / ПР) are three dabs; the cocking handle is a small
   block, the real one a hooked lever; the sling loops are left off.
 
-## PP-19 Bizon family (Post-93, 2026-11-27 models, 2026-11-28 wired; not played)
+## PP-19 Bizon family (Post-93, 2026-11-27 models, 2026-11-28 wired; played)
 
 - **What** (docs/post93_design.md "PP-19 Bizon family"): `GunsOfTienPost93.BIZON` "PP-19 Bizon
   Submachine Gun" (9x18, 64 helical `9x18Magazine64_BIZON`, no stock), `BIZON201` (9x19, 53 helical, AKS-74 stock),
@@ -4434,7 +4443,7 @@ the aluminium SV-98.
 - Not yet checked in game: the off-hand prop during reloads (every drum takes its gun's short magazine's Bip01_Prop2,
   as GoM's long magazines do), the drums against the body in the hold animations.
 
-## Makarov PM, M3, Colt 635 and AC-556 (main mod, 2026-12-02; uploaded in 3.28.0, remodelled the same day for 3.28.1; not played)
+## Makarov PM, M3, Colt 635 and AC-556 (main mod, 2026-12-02; uploaded in 3.28.0, remodelled the same day for 3.28.1; played)
 
 User: "m3 grease gun, ac-556, Makarov PM and Colt 635 ... finish everything and let me review the finished products",
 after asking for guns "that ha[ve] existing stuff in our calibres". All four pre-1993, all in the main mod.
@@ -4539,7 +4548,7 @@ after asking for guns "that ha[ve] existing stuff in our calibres". All four pre
     builder's own frame), `scripts/photo_fit.py` (GoM-mesh guns). Icons, preview55 and preview56 regenerated;
     gen_scripts.py rerun (the M3's muzzle / canon / magazine points, the Makarov's Bip01_Prop2).
 
-## Galil ARM and SAR, PKM, Kiparis (main mod, 2026-12-02; branch more-guns, 3.29.0 with main's 3.28.1 remodel merged in; not played)
+## Galil ARM and SAR, PKM, Kiparis (main mod, 2026-12-02; branch more-guns, 3.29.0 with main's 3.28.1 remodel merged in; played)
 
 User: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?" after the Steam "Gun Wishlist" thread was read (Galil asked
 four times, PKM three, Kiparis with the Makarov / APS requests). All four in the main mod: the Kiparis was made and
@@ -4697,7 +4706,7 @@ issued to the MVD from 1991 (Wikipedia: designed 1972, "not introduced into serv
   handguard are simplified; the PKM's feed and the Kiparis's ejection port are painted, not modelled; no 200 / 250
   PKM boxes, no Kiparis 10-round magazine, suppressor or laser.
 
-## AN-94 (Post-93, 2026-12-04; twelve remodel passes, wired the same day for 3.29.0; not played)
+## AN-94 (Post-93, 2026-12-04; twelve remodel passes, wired the same day for 3.29.0; played)
 
 User, 2026-12-04: "Can we do 1 gun an-94 only? For this, let's iterate how you model. Do 10 passes for this so i can
 see if you're doing it correctly. Be sure to collect a lot of angles for accuracy! Assume only as last resort." Post-93
@@ -4799,7 +4808,7 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   sits at the front end of its rail (L 524-608, clear of the rear sight drum behind it) and every optic 28 mm
   further forward. an94_points.json was patched with the two values the builder now writes (no rebuild).
 
-## 12.7x55mm for the ASh-12.7 (Post-93, 2026-12-05; built, not played; the gun is next)
+## 12.7x55mm for the ASh-12.7 (Post-93, 2026-12-05; built, played; the gun is next)
 
 - **What** (user, 2026-12-05: "why not ash 12? Let's build the round as well and the special ammunition and then
   ash 12 itself"; on the loads: "Let's only do ash 12 for now"): the ASh-12.7 / ShAK-12 (TsKIB SOO of KBP Tula,
@@ -5386,7 +5395,9 @@ behind it (42.21):
   it calls vanilla's `ISReloadWeaponAction.attackHook` → `DoAttack` → SwipeStatePlayer / CombatManager, so recoil
   delay, aiming delay and hit chance are vanilla's. Automatic fire is fast because its StatsFactory layer sets
   RecoilDelay 1 in RealAuto / RealBurst, leaving the RPM timer as the limit (and adds spread per shot). The
-  break-action shotguns are not in `RPM.lua`: single shots limited by RecoilDelay 30 (`Shellholder` ×0.6).
+  break-action shotguns were not in `RPM.lua` then: single shots limited by RecoilDelay 30 (`Shellholder` ×0.6).
+  Since GoM's November 2026 update they are (600 rpm), Gunworks turns their Single into RealSingle and Sets
+  RecoilDelay 1 there too, and the Shellholder no longer touches it (no GoM Lua sets RecoilDelay).
 - Sawing off barrels gives nothing back, in GoM (`SawnOffShotgunBarrels`, no OnCreate, barrels 3.0 → 1.0 weight
   for all three guns) and in vanilla (`SawOffShotgun`, 4.0 → 3.0; `RecipeCodeOnCreate.shotgunSawnoff` only moves
   modData and weapon parts). Smelting (42.21, `recipes_blacksmith_furnaces_i.txt`) goes by item tag:
@@ -6073,7 +6084,7 @@ HB = `W/3610677934/mods/Hot_Brass_Visible_Casing_Ejection_Framework/42.15/media`
   recipes, so packed ones can still be opened. Checked in lupa with mocked recipes (on / off / no Ammo Maker,
   a missing box skipped, a second load adds nothing).
 
-## Sa vz. 24 / 26, APS Stechkin, PM-63 RAK (main mod, picked 2026-12-07; the vz. 26, vz. 24 and PM-63 models approved by the user 2026-12-08; the APS built; all four wired as 3.31.0, not played)
+## Sa vz. 24 / 26, APS Stechkin, PM-63 RAK (main mod, picked 2026-12-07; the vz. 26, vz. 24 and PM-63 models approved by the user 2026-12-08, the APS 2026-12-10; all four wired as 3.31.0, played)
 
 User, 2026-12-07: "let's add more tokarev and makarov chambered guns", after the 9x21mm Gyurza guns (SR-1 Vektor,
 SR-2 Veresk, Udav: all Post-93) were looked at and dropped "for now". Picked from a list (the others offered and not
@@ -6227,7 +6238,7 @@ taken: PPS-43, CZ 52, PPD-40; PB, CZ 82 / P-64 / PA-63). All four predate 1993: 
     view (none found: `raw/fw_008.jpg` is the grips from below). Two rear ends exist: the round knob (ours, the
     sally gun) and a ribbed lever (wz_63/03, fw_005's lower gun).
 - **APS Stechkin model and its bakelite holster-stock, passes 0-2** (2026-12-08; sheet `docs/aps_passes.png`,
-  `references/aps/passes/p2_*.jpg`; not seen by the user): `scripts/build_aps.py` (written from build_makarov.py:
+  `references/aps/passes/p2_*.jpg`; approved by the user 2026-12-10: "stechkin passed"): `scripts/build_aps.py` (written from build_makarov.py:
   `GunsOfTien_APS.fbx` APS_BODY / APS_SLIDE, `GunsOfTien_APS_magazines.fbx` 9x18Magazine20_APS in the gun's space,
   `APS.png` 512, `parts/GunsOfTien_APS_Stock.fbx` APS_STOCK upright with its origin at the gun's `stock` point,
   `APS_Stock.png` 256, `scripts/aps_points.json`), `render_aps.py -- ABSOLUTE_DIR`, `aps_review.py DIR [crop]`
@@ -6252,7 +6263,7 @@ taken: PPS-43, CZ 52, PPD-40; PB, CZ 82 / P-64 / PA-63). All four predate 1993: 
     36 / lid 39 and the iron's shape are guesses.
   - gap_scan: closed the pockets at the hammer, the magazine's base and the guard's root; left as real: the wedges
     where the holster's rounded front corners meet the back strap.
-- **Wiring of 2026-12-08** (3.31.0, not played; user: "Yes do them. APS holster-stock: brown bakelite. Both Sa
+- **Wiring of 2026-12-08** (3.31.0, played; user: "Yes do them. APS holster-stock: brown bakelite. Both Sa
   held like Uzi."): `gen_scripts.py` `NEW_SMGS` / `new_smgs()` writes the three submachine guns from the Kiparis's
   item block made generic (it slices `kiparis()`'s source at generation time: keep that function's item text
   intact), `aps()` writes the APS from the Makarov's item template the same way (`makarov_item_text()`).
@@ -6532,3 +6543,49 @@ Full report kept in the session; the essentials, all `require`-able public Gunwo
 - **GoM seems to plan 5.7 content** (ItemName keys `MarzGuns.57x28_Bullet/Box/Carton/Crate`, `MarzGuns.FIVESEVEN`;
   round, casing models and items for 4.6x30 and 5.7x28). Gunworks registers `swmg:bullet_57x28` with no item. Use our
   own module and ids, never `MarzGuns.` / `SWMG.` names.
+
+## Cheek pads (main mod, 2026-12-11; built, not played; model approved: "it looks good")
+
+- **What** (user, 2026-12-10 / 11; coverage in docs/cheekpad_coverage.md, open work in TODO.md "Cheek pads"): a cheek
+  part on every gun whose real stock takes one; guns with a cheek rest built in get the same bonus without a part;
+  collapsible stocks take none. First and only one built: the **Leather Cheek Pad** on GoM's Mosin.
+- **Model**: the US M1C / M1D Garand's lace-on pad (no source shows a pad issued with the Soviet 91/30 PU, searched
+  2026-12-11; references/mosin_cheekpad/). `scripts/build_cheekpads.py` cuts GoM's own stock faces between the pad's
+  ends, solidifies them 3 mm outwards (the sleeve: tight on the stock by construction), and adds a molded panel on
+  the cheek (+x, left: GoM's bolt handle is at -x) side built as rings of the outline offset along each vertex's
+  bisector (bmesh insets spiked on short edges; a lone face's inset_region only moves it). Outline and edges read off
+  photo m1d_garand_leather_cheek_pad/01 in px and laid on the gun's comb line, scaled by butt height (no maker gives a
+  size). Guesses: panel 10 mm proud, leather 3 mm. Texture drawn by the builder (stitching, grommets, lace).
+  `render_cheekpads.py -- OUT` renders the review views (flipped to the game's handedness); gap_scan finds only the
+  leather's end step above the comb. Review sheet docs/cheekpad_mosin_review.jpg; icon `make_cheekpad_art.py`.
+  GoM's MOSIN texture is greyscale (RGB 12-167), not a transparency in the renders.
+- **Wiring**: item `GunsOfTien.Leather_Cheek_Pad`, PartType `Cheekpad` (gen_scripts.py `CHEEKPADS` / `cheekpads()`,
+  floor point from scripts/cheekpad_bounds.json, the offcuts' rule); one model per gun in the gun's own space, drawn at
+  a `cheekpad` point at the gun's origin, which shared/GunsOfTien/CheekPads.lua adds (with the ModelWeaponPart line)
+  through GoMAttachments.lua, also on our MOSIN_SAWNBARREL. Screwdriver via `RegisterPartTools`. Stats only with a
+  magnified optic (a fitted Scope whose type ends in "Scope": GoM's *_Scope vs *_Sight, our *_Integrated_Scope):
+  Aiming Time -5, Hit Chance +3% (CustomStatsAttachments for the pad, our layer `GunsOfTien_CheekRest` for
+  CheekPads.INTEGRATED: guns whose MODEL has a cheek rest: PS90, SV-98, Mk 14, MDRx .223 / .308, PSG-1; not the
+  SCARs or GoM's SVD, whose models show none (user, 2026-12-11)). SawnStock.lua takes the pad off when a stock is
+  sawn and UpgradeExclusives hides it on every sawn-off stock. Tooltips: the pad's lines (Tooltips.lua), "Can attach
+  a cheek pad", "Integrated: cheek rest" and its bonus line (GunLines.lua). Loot: one more choice in GoM's
+  World_Optics_Magnified_Spawner (gun stores, hunting lockers, garages, army storage).
+- **One design per family** (user, 2026-12-11: "invent a different [pad] for each gun ... like the muzzle devices ...
+  close to the family"; table in docs/cheekpad_coverage.md). The first Mosin model was rejected ("the bottom part ...
+  are shoe laces ... our model looks like shit"): the lace-on pad is one piece whose two grommet rows are laced across
+  an open gap where the wood shows; rebuilt with the gap, grommets and thongs as geometry. Builder lessons
+  (build_cheekpads.py header): read photo heights as fractions of the stock's local comb-to-belly height (absolute
+  heights broke on other stocks); measure a stock by BVH rays, the butt as the tallest section within 60 mm of the
+  rear (slanted butt plates); lay the leather on fixed angles round the section (columns from a moving edge twisted
+  it); a raised panel as a heightfield over a regular grid (rings and filled caps shaded in streaks); rigid parts on a
+  plane fitted to the stock's side (conformed steel folded). Designs: LACE_ON (Mosin, Garand, M1903, M14, SKS),
+  UP1 (the real Russian УП-1 riser for the AKs, RPKs and RPD, plate on the left side as in every photo), and one
+  engine for the rest (DESIGN_SPECS: CUFF, SHELL, NYLON wraps laced under the belly with cartridge / shell loops,
+  a pouch and Velcro; AR, HK, P90, AUG saddles with a straight top over the comb). Wrap / saddle sheets join
+  stations with a zipper by angle (an edge moving along the stock stepped a column at a time), cords follow the
+  section round the belly (a straight cord showed daylight under a rounded belly), a hollow stock (MP5A2's sling
+  slot) reuses the last good section. Per gun: mm from model / real length, or GoM's shotgun 0.00064 where the body
+  has no barrels (break-actions), k < 1 for a short stock (W1873 Carbine), rear_off past a butt frame (M24). One
+  shared texture CHEEKPADS.png (photo-px leather halves plus a strip of solid colour cells). gen_scripts.py writes
+  items / models and lua/shared/GunsOfTien/CheekPadsTable.lua (pad -> gun -> model, gun models); CheekPads.lua adds
+  points and lines from it. Review sheets: scripts/cheekpad_review.py.

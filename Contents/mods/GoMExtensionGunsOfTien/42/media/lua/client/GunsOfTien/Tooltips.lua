@@ -34,7 +34,7 @@ local SAWN = {
     "Sawn-off stock:",
     "Aiming Time reduced by 10",
     "Hit Chance reduced by 8%",
-    "Recoil Delay increased by 9",
+    "Recoil Delay set to 30",
 }
 for _, gun in ipairs({ "DOUBLEBARREL", "STEVENS_555", "TOZ34", "MOSIN" }) do
     STATES["GunsOfTien." .. gun .. "_Stock_Sawnoff"] = SAWN
@@ -77,6 +77,20 @@ local NINE_MOUNT = {
     "Enables 9x19mm Muzzle Attachments",
     "Needs Wrench to install or remove.",
 }
+-- cheek pads (shared/GunsOfTien/CheekPads.lua): the bonus needs a magnified optic, a screwdriver fits it
+local okPads, CheekPads = pcall(require, "GunsOfTien/CheekPads")
+if okPads and type(CheekPads) == "table" then
+    for pad in pairs(CheekPads.PADS) do
+        lines[pad] = {
+            "With a magnified scope:",
+            "Aiming Time reduced by " .. -CheekPads.AIMING_TIME,
+            "Hit Chance increased by " .. CheekPads.HIT_CHANCE .. "%",
+            "Needs Screwdriver to install or remove.",
+            "Can be mounted on",
+        }
+    end
+end
+
 lines["MarzGuns.Pistol_Muzzle_Mount_Device"] = NINE_MOUNT
 lines["GunsOfTien.SMG9_Muzzle_Mount_Device"] = NINE_MOUNT
 -- Effects in GoM's November 2026 wording: flat numbers for the calibre's usual gun (GoM's own lines; the stats stay

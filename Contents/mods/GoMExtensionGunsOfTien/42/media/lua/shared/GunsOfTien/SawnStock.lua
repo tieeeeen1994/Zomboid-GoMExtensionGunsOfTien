@@ -26,14 +26,21 @@
     - Handling: a layer of our own after GoM's CustomStatsAttachments (whose sawn-off barrel Sets AimingTime 30 and
       HitChance 70 on the Double Barrel): Aiming Time -10, quicker to aim in like GoM's sawn-off barrels (40 to 30;
       user, 2026-10-19: "aiming in should be faster like a sawn off barrel"), so both together give 20; Hit Chance -8
-      and Recoil Delay +9 (no shoulder to steady it or take the kick). Recoil Delay (traced 2026-11-24): Gunworks'
-      RateOfFire layer Sets it to 1 in its Real fire modes and this layer comes after it, so the gun has 10;
-      HandWeapon.getRecoilDelay(owner) scales that by Aiming / Strength and cuts it to an int (8 at Aiming 5, where an
-      unsawn gun's 1 is already 0), the shooter's recoil timer starts there after each shot (IsoGameCharacter drains it
-      0.625 x multiplier an update; IsoPlayer fires again only at 0, and the aim does not steady until it is nearly 0),
-      and a quarter of it joins the aiming delay per shot (CombatManager.setAimingDelay). Flat since 2026-11-24, as GoM's attachments are since its November 2026 update (user: "let's also do flat
-      rather than percents"); the numbers are the old x0.75 / x0.87 / x1.3 on the shotguns' 40 / 65 / 30, so the
-      Mosin's stock cut alone moves it a little less (Aiming Time 70 -> 60, was 52.5). The sawn-off part weighs -0.5
+      and Recoil Delay set to 30 (no shoulder to steady it or take the kick). Recoil Delay (traced 2026-11-24 and
+      2026-12-10): GoM registers the three shotguns and the Mosin in Gunworks' RateOfFire (RPM.lua, 600 rpm), whose
+      client FiremodeSwitchCheck turns their script's Single into RealSingle (one shot a click), and its RateOfFire
+      layer then Sets Recoil Delay to 1; this layer comes after it. Until 3.32.0 it added 9, worked out against the
+      scripts' 30, so the sawn-off gun had 10 (8 at Aiming 5, about 0.27 s between shots: "still shoots very fast",
+      user, 2026-12-10). Now Set to 30, GoM's own script value for these guns before its Real fire modes (also
+      overriding the Mosin barrel cut's +4 on the Obrez). HandWeapon.getRecoilDelay(owner) scales it by
+      x (1 - Aiming / 40) x (1 - (2 x Strength - 10) / 40) and cuts it to an int (26 at Aiming 5, Strength 5: about
+      0.87 s; an unsawn gun's 1 is already 0), the shooter's recoil timer starts there after each shot
+      (IsoGameCharacter drains it 0.625 x multiplier an update, about 30 a second; IsoPlayer fires again only at 0,
+      and the aim does not steady until it is nearly 0), and a quarter of it joins the aiming delay per shot
+      (CombatManager.setAimingDelay). Aiming Time and Hit Chance flat since 2026-11-24, as GoM's attachments are since
+      its November 2026 update (user: "let's also do flat rather than percents"); the numbers are the old x0.75 /
+      x0.87 on the shotguns' 40 / 65, so the Mosin's stock cut alone moves it a little less (Aiming Time 70 -> 60,
+      was 52.5). The sawn-off part weighs -0.5
       (HandWeapon.getActualWeight adds every part's WeightModifier).
     - Sawn-off barrels: GoM gives stats only to the Double Barrel's (AttachmentCustomStats.lua: Aiming Time 30, Hit
       Chance 70, spread 2.0, range 15, against 40 / 65 / 0.6 / 20 on all three guns); the Stevens 555's and TOZ-34's
@@ -46,7 +53,8 @@
       holsters and the shoulder holster; the models' holster points turn the upright gun the way GoM's pistols are
       modelled. A sawn-off stock with full barrels stays a back-slot gun.
     - Shell holder: GoM's Shellholder sits on the buttstock, so the recipe takes it off into the inventory and
-      Gunworks' UpgradeExclusives hides its Upgrade option on a sawn-off stock.
+      Gunworks' UpgradeExclusives hides its Upgrade option on a sawn-off stock. A cheek pad (CheekPads.lua) the same,
+      on every sawn-off stock (the Mosin's too).
     - Sync: OnCreate runs on the server in multiplayer (ISHandcraftAction:performRecipe), which re-applies the gun
       there (model + stats in the item bytes other clients get when it is equipped or re-sent) and sends it back with
       syncHandWeaponFields (parts, not the sprite). The owner's copy is told the model at once (`sawnStock` command)
@@ -64,7 +72,7 @@
     - Barrel cut (the Obrez's real numbers: ~27 cm barrel, about half the energy, a .50 AE's): damage -0.3 / -0.35
       (15% of GoM's 1.9-2.2), Hit Chance 60 -> 50 and Aiming Time 70 -> 45 (rear sight only, lighter), sights 4-13
       (GoM's short carbines) and 2-9 with the stock sawn off too (GoM's magnum revolvers: no shoulder), range -30 (half
-      of 60), Recoil Delay +4 (5 on the gun, as the stock's above), sound radius +75 and volume +90 (35% of 220 / 250: the mod's sound model,
+      of 60), Recoil Delay +4 (5 on the gun; the Obrez gets the stock's 30 instead), sound radius +75 and volume +90 (35% of 220 / 250: the mod's sound model,
       sound_model.py: +3 dB per halving of the 28.7" barrel, 10.5" left) and vanilla's sawn-off shotgun flash. Flat
       values (GoM's style since November 2026), worked out from the Mosin's own numbers. The stock cut adds the shotguns' handling layer on top. Sight ranges are the gun's own, so a fitted
       scope keeps its own pair.
@@ -198,7 +206,7 @@ end
 SawnStock.HANDLING = {
     StatsFactory.Adjust("AimingTime", -10),
     StatsFactory.Adjust("HitChance", -8),
-    StatsFactory.Adjust("RecoilDelay", 9),
+    StatsFactory.Set("RecoilDelay", 30),
 }
 
 --- Vanilla's sawn-off shotgun flash, unless something before (a suppressor) changed the gun's own.
@@ -364,6 +372,13 @@ for _, entry in pairs(SawnStock.GUNS) do
     if not entry.sawnBarrel then sawnParts[#sawnParts + 1] = entry.sawn end
 end
 UpgradeExclusives.SetExclusives("MarzGuns.Shellholder", sawnParts)
+-- cheek pads (CheekPads.lua) sit on the comb, which every sawn-off stock loses, the Mosin's too
+local allSawn = {}
+for _, entry in pairs(SawnStock.GUNS) do allSawn[#allSawn + 1] = entry.sawn end
+local okPads, CheekPads = pcall(require, "GunsOfTien/CheekPads")
+if okPads and type(CheekPads) == "table" then
+    for pad in pairs(CheekPads.PADS) do UpgradeExclusives.SetExclusives(pad, allSawn) end
+end
 
 -- GoM's bayonets for rifles (Bayonets.lua lists the Mosin), all PartType BayonetKnife
 SawnStock.BAYONETS = { "MarzGuns.K98_Bayonet_Attachment", "MarzGuns.M5_Bayonet_Attachment",
@@ -447,12 +462,13 @@ local function handOver(character, fullType)
     if offcut then Actions.addOrDropItem(character, offcut) end      -- dropped at the feet when too heavy, and sent
 end
 
---- Server / single player: saw the stock off, give back a shell holder and the stock offcut, re-apply model and
---- stats, send it back.
+--- Server / single player: saw the stock off, give back a shell holder, a cheek pad and the stock offcut,
+--- re-apply model and stats, send it back.
 function SawnStock.Saw(weapon, character)
     local entry = SawnStock.Entry(weapon)
     if not entry or SawnStock.IsSawn(weapon) then return end
     detachTo(weapon, character, "Shellholder")
+    detachTo(weapon, character, "Cheekpad")
     handOver(character, entry.stockOffcut)
     FoldingStock.SwapStockAttachment(weapon, SawnStock.PART_TYPE, entry.sawn)
     finish(weapon, character)

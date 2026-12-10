@@ -1,0 +1,19 @@
+# bing: Mosin 91/30 PU cheek rest leather
+01.mpo	6000x4000	https://one.nbstatic.fr/output/articles-test/naturabuy6533/images/8.jpg
+02.jpg	1523x1137	https://i.ebayimg.com/images/g/tc8AAOSwE3Bf1Ndk/s-l1600.jpg
+03.mpo	6000x4000	https://one.nbstatic.fr/output/articles-test/naturabuy6533/images/1.jpg
+04.mpo	6000x4000	https://one.nbstatic.fr/output/articles-test/naturabuy6533/images/9.jpg
+05.jpg	1522x1168	https://i.ebayimg.com/images/g/QZUAAOSwH9tf1Ndq/s-l1600.jpg
+06.jpg	1600x1102	https://i.ebayimg.com/images/g/T80AAOSw5KNn5FwD/s-l1600.jpg
+07.jpg	1600x1000	https://i.ebayimg.com/images/g/dLAAAOSwt7dn5FuL/s-l1600.jpg
+08.jpg	562x404	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2019/01/17/9429187_01_russian_mosin_91_30_sniper_pu__640.jpg
+09.jpg	1920x1080	https://media.sketchfab.com/models/d164ef8f0e854c739868e0f7fb5e9caf/thumbnails/55cd0835bf714161ae00f57b8251fdef/d52e156e4c644c41bcdcc015a82b1ff7.jpeg
+10.jpg	1600x1600	https://m.media-amazon.com/images/I/71G56h7J2TL.jpg
+11.jpg	500x500	https://i.ebayimg.com/images/g/mlsAAOSw62hjtdV~/s-l500.jpg
+12.jpg	600x600	https://static.naturabuy.fr/uploaded/20250305/13120764/thumbs/600h600f_00055_Fusil-Mosin-nagant-91-30-equip-eacute--lunette-PU-3x.jpg
+13.jpg	2060x553	https://www.armurerie-meresse.com/upload/mosin-9130-armurerie-meresse-dggkf2.jpg
+14.jpg	960x720	https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Mosin_91_30.jpg/960px-Mosin_91_30.jpg
+15.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2019/01/04/9364352_01_sporterized_91_30_mosin__640.jpg
+16.jpg	500x404	https://cdn11.bigcommerce.com/s-68ehg8csas/images/stencil/500x659/products/17053/52543/Mosin_PU_scope_9130_and_Case___51721.1777740048.jpg?c=2
+17.jpg	1280x1090	https://cdn11.bigcommerce.com/s-68ehg8csas/images/stencil/1280x1280/products/17053/52540/Mosin_PU_scope_9130_and_Case_D__28321.1777740043.jpg?c=2
+18.jpg	1000x1000	https://i.ebayimg.com/images/g/AnIAAOSw1VpjtdV~/s-l1600.jpg

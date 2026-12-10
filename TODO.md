@@ -8,75 +8,19 @@ Shelved: resizing Guns of Marz's guns, `docs/gom_gun_scale.md`.
 
 Picked by the user from their wish list. Releases ship two or more guns each.
 
-### 1. Tokarev release (main mod: round and guns all predate 1993)
-
-- [ ] **Tokarev TT-33**: built and wired 2026-11-25 (docs/tt_preview.png, docs/design.md 4q, CLAUDE.md "Tokarev
-      TT-33"). Play it: held and reloaded as GoM's pistols, the slide back with its tube in the dust cover, the
-      magazine in the off hand, Steel Core and Subsonic loads, Hot Brass, its kits in World_Oldies_Spawner and the
-      import pistols, its numbers against GoM's Hi-Power and M1911. Model passed (user, 2026-11-26).
-- [ ] **PPSh-41**: built and wired 2026-11-25 (docs/ppsh41_preview.png, docs/design.md 4r, CLAUDE.md "PPSh-41").
-      Play it: GoM's Thompson reload and SMG stance on a straight stock (the hand's place: the origin follows
-      GoM's M24 rule), the drum and the box in the off hand, the handle running back, Auto / Single, cases up out
-      of the top, its kits in the Oldies spawners. Model passed (user, 2026-11-26).
-
-### 1b. Makarov release (user, 2026-11-26: "For makarov guns, let's add Skorpion and Kedr")
-
-Built and wired 2026-11-26 in one sitting; both models passed (user, the same day: "mdoels pass"). They do not
-share magazines (asked 2026-11-26): each gun its own, both the 9x18mm round.
-
-- [ ] **Skorpion vz. 82** (main mod): docs/skorpion_preview.png, docs/design.md 4s, CLAUDE.md "Skorpion vz. 82". Play
-      it: held and holstered as the TMP, GoM's MP5K reload with the straight 12 / 24 / 30
-      magazines, the wire stock folded and open (Gunworks' stock key), both cocking knobs running with the bolt,
-      cases up out of the top, Auto / Single at 850 rpm; its kit with the Russian guns (drug labs, stashes), and
-      with Extend Loot Areas on with the short SMGs instead; 9x18mm boxes in gun stores.
-- [ ] **PP-91 Kedr** (Post-93): docs/post93_kedr_preview.png, docs/post93_design.md "PP-91 Kedr", CLAUDE.md "PP-91
-      Kedr". Play it: held and holstered as the
-      MP7, the stock folded (its butt plate round the barrel) and open, the bolt in the right port and the handle on
-      the left, 1000 rpm, the PMM and RG028 loads in it, its kit with the Russian guns (with Extend Loot Areas on
-      with the short SMGs instead).
-
-### 2. Bizon / Vityaz release, 3.26.0 (Post-93; wired 2026-11-28, not played)
+### 2. Bizon / Vityaz release, 3.26.0 (Post-93; played)
 
 The four guns (PP-19 Bizon 9x18, Bizon-2-01 9x19, Bizon-2-07 7.62x25, Vityaz 9x19) are built and wired: items,
 models, Gunworks registries, rails, muzzles, stats, Hot Brass, tooltips, loot, icons, preview49, README / forum /
 mod.info, changenotes.txt (3.26.0; both mod.info bumped). Everything as decided in docs/post93_design.md "PP-19
 Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
 
-- [ ] Play it on a server: holding (rifle clips, all four upright), GoM's AK reload with each magazine in the off
-      hand (the helicals are long; `_mag_prop2` puts their middle where GoM's AS VAL 20's is), the -2-07's box at
-      `magazine_box` and helical at `magazine`, the Vityaz pair flipping sides (GoM's jungle animation; side 2 drawn
-      at `magazine_2`, one magazine over) and the tape / part recipes, the -2-01 / Vityaz stock folding, the AK mount
-      and optics, GoM's side / bottom rails and their lights, lasers and foregrip (the Vityaz's side rails are at
-      its lower handguard's sides, read off the builder, never rendered), the 9mm cans, Hot Brass, loot.
 - [ ] Upload with preview49 (the four guns) and the regenerated preview34 / 35 / 36 (loot) and preview41
       (suppressors: 42 of 87, 82 of 127) on the Steam page.
 - Weak still (models, not blocking): the -2-07's AK-74 stock reads as a plank, the Vityaz's lower handguard is boxy,
   textures are plain (few markings), the selector / ejection side details are flat.
 
-### 4. Galil ARM and SAR, PKM, Kiparis, 3.29.0 (main mod; models passed and merged into main 2026-12-04, not played)
-
-User, 2026-12-02: "Can we add Kiparis, PKM, Galil ARM and Galil SAR?". CLAUDE.md "Galil ARM and SAR, PKM, Kiparis";
-pages preview57 / preview58.
-
-- [ ] **Galils**: AK reload with the 35 and 50, the charging knob moving, the stock folding to the right, the ARM's
-      bipod down and resting, the top rail and optics, AR muzzle parts, cases to the right; import-spawner kits.
-- [ ] **PKM**: M60 reload with the box in the off hand, the bipod, automatic only, cases to the left, no link
-      prompts, the belt's rounds going as it fires (9, 5, 1), GoM's AK mount and an optic on the side rail;
-      Russian-spawner kit.
-- [ ] **M249**: a reload with the remade 200-round box in the off hand.
-- [ ] **Kiparis**: held and holstered as the Skorpion, MP5K reload with the 20 / 30, the stock folding over, the
-      9x18 mount and parts on its barrel; Russian / short-SMG kits by Extend Loot Areas.
-
-### 5. AN-94 (Post-93; model approved 2026-12-04, wired the same day for 3.29.0, not played)
-
-CLAUDE.md "AN-94"; preview59; sheets docs/post93_an94_passes.png and docs/post93_an94_preview.png.
-
-- [ ] Play it: Single / Burst / Auto (the pair at 1800 rpm then 600, the pair's second round with no spread), the
-      charging handle running back on each shot and closing on the empty chamber, GoM's AK reload with the AK-74
-      magazines in the off hand, the stock folding to the right side, GoM's AK mount on the left rail with the
-      optics, Hot Brass, its kit with the Russian guns.
-
-### 6. ASh-12.7 and its 12.7x55mm (Post-93; round built 2026-12-05, gun modelled and wired the same day for 3.29.0, not played)
+### 6. ASh-12.7 and its 12.7x55mm (Post-93; round built 2026-12-05, gun modelled and wired the same day for 3.29.0; played)
 
 User, 2026-12-05: "why not ash 12? Let's build the round as well and the special ammunition and then ash 12
 itself". CLAUDE.md "12.7x55mm for the ASh-12.7"; preview60.
@@ -85,31 +29,6 @@ itself". CLAUDE.md "12.7x55mm for the ASh-12.7"; preview60.
       the ASh-12 and 12.7x55mm, the 7.62x51mm mount in the main mod, the AN-94 tooltip line; both mod.info at 3.30.0,
       changenotes.txt ready): add preview60 and replace preview34 / 36 (loot), preview41 (suppressors) and preview54
       (attachments) on the Steam page (it has preview2-59).
-
-- [ ] **Play the ASh-12** (model approved 2026-12-05, wired: items_ash12.txt, ASH12.lua): an optic swapping the
-      body to ASH12_SC (handle off) and back on removal, the FAMAS reload with our magazines in the off hand (their
-      Bip01_Prop2 is GoM's FAMAS 25's moved by the meshes' centres: check the hand), the charging handle's travel, the
-      cans' and brake's stats and the mount rule, foregrips on the bottom rail, the found-gun table, Hot Brass, loot.
-      Guesses to confirm in play: sound 131 / 37 (30 grains), the compact can 30 / 8, magazine and part weights.
-- [ ] Play the rounds with the gun: the four loads' numbers, the PD-12's two projectiles, Hot Brass, the boxes'
-      open / pack recipes (10s), Ammo Maker's four recipes; the new box model (build_127x55_box.py) on the floor
-      (standing upright, resting on its base, its size beside the gun) and in the hand.
-
-### 3. Four guns of 1993 (main mod; uploaded in 3.28.0 on 2026-12-02, remodel in 3.28.1 on 2026-12-03, not played)
-
-User, 2026-12-02: "m3 grease gun, ac-556, Makarov PM and Colt 635". CLAUDE.md "Makarov PM, M3, Colt 635 and AC-556";
-pages preview55 / preview56.
-
-- [ ] **Makarov PM**: GoM's pistol reload, the slide back on each shot, the 8 in the off hand, Hot Brass, the ankle holster; its kits
-      with the civilian and import pistols.
-- [ ] **M3**: Thompson reload and SMG stance, its 30 and GoM's MAC-10 30 / 40 on the gun and in the off hand, its 30 on GoM's MAC-10
-      (placed in GoM's MAC-10 space, in the off hand there with its Thompson prop point), automatic only, the
-      wire stock in and out (Gunworks' stock key), 450 rpm, cases to the right; kits in army storage and the Oldies.
-- [ ] **Colt 635**: AR reload with the Uzi magazines in its well (all six), the XM177 stock, rails and parts, the brass deflector;
-      police SMG kits.
-- [ ] **AC-556**: Mini-14 reload, Auto / Burst / Single (three rounds, Gunworks' 500 ms burst cooldown), the C-Mag and ProMag 65, the selector and lug seen in game, the forend rails with a
-      foregrip, light and laser; police
-      rifle kits.
 
 ### 6b. Mk 14 EBR (Post-93; modelled in five passes and wired 2026-12-10, not played, model awaiting review)
 
@@ -185,17 +104,12 @@ Then, in this order:
 - [ ] **Every new gun, before showing it**: `py -I scripts/gap_scan.py SIDE_RENDER.png PX_PER_MM` (thin
       see-through slits between parts that should meet; the user found four on the Sa guns by eye on 2026-12-08).
       The guns built before it (the M3, PPSh-41, Uzi and the rest) have not been scanned.
-- [ ] **APS Stechkin: the user looks at it** (docs/aps_passes.png: the pistol and its bakelite holster-stock,
-      built 2026-12-08, CLAUDE.md "APS Stechkin model"; preview62.png shows it with the stock on).
+- [x] **APS Stechkin model approved** (user, 2026-12-10: "stechkin passed"; docs/aps_passes.png, pistol and
+      bakelite holster-stock, CLAUDE.md "APS Stechkin model").
 - [x] Wired, all four (2026-12-08; 3.31.0, both mod.info; CLAUDE.md "Wiring of 2026-12-08"): `gen_scripts.py`
       `new_smgs()` + `aps()`, `shared/GunsOfTien/SaVz.lua`, `PM63.lua`, `APS.lua`, their tooltips, Hot Brass, loot,
       icons (`make_tokmak_art.py`), preview61 / 62 (`render_ad_guns.py` sa26 sa24 pm63 aps, `make_workshop_art.py`),
       README, forum.txt, mod.info, changenotes.txt. `check_refs.py` clean, the Lua parses and runs against stubs.
-- [ ] **Play them** (nothing of 3.31.0 has been in the game): each gun held and holstered / on the back (the Sa
-      guns turned upright there), the MP5K reload with every magazine, the bolt / slide moving on a shot, the
-      vz. 26's stock and the PM-63's stock + foregrip toggling, the APS's selector and its holster-stock going on
-      with a screwdriver (does it sit on the grip's back, rising to the rear?), Hot Brass casings (borrowed
-      throws: the Kiparis's, the Uzi's, the Makarov's), loot in both Extend Loot Areas settings, the icons.
 - [ ] **Mine to confirm with the user** (decided alone on 2026-12-08, each said in the report): the stats (CLAUDE.md
       "Wiring of 2026-12-08"), the loot places, the PM-63's one toggle for stock and foregrip, the spreads, the
       APS stock on GoM's Beretta stock numbers and 0.5 weight.
@@ -204,31 +118,6 @@ Then, in this order:
 - [ ] Wikimedia Commons answered 429 during the sweep (1 file for the Sa guns, 10 for the PM-63):
       `ref_hunt.py search sa26 commons "Sa vz. 26 samopal"` and the PM-63's again another day.
 
-## Release 3.25.0 (uploaded 2026-11-26, not played)
-
-- [ ] Play the new rounds: box and carton icons, open / pack recipes, Ammo Maker's Tokarev loads, Hot Brass casings.
-
-## The A-91M (Post-93, rebuilt 2026-11-25 in eight remodel passes; model accepted 2026-11-25: "good enough")
-
-- The A-91M Prototype's model (`A91MPROTO`, CLAUDE.md "A-91M Prototype") is accepted with its openings as they
-  are (user, 2026-11-25: "looks like it's correct for the proto").
-- [ ] Play it: the launcher swap and its raised sight leaf, the 20-round magazine in the well and in the off hand
-      on the FAMAS reload (our own magazine, no hand copy: as the 9A-91's), the SV-98 with the 20 in (it hangs
-      55 mm under the stock; not rendered), the charging hook riding back, optics on the handle, Hot Brass forward, loot, its numbers
-      against the SVU and HK417.
-- The decisions in docs/post93_design.md "KBP A-91M" were reviewed 2026-11-26: launcher integral and loot kept,
-  the A-91M 39 takes GoM's PBS-1 (user: "let's allow A-91M 34 to be used with PBS please"; read as the 39, the
-  PBS-1 being a 7.62x39 can). The shotgun loads' numbers (birdshot, flechette, Dragon's Breath) were approved
-  the same day (user: "12g ammo stats are good to go too").
-- [ ] Play it: the launcher swap (Gunworks radial), GoM's FAMAS reload with the AK magazines in the off hand, the
-      charging hook riding back, optics on the handle rail, muzzle parts, Hot Brass forward, loot.
-
-## Special rounds audit (2026-11-25: all built the same day; CLAUDE.md "Special rounds audit")
-
-- [ ] Play them: each load's box, icon and Ammo Maker recipe; the flechette part recipe; the B-32 and Dragon's
-      Breath fire in single player and on a server (a zombie run by another client), that no ground fire starts
-      and corpses do not burn.
-
 ## Muzzle devices for every calibre (user, 2026-12-01)
 
 User: "We need to add suppressor, muzzle brakes, compensators and flash hiders for each ... Base this on reality, only
@@ -236,38 +125,32 @@ after do we make it game-y", then "keep [duplicates] ... Let's start with real e
 in todo the ones that we need to invent." Post-93 items are fine where the real one is post-1993. Duplicates stay
 (cosmetic choice for players). Revolvers: no real can (cylinder gap) and porting is cut into the barrel.
 
-Built 2026-12-01 (not played): KRISS Vector flash hider (Post-93, every Vector); merged across calibres: the AK-74
+Built 2026-12-01 (played): KRISS Vector flash hider (Post-93, every Vector); merged across calibres: the AK-74
 brake on every AK, the SF3P on the MP7s too, one Clark Compensator for 9mm and .45 (old ones swapped under sandbox
-option MigrateSavedParts2, a new key: test the swap on a saved world with old Clarks fitted and loose). Preview pages 39-41
+option MigrateSavedParts2). Preview pages 39-41
 redone 2026-12-01 with new pages 50-53 (CLAUDE.md "Muzzle pages redone"); add 50-53 on the Steam page by hand. Same day: mounts drawn slim under our devices and the Grozas' / A-91M's AK canon moved to the barrel's
-end (CLAUDE.md "Muzzle parts must show"; scripts/muzzle_fit_audit.py: 0 reported). To see in game: a device on a slim
-mount (AK-47 + slant, M1911 + Clark, Vector .45 + hider, SCAR-H + SF3P), the mount alone, and the PBS-1 on a Groza-1.
+end (CLAUDE.md "Muzzle parts must show"; scripts/muzzle_fit_audit.py: 0 reported).
 Every new muzzle part or mount below: run the fit audit before calling it done.
 
-### Real devices: built 2026-12-01 (CLAUDE.md "Real parts for the calibres that had none"; not played)
+### Real devices: built 2026-12-01 (CLAUDE.md "Real parts for the calibres that had none"; played)
 
 Ten parts and six family mounts (7.62x54mmR, .30-06, 12 gauge, 9x18mm, .50 AE, .22 LR): PBS-4, Bramit, Maxim Model
-15, M2 flash hider, Lyman Cutts (main); TGP-V, Salvo 12, Kedr-B, Sparrow 22, Desert Eagle brake (Post-93). To see in
-game: each on its gun (the M2's arm under the Garand's gas cylinder, the Maxim's coupling round the M1903's front
-sight, the Kedr-B can over the barrel, the Desert Eagle brake's outline against the barrel), the mount alone, a
-suppressor wearing out and being repaired, both spawners. Left out, and why:
+15, M2 flash hider, Lyman Cutts (main); TGP-V, Salvo 12, Kedr-B, Sparrow 22, Desert Eagle brake (Post-93). Left out,
+and why:
 
 - SV-98 muzzle brake: the rifle's conical muzzle sleeve is its thread protector and is part of our model (built-in
   devices stay cosmetic); no separate brake is documented for the plywood rifle.
 - SV-99: its factory suppressor is part of the model (never seen without it), so the Sparrow 22 is the HK416 .22's only.
 - Sawn Mosin models: moved 0.0344 back to GoM's Mosin of 2026-10-30 and given its current points the same day
-  (scripts/move_nodes.py, gen_scripts.py MOSIN_*). To see in game: a Mosin does not jump in the hands when its
-  stock or barrel is sawn, and a scope sits on a sawn one as on the whole rifle.
+  (scripts/move_nodes.py, gen_scripts.py MOSIN_*).
 
-### Invented parts: built 2026-12-01 (CLAUDE.md "Invented parts"; not played)
+### Invented parts: built 2026-12-01 (CLAUDE.md "Invented parts"; played)
 
 19 items in one made-up line, merged by bore class (user: "We can merge stuff"): TS / TB / TC / TF -6, -9, -30, -45
 and TB / TC / TF -12, each drawn on a gun at its calibre family's size; five more mounts (7.62x25mm, .30-30, .45-70,
 .38 / .357, .44). Every calibre has all four kinds now.
 - Icons made 2026-12-01 after the user approved the shapes (docs/muzzle_invented_icons.png).
-- To see in game: one of each kind on a rifle and on a pistol (the compensator's ports up on both), a revolver
-  with its mount and can, the slim mounts on the 9mm and .45 guns that had GoM's or our adapter until now (Uzi,
-  TEC-9, Glock 17). Also fixed there: parts with a top were upside down on pistol-held guns (the Clark compensator
+- Also fixed there: parts with a top were upside down on pistol-held guns (the Clark compensator
   since 3.20.0, the Desert Eagle brake's ports and the Kedr-B can's lug of the same day).
 
 Left-out guns handled the same day (user's answers, 2026-12-01): built-in suppressors (MP5SD, Groza-4, AS VAL,
@@ -277,7 +160,7 @@ Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and 
 - Revolvers take no suppressor (user, 2026-12-01); the Colt Single Action Army has GoM's .45 mount and the
   TB / TC / TF-45. The MP5K takes the MP5s' parts (user: "mp5k should get from the mp5 family").
 - Shotgun chokes (2026-12-01; CLAUDE.md "Shotgun chokes"): Full, Improved Cylinder, Spreader on the 12 gauge
-  mount, one slot with the other parts. To see in game: the pattern tighter / wider at 5-15 tiles, the range change.
+  mount, one slot with the other parts.
 - [ ] **Durability for muzzle devices, only when GoM does it** (user, 2026-12-01: "Durability for other canon
       attachments will rely on GoM if theirs start to have condition"): today only suppressors wear (GoM's
       AttachmentsDurability). On each GoM update, check whether its LR2 / LX / Trix42 gained condition; if so, give
@@ -286,28 +169,38 @@ Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and 
       is rarer than before. With Extend Loot Areas on, it (and every other attachment spawner) is in more places
       since 2026-12-01; off stays GoM's six places. Weigh it further only if parts are still too hard to find.
 
-## Cheek pads / cheek risers as attachments (user, 2026-12-10: "Can we add cheekpads as attachments?"; not started)
+## Cheek pads / cheek risers (user, 2026-12-10 / 11; all built and wired 2026-12-11, awaiting review)
 
-Doable with what Gunworks and GoM already have (checked 2026-12-10 in GoM 42.16 and Gunworks 42.13); GoM has no
-cheek part of its own, so the numbers are ours to decide.
-- **Slot**: a new part type (`Cheekpad`), as GoM's `Shellholder` (a part type of its own, no tool:
-  `Gunworks_AttachAndDetach.RegisterPartTools({ Cheekpad = {} })`, `CanAttach / CanDetach =
-  MarzGuns_AttachAndDetach.requiredTools`); we already ship custom types (FeedCover, ChargingHandle, LaserBeam,
-  ForegripIntegrated). Drawn by a `ModelWeaponPart` line per gun at a new `cheekpad` point on the stock's comb;
-  GoM's guns get the line and the point through `Item.DoParam` / their model scripts, as our lasers do.
-- **Stats**: `CustomStatsAttachments.RegisterPart(fullType, modifiers)`. A modifier is a plain
-  `function(weapon, base)`, so the bonus can depend on the gun's other parts (only with a magnified optic in
-  `getWeaponPart("Scope")`, as a real riser lifts the eye to the scope). Tooltip lines through GunLines.lua.
-- **Snag, folding and telescoping stocks**: a part is drawn at a fixed point on the gun, while those stocks move by
-  swapping the stock part (`FoldingStock` attachments mode: one part type) or the body (`models` mode). A pad at a
-  fixed point would hang in the air when the stock folds or slides. Fixed stocks first; for moving stocks, either
-  Gunworks' `ConditionalModel` (the body model picked by installed parts: stock state x pad, many models) or a
-  pad that hides while folded.
-- **To decide with the user**: which guns and which real pads (ideas: lace-on leather pads for the Mosin, SVD and
-  bolt rifles with a scope; Magpul MOE / CTR risers on the AR stocks; AK risers for side-mount optics; a buttstock
-  cartridge cuff with the riser for the Remington 700 / M24), the stats (Aiming Time down, Hit Chance up, only
-  with a magnified optic?), where they are found (GoM's attachment spawners, preview54), and whether guns that have
-  a cheek rest built in (Mk 14, SVD, PS90) take one.
+One design per family of guns (user, 2026-12-11: "invent a different [pad] for each gun ... like the muzzle devices
+... close to the family"; "continue and don't stop. model everything. i will review them later"; "wire them also if
+possible"). Table: docs/cheekpad_coverage.md "One design per family"; how it is built: CLAUDE.md "Cheek pads".
+All nine items built, wired (items, models, Lua table, screwdriver, stats, tooltips, icons, loot) for 41 guns;
+review sheets docs/cheekpad_<gun>_review.jpg (one per gun). None played.
+- **The user reviews every pad, one sheet per gun** (user, 2026-12-11: "note these in TODO that I need to review
+  them all"); docs/cheekpad_<gun>_review.jpg. Tick each off here once reviewed:
+  - Lace-On Leather Cheek Pad: [ ] mosin, [ ] m1_garand, [ ] m1903, [ ] m14, [ ] sks
+  - UP-1 Cheek Riser: [ ] ak47, [ ] ak74, [ ] rpk, [ ] rpk74, [ ] rpd
+  - Leather Cartridge Cuff: [ ] w1894, [ ] m1895, [ ] w1873, [ ] w1873_carbine, [ ] model_70, [ ] remington_700
+  - Shell Holder Cheek Pad: [ ] remington_870, [ ] mossberg_590, [ ] trenchgun, [ ] doublebarrel, [ ] stevens_555, [ ] toz34
+  - Nylon Cheek Rest: [ ] m24, [ ] mini_14, [ ] ac556, [ ] camp_carbine, [ ] fal
+  - A2 Stock Cheek Riser (the M16A3 shares the M16A2's model): [ ] m16a1, [ ] m16a2, [ ] m16a2_m203, [ ] ar15, [ ] sr25, [ ] mk11
+  - HK Cheek Piece: [ ] mp5a2, [ ] g3
+  - P90 Cheek Riser: [ ] p90tr
+  - AUG Cheek Rest: [ ] aug, [ ] auga3, [ ] augpara, [ ] aughbar
+- **Built-in cheek rests (no part, the bonus only): review too** (user, 2026-12-11: "still add these in TODO for
+  those I need to review"). Checked on our models 2026-12-11: [ ] PS90, [ ] SV-98, [ ] Mk 14, [ ] MDRx .223,
+  [ ] MDRx .308, [ ] PSG-1 kept (their models show a rest); [ ] SCAR-L, [ ] SCAR-H, [ ] SVD dropped (none modelled;
+  "I don't think the Scars have pads in our models"). Option left open: a real SVD cheek rest part.
+- **Reminder: go through the gun models themselves** (user, 2026-12-11: "remind me ... that i need to check the
+  models if some have pads or not as integrated or if they look bad"): for every gun of both mods and GoM's, whether
+  its model already shows a cheek pad / riser (then it belongs in CheekPads.INTEGRATED, not a part list), whether one
+  listed as integrated really shows one, and whether any pad looks bad on its gun.
+- Known weak spots (named for the review): small teeth along the wraps' slanted front edges; the risers' lower
+  edges crease where the stock side has a groove (M16A2's front); the wraps run ~9-11k vertices (fine stations for
+  the slanted edge), the risers ~1-4k; the M24's rest starts 48 mm ahead of its butt-spacer frame (guess from the side
+  render); invented designs (no real product found): the A2 riser, the wraps' exact layouts on each stock.
+- Play check (all): fit / remove with a screwdriver, the pad in hand and on the floor, the bonus only with a
+  magnified scope, sawing a stock hands it back, the integrated cheek rest guns' tooltip and stats.
 
 ## Gun ideas not picked yet (talked through 2026-12-07; none decided)
 
@@ -323,9 +216,12 @@ Asked "what can we make more with GoT?". Check each against GoM's own list befor
   OSV-96, Post-93), 7.62x41 SP-4 (PSS), 9.3x64 (SVDK, Post-93), the underwater 4.5x40R / 5.66x39. Dates and
   figures here are from memory: check them before deciding the mod.
 - Post-93 ideas: PP-2000, Saiga-12 / Vepr-12, AK-12, CZ Scorpion Evo 3, Tavor / X95.
-- The bigger debt is play-testing: nearly everything since 3.25.0 above is "built, not played".
 
 ## Smaller open items
+
+- [ ] Sawn-off stock pace (3.32.0, 2026-12-10: Recoil Delay Set 30, was 1 + 9 under Gunworks' RealSingle; user:
+      "still shoots very fast"): feel it on the sawn-off pistols and the Obrez (about 0.87 s between shots at Aiming 5);
+      lower it (20 = about 0.57 s) if it now drags.
 
 - [ ] Boxy cross-sections (user, 2026-11-27: "we can make them polygonal ... HK416, HK417 and Scars have this
       problem too. Note them for now."; parked again 2026-12-01: not in the muzzle-devices release): parts built as a side outline pushed out to a width read square in section in

@@ -1,0 +1,1442 @@
+{
+  "MOSIN": {
+    "bounds": [
+      [
+        -0.01189,
+        -0.14447,
+        -0.06876
+      ],
+      [
+        0.01832,
+        -0.05184,
+        0.00556
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.010053068399429321,
+        -0.18152101337909698,
+        -0.07417583465576172
+      ],
+      [
+        0.010053068399429321,
+        0.5728996396064758,
+        0.04133884236216545
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/MOSIN.fbx",
+    "node": "MOSIN_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/bolt_rifles/MOSIN.png",
+    "mm": 0.0006123544261246532,
+    "pad_node": "CHEEKPAD_LEATHER_MOSIN",
+    "centre": [
+      0.0,
+      -0.09815499999999999,
+      -0.026534155011177063
+    ]
+  },
+  "M1_GARAND": {
+    "bounds": [
+      [
+        -0.01152,
+        -0.10211,
+        -0.06586
+      ],
+      [
+        0.0179,
+        0.00172,
+        0.00924
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.014715180732309818,
+        -0.14364247024059296,
+        -0.07246847450733185
+      ],
+      [
+        0.014715153723955154,
+        0.525508463382721,
+        0.04646415263414383
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/M1_GARAND.fbx",
+    "node": "M1_GARAND_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/battle_rifles/M1_GARAND.png",
+    "mm": 0.000608319030566649,
+    "pad_node": "CHEEKPAD_LEATHER_M1_GARAND",
+    "centre": [
+      0.0,
+      -0.050195000000000004,
+      -0.01846352219581604
+    ]
+  },
+  "M14": {
+    "bounds": [
+      [
+        -0.0108,
+        -0.1069,
+        -0.06403
+      ],
+      [
+        0.01726,
+        -0.00071,
+        0.00887
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.016007309779524803,
+        -0.14937058091163635,
+        -0.07347293198108673
+      ],
+      [
+        0.016007471829652786,
+        0.53870689868927,
+        0.04792449623346329
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/M14.fbx",
+    "node": "M14_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/battle_rifles/M14.png",
+    "mm": 0.0006154539173532258,
+    "pad_node": "CHEEKPAD_LEATHER_M14",
+    "centre": [
+      0.0,
+      -0.053805,
+      -0.018421173095703125
+    ]
+  },
+  "M24": {
+    "bounds": [
+      [
+        -0.0234,
+        -0.13738,
+        -0.06985
+      ],
+      [
+        0.02116,
+        -0.05492,
+        0.00945
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.018477559089660645,
+        -0.1738945096731186,
+        -0.07574297487735748
+      ],
+      [
+        0.018483638763427734,
+        0.5042709112167358,
+        0.02639542892575264
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/M24.fbx",
+    "node": "M24_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/bolt_rifles/M24.png",
+    "mm": 0.0006210306052104894,
+    "pad_node": "CHEEKPAD_NYLON_M24",
+    "centre": [
+      0.0,
+      -0.09615,
+      -0.028339147567749023
+    ]
+  },
+  "REMINGTON_700": {
+    "bounds": [
+      [
+        -0.01887,
+        -0.17448,
+        -0.0848
+      ],
+      [
+        0.01825,
+        -0.07804,
+        0.00805
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.013020794838666916,
+        -0.18106025457382202,
+        -0.08534648269414902
+      ],
+      [
+        0.012923557311296463,
+        0.5036903023719788,
+        0.024874817579984665
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/REMINGTON_700.fbx",
+    "node": "REMINGTON_700_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/bolt_rifles/REMINGTON_700.png",
+    "mm": 0.0006459910914583026,
+    "pad_node": "CHEEKPAD_CUFF_REMINGTON_700",
+    "centre": [
+      0.0,
+      -0.12625999999999998,
+      -0.03405804932117462
+    ]
+  },
+  "MODEL_70": {
+    "bounds": [
+      [
+        -0.01497,
+        -0.16726,
+        -0.08938
+      ],
+      [
+        0.01451,
+        -0.07352,
+        -0.00053
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.0126414829865098,
+        -0.1736486703157425,
+        -0.08948477357625961
+      ],
+      [
+        0.0126454196870327,
+        0.4699869751930237,
+        0.034871071577072144
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/MODEL_70.fbx",
+    "node": "Model_70_Body",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/bolt_rifles/MODEL_70.png",
+    "mm": 0.0005695890668219169,
+    "pad_node": "CHEEKPAD_CUFF_MODEL_70",
+    "centre": [
+      0.0,
+      -0.12039,
+      -0.041505128145217896
+    ]
+  },
+  "M1903": {
+    "bounds": [
+      [
+        -0.01276,
+        -0.1263,
+        -0.07382
+      ],
+      [
+        0.01941,
+        -0.02066,
+        -0.00127
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.011631646193563938,
+        -0.1685539335012436,
+        -0.08155933767557144
+      ],
+      [
+        0.0127305518835783,
+        0.5270615816116333,
+        0.0351838655769825
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/M1903.fbx",
+    "node": "M1903_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/bolt_rifles/M1903.png",
+    "mm": 0.000633529613035407,
+    "pad_node": "CHEEKPAD_LEATHER_M1903",
+    "centre": [
+      0.0,
+      -0.07348,
+      -0.030140310525894165
+    ]
+  },
+  "SKS": {
+    "bounds": [
+      [
+        -0.0116,
+        -0.10753,
+        -0.0607
+      ],
+      [
+        0.01858,
+        -0.00867,
+        0.01337
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.010053306818008423,
+        -0.14707377552986145,
+        -0.06760773062705994
+      ],
+      [
+        0.010053306818008423,
+        0.531022846698761,
+        0.04897939786314964
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/SKS.fbx",
+    "node": "SKS_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/semi_rifles/SKS.png",
+    "mm": 0.0006648006100280612,
+    "pad_node": "CHEEKPAD_LEATHER_SKS",
+    "centre": [
+      0.0,
+      -0.0581,
+      -0.01880072057247162
+    ]
+  },
+  "MINI_14": {
+    "bounds": [
+      [
+        -0.02124,
+        -0.15957,
+        -0.06156
+      ],
+      [
+        0.01904,
+        -0.07848,
+        0.01724
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.008439425379037857,
+        -0.16616381704807281,
+        -0.06336577981710434
+      ],
+      [
+        0.008591008372604847,
+        0.4515970051288605,
+        0.04640556126832962
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/MINI_14.fbx",
+    "node": "MINI_14_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/semi_rifles/MINI_14.png",
+    "mm": 0.0006530241249227624,
+    "pad_node": "CHEEKPAD_NYLON_MINI_14",
+    "centre": [
+      0.0,
+      -0.11902499999999999,
+      -0.021208345890045166
+    ]
+  },
+  "CAMP_CARBINE": {
+    "bounds": [
+      [
+        -0.02594,
+        -0.18808,
+        -0.0969
+      ],
+      [
+        0.02315,
+        -0.08729,
+        0.00405
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.012064618989825249,
+        -0.1962691694498062,
+        -0.09748140722513199
+      ],
+      [
+        0.011825128458440304,
+        0.4466111958026886,
+        0.031092973425984383
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/CAMP_CARBINE.fbx",
+    "node": "CAMP_CARBINE_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/semi_rifles/CAMP_CARBINE.png",
+    "mm": 0.0007080180234058312,
+    "pad_node": "CHEEKPAD_NYLON_CAMP_CARBINE",
+    "centre": [
+      0.0,
+      -0.137685,
+      -0.04442328214645386
+    ]
+  },
+  "FAL": {
+    "bounds": [
+      [
+        -0.02096,
+        -0.16733,
+        -0.04255
+      ],
+      [
+        0.01857,
+        -0.08367,
+        0.03714
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.021797562018036842,
+        -0.17413242161273956,
+        -0.05810651183128357
+      ],
+      [
+        0.03025669977068901,
+        0.5511764287948608,
+        0.0598687082529068
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/FAL.fbx",
+    "node": "FAL_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/battle_rifles/FAL.png",
+    "mm": 0.0006654209636766976,
+    "pad_node": "CHEEKPAD_NYLON_FAL",
+    "centre": [
+      0.0,
+      -0.1255,
+      -0.0005456656217575073
+    ]
+  },
+  "W1894": {
+    "bounds": [
+      [
+        -0.01699,
+        -0.15922,
+        -0.07812
+      ],
+      [
+        0.01414,
+        -0.06276,
+        0.01048
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.009984131902456284,
+        -0.16580119729042053,
+        -0.07822829484939575
+      ],
+      [
+        0.007684643380343914,
+        0.48150333762168884,
+        0.05073358491063118
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/W1894.fbx",
+    "node": "W1894_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/lever_rifles/W1894.png",
+    "mm": 0.000674275557200114,
+    "pad_node": "CHEEKPAD_CUFF_W1894",
+    "centre": [
+      0.0,
+      -0.11099,
+      -0.030237063765525818
+    ]
+  },
+  "M1895": {
+    "bounds": [
+      [
+        -0.01692,
+        -0.15836,
+        -0.08344
+      ],
+      [
+        0.01684,
+        -0.05548,
+        0.01062
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.011595423333346844,
+        -0.16536900401115417,
+        -0.08439410477876663
+      ],
+      [
+        0.012040652334690094,
+        0.4820936620235443,
+        0.04748981073498726
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/M1895.fbx",
+    "node": "M1895_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/lever_rifles/M1895.png",
+    "mm": 0.0006474626660346984,
+    "pad_node": "CHEEKPAD_CUFF_M1895",
+    "centre": [
+      0.0,
+      -0.10692,
+      -0.03122587502002716
+    ]
+  },
+  "W1873": {
+    "bounds": [
+      [
+        -0.01672,
+        -0.19213,
+        -0.08985
+      ],
+      [
+        0.01631,
+        -0.09688,
+        -0.0006
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.010449410416185856,
+        -0.1986229121685028,
+        -0.09192250669002533
+      ],
+      [
+        0.010552643798291683,
+        0.505391001701355,
+        0.03888389468193054
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/W1873.fbx",
+    "node": "W1873_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/lever_rifles/W1873.png",
+    "mm": 0.0006342467692521241,
+    "pad_node": "CHEEKPAD_CUFF_W1873",
+    "centre": [
+      0.0,
+      -0.144505,
+      -0.044382765889167786
+    ]
+  },
+  "W1873_CARBINE": {
+    "bounds": [
+      [
+        -0.01394,
+        -0.05461,
+        -0.04987
+      ],
+      [
+        0.01373,
+        -0.00516,
+        0.00802
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.010449409484863281,
+        -0.05797860026359558,
+        -0.04962226375937462
+      ],
+      [
+        0.010552644729614258,
+        0.3373374938964844,
+        0.03888479247689247
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/W1873_CARBINE.fbx",
+    "node": "W1873_CARBINE_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/lever_rifles/W1873_CARBINE.png",
+    "mm": 0.00039930918602028276,
+    "pad_node": "CHEEKPAD_CUFF_W1873_CARBINE",
+    "centre": [
+      0.0,
+      -0.029885,
+      -0.023514702916145325
+    ]
+  },
+  "REMINGTON_870": {
+    "bounds": [
+      [
+        -0.0235,
+        -0.16167,
+        -0.06578
+      ],
+      [
+        0.01695,
+        -0.06879,
+        0.02275
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.009687304496765137,
+        -0.1681036651134491,
+        -0.06778812408447266
+      ],
+      [
+        0.009689122438430786,
+        0.49958375096321106,
+        0.04921102523803711
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/REMINGTON_870.fbx",
+    "node": "REMINGTON_870_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/shotguns/REMINGTON_870.png",
+    "mm": 0.0006676874160766601,
+    "pad_node": "CHEEKPAD_SHELL_REMINGTON_870",
+    "centre": [
+      0.0,
+      -0.11523,
+      -0.01775670051574707
+    ]
+  },
+  "MOSSBERG_590": {
+    "bounds": [
+      [
+        -0.02289,
+        -0.16437,
+        -0.07128
+      ],
+      [
+        0.01665,
+        -0.06954,
+        0.01913
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.00966346263885498,
+        -0.17093540728092194,
+        -0.07304204255342484
+      ],
+      [
+        0.009664207696914673,
+        0.4834873676300049,
+        0.06290160864591599
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/MOSSBERG_590.fbx",
+    "node": "MOSSBERG_590_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/shotguns/MOSSBERG_590.png",
+    "mm": 0.0006353619173892493,
+    "pad_node": "CHEEKPAD_SHELL_MOSSBERG_590",
+    "centre": [
+      0.0,
+      -0.116955,
+      -0.021037191152572632
+    ]
+  },
+  "TRENCHGUN": {
+    "bounds": [
+      [
+        -0.02233,
+        -0.15704,
+        -0.06827
+      ],
+      [
+        0.01629,
+        -0.07244,
+        0.00992
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.010043099522590637,
+        -0.16289615631103516,
+        -0.0680365264415741
+      ],
+      [
+        0.009794697165489197,
+        0.42161035537719727,
+        0.03575095534324646
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/TRENCHGUN.fbx",
+    "node": "TRENCHGUN_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/shotguns/TRENCHGUN.png",
+    "mm": 0.0005904106178669014,
+    "pad_node": "CHEEKPAD_SHELL_TRENCHGUN",
+    "centre": [
+      0.0,
+      -0.11474000000000001,
+      -0.025684431195259094
+    ]
+  },
+  "DOUBLEBARREL": {
+    "bounds": [
+      [
+        -0.02741,
+        -0.20763,
+        -0.08744
+      ],
+      [
+        0.02112,
+        -0.09941,
+        0.01195
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.016724493354558945,
+        -0.2151246964931488,
+        -0.08684130012989044
+      ],
+      [
+        0.016724493354558945,
+        0.13493941724300385,
+        0.04410504549741745
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/DOUBLEBARREL.fbx",
+    "node": "DOUBLEBARREL_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/shotguns/DOUBLEBARREL.png",
+    "mm": 0.00064,
+    "pad_node": "CHEEKPAD_SHELL_DOUBLEBARREL",
+    "centre": [
+      0.0,
+      -0.15352,
+      -0.03334251046180725
+    ]
+  },
+  "STEVENS_555": {
+    "bounds": [
+      [
+        -0.02317,
+        -0.18525,
+        -0.08542
+      ],
+      [
+        0.01689,
+        -0.08386,
+        0.00823
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.010177400894463062,
+        -0.1922643929719925,
+        -0.08502333611249924
+      ],
+      [
+        0.01017740461975336,
+        0.14313292503356934,
+        0.032705262303352356
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/STEVENS_555.fbx",
+    "node": "STEVENS_555_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/shotguns/STEVENS_555.png",
+    "mm": 0.00064,
+    "pad_node": "CHEEKPAD_SHELL_STEVENS_555",
+    "centre": [
+      0.0,
+      -0.134555,
+      -0.03398774564266205
+    ]
+  },
+  "TOZ34": {
+    "bounds": [
+      [
+        -0.02072,
+        -0.17709,
+        -0.08756
+      ],
+      [
+        0.01447,
+        -0.08516,
+        0.00211
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.008541358634829521,
+        -0.183450847864151,
+        -0.08770957589149475
+      ],
+      [
+        0.008568763732910156,
+        0.1557382196187973,
+        0.0318613275885582
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/TOZ34.fbx",
+    "node": "TOZ34_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/shotguns/TOZ34.png",
+    "mm": 0.00064,
+    "pad_node": "CHEEKPAD_SHELL_TOZ34",
+    "centre": [
+      0.0,
+      -0.131125,
+      -0.03853598237037659
+    ]
+  },
+  "AK47": {
+    "bounds": [
+      [
+        -0.00438,
+        -0.13776,
+        -0.05152
+      ],
+      [
+        0.01069,
+        -0.04369,
+        0.02209
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.015048897825181484,
+        -0.14753617346286774,
+        -0.07584578543901443
+      ],
+      [
+        0.010935753583908081,
+        0.4129565358161926,
+        0.04820890352129936
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/AK47.fbx",
+    "node": "AK47_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/assault_rifles/AK47.png",
+    "mm": 0.0006369235332716595,
+    "pad_node": "CHEEKPAD_UP1_AK47",
+    "centre": [
+      0.0,
+      -0.090725,
+      -0.022247061133384705
+    ]
+  },
+  "AK74": {
+    "bounds": [
+      [
+        -0.00457,
+        -0.14495,
+        -0.03315
+      ],
+      [
+        0.01087,
+        -0.05121,
+        0.0379
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.015580396167933941,
+        -0.15468278527259827,
+        -0.07524807006120682
+      ],
+      [
+        0.014254757203161716,
+        0.45416852831840515,
+        0.04976882040500641
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/AK74.fbx",
+    "node": "AK74_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/assault_rifles/AK74.png",
+    "mm": 0.0006456535669045635,
+    "pad_node": "CHEEKPAD_UP1_AK74",
+    "centre": [
+      0.0,
+      -0.09808,
+      -0.006995648145675659
+    ]
+  },
+  "AC556": {
+    "bounds": [
+      [
+        -0.02124,
+        -0.15957,
+        -0.06156
+      ],
+      [
+        0.01904,
+        -0.07848,
+        0.01724
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.009533192031085491,
+        -0.16616381704807281,
+        -0.06336577981710434
+      ],
+      [
+        0.008591008372604847,
+        0.4515970051288605,
+        0.04640556126832962
+      ]
+    ],
+    "fbx": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/models_X/weapons/firearms/GunsOfTien_AC556.fbx",
+    "node": "AC556_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/semi_rifles/MINI_14.png",
+    "mm": 0.0006530241249227624,
+    "pad_node": "CHEEKPAD_NYLON_AC556",
+    "centre": [
+      0.0,
+      -0.11902499999999999,
+      -0.021208345890045166
+    ]
+  },
+  "RPD": {
+    "bounds": [
+      [
+        -0.01012,
+        -0.14446,
+        -0.05334
+      ],
+      [
+        0.01444,
+        -0.0375,
+        0.03912
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.015677999705076218,
+        -0.1555739939212799,
+        -0.06030000001192093
+      ],
+      [
+        0.015677999705076218,
+        0.4721490144729614,
+        0.05728499963879585
+      ]
+    ],
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/models_X/weapons/firearms/GunsOfTien_RPD.fbx",
+    "node": "RPD_BODY",
+    "tex": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/textures/weapons/GunsOfTien/RPD.png",
+    "mm": 0.0006053259483068866,
+    "pad_node": "CHEEKPAD_UP1_RPD",
+    "centre": [
+      0.0,
+      -0.09098,
+      -0.020336568355560303
+    ]
+  },
+  "RPK": {
+    "bounds": [
+      [
+        -0.00383,
+        -0.1283,
+        -0.06159
+      ],
+      [
+        0.00998,
+        -0.03561,
+        0.02153
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.014069214463233948,
+        -0.13793157041072845,
+        -0.07090822607278824
+      ],
+      [
+        0.010223835706710815,
+        0.4915998876094818,
+        0.045070502907037735
+      ]
+    ],
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/models_X/weapons/firearms/GunsOfTien_RPK.fbx",
+    "node": "RPK_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/assault_rifles/AK47.png",
+    "mm": 0.0006053187096348176,
+    "pad_node": "CHEEKPAD_UP1_RPK",
+    "centre": [
+      0.0,
+      -0.081955,
+      -0.031451091170310974
+    ]
+  },
+  "RPK74": {
+    "bounds": [
+      [
+        -0.00386,
+        -0.13501,
+        -0.06442
+      ],
+      [
+        0.01016,
+        -0.04259,
+        0.0212
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.01456611230969429,
+        -0.14461293816566467,
+        -0.07034941762685776
+      ],
+      [
+        0.01332677248865366,
+        0.5025560259819031,
+        0.04652886837720871
+      ]
+    ],
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/models_X/weapons/firearms/GunsOfTien_RPK.fbx",
+    "node": "RPK74_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/assault_rifles/AK74.png",
+    "mm": 0.0006105367586297809,
+    "pad_node": "CHEEKPAD_UP1_RPK74",
+    "centre": [
+      0.0,
+      -0.08879999999999999,
+      -0.03282865881919861
+    ]
+  },
+  "M16A1": {
+    "bounds": [
+      [
+        -0.01878,
+        -0.15682,
+        0.01138
+      ],
+      [
+        0.01867,
+        -0.07996,
+        0.04459
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.020311150699853897,
+        -0.16494467854499817,
+        -0.06916547566652298
+      ],
+      [
+        0.01971096731722355,
+        0.44850286841392517,
+        0.0681648701429367
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/M16A1.fbx",
+    "node": "M16A1_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/assault_rifles/M16A1.png",
+    "mm": 0.0006196439868271953,
+    "pad_node": "CHEEKPAD_AR_M16A1",
+    "centre": [
+      0.0,
+      -0.11839,
+      0.000886574387550354
+    ]
+  },
+  "M16A2": {
+    "bounds": [
+      [
+        -0.01924,
+        -0.15583,
+        0.01138
+      ],
+      [
+        0.01928,
+        -0.07609,
+        0.04439
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.020311150699853897,
+        -0.1642637848854065,
+        -0.06822454184293747
+      ],
+      [
+        0.018498847261071205,
+        0.4425600469112396,
+        0.0687764585018158
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/M16A2.fbx",
+    "node": "M16A2_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/assault_rifles/M16A2.png",
+    "mm": 0.0006032046041716165,
+    "pad_node": "CHEEKPAD_AR_M16A2",
+    "centre": [
+      0.0,
+      -0.11596000000000001,
+      0.0024630874395370483
+    ]
+  },
+  "M16A2_M203": {
+    "bounds": [
+      [
+        -0.01922,
+        -0.15418,
+        0.01138
+      ],
+      [
+        0.01925,
+        -0.07444,
+        0.04443
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.020311150699853897,
+        -0.162618950009346,
+        -0.06822456419467926
+      ],
+      [
+        0.018231460824608803,
+        0.4425600469112396,
+        0.0687764436006546
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/M16A2_M203.fbx",
+    "node": "M16A2_M203_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/assault_rifles/M16A2_M203.png",
+    "mm": 0.0006015695794439221,
+    "pad_node": "CHEEKPAD_AR_M16A2_M203",
+    "centre": [
+      0.0,
+      -0.11431000000000001,
+      0.0025404244661331177
+    ]
+  },
+  "AR15": {
+    "bounds": [
+      [
+        -0.0187,
+        -0.15681,
+        0.01138
+      ],
+      [
+        0.01858,
+        -0.07994,
+        0.04456
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.020311150699853897,
+        -0.16494469344615936,
+        -0.06916548311710358
+      ],
+      [
+        0.01971096731722355,
+        0.44256001710891724,
+        0.0669289231300354
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/AR15.fbx",
+    "node": "AR15_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/assault_rifles/AR15.png",
+    "mm": 0.0006136411217728047,
+    "pad_node": "CHEEKPAD_AR_AR15",
+    "centre": [
+      0.0,
+      -0.11837500000000001,
+      0.0009361356496810913
+    ]
+  },
+  "SR25": {
+    "bounds": [
+      [
+        -0.01914,
+        -0.16393,
+        0.01194
+      ],
+      [
+        0.01904,
+        -0.0831,
+        0.04621
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.02291399985551834,
+        -0.17248329520225525,
+        -0.07262375950813293
+      ],
+      [
+        0.01809000037610531,
+        0.501695990562439,
+        0.09763649851083755
+      ]
+    ],
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/models_X/weapons/firearms/GunsOfTien_SR25.fbx",
+    "node": "SR25_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/assault_rifles/AR15.png",
+    "mm": 0.0006030226169630538,
+    "pad_node": "CHEEKPAD_AR_SR25",
+    "centre": [
+      0.0,
+      -0.12351499999999999,
+      0.0010310858488082886
+    ]
+  },
+  "MK11": {
+    "bounds": [
+      [
+        -0.01821,
+        -0.16395,
+        0.01194
+      ],
+      [
+        0.0181,
+        -0.08323,
+        0.04526
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.021529819816350937,
+        -0.17248329520225525,
+        -0.07262375950813293
+      ],
+      [
+        0.01929599978029728,
+        0.44320499897003174,
+        0.04713468998670578
+      ]
+    ],
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_MK11.fbx",
+    "node": "MK11_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/assault_rifles/AR15.png",
+    "mm": 0.0005353811253672061,
+    "pad_node": "CHEEKPAD_AR_MK11",
+    "centre": [
+      0.0,
+      -0.12359,
+      0.0010176897048950195
+    ]
+  },
+  "MP5A2": {
+    "bounds": [
+      [
+        -0.01355,
+        -0.13118,
+        0.00035
+      ],
+      [
+        0.01327,
+        -0.07001,
+        0.04238
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.013287256471812725,
+        -0.1457865983247757,
+        -0.05538250133395195
+      ],
+      [
+        0.013004421256482601,
+        0.23902353644371033,
+        0.06970721483230591
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/MP5A2.fbx",
+    "node": "MP5A2_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/smgs/MP5A2.png",
+    "mm": 0.0005658972570124794,
+    "pad_node": "CHEEKPAD_HK_MP5A2",
+    "centre": [
+      0.0,
+      -0.10059499999999999,
+      0.009186744689941406
+    ]
+  },
+  "G3": {
+    "bounds": [
+      [
+        -0.01734,
+        -0.19246,
+        0.00046
+      ],
+      [
+        0.01797,
+        -0.11558,
+        0.04833
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.018680961802601814,
+        -0.19926327466964722,
+        -0.06390028446912766
+      ],
+      [
+        0.01868097297847271,
+        0.45972132682800293,
+        0.07588299363851547
+      ]
+    ],
+    "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/G3.fbx",
+    "node": "G3_BODY",
+    "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/battle_rifles/G3.png",
+    "mm": 0.0006429118063391709,
+    "pad_node": "CHEEKPAD_HK_G3",
+    "centre": [
+      0.0,
+      -0.15402,
+      0.00869530439376831
+    ]
+  },
+  "P90TR": {
+    "bounds": [
+      [
+        -0.03347,
+        -0.14992,
+        0.0098
+      ],
+      [
+        0.03347,
+        -0.08856,
+        0.05172
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.01688399910926819,
+        -0.15858900547027588,
+        -0.060903001576662064
+      ],
+      [
+        0.01688399910926819,
+        0.14291100203990936,
+        0.04805909842252731
+      ]
+    ],
+    "fbx": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_P90TR.fbx",
+    "node": "P90TR_BODY",
+    "tex": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/P90TR.png",
+    "mm": 0.0006030000150203705,
+    "pad_node": "CHEEKPAD_P90_P90TR",
+    "centre": [
+      0.0,
+      -0.11924,
+      -0.0007224977016448975
+    ]
+  },
+  "AUG": {
+    "bounds": [
+      [
+        -0.0259,
+        -0.18904,
+        -0.02011
+      ],
+      [
+        0.0259,
+        -0.09677,
+        0.04791
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.017185499891638756,
+        -0.20079900324344635,
+        -0.058490999042987823
+      ],
+      [
+        0.017185499891638756,
+        0.27436500787734985,
+        0.082007996737957
+      ]
+    ],
+    "fbx": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/models_X/weapons/firearms/GunsOfTien_AUG.fbx",
+    "node": "AUG_BODY",
+    "tex": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/textures/weapons/GunsOfTien/AUG.png",
+    "mm": 0.0006014734317984763,
+    "pad_node": "CHEEKPAD_AUG_AUG",
+    "centre": [
+      0.0,
+      -0.142905,
+      -0.01002936065196991
+    ]
+  },
+  "AUGA3": {
+    "bounds": [
+      [
+        -0.0259,
+        -0.18904,
+        -0.02011
+      ],
+      [
+        0.0259,
+        -0.09677,
+        0.04791
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.017185499891638756,
+        -0.20079900324344635,
+        -0.058490999042987823
+      ],
+      [
+        0.017185499891638756,
+        0.27436500787734985,
+        0.051858000457286835
+      ]
+    ],
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGA3.fbx",
+    "node": "AUGA3_BODY",
+    "tex": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGA3.png",
+    "mm": 0.0006014734317984763,
+    "pad_node": "CHEEKPAD_AUG_AUGA3",
+    "centre": [
+      0.0,
+      -0.142905,
+      -0.01002936065196991
+    ]
+  },
+  "AUGPARA": {
+    "bounds": [
+      [
+        -0.0259,
+        -0.18904,
+        -0.02011
+      ],
+      [
+        0.0259,
+        -0.09678,
+        0.04791
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.017185499891638756,
+        -0.20079900324344635,
+        -0.058490999042987823
+      ],
+      [
+        0.017185499891638756,
+        0.19899000227451324,
+        0.051858000457286835
+      ]
+    ],
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGPARA.fbx",
+    "node": "AUGPARA_BODY",
+    "tex": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGPARA.png",
+    "mm": 0.0006011864744630971,
+    "pad_node": "CHEEKPAD_AUG_AUGPARA",
+    "centre": [
+      0.0,
+      -0.14291,
+      -0.010029301047325134
+    ]
+  },
+  "AUGHBAR": {
+    "bounds": [
+      [
+        -0.02591,
+        -0.18904,
+        -0.02011
+      ],
+      [
+        0.02591,
+        -0.09677,
+        0.04792
+      ]
+    ],
+    "gun_bounds": [
+      [
+        -0.017185499891638756,
+        -0.20079900324344635,
+        -0.058490999042987823
+      ],
+      [
+        0.017185499891638756,
+        0.34069499373435974,
+        0.051858000457286835
+      ]
+    ],
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGHBAR.fbx",
+    "node": "AUGHBAR_BODY",
+    "tex": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGHBAR.png",
+    "mm": 0.0006016599966420068,
+    "pad_node": "CHEEKPAD_AUG_AUGHBAR",
+    "centre": [
+      0.0,
+      -0.142905,
+      -0.01002936065196991
+    ]
+  }
+}
