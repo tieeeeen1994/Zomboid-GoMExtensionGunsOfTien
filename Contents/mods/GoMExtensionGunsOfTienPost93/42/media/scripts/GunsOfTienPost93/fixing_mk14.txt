@@ -1,0 +1,6 @@
+module Base {
+    fixing Fix MK14 {
+        Require = GunsOfTienPost93.MK14,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

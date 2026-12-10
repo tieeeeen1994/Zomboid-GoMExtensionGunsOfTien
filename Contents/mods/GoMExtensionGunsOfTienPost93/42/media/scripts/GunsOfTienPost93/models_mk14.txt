@@ -1,0 +1,41 @@
+module GunsOfTienPost93 {
+
+    model MK14 {
+        mesh     = weapons/firearms/GunsOfTienPost93_MK14|MK14_BODY,
+        texture  = weapons/GunsOfTienPost93/MK14,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.4070 0.0356, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.1165 0.0175, rotate = 3.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0513 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.3684 0.0356, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.1616 0.0548, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.1646 0.0548, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2309 0.0115, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2822 0.0115, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0188 0.2683 0.0217, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0199 0.2683 0.0209, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0000 -0.0564 0.0169, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 0.0069 0.0169, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model MK14_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_MK14|MK14_BOLT,
+        texture  = weapons/GunsOfTienPost93/MK14,
+        cullFace = None,
+    }
+
+    model MK14_STOCK {
+        mesh     = weapons/firearms/GunsOfTienPost93_MK14|MK14_STOCK,
+        texture  = weapons/GunsOfTienPost93/MK14,
+        cullFace = None,
+    }
+
+    model 762x51Magazine20_M14_GoT {
+        mesh     = weapons/magazines/battle_rifles|762x51Magazine20_M14,
+        texture  = weapons/magazines/battle_rifles/762x51Magazine20_M14,
+        cullFace = None,
+        scale    = 0.9450,
+        attachment Bip01_Prop2 { offset = 0.0555 0.0410 -0.0136, rotate = -94.9579 23.4252 -89.8201, }
+    }
+}

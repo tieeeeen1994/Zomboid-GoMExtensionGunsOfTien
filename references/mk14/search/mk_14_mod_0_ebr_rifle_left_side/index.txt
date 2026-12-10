@@ -1,0 +1,27 @@
+# bing: Mk 14 Mod 0 EBR rifle left side
+01.jpg	1023x364	https://bkimg.cdn.bcebos.com/smart/964b2e4eefd64d88d0c86a29-bkimg-process,v_1,rw_708,rh_252,maxl_1417?x-bce-process=image/format,f_auto
+02.jpg	1200x901	https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0201/user/2e96f99cee46c66e416fcd839657180912fa1abb449b684c2f7f01d5880c44a7/i-img1200x901-1769219492163479cf7ud231.jpg
+03.webp	3840x2160	https://img-new.cgtrader.com/items/5756797/95514359ef/mk14-mod1-enhanced-battle-rifle-3d-model-95514359ef.webp
+04.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/09/15/7327541_01_mk14_mod_0_socom_16_in_sage_eb_640.jpg
+05.jpg	720x400	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/normal/495249_1.jpg
+06.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/495249.jpg
+07.jpg	1300x575	https://c8.alamy.com/compde/d7231h/mk14-mod-0-enhanced-battle-rifle-d7231h.jpg
+08.jpg	960x540	https://inews.gtimg.com/news_bt/O-a-mBYmETWQ8wXAU9sFmpo8DS42a4z9ZrasnuOb6u7zwAA/641
+09.jpg	1920x1080	https://media.sketchfab.com/models/3a20a47cf8594777b406370689fb84f4/thumbnails/74f1008712f54745b0d334db085fd75f/cbbd3c7ccc314fe0bc69150bc3f094dc.jpeg
+10.jpg	1920x1080	https://img1.cgtrader.com/items/786065/240398fde1/mk14-ebr-rifle-3d-model-low-poly-obj.jpg
+11.webp	2000x747	https://image.gcores.com/7e784a08-7f12-478e-be1f-40d490817109.jpeg?x-oss-process=image/resize,limit_1,m_mfit,w_2000/quality,q_90/format,webp/bright,-20
+12.jpg	400x400	https://static.naturabuy.fr/uploaded/20250613/13583260/thumbs/400f_00001_Carabine-Fulton-Armory-Mk14-Mod-0-EBR.jpg
+13.jpg	400x400	http://www2t.biglobe.ne.jp/ohige/tsuhan/e_maker/we/mk14_mod1_ebr_gb_07.jpg
+14.jpg	1920x1080	https://img1.cgtrader.com/items/786065/ae81a59a84/mk14-ebr-rifle-3d-model-low-poly-obj.jpg
+15.jpg	400x314	https://www2t.biglobe.ne.jp/~ohige/tsuhan/e_maker/we/mk14_mod1_ebr_gb_06.jpg
+16.jpg	511x564	http://www2t.biglobe.ne.jp/ohige/tsuhan/e_maker/we/mk14_mod1_ebr_gb_01.jpg
+17.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/74ec0ea105/mk14-mod1-enhanced-battle-rifle-3d-model-74ec0ea105.jpg
+18.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/1dfbf36070/mk14-mod1-enhanced-battle-rifle-3d-model-1dfbf36070.jpg
+19.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/75eb7e4084/mk14-mod1-enhanced-battle-rifle-3d-model-75eb7e4084.jpg
+20.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/bb15d7b171/mk14-mod1-enhanced-battle-rifle-3d-model-bb15d7b171.jpg
+21.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/f0d004cf86/mk14-mod1-enhanced-battle-rifle-3d-model-f0d004cf86.jpg
+22.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/423d9cf16a/mk14-mod1-enhanced-battle-rifle-3d-model-423d9cf16a.jpg
+23.jpg	1920x1080	https://media.sketchfab.com/models/3e21a9c9c5574fcea4b44d248d7c85a7/thumbnails/06eae235b03d4aabafde3b86cc5256c7/b5bdf6736af24b35a6c791a62f17393e.jpeg
+24.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/fc3730c926/mk14-mod1-enhanced-battle-rifle-3d-model-fc3730c926.jpg
+25.jpg	1200x901	https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0201/user/2e96f99cee46c66e416fcd839657180912fa1abb449b684c2f7f01d5880c44a7/i-img1200x901-1769219492163314davjec31.jpg
+26.jpg	400x400	http://www2t.biglobe.ne.jp/~ohige/tsuhan/e_maker/we/mk14_mod1_ebr_gb_03.jpg

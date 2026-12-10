@@ -1185,7 +1185,7 @@ module GunsOfTienPost93 {
         Icon             = GunsOfTienPost93_SCARH_Suppressor,
         Weight           = 1.2,
         WeightModifier   = 1.2,
-        MountOn          = GunsOfTienPost93.SCARH;GunsOfTienPost93.MDR308;GunsOfTienPost93.MK11;GunsOfTienPost93.HK417;GunsOfTienPost93.HK417S,
+        MountOn          = GunsOfTienPost93.SCARH;GunsOfTienPost93.MDR308;GunsOfTienPost93.MK11;GunsOfTienPost93.HK417;GunsOfTienPost93.HK417S;GunsOfTienPost93.MK14,
         PartType         = Canon,
         WorldStaticModel = GunsOfTienPost93.SCARH_Suppressor,
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,

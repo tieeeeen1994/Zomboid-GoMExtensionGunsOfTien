@@ -33,6 +33,8 @@
     - "m60_lmg" (GoM's M60): the M249;
     - "ak_rifle" (GoM's AKs and SVD: the handle on the right, racked with the left hand over the top): the RPK and
       RPK-74;
+    - "fnc_rifle" (GoM's FNC, G3 and M14: a rifle magazine rocked in, the handle on the right racked with the left
+      hand): Post-93's Mk 14 Mod 0, an M14 in a chassis;
     - "thompson_marz" (GoM's Thompson: a drum or box under a wooden gun, the handle on the right): the PPSh-41,
       the M3;
     - "m203_reload" (GoM's M203, non-magazine: `nonMagazineProfile`): Post-93's GP-25 on the Groza-1;
@@ -58,6 +60,8 @@ local DURATIONS = {
     left_handle_load = { unload = 1.733333, load = 1.733333, rack = 1.966667, rackAim = 1.966667 },
     m60_lmg = { unload = 7.533333, load = 6.75, rack = 2.766667 },
     ak_rifle = { unload = 1.866667, load = 1.866667, rack = 2.066667, rackAim = 1.666667 },
+    -- GoM's FNC / M14 (Ithaca_Reload_Rifle_Load both ways, Ithaca_Reload_AK_Rack, Ithaca_IdleAimRifle_RackLeft): the Mk 14
+    fnc_rifle = { unload = 2.5, load = 2.5, rack = 2.066667, rackAim = 1.666667 },
     -- GoM's Thompson (Marz_Reload_Thompson_Unload / _Load / _Rack): the PPSh-41
     thompson_marz = { unload = 1.807246, load = 1.741304, rack = 1.80942, rackAim = 1.80942 },
     -- GoM's Mini-14 (Marz_Reload_Mini14_2_Unload / _Load / _Rack): the AC-556 (2026-12-02)

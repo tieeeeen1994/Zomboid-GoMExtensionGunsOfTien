@@ -96,7 +96,8 @@ AK762 = ['MarzGuns.AK47', 'GunsOfTien.RPK', 'MarzGuns.SKS', 'GunsOfTienPost93.GR
          'GunsOfTienPost93.A91M']
 AK545 = ['MarzGuns.AK74', 'MarzGuns.AKS74U', 'GunsOfTien.RPK74', 'GunsOfTienPost93.GROZA2']
 NATO762_THREADED = ['GunsOfTien.SR25', 'GunsOfTienPost93.SCARH', 'GunsOfTienPost93.HK417', 'GunsOfTienPost93.HK417S',
-                    'GunsOfTienPost93.MK11', 'GunsOfTienPost93.MDR308', 'MarzGuns.G3', 'MarzGuns.M24', 'MarzGuns.PSG1',
+                    'GunsOfTienPost93.MK11', 'GunsOfTienPost93.MDR308', 'GunsOfTienPost93.MK14', 'MarzGuns.G3', 'MarzGuns.M24',
+                    'MarzGuns.PSG1',
                     'MarzGuns.REMINGTON_700']
 
 DEVICES = [

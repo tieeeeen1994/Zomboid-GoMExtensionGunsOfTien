@@ -1,0 +1,234 @@
+{
+  "MK14": {
+    "muzzle": {
+      "offset": [
+        0.0,
+        0.407,
+        0.0356
+      ],
+      "rotate": [
+        -90.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.3684,
+        0.0356
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "magazine": {
+      "offset": [
+        0.0,
+        0.1165,
+        0.0175
+      ],
+      "rotate": [
+        3.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bolt_fired": {
+      "offset": [
+        0.0,
+        -0.0513,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rail_up": {
+      "offset": [
+        0.0,
+        0.1616,
+        0.0548
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "scope": {
+      "offset": [
+        0.0,
+        0.1646,
+        0.0548
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "foregrip": {
+      "offset": [
+        0.0,
+        0.2309,
+        0.0115
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bipod": {
+      "offset": [
+        0.0,
+        0.2822,
+        0.0115
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "light_left": {
+      "offset": [
+        0.0188,
+        0.2683,
+        0.0217
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "laser_right": {
+      "offset": [
+        -0.0199,
+        0.2683,
+        0.0209
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stock": {
+      "offset": [
+        0.0,
+        -0.0564,
+        0.0169
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stock_folded": {
+      "offset": [
+        0.0,
+        0.0069,
+        0.0169
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "world": {
+      "offset": [
+        0.0186,
+        0.1206,
+        0.0
+      ],
+      "rotate": [
+        180.0,
+        0.0,
+        180.0
+      ]
+    }
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the pistol grip (photo L 503, H 41)",
+    "magazine": "GoM's 762x51Magazine20_M14 at 0.94 (its own origin, at its lips)",
+    "canon": "the flash hider's rear face on the bore: muzzle parts are drawn over the hider from here",
+    "stock": "MK14_STOCK, origin at the chassis' rear face; `stock` 70 mm out and `stock_folded` 35 mm in from where the measuring photo has it"
+  },
+  "_extras": {
+    "photo_origin_mm": [
+      503.0,
+      41.0
+    ],
+    "bore_mm": 100.0,
+    "k": 0.000603,
+    "half_width_mm": 24.5,
+    "mag_scale": 0.945,
+    "stock_origin_mm": [
+      526.5,
+      69.0
+    ],
+    "stock_out_mm": 70.0,
+    "stock_in_mm": -35.0,
+    "muzzle_mm": -172.0,
+    "photo": {
+      "file": "references/mk14/n1_navy_right.jpg",
+      "x0": 1610.0,
+      "y0": 256.0,
+      "s": 2.111,
+      "size": [
+        2269,
+        660
+      ]
+    }
+  },
+  "_bounds": {
+    "MK14_BODY": {
+      "min": [
+        -0.0181,
+        -0.0223,
+        -0.0678
+      ],
+      "max": [
+        0.0181,
+        0.407,
+        0.0584
+      ],
+      "tris": 5948
+    },
+    "MK14_BOLT": {
+      "min": [
+        -0.0211,
+        0.0898,
+        0.0311
+      ],
+      "max": [
+        0.0044,
+        0.1737,
+        0.0448
+      ],
+      "tris": 148
+    },
+    "MK14_STOCK": {
+      "min": [
+        -0.0169,
+        -0.1321,
+        -0.0702
+      ],
+      "max": [
+        0.0169,
+        0.0733,
+        0.0229
+      ],
+      "tris": 1068
+    }
+  }
+}

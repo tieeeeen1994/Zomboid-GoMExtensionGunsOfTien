@@ -102,6 +102,13 @@ GunsOfTien_TooltipStates[M .. "HK416_Integrated_Stock_Deployed"] = {
     "Aiming Time reduced by 3",
     "Hit Chance increased by 8%",
 }
+-- The Mk 14 Mod 0 (shared/GunsOfTienPost93/MK14.lua): the HK416's stock stats on Sage's telescoping stock
+lines[M .. "MK14"] = { "Uses .308/7.62x51mm NATO rounds" }
+GunsOfTien_TooltipStates[M .. "MK14_Integrated_Stock_Deployed"] = {
+    "Telescoping stock deployed:",
+    "Aiming Time reduced by 3",
+    "Hit Chance increased by 8%",
+}
 -- The HK417s (shared/GunsOfTienPost93/HK417.lua): the HK416's stock
 for _, gun in ipairs({ "HK417", "HK417S" }) do
     lines[M .. gun] = { "Uses .308/7.62x51mm NATO rounds" }

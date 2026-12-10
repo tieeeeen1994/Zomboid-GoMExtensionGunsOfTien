@@ -1,0 +1,25 @@
+# bing: Mk 14 EBR Sage M14ALCS chassis stock
+01.jpg	1200x700	http://www.sageinternationalltd.com/SIL/images/M14ALCS-BIG6.jpg
+02.webp	500x375	https://cdn11.bigcommerce.com/s-6faujhppx4/images/stencil/1280x1280/products/742/1532/M14ALCS-2__82766.1663774423.jpg?c=1
+03.jpg	1200x656	https://www.rifleconfigurator.com/_next/image?url=https:%2F%2Fstorage.googleapis.com%2Ffirearm-configurator.firebasestorage.app%2Fimages%2Fapproved%2Fsage-m14alcs-ebr-chassis%2F1780898464017.jpeg&w=1200&q=75
+04.jpg	1200x1200	https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0310/users/ea56932061993c193e35821c5c2ccd9fd2e73e65/i-img1200x1200-1665033076zupjwl117355.jpg
+05.jpg	1280x720	https://combatrifle.com/wp-content/uploads/2018/12/Sage-M14ALCS-M14-EBR-Stock-Enhanced-Battle-Rifle-Stock.jpg
+06.jpg	1200x700	http://www.sageinternationalltd.com/SIL/images/M14ALCS-BIG8.JPG
+07.webp	1000x364	https://cdn11.bigcommerce.com/s-ggkqvo693j/images/stencil/1280x1280/products/14341/9243/clyde_armory_sage_black_ebr_stock__24109.1582653881.1280.1280__63838.1733864231.jpg?c=1
+08.jpg	500x398	https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/CSA-2006-10-17-093634.jpg/500px-CSA-2006-10-17-093634.jpg
+09.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2016/10/05/5970003_02_sage_ebr_chassis_for_m14_m1a_640.jpg
+10.jpg	640x425	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/01/17/6341928_03_sage_m1a_or_m14_ebr_chassis__640.jpg
+11.jpg	1200x700	http://www.sageinternationalltd.com/SIL/images/M14ALCSPMRI-BIG2.jpg
+12.jpg	500x500	https://ustacticalsupply.com/ProductImages/sage/M14ALCS-full.jpg
+13.jpg	640x427	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2019/06/02/10044510_01_sage_ebr_chassis_m1a_m14_640.jpg
+14.jpg	511x564	https://www2t.biglobe.ne.jp/~ohige/tsuhan/e_maker/we/mk14_mod1_ebr_gb_01.jpg
+15.jpg	1200x700	http://sageinternationalltd.com/SIL/images/M14ALCSPMRI-BIG3.jpg
+16.jpg	640x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2015/07/14/4511930_02_m14_ebr_emr_m1a_springfield_sa_640.jpg
+17.png	960x418	https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/PEO_M14_EBR-rbg.png/960px-PEO_M14_EBR-rbg.png
+18.webp	3840x2160	https://img-new.cgtrader.com/items/5756797/95514359ef/mk14-mod1-enhanced-battle-rifle-3d-model-95514359ef.webp
+19.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/2729ef1698/mk14-mod1-enhanced-battle-rifle-3d-model-2729ef1698.jpg
+20.jpg	1200x700	http://sageinternationalltd.com/SIL/images/M14ALCSPMRI-BIG4.jpg
+21.jpg	500x375	https://cdn11.bigcommerce.com/s-6faujhppx4/images/stencil/2560w/products/742/619/M14ALCS-3__63822.1663774414.jpg?c=1
+22.jpg	400x314	https://www2t.biglobe.ne.jp/ohige/tsuhan/e_maker/we/mk14_mod1_ebr_gb_06.jpg
+23.jpg	1000x511	http://www.athenswater.com/images/img83.jpg
+24.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2016/10/05/5970003_01_sage_ebr_chassis_for_m14_m1a_640.jpg

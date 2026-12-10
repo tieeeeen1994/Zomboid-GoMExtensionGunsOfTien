@@ -133,6 +133,7 @@ local scarh = kit({ M .. "SCARH" }, { M .. "762x51Magazine20_SCARH" }, { "MarzGu
 local hk416 = kit({ M .. "HK416" }, { "MarzGuns.556x45Magazine30_STANAG" }, { "MarzGuns.556x45_Box" })
 local hk417 = kit({ M .. "HK417", M .. "HK417S" }, { M .. "762x51Magazine20_HK417" }, { "MarzGuns.762x51_Box" })
 local mk11 = kit({ M .. "MK11" }, { "GunsOfTien.762x51Magazine20_SR25" }, { "MarzGuns.762x51_Box" })
+local mk14 = kit({ M .. "MK14" }, { "MarzGuns.762x51Magazine20_M14" }, { "MarzGuns.762x51_Box" })    -- GoM's M14 magazine
 local hk417s = kit({ M .. "HK417S" }, { M .. "762x51Magazine20_HK417" }, { "MarzGuns.762x51_Box" })     -- the Marksman alone
 
 -- Civilian rifles (civilian boxes: .223 and .308 where the gun takes them)
@@ -208,9 +209,9 @@ local GUNS = {
     { POLICE_RIFLE, hk416, 4, 4 }, { POLICE_RIFLE, scarl, 4, 4 },
     -- modern military rifles
     { ARMY_WORLD, scarl, 6, 6 }, { ARMY_WORLD, scarh, 6, 6 }, { ARMY_WORLD, hk416, 6, 6 }, { ARMY_WORLD, hk417, 6, 6 },
-    { ARMY_WORLD, mk11, 6, 6 },
+    { ARMY_WORLD, mk11, 6, 6 }, { ARMY_WORLD, mk14, 6, 6 },
     { ARMY_ZOMBIE, scarl, 4, 4 }, { ARMY_ZOMBIE, scarh, 4, 4 }, { ARMY_ZOMBIE, hk416, 4, 4 },
-    { ARMY_ZOMBIE, hk417, 4, 4 }, { ARMY_ZOMBIE, mk11, 4, 4 },
+    { ARMY_ZOMBIE, hk417, 4, 4 }, { ARMY_ZOMBIE, mk11, 4, 4 }, { ARMY_ZOMBIE, mk14, 4, 4 },
     -- the army's marksman rifles beside the M24 (Ghillie zombies)
     { ARMY_SNIPER, mk11, 4, 4 }, { ARMY_SNIPER, hk417s, 4, 4 },
     -- civilian rifles, the AUG A3 and HBAR beside the main mod's AUG A1

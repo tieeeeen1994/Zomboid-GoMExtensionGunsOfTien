@@ -46,6 +46,7 @@ GOM_EQUIVALENT = {
     'A91MPROTO': 'FAL', 'A91MPROTO_GL': 'M203_Weapon',                                 # battle rifles 9-20; its launcher
     'AN94': 'AK74',                                                                    # assault rifles (AK 6-16)
     'ASH12': 'ASVAL',                                                                  # short carbines 4-13
+    'MK14': 'M14',                                                                     # battle rifles 9-20
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -1029,7 +1030,7 @@ def scar_items():
         Icon             = GunsOfTienPost93_{part},
         Weight           = {weight},
         WeightModifier   = {weight},
-        MountOn          = {M}.SCARH;{M}.MDR308;{M}.MK11;{M}.HK417;{M}.HK417S,
+        MountOn          = {M}.SCARH;{M}.MDR308;{M}.MK11;{M}.HK417;{M}.HK417S;{M}.MK14,
         PartType         = {ptype},
         WorldStaticModel = {M}.{part},
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
@@ -4626,6 +4627,209 @@ def ash12():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# The US Navy's Mk 14 Mod 0 Enhanced Battle Rifle (user, 2026-12-10: "MK 14 EBR"; model: scripts/post93/build_mk14.py,
+# CLAUDE.md "Mk 14 Mod 0 EBR"; registries: shared/GunsOfTienPost93/MK14.lua). An M14 with an 18 in barrel in Sage's
+# aluminium chassis: 7.62x51mm from GoM's own M14 magazine (drawn at the size N1's magazine has, `_GoT`; its off-hand
+# copy `_Hand`), select fire as the Navy's guns (Auto / Single, starts on Single), the telescoping stock on Gunworks'
+# FoldingStock (one mesh at `stock` / `stock_folded`), four integrated rails (hidden parts as the HK417's) for GoM's
+# optics, foregrips, bipods, lights and lasers, and at `canon` the 7.62x51mm mount device with the SOCOM762-RC and the
+# main mod's 7.62 muzzle devices (drawn over its own flash hider, as on the HK417).
+# Stats from GoM's M14 (1.2-2.2, crit 40 x4.5, Hit 50, Aimingtime 60, RecoilDelay 15, range 60, 4.2), follow-GoM rule:
+# 4 in less barrel (max 2.0, crit 35: between it and our 16 in HK417's 1.8 / 30), the pistol grip and adjustable
+# stock and cheek rest steadier (Hit 52) and handier (Aimingtime 55) than the M14's wooden stock, but 5.1 kg real
+# against the M14's 4.5 (GoM 4.2 -> 4.8). Sound by sound_model.py: 7.62x51 from 18 in = 223 / 64 (16 in 231 / 66,
+# 20 in 216 / 62), GoM's M14 shot and handling sounds.
+MK14 = dict(name='Mk 14 EBR Battle Rifle', min=1.2, max=2.0, crit=35.0, critmult=4.5, hit=52, aim=55,
+            recoil=15, range=60.0, jam=1, cond=280, cmax=10, weight=4.8, gain=2.5, radius=223, volume=64)
+MK14_GOM_MAG = '762x51Magazine20_M14'
+GOM_M14_PROP2 = ('0.0555 0.0410 -0.0136', '-94.9579 23.4252 -89.8201')      # GoM's own (its model script)
+MK14_PARTS = [('MK14_Integrated_Stock_Folded', 'StockIntegrated', None, 'Mk 14 Integrated Stock (Folded)'),
+              ('MK14_Integrated_Stock_Deployed', 'StockIntegrated', 0.2, 'Mk 14 Integrated Stock (Deployed)'),
+              ('MK14_Integrated_Rail_Up', 'RailUp', None, 'Mk 14 Integrated Rail (Up)'),
+              ('MK14_Integrated_Rail_Down', 'RailDown', None, 'Mk 14 Integrated Rail (Down)'),
+              ('MK14_Integrated_Rail_Left', 'RailLeft', None, 'Mk 14 Integrated Rail (Left)'),
+              ('MK14_Integrated_Rail_Right', 'RailRight', None, 'Mk 14 Integrated Rail (Right)')]
+
+
+def mk14():
+    allpts = load_points('mk14_points.json')
+    pts, scale = allpts['MK14'], allpts['_extras']['mag_scale']
+    out = [f"module {M} {{\n", f"""
+    model MK14 {{
+        mesh     = weapons/firearms/GunsOfTienPost93_MK14|MK14_BODY,
+        texture  = {TEX}/MK14,
+        cullFace = None,
+"""]
+    for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'canon', 'rail_up', 'scope', 'foregrip', 'bipod',
+                 'light_left', 'laser_right', 'stock', 'stock_folded'):
+        out.append(attachment(name, pts[name]))
+    out.append("    }\n")
+    for node in ('MK14_BOLT', 'MK14_STOCK'):
+        out.append(f"""
+    model {node} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_MK14|{node},
+        texture  = {TEX}/MK14,
+        cullFace = None,
+    }}
+""")
+    out.append(f"""
+    model {MK14_GOM_MAG}_GoT {{
+        mesh     = weapons/magazines/battle_rifles|{MK14_GOM_MAG},
+        texture  = weapons/magazines/battle_rifles/{MK14_GOM_MAG},
+        cullFace = None,
+        scale    = {scale:.4f},
+        attachment Bip01_Prop2 {{ offset = {GOM_M14_PROP2[0]}, rotate = {GOM_M14_PROP2[1]}, }}
+    }}
+}}
+""")
+    write(f'scripts/{M}/models_mk14.txt', ''.join(out))
+
+    g = MK14
+    w = "        ModelWeaponPart              = "
+    lines = [f"{w}MarzGuns.Bolt_Lock {M}.MK14_BOLT bolt_lock bolt_lock,",
+             f"{w}MarzGuns.Bolt_Fired {M}.MK14_BOLT bolt_fired bolt_fired,",
+             f"{w}{M}.MK14_Integrated_Stock_Folded {M}.MK14_STOCK stock_folded stock_folded,",
+             f"{w}{M}.MK14_Integrated_Stock_Deployed {M}.MK14_STOCK stock stock,",
+             f"{w}MarzGuns.{MK14_GOM_MAG} {M}.{MK14_GOM_MAG}_GoT magazine magazine,",
+             f"{w}{M}.SCARH_Muzzle_Mount_Device {M}.SCARH_Muzzle_Mount_Device canon canon,",
+             f"{w}{M}.SCARH_Suppressor {M}.SCARH_Suppressor canon canon,"]
+    lines += MD.model_lines(w, f"{M}.MK14")
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
+    lines += [f"{w}MarzGuns.{f} MarzGuns.{f} foregrip foregrip," for f in FOREGRIPS]
+    lines += [f"{w}MarzGuns.{b} MarzGuns.{b} bipod bipod," for b in ('Bipod_Deployed', 'Bipod_Folded')]
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} laser_right laser_right," for o in LASERS]
+    lines += [f"{w}GunsOfTien.LaserBeam_{o.replace('-', '')} GunsOfTien.LaserBeam_{o.replace('-', '')} "
+              f"laser_right laser_right," for o in LASERS]
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} light_left light_left," for o in LIGHTS]
+    items = [f"module {M} {{\n", f"""
+    item MK14 {{
+        MinDamage                    = {g['min']},
+        MaxDamage                    = {g['max']},
+        CriticalChance               = {g['crit']},
+        AimingPerkCritModifier       = 6,
+        CritDmgMultiplier            = {g['critmult']},
+        HitChance                    = {g['hit']},
+        AimingPerkHitChanceModifier  = 5,
+        Aimingtime                   = {g['aim']},
+        RecoilDelay                  = {g['recoil']},
+        MaxRange                     = {g['range']},
+        AimingPerkRangeModifier      = 0,
+        MinSightRange                = {SIGHT['MK14'][0]},
+        MaxSightRange                = {SIGHT['MK14'][1]},
+        MinRange                     = 0.91,
+        MinAngle                     = 0.95,
+        AimingPerkMinAngleModifier   = 0.01,
+        JamGunChance                 = {g['jam']},
+        ConditionLowerChanceOneIn    = {g['cond']},
+        ConditionMax                 = {g['cmax']},
+        PushBackMod                  = 0.6,
+        StopPower                    = 2.0,
+        DoorDamage                   = 5,
+        Projectilecount              = 1,
+        MaxHitcount                  = 1,
+        PiercingBullets              = false,
+        DisplayCategory              = Weapon,
+        ItemType                     = base:weapon,
+        SubCategory                  = Firearm,
+        AttachmentType               = Rifle,
+        Tags                         = base:hasmetal;base:firearm,
+        Weight                       = {g['weight']},
+        MetalValue                   = 55.0,
+        FireMode                     = Single,
+        FireModePossibilities        = Auto/Single,
+        CyclicRateMultiplier         = 1.0,
+        IsAimedFirearm               = true,
+        Ranged                       = true,
+        AmmoType                     = swmg:bullet_762x51,
+        AmmoBox                      = MarzGuns.762x51_Box,
+        ClipSize                     = 20,
+        MagazineType                 = MarzGuns.{MK14_GOM_MAG},
+        MaxAmmo                      = 20,
+        Reloadtime                   = 25,
+        WeaponReloadType             = boltaction,
+        TwoHandWeapon                = true,
+        RequiresEquippedBothHands    = true,
+        UseEndurance                 = false,
+        MinimumSwingtime             = 0.5,
+        Swingtime                    = 0.5,
+        SwingAmountBeforeImpact      = 0.0,
+        Icon                         = GunsOfTienPost93_MK14,
+        IdleAnim                     = Idle_Weapon2,
+        RunAnim                      = Run_Weapon2,
+        SwingAnim                    = Rifle,
+        WeaponSprite                 = {M}.MK14,
+        AimReleaseSound              = M14AimRelease,
+        BreakSound                   = M14Break,
+        BringToBearSound             = M14BringToBear,
+        ClickSound                   = M14Jam,
+        DropSound                    = M14Drop,
+        EjectAmmoStartSound          = M14EjectAmmoStart,
+        EjectAmmoSound               = M14EjectAmmo,
+        EjectAmmoStopSound           = M14EjectAmmoStop,
+        EquipSound                   = M14Equip,
+        HitSound                     = BulletImpact,
+        ImpactSound                  = null,
+        InsertAmmoStartSound         = M14InsertAmmoStart,
+        InsertAmmoSound              = M14InsertAmmo,
+        InsertAmmoStopSound          = M14InsertAmmoStop,
+        RackSound                    = M14Rack,
+        ShellFallSound               = M14CartridgeFall,
+        SwingSound                   = M14Shoot,
+        UnequipSound                 = M14UnEquip,
+        SoundGain                    = {g['gain']},
+        SoundRadius                  = {g['radius']},
+        SoundVolume                  = {g['volume']},
+        NPCSoundBoost                = 2.0,
+        MuzzleFlashModelKey          = muzzle_flash_shotgun,
+        SplatBloodOnNoDeath          = true,
+        SplatNumber                  = 3,
+        SplatSize                    = 3,
+        OnCreate                     = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(lines)}
+        KnockBackOnNoDeath           = true,
+    }}
+
+    item {MK14_GOM_MAG}_Hand {{
+        DisplayCategory  = WeaponMagazine,
+        ItemType         = base:normal,
+        Icon             = {MK14_GOM_MAG},
+        Weight           = 0.0,
+        Hidden           = true,
+        StaticModel      = {M}.{MK14_GOM_MAG}_GoT,
+        WorldStaticModel = {M}.{MK14_GOM_MAG}_GoT,
+    }}
+"""]
+    for part, ptype, weight, _ in MK14_PARTS:
+        wl = f"        Weight          = {weight},\n        WeightModifier  = {weight},\n" if weight else ''
+        items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = {ptype},
+{wl}        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+    items.append("}\n")
+    write(f'scripts/{M}/items_mk14.txt', ''.join(items))
+    # GoM repairs its M14 with Aiming=3
+    write(f'scripts/{M}/fixing_mk14.txt', f"""module Base {{
+    fixing Fix MK14 {{
+        Require = {M}.MK14,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    names[f'{M}.MK14'] = g['name']
+    names[f'{M}.{MK14_GOM_MAG}_Hand'] = 'M14 20Rds 7.62x51mm Magazine'      # hidden; GoM's name
+    for part, _, _, name in MK14_PARTS:
+        names[f'{M}.{part}'] = name
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 def muzzle_devices():
     models = [f"module {M} {{\n"]
     items = [f"module {M} {{\n"]
@@ -5433,6 +5637,7 @@ if __name__ == '__main__':
     a91m()
     an94()
     ash12()
+    mk14()
     kedr()
     bizon()
     muzzle_devices()

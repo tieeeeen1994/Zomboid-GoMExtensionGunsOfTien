@@ -4757,7 +4757,7 @@ def nato762_mount():
         Icon             = {M93}_{part},
         Weight           = 0.5,
         WeightModifier   = 0.5,
-        MountOn          = {M93}.SCARH;{M93}.MDR308;{M93}.MK11;{M93}.HK417;{M93}.HK417S,
+        MountOn          = {M93}.SCARH;{M93}.MDR308;{M93}.MK11;{M93}.HK417;{M93}.HK417S;{M93}.MK14,
         PartType         = CanonMount,
         WorldStaticModel = {M93}.{part},
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,

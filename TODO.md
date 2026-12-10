@@ -111,6 +111,20 @@ pages preview55 / preview56.
       foregrip, light and laser; police
       rifle kits.
 
+### 6b. Mk 14 EBR (Post-93; modelled in five passes and wired 2026-12-10, not played, model awaiting review)
+
+CLAUDE.md "Mk 14 Mod 0 EBR"; sheets docs/post93_mk14_preview.png and docs/post93_mk14_passes.png.
+
+- [ ] The user's review of the model (weak spots listed in CLAUDE.md: flat handguard sides, plain chassis side,
+      boxy butt, the estimated front end).
+- [ ] Play it: held as a rifle, GoM's FNC / M14 reload with the M14 magazine in the off hand, the handle running
+      back on each shot, Auto / Single at 725 rpm, the stock key (in / out), optics on the top rail, foregrip and
+      bipod underneath, light left and laser right, the 7.62 mount with the SOCOM762-RC and the 7.62 devices over
+      its flash hider, cases up and right, its kit in army storage and on army zombies.
+- No variant of it (user, 2026-12-10: "let's do no variation for this"); whether it ships alone or beside another
+  gun is the user's call at release time.
+- [ ] Release work: Workshop page, loot pages 33-37, suppressor page 41, changenotes, version.
+
 ### 7. More Tokarev and Makarov guns (main mod; picked 2026-12-07; references swept, both Sa guns modelled, the PM-63 at pass 1, nothing wired)
 
 User, 2026-12-07: "let's add more tokarev and makarov chambered guns", picked from a list: **Sa vz. 24 and vz. 26**

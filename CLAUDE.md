@@ -29,6 +29,11 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
   Commons API when Bing gives nothing; never past a captcha): one numbered contact sheet per query in
   `references/<gun>/search/`. Expect noise (other guns' stocks, AI images, game renders, CGI scenes): only real
   photos are references; game models and CGI are not, however clean they look.
+- **A side photo stacks the left and the right part** (user, 2026-12-10, on the Mk 14's stock after pass 0: "Don't be
+  fooled from the reference. The stock uses a bar on each side (so two bars) for retractability"): two like parts
+  that read one above the other in a side photo (rods, rails, struts) may be a left and a right one at ONE height,
+  seen from a little above. Find the 3/4 or end-on photo before giving them two heights; the side photo's stacked
+  outline is then not matched on purpose, and the builder says so.
 - **No gaps between parts that meet** (user, 2026-12-08, after pointing out four on the Sa guns one by one: "can
   you make it a rule in modeling that parts need to be enclosed as such and not have stupid gaps?"): a model is
   closed. Where two parts touch on the real gun (stock and receiver, guard and frame, housing and frame, block
@@ -4923,6 +4928,83 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   both mods and flags rows no part's point uses; checked rows sit in its `KNOWN` table. First run: only the ASh-12
   had the error. Bodies whose teeth are welded, or rails that are part models (main mod's build_rails.py, GoM's
   optional rails), show no rows; their wiring was checked by slot lists instead (all fine).
+
+## Mk 14 Mod 0 EBR (Post-93, 2026-12-10; five remodel passes, wired the same day; not played, model not approved yet)
+
+User, 2026-12-10: "Let's add a gun today. MK 14 EBR ... the usual pipeline and do 5 remodel passes, each pass noting
+on your weaknesses, such as the trigger, stocks, trigger guards and reference matching ... by the end of it, it
+needs to become a working gun. I will still review the model." Branch `mk14`. The US Navy's 2004 rifle: an M14 with
+an 18 in barrel in Sage International's aluminium chassis, so Post-93. **One gun, no variant** (user, 2026-12-10,
+after the Army's 22 in M14 EBR-RI was offered as the release's second gun: "let's do no variation for this"): do
+not re-propose the EBR-RI, Mod 1 or Mod 2. The release's second gun, if one is wanted, is another gun.
+- **Files**: `scripts/post93/build_mk14.py` (`GunsOfTienPost93_MK14.fbx` MK14_BODY / MK14_BOLT = bolt, operating rod
+  and handle / MK14_STOCK, `MK14.png` 512, `mk14_points.json`; 45 s with `-- --samples 8`), `render_mk14.py --
+  ABSOLUTE_DIR [n1|out|in] [fired] [OPTIC]`, `mk14_edges.py` (N1's outline against the render's by column or row,
+  `--diff MM`), `mk14_sheet.py` (contact sheets), `make_mk14_icon.py`; sheets `docs/post93_mk14_passes.png` (side
+  and 3/4 of passes 0-5) and `docs/post93_mk14_preview.png`; coverage `docs/mk14_coverage.md`; overlays on the
+  photo `references/mk14/passes/`, grids `references/mk14/grids/`.
+- **References** (99 MB, ten Bing sheets and Commons' category): real photos of the 18 in gun are few; most hits are
+  the Army's EBR-RI, airsoft replicas and CGI (cgtrader's "Mk14 Mod1" renders fill three sheets: not references).
+  **Measuring photo N1** = the Navy's right-side photo (`references/mk14/n1_navy_right.jpg`, 2269 px, halftone,
+  suppressor and scope on): **2.111 px a mm from 19 bottom-rail pitches of 10.0 mm**, frame L back from the
+  handguard's front (x 1610), bore H 100 at row 256, level. The magazine then reads 76.7 mm deep. The Navy's
+  left-side photo (L1) is a 22 in gun in a longer handguard and disagrees with N1 by 5-9 % along the gun: layout
+  only. **A Picatinny rail in the photo is the scale** when no length is trustworthy (the published 889 mm is "at
+  the shortest stock setting", and N1's stock sits in a middle notch).
+- **Read numbers, not grids**: the first grid crops were made at 2.13 px a mm and their labels read 5-10 mm off in
+  three places (magazine depth, cheek rest's front, butt). `mk14_edges.py` prints the photo's dark runs in the
+  builder's mm; every outline now comes from it. Points still taken off the old grids go through `q()`.
+- **Estimates, named**: everything ahead of the gas cylinder's plug (L -33; N1's suppressor hides it): the
+  arrangement is F1's (front sight on the barrel, four open prongs), the lengths come from the 457 mm barrel with
+  the breech about 35 mm behind the magazine's front (GoM's M14 and the M14's 679 mm sight radius agree on that),
+  so the barrel's mouth at L -150 and the hider's tip at L -172 (the gun is then 913 mm in N1's stock notch). Every
+  width (an airsoft top view). The stock's travel (70 mm out, 35 in from N1). The selector's knob, the receiver's
+  left side.
+- **Magazine**: GoM's `762x51Magazine20_M14` mesh drawn at **0.945** (model `GunsOfTienPost93.762x51Magazine20_M14_GoT`),
+  not 0.603 / 0.611: GoM's mesh is 85 mm deep at our size, the real magazine 76.7. Pitched 3 degrees, origin at
+  (L 309.8, H 70); front and rear edges within 1-2 mm of N1 by row.
+- **Passes** (each listed what was weak first):
+  0 first build. 1 **reference matching**, by `mk14_edges.py --diff`: bottom rail bars 2.4 mm short, gas cylinder
+  r 10.5 against the photo's 13, the upper handguard stopping at L 250 where the photo runs to L 298 and slopes to
+  the receiver at L 316 (an open wedge under the rail's bridge behind it), no stripper clip guide ahead of the rear
+  sight, the magazine 9-11 mm short and too upright, the butt's top, rear face and front re-read by row, the cheek
+  rest's front 8 mm back. 2 **trigger and guard** at 6x (`passes/p1_guard.png` against `p5_guard.jpg`): the trigger
+  was a straight wedge 4.4 mm wide at the root, the photo's is an even 2 mm crescent on one arc (`arc3` through
+  three read points, `ribbon`); the guard's 15 straight pieces smoothed (Catmull-Rom); the safety a solid block
+  from the frame, the photo's a ring round its hole on the guard's front leg with a pointed tab; magazine to 0.945.
+  3 **stock**: the user's correction (two rods, one a side at one height, see the working rule; N1's two stacked
+  bars are the far and the near rod seen from a little above), sleeves round each rod with a web and a triangular
+  plate a side instead of a solid block, the cheek rest a moulded saddle (an arch section along the stock) instead
+  of a board with skirts, the grip rounder. 4 **receiver and front**: rounder heel and ring, the hider four open
+  prongs (it had four slits in a closed tube; cutting both slot boxes as one cutter emptied the mesh: two cuts, and
+  an assert), tones a step lighter, the rod's groove along the frame, screws and cover panel fasteners painted.
+  5 **slits** (`gap_scan.py`): the band tying gas cylinder and barrel moved to the cylinder's front (N1's daylight
+  between them runs L -8 to -26), clip guide 2 mm into the sight base, bolt into ring and bridge, the rail's leg,
+  the bottom rail's rear end, the safety's tab into ring and guard. Left as real openings: the slot between barrel
+  and gas cylinder, the gap over the safety's ring, the wedge under the rail bridge, the guard's window.
+- **Weak still**: the handguard's sides are flat with painted slots (no cut slots, no rounded front), the chassis'
+  side behind the magazine is plain, the butt plate and pad are boxes, the rear sight has no aperture disc worth
+  the name, the left side of the receiver is bare, the front sight's wings are straight (F1's curl inward).
+- **Wired** (follow-GoM rule, each number derived in gen_post93_guns.py's comment): `gen_post93_guns.py mk14()`
+  (models_mk14.txt, items_mk14.txt, fixing_mk14.txt, names; item "Mk 14 EBR Battle Rifle", so lists read "Mk 14
+  EBR"), `shared/GunsOfTienPost93/MK14.lua`, Loot.lua (with the Mk 11: army storage and army zombies), HotBrass.lua
+  (GoM's M14 values), Tooltips.lua, icon. **As GoM's M14**: its magazine item (no Gunworks magazine profile, the
+  script's MagazineType; MountOn appended), its bolt swap, its reload **"fnc_rifle"** (new in GoMReloads.lua's
+  DURATIONS: 2.5 / 2.5 / 2.066667 / 1.666667; its load and unload fire `attachToHand`, so the hidden
+  `762x51Magazine20_M14_Hand` item shows the scaled magazine in the off hand), its sounds, its sight window.
+  **Unlike it**: Auto / Single at 725 rpm (0.25 / 3.6 spread), 1.2-2.0, crit 35, Hit 52, Aimingtime 55, weight
+  4.8, sound 223 / 64 (sound_model.py, 18 in); Sage's stock on Gunworks' FoldingStock (found pushed in; out: Hit
+  +8, Aiming -3, spread x0.75 / 0.85, the HK417's); four hidden integrated rails for GoM's optics, foregrips,
+  bipods, lights and lasers; the 7.62x51mm mount with the SOCOM762-RC and the main mod's 7.62 devices at `canon`
+  (the hider's rear, drawn over it as on the HK417; `NATO762_THREADED`). No sight states: the M14's sights are
+  fixed. No hold-open (GoM's M14 has none; HoldOpen.lua needs the AR-15 reload's closing stroke).
+- **Checked**: check_refs.py (10370 references), the six tests, attachment_audit.py (every part fittable, tooltip
+  lines right), fit_audit.py (optics 0-1.0 off the rail, lights and lasers 0-1.3, bipods 2.4 in, none flagged).
+- **Not done**: a start in game, the user's model review, the Workshop page, loot pages 33-37 and suppressor page 41,
+  changenotes and the version bump (a release ships two or more guns).
+- **This Windows PC** (2026-12-10): no `py` launcher and no modding hub drive; Python is `python` (3.14, Pillow),
+  numpy and lupa went in with `python -I -m pip install numpy lupa` (plain `pip install` put them in the user
+  site, which `-I` ignores). `sed -i` on a generator turned its CRLF into LF twice: edit through Python in binary.
 
 ## Fixed bayonets (2026-11-19; built, not played)
 

@@ -1,0 +1,23 @@
+# bing: Mk 14 Mod 0 Enhanced Battle Rifle right side
+01.jpg	1024x364	https://bkimg.cdn.bcebos.com/pic/964b2e4eefd64d88d0c86a29?x-bce-process=image/format,f_auto/resize,m_lfit,limit_1,h_455
+02.jpg	500x319	https://gbaike-image.cdn.bcebos.com/86d6277f9e2f07083e071d48e924b899a901f273/86d6277f9e2f07083e071d48e924b899a901f273_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_1024,limit_1
+03.jpg	1024x576	https://gbaike-image.cdn.bcebos.com/6609c93d70cf3bc7592209b1d800baa1cd112a49/6609c93d70cf3bc7592209b1d800baa1cd112a49_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_1024,limit_1
+04.jpg	720x400	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/normal/495249_1.jpg
+05.jpg	800x550	https://www.militaryfactory.com/smallarms/imgs/lrg/mark14-mod0-enhanced-battle-rifle.jpg
+06.jpg	2269x660	https://gbaike-image.cdn.bcebos.com/e824b899a9014c086e06ef1b192015087bf40ad15e43/e824b899a9014c086e06ef1b192015087bf40ad15e43_url?x-bce-process=image/format,f_auto/resize,m_lfit,h_1024,limit_1
+07.webp	1300x372	https://staticdelivery.nexusmods.com/mods/1151/images/headers/111860_1795634557.jpg
+08.jpg	1300x575	https://c8.alamy.com/comp/EG2AN9/mk14-mod-0-enhanced-battle-rifle-primary-function-anti-personnel-and-EG2AN9.jpg
+09.webp	3840x2160	https://img-new.cgtrader.com/items/5756797/95514359ef/mk14-mod1-enhanced-battle-rifle-3d-model-95514359ef.webp
+10.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/bb15d7b171/mk14-mod1-enhanced-battle-rifle-3d-model-bb15d7b171.jpg
+11.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/75eb7e4084/mk14-mod1-enhanced-battle-rifle-3d-model-75eb7e4084.jpg
+12.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/fc3730c926/mk14-mod1-enhanced-battle-rifle-3d-model-fc3730c926.jpg
+13.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/1dfbf36070/mk14-mod1-enhanced-battle-rifle-3d-model-1dfbf36070.jpg
+14.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/423d9cf16a/mk14-mod1-enhanced-battle-rifle-3d-model-423d9cf16a.jpg
+15.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/b319a8ea55/mk14-mod1-enhanced-battle-rifle-3d-model-b319a8ea55.jpg
+16.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/8e5dd5a2e8/mk14-mod1-enhanced-battle-rifle-3d-model-8e5dd5a2e8.jpg
+17.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/74ec0ea105/mk14-mod1-enhanced-battle-rifle-3d-model-74ec0ea105.jpg
+18.jpg	3840x2160	https://img-new.cgtrader.com/items/5756797/f0d004cf86/mk14-mod1-enhanced-battle-rifle-3d-model-f0d004cf86.jpg
+19.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/495249.jpg
+20.jpg	500x333	https://bkimg.cdn.bcebos.com/pic/0d338744ebf81a4c06ec3594de2a6059242da695?x-bce-process=image/format,f_auto/resize,m_lfit,limit_1,h_666
+21.jpg	400x352	https://web4.hobbylinc.com/gr/lre/lre35035.jpg
+22.jpg	720x400	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/normal/495249_4.jpg
