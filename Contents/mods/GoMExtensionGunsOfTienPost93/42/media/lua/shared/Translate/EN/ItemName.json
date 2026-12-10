@@ -294,5 +294,11 @@
   "GunsOfTienPost93.MK14_Integrated_Rail_Up": "Mk 14 Integrated Rail (Up)",
   "GunsOfTienPost93.MK14_Integrated_Rail_Down": "Mk 14 Integrated Rail (Down)",
   "GunsOfTienPost93.MK14_Integrated_Rail_Left": "Mk 14 Integrated Rail (Left)",
-  "GunsOfTienPost93.MK14_Integrated_Rail_Right": "Mk 14 Integrated Rail (Right)"
+  "GunsOfTienPost93.MK14_Integrated_Rail_Right": "Mk 14 Integrated Rail (Right)",
+  "GunsOfTienPost93.SAIGA12": "Saiga-12K Semi-Shotgun",
+  "GunsOfTienPost93.12GMagazine5_SAIGA12": "12 Gauge Saiga-12 5Rds Magazine",
+  "GunsOfTienPost93.12GMagazine8_SAIGA12": "12 Gauge Saiga-12 8Rds Magazine",
+  "GunsOfTienPost93.SAIGA12_Integrated_Stock_Folded": "Saiga-12 Integrated Stock (Folded)",
+  "GunsOfTienPost93.SAIGA12_Integrated_Stock_Deployed": "Saiga-12 Integrated Stock (Deployed)",
+  "GunsOfTienPost93.12GMagazine20_SAIGA12": "12 Gauge Saiga-12 Drum 20Rds Magazine"
 }

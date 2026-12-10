@@ -1,0 +1,6 @@
+module Base {
+    fixing Fix SAIGA12 {
+        Require = GunsOfTienPost93.SAIGA12,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

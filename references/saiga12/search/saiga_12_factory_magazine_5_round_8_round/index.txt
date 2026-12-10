@@ -1,0 +1,15 @@
+# bing: Saiga 12 factory magazine 5 round 8 round
+01.jpg	320x320	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/small_image/320x/9df78eab33525d08d6e5fb8d27136e95/m/a/mag-428-146.jpg
+02.jpg	640x666	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/01/03/10976915_01_saiga_12_gauge_5_round_magazin_640.jpg
+03.jpg	1600x1035	https://i.ebayimg.com/images/g/vkMAAeSwEZZqoYAK/s-l1600.jpg
+04.jpg	1077x1600	https://i.ebayimg.com/images/g/CsgAAeSwPlBqoYAG/s-l1600.jpg
+05.jpg	320x320	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/small_image/320x/9df78eab33525d08d6e5fb8d27136e95/m/a/mag-354-046.jpg
+06.jpg	320x320	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/small_image/320x/9df78eab33525d08d6e5fb8d27136e95/7/-/7-ssgmp1212.jpg
+07.jpg	320x320	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/small_image/320x/9df78eab33525d08d6e5fb8d27136e95/m/a/mag-428-090.jpg
+08.jpg	320x320	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/small_image/320x/9df78eab33525d08d6e5fb8d27136e95/m/a/mag-354-044.jpg
+09.jpg	500x414	https://i.ebayimg.com/thumbs/images/g/veMAAeSwEZZqoYAE/s-l500.jpg
+10.jpg	320x320	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/small_image/320x/9df78eab33525d08d6e5fb8d27136e95/7/7/77691.jpg
+11.jpg	334x600	https://www.msrdistribution.com/content/images/thumbs/0001654_izhmash-12-gauge-black-8-round-magazine-for-saiga-shotguns_600.jpeg
+12.jpg	1000x1000	https://cdn11.bigcommerce.com/s-5ebc2/images/stencil/1000x1000/products/1841/9382/Csspecs-Saiga-8-round-12-gauge-magazine--5__60466.1755613759.jpg?c=2
+13.jpg	600x1009	https://gunrunners.com/wp-content/uploads/2023/11/img_0426-600x1009.jpeg
+14.jpg	1280x1280	https://firequest.com/uploads/files/products/p28312/SAI_01_005_50296.aiimg-w1920h1400cr0e0.jpg

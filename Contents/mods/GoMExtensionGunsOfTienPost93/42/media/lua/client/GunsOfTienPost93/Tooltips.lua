@@ -109,6 +109,16 @@ GunsOfTien_TooltipStates[M .. "MK14_Integrated_Stock_Deployed"] = {
     "Aiming Time reduced by 3",
     "Hit Chance increased by 8%",
 }
+-- The Saiga-12K (shared/GunsOfTienPost93/SAIGA12.lua): its folded stock costs the AKS-74U stock's stats
+lines[M .. "SAIGA12"] = { "Uses 12-gauge shells" }
+lines[M .. "12GMagazine5_SAIGA12"] = { "Uses 12-gauge shells." }
+lines[M .. "12GMagazine8_SAIGA12"] = { "Uses 12-gauge shells." }
+lines[M .. "12GMagazine20_SAIGA12"] = { "Uses 12-gauge shells." }
+GunsOfTien_TooltipStates[M .. "SAIGA12_Integrated_Stock_Folded"] = {
+    "Folding stock folded:",
+    "Aiming Time increased by 4",
+    "Hit Chance reduced by 8%",
+}
 -- The HK417s (shared/GunsOfTienPost93/HK417.lua): the HK416's stock
 for _, gun in ipairs({ "HK417", "HK417S" }) do
     lines[M .. gun] = { "Uses .308/7.62x51mm NATO rounds" }

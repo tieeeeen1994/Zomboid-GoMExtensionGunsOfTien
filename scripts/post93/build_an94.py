@@ -194,6 +194,11 @@ RAIL = [(524.0, 109.0), (532.0, 112.5), (637.0, 112.5), (637.0, 106.0), (532.0, 
 # (top H 138)
 MOUNT_L = (552.0, 636.0)
 SCOPE_H = 152.0
+# the mount and every optic on it 28 mm forward (user, 2026-12-10: "can we move the AN-94 sight positions a little bit
+# forward?"): the clamp slides to the front end of its rail (the rail is L 524-637, the clamp then L 524-608). The
+# mesh stays where it was built; the `rail_up` point it is drawn at and the `scope` point move. The seat's middle is
+# then 126 mm ahead of the origin (it was 98; GoM's own AK-74 has it at about 150)
+MOUNT_SHIFT = 28.0
 
 
 def brake_outline(sh=0.0):
@@ -547,8 +552,8 @@ def points(bounds):
         "canon": {"offset": gp(74.0, BORE), "rotate": ZERO},
         "magazine": {"offset": gp(*MAG_LIPS), "rotate": [MAG_PITCH, MAG_CANT, 0.0]},
         "bolt_fired": {"offset": [0.0, round(-BOLT_TRAVEL * K, 4), 0.0], "rotate": ZERO},
-        "rail_up": {"offset": ZERO, "rotate": ZERO},
-        "scope": {"offset": gp(sum(MOUNT_L) / 2.0, SCOPE_H), "rotate": ZERO},
+        "rail_up": {"offset": [0.0, round(MOUNT_SHIFT * K, 4), 0.0], "rotate": ZERO},
+        "scope": {"offset": gp(sum(MOUNT_L) / 2.0 - MOUNT_SHIFT, SCOPE_H), "rotate": ZERO},
         "stock": {"offset": gp(STOCK_PIVOT[0], STOCK_PIVOT[1], HINGE_X), "rotate": ZERO},
         "stock_folded": {"offset": gp(STOCK_PIVOT[0], STOCK_PIVOT[1], HINGE_X), "rotate": [0.0, 0.0, 180.0]},
         "world": {"offset": [round(0.02 * K / K_OLD, 4), round(0.13 * K / K_OLD, 4), 0.0],

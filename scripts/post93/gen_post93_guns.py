@@ -47,6 +47,7 @@ GOM_EQUIVALENT = {
     'AN94': 'AK74',                                                                    # assault rifles (AK 6-16)
     'ASH12': 'ASVAL',                                                                  # short carbines 4-13
     'MK14': 'M14',                                                                     # battle rifles 9-20
+    'SAIGA12': 'BENELLI_M4',                                                           # semi-automatic shotguns 2-7
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -4830,6 +4831,211 @@ def mk14():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# Izhmash's Saiga-12K (made from 1997; user, 2026-12-10: "Saiga-12 ... as the companion gun"; model:
+# scripts/post93/build_saiga12.py, CLAUDE.md "Saiga-12K"; registries: shared/GunsOfTienPost93/SAIGA12.lua). The 12
+# gauge Kalashnikov with the 430 mm barrel, an AK-74M grip and side-folding stock: 12 gauge shells (GoM's "12Gauge"
+# family, so buckshot, slugs and the main mod's birdshot and Dragon's Breath) from its own five and eight round box
+# magazines, semi-automatic only, GoM's AK reload and bolt swap, the stock on Gunworks' FoldingStock (one mesh at
+# `stock` / `stock_folded`), GoM's AK side mount drawn as SAIGA12_MOUNT with GoM's optics on it, and at `canon` (the
+# thread protector's rear) the main mod's 12 gauge mount with its chokes and muzzle devices (muzzle_devices.py).
+# Stats, follow-GoM rule: GoM's Benelli M4, its other semi-automatic 12 gauge with a barrel of this class (18.5 in
+# against 16.9): damage, crits, hit chance, aiming time, recoil, range, jam, wear and sight window are the M4's
+# (GoM gives every 12 gauge the same 1.5-2.2 whatever its barrel); 3.5 kg (Izhmash: 3.5 against the M4's 3.82).
+# Sound by sound_model.py: 12 gauge from 16.9 in = 188 / 54 (the M4's 18.5 in gives 184 / 53), GoM's shotgun shot
+# and handling sounds with the AA-12's magazine sounds (its other box-fed 12 gauge).
+SAIGA12 = dict(name='Saiga-12K Semi-Shotgun', min=1.5, max=2.2, crit=70.0, critmult=12.0, hit=65, aim=40, recoil=28,
+               range=20.0, jam=1, cond=200, cmax=10, weight=3.5, gain=2.0, radius=188, volume=54)
+# (item, rounds, weight, name): GoM's "12 Gauge AA-12 8Rds Magazine" weighs 0.2
+SAIGA12_MAGS = [('12GMagazine5_SAIGA12', 5, 0.15, '12 Gauge Saiga-12 5Rds Magazine'),
+                ('12GMagazine8_SAIGA12', 8, 0.2, '12 Gauge Saiga-12 8Rds Magazine'),
+                # MD Arms' MD-20 drum (user, 2026-12-10); weight and name as GoM's "12 Gauge AA-12 Drum 20Rds Magazine"
+                ('12GMagazine20_SAIGA12', 20, 0.3, '12 Gauge Saiga-12 Drum 20Rds Magazine')]
+SAIGA12_PARTS = [('SAIGA12_Integrated_Stock_Folded', None, 'Saiga-12 Integrated Stock (Folded)'),
+                 ('SAIGA12_Integrated_Stock_Deployed', 0.2, 'Saiga-12 Integrated Stock (Deployed)')]
+
+
+def saiga12():
+    allpts = load_points('saiga12_points.json')
+    pts, prop2 = allpts['SAIGA12'], allpts['_mag_prop2']
+    out = [f"module {M} {{\n", f"""
+    model SAIGA12 {{
+        mesh     = weapons/firearms/GunsOfTienPost93_SAIGA12|SAIGA12_BODY,
+        texture  = {TEX}/SAIGA12,
+        cullFace = None,
+"""]
+    for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'canon', 'rail_up', 'scope', 'stock', 'stock_folded'):
+        out.append(attachment(name, pts[name]))
+    out.append("    }\n")
+    for node in ('SAIGA12_BOLT', 'SAIGA12_STOCK', 'SAIGA12_MOUNT'):
+        out.append(f"""
+    model {node} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_SAIGA12|{node},
+        texture  = {TEX}/SAIGA12,
+        cullFace = None,
+    }}
+""")
+    for mag, _, _, _ in SAIGA12_MAGS:
+        o, r = prop2[mag]['offset'], prop2[mag]['rotate']
+        out.append(f"""
+    model {mag} {{
+        mesh     = weapons/magazines/GunsOfTienPost93_SAIGA12_magazines|{mag},
+        texture  = {TEX}/{'SAIGA12_drum' if mag == '12GMagazine20_SAIGA12' else 'SAIGA12_parts'},
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+        attachment Bip01_Prop2 {{ offset = {o[0]:.4f} {o[1]:.4f} {o[2]:.4f}, rotate = {r[0]:.4f} {r[1]:.4f} {r[2]:.4f}, }}
+    }}
+""")
+    out.append("}\n")
+    write(f'scripts/{M}/models_saiga12.txt', ''.join(out))
+
+    g = SAIGA12
+    w = "        ModelWeaponPart              = "
+    lines = [f"{w}MarzGuns.Bolt_Lock {M}.SAIGA12_BOLT bolt_lock bolt_lock,",
+             f"{w}MarzGuns.Bolt_Fired {M}.SAIGA12_BOLT bolt_fired bolt_fired,",
+             f"{w}{M}.SAIGA12_Integrated_Stock_Folded {M}.SAIGA12_STOCK stock_folded stock_folded,",
+             f"{w}{M}.SAIGA12_Integrated_Stock_Deployed {M}.SAIGA12_STOCK stock stock,"]
+    lines += [f"{w}{M}.{mag} {M}.{mag} magazine magazine," for mag, _, _, _ in SAIGA12_MAGS]
+    lines += [f"{w}MarzGuns.AK_Mount {M}.SAIGA12_MOUNT rail_up rail_up,"]
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
+    lines += MD.model_lines(w, f"{M}.SAIGA12")
+    items = [f"module {M} {{\n", f"""
+    item SAIGA12 {{
+        MinDamage                    = {g['min']},
+        MaxDamage                    = {g['max']},
+        CriticalChance               = {g['crit']},
+        AimingPerkCritModifier       = 10,
+        CritDmgMultiplier            = {g['critmult']},
+        HitChance                    = {g['hit']},
+        AimingPerkHitChanceModifier  = 4,
+        AimingMod                    = 2.0,
+        Aimingtime                   = {g['aim']},
+        RecoilDelay                  = {g['recoil']},
+        MaxRange                     = {g['range']},
+        MinSightRange                = {SIGHT['SAIGA12'][0]},
+        MaxSightRange                = {SIGHT['SAIGA12'][1]},
+        MinRange                     = 0.61,
+        MinAngle                     = 0.9,
+        JamGunChance                 = {g['jam']},
+        ConditionLowerChanceOneIn    = {g['cond']},
+        ConditionMax                 = {g['cmax']},
+        PushBackMod                  = 0.8,
+        StopPower                    = 20.0,
+        DoorDamage                   = 30,
+        Projectilecount              = 9,
+        ProjectileSpread             = 1.0,
+        ProjectileWeightCenter       = 1.0,
+        MaxHitcount                  = 9,
+        PiercingBullets              = false,
+        RangeFalloff                 = true,
+        AngleFalloff                 = false,
+        DisplayCategory              = Weapon,
+        ItemType                     = base:weapon,
+        SubCategory                  = Firearm,
+        AttachmentType               = Rifle,
+        Tags                         = base:hasmetal;base:firearm,
+        Weight                       = {g['weight']},
+        MetalValue                   = 45.0,
+        FireMode                     = Single,
+        FireModePossibilities        = Single,
+        IsAimedFirearm               = true,
+        IsAimedHandWeapon            = true,
+        Ranged                       = true,
+        AmmoType                     = swmg:shell_12g_buckshot,
+        AmmoBox                      = MarzGuns.12Gauge_Box_Buckshot,
+        MagazineType                 = {M}.{SAIGA12_MAGS[0][0]},
+        MaxAmmo                      = {SAIGA12_MAGS[0][1]},
+        Reloadtime                   = 25,
+        WeaponReloadType             = boltaction,
+        RackAfterShoot               = false,
+        TwoHandWeapon                = true,
+        RequiresEquippedBothHands    = true,
+        UseEndurance                 = false,
+        Swingtime                    = 2.0,
+        Icon                         = GunsOfTienPost93_SAIGA12,
+        RunAnim                      = Run_Weapon2,
+        WeaponSprite                 = {M}.SAIGA12,
+        AimReleaseSound              = JS2000ShotgunAimRelease,
+        BreakSound                   = JS2000ShotgunBreak,
+        BringToBearSound             = JS2000ShotgunBringToBear,
+        ClickSound                   = JS2000ShotgunJam,
+        DropSound                    = JS2000ShotgunDrop,
+        EjectAmmoStartSound          = M16EjectAmmoStart,
+        EjectAmmoSound               = M16EjectAmmo,
+        EjectAmmoStopSound           = M16EjectAmmoStop,
+        EquipSound                   = JS2000ShotgunEquip,
+        HitSound                     = BulletImpact,
+        ImpactSound                  = null,
+        InsertAmmoStartSound         = M16InsertAmmoStart,
+        InsertAmmoSound              = M16InsertAmmo,
+        InsertAmmoStopSound          = M16InsertAmmoStop,
+        RackSound                    = JS2000ShotgunRack,
+        ShellFallSound               = JS2000ShotgunCartridgeFall,
+        SwingSound                   = JS2000ShotgunShoot,
+        UnequipSound                 = JS2000ShotgunUnEquip,
+        SoundGain                    = {g['gain']},
+        SoundRadius                  = {g['radius']},
+        SoundVolume                  = {g['volume']},
+        MuzzleFlashModelKey          = muzzle_flash_shotgun,
+        SplatBloodOnNoDeath          = true,
+        SplatNumber                  = 5,
+        OnCreate                     = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(lines)}
+        KnockBackOnNoDeath           = true,
+    }}
+"""]
+    for mag, rounds, weight, _ in SAIGA12_MAGS:
+        items.append(f"""
+    item {mag} {{
+        AmmoType         = swmg:shell_12g_buckshot,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTienPost93_{mag},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = {rounds},
+        MountOn          = {M}.SAIGA12,
+        PartType         = Clip,
+        Tags             = base:riflemagazine,
+        Weight           = {weight},
+        WeightModifier   = {weight},
+        StaticModel      = {M}.{mag},
+        WorldStaticModel = {M}.{mag},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+""")
+    for part, weight, _ in SAIGA12_PARTS:
+        wl = f"        Weight          = {weight},\n        WeightModifier  = {weight},\n" if weight else ""
+        items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = StockIntegrated,
+{wl}        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+    items.append("}\n")
+    write(f'scripts/{M}/items_saiga12.txt', ''.join(items))
+    # GoM repairs its AA-12 and Benelli M4 as its other shotguns
+    write(f'scripts/{M}/fixing_saiga12.txt', f"""module Base {{
+    fixing Fix SAIGA12 {{
+        Require = {M}.SAIGA12,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    names[f'{M}.SAIGA12'] = g['name']                # GoM's "SPAS-12 Semi-Shotgun"
+    for mag, _, _, name in SAIGA12_MAGS:
+        names[f'{M}.{mag}'] = name                   # GoM's "12 Gauge AA-12 8Rds Magazine"
+    for part, _, name in SAIGA12_PARTS:
+        names[f'{M}.{part}'] = name
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 def muzzle_devices():
     models = [f"module {M} {{\n"]
     items = [f"module {M} {{\n"]
@@ -5638,6 +5844,7 @@ if __name__ == '__main__':
     an94()
     ash12()
     mk14()
+    saiga12()
     kedr()
     bizon()
     muzzle_devices()

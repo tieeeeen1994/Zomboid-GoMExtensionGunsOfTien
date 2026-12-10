@@ -125,6 +125,30 @@ CLAUDE.md "Mk 14 Mod 0 EBR"; sheets docs/post93_mk14_preview.png and docs/post93
   gun is the user's call at release time.
 - [ ] Release work: Workshop page, loot pages 33-37, suppressor page 41, changenotes, version.
 
+### 6c. Saiga-12K (Post-93; the Mk 14's companion, modelled in five passes and wired 2026-12-10, not played, model awaiting review)
+
+CLAUDE.md "Saiga-12K"; sheets docs/post93_saiga12_preview.png and docs/post93_saiga12_passes.png.
+
+- [ ] The user's review of the model (weak spots listed in CLAUDE.md: guessed widths, no markings, a plain
+      charging handle and rail, no scallop on the gas tube). The variant was my pick: the 12K (short barrel,
+      folding stock), not the hunting-stock Saiga-12 or the long 12S.
+- [ ] Play it: held as a rifle, GoM's AK reload with the 5 and 8-round magazines in the off hand, the handle
+      running back on each shot, one shot a click, buckshot / slugs / birdshot / Dragon's Breath from the
+      magazines, the stock key (folded onto the left side, level over the rail), GoM's AK mount with a red dot and
+      a scope (the seat forward over the receiver), the 12 gauge mount with a choke and the TB12 / TC12 / TF12
+      over the thread protector, hulls out to the right, its kit with the Russian guns.
+- [ ] The 20-round drum (MD Arms' MD-20, added 2026-12-10 after "where's the saiga 12 drum mag?"; sheet
+      docs/post93_saiga12_drum.png): the user's look at it, then in game: in the off hand through the AK reload
+      (its hand point is GoM's AK-74 magazine's moved by the meshes' centres: the hand sits in the drum's middle),
+      on the gun from both sides, its icon, 20 shells loaded, found now and then (2% on a gun, GoM's high-capacity
+      magazine spawner). Known: the folded stock's butt passes through the drum (187 mm across).
+- [ ] The Salvo 12 on it (added 2026-12-10 after "DO we have a suppressor on our shotguns?": SilencerCo's
+      AC865 adapter is for the Saiga / Vepr thread): fit audit 1.6 in over the thread protector, render
+      tmp/saiga12/salvo (not kept); look in game, and its Sound Radius / Volume on this gun.
+- [ ] The AN-94 with an optic: its mount and optics are 28 mm further forward (user, 2026-12-10).
+- [ ] Release work with the Mk 14: Workshop page, loot pages 33-37, changenotes, version.
+- Not built: the Russian market gun's trigger block with the stock folded; a variant (say what differs first).
+
 ### 7. More Tokarev and Makarov guns (main mod; picked 2026-12-07; references swept, both Sa guns modelled, the PM-63 at pass 1, nothing wired)
 
 User, 2026-12-07: "let's add more tokarev and makarov chambered guns", picked from a list: **Sa vz. 24 and vz. 26**

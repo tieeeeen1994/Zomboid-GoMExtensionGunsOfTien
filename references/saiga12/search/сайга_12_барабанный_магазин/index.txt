@@ -1,0 +1,25 @@
+# bing: Сайга 12 барабанный магазин
+01.jpg	1024x1024	https://ishooter.ru/uploads/product/48/48855_1040546983.jpg
+02.jpg	1024x1024	https://ishooter.ru/uploads/product/48/48855_2794997845.jpg
+03.jpg	1280x1280	https://for-gun.ru/public/images/products/extra/65257223349a5.jpg
+04.jpg	1280x1280	https://for-gun.ru/public/images/products/extra/65257223358f4.jpg
+05.jpg	1280x1280	https://for-gun.ru/public/images/products/extra/65257223356c3.jpg
+06.jpg	1024x1024	https://ishooter.ru/uploads/product/48/48855_1670033448.jpg
+07.jpg	458x640	https://for-gun.ru/public/images/products/extra/65257223350f6.jpg
+08.png	1920x1080	https://i.playground.ru/p/aIJouJ3Df1CuK4dB1kKwyg.png
+09.png	630x630	https://alpamys.kz/cache/images/OG_IMAGE/2025-07/im60863.png.x1.png
+10.jpg	640x472	https://weaponland.ru/images/statyi/drobovik-2/12/Sayga-12-19.jpg
+11.jpg	4032x3024	https://i.playground.ru/p/XRTb-2vuFL-n0bl1UhFxKw.jpeg
+12.jpg	1800x618	https://chop-24.com/images/nashe-vooruzhenie/saiga_12.jpg
+13.jpg	640x409	https://weaponland.ru/images/statyi/drobovik-2/12/Sayga-12-13.jpg
+14.jpg	640x426	https://weaponland.ru/images/statyi/drobovik-2/12/Sayga-12.jpg
+15.png	1920x1080	https://i.playground.ru/p/ri5LZjR0Onxa_1KwwOysmg.png
+16.jpg	800x800	https://www.huntworld.ru/upload/iblock/33c/karabin_kk_sayga_12s_isp10_pr_skl_pls_s_pl_12kh76_580mm.jpeg
+17.jpg	582x480	https://cs14.pikabu.ru/video/2022/04/14/16499341942506462_582x480.jpg
+18.jpg	1280x720	https://i.ytimg.com/vi/Fk27cof0sSw/maxresdefault.jpg
+19.jpg	960x575	https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Saiga_12K.JPG/960px-Saiga_12K.JPG
+20.jpg	640x366	https://weaponland.ru/images/statyi/drobovik-2/12/Sayga-12-1.jpg
+21.jpg	640x499	https://weaponland.ru/images/statyi/drobovik-2/12/Sayga-12-21.jpg
+22.jpg	1280x720	https://i.ytimg.com/vi/fCUqKafJZU4/maxresdefault.jpg
+23.jpg	640x513	https://weaponland.ru/images/statyi/drobovik-2/12/Sayga-12-2.jpg
+24.jpg	1300x813	https://cs2.modgames.net/images/93028df04246fd7596a8af9dd65e0d5c972a9181fc7cafe3e5c8974400e22488.jpg

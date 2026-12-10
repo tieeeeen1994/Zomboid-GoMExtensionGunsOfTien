@@ -60,7 +60,7 @@ module GunsOfTienPost93 {
         Icon             = GunsOfTienPost93_Salvo12_Suppressor,
         Weight           = 1.5,
         WeightModifier   = 1.5,
-        MountOn          = MarzGuns.REMINGTON_870;MarzGuns.MOSSBERG_590;MarzGuns.BENELLI_M4,
+        MountOn          = MarzGuns.REMINGTON_870;MarzGuns.MOSSBERG_590;MarzGuns.BENELLI_M4;GunsOfTienPost93.SAIGA12,
         PartType         = Canon,
         WorldStaticModel = GunsOfTienPost93.Salvo12_Suppressor,
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,

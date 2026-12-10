@@ -176,10 +176,11 @@ DEVICES = [
     dict(node='Lyman_Cutts_Compensator', mod='main', kind='comp', name='Lyman Cutts Compensator (12 Gauge Pump Shotguns)',
          mounts=[G12_MOUNT], family='12 Gauge', guns=['MarzGuns.REMINGTON_870', 'MarzGuns.MOSSBERG_590'],
          scale=0.00064, tex=256),
-    # Post-93: SilencerCo's choke adapters cover Remington, Mossberg and Benelli threads
+    # Post-93: SilencerCo's choke adapters cover Remington, Mossberg and Benelli threads, and its Echo M22x.75 adapter
+    # (AC865) the Saiga-12 / Vepr-12 muzzle thread (user, 2026-12-10: "DO we have a suppressor on our shotguns?")
     dict(node='Salvo12_Suppressor', mod='post93', kind='can', cls='rifle', name='Salvo 12 Suppressor (12 Gauge Shotguns)',
          mounts=[G12_MOUNT], family='12 Gauge',
-         guns=['MarzGuns.REMINGTON_870', 'MarzGuns.MOSSBERG_590', 'MarzGuns.BENELLI_M4'], scale=0.00062, weight=1.5,
+         guns=['MarzGuns.REMINGTON_870', 'MarzGuns.MOSSBERG_590', 'MarzGuns.BENELLI_M4', 'GunsOfTienPost93.SAIGA12'], scale=0.00062, weight=1.5,
          tex=256, cut=(140, 140, 0.15, 0.2)),
     dict(node='TGPV_Suppressor', mod='post93', kind='can', cls='rifle', name='TGP-V Suppressor (SV-98)',
          mounts=[R54_MOUNT], family='7.62x54mmR', guns=['GunsOfTienPost93.SV98'], scale=0.000603, weight=1.2, tex=256,
@@ -294,7 +295,9 @@ FAMILIES = {f['tag']: f for f in [
          size=(26,) + PISTOL, can=(40, 185)),
     dict(tag='12G', mounts=[G12_MOUNT], family='12 Gauge',
          guns=['MarzGuns.REMINGTON_870', 'MarzGuns.MOSSBERG_590', 'MarzGuns.BENELLI_M4', 'MarzGuns.AA12',
-               'MarzGuns.SPAS12', 'MarzGuns.TRENCHGUN', 'MarzGuns.W1887'], bore=18.6, scale=0.00063,
+               'MarzGuns.SPAS12', 'MarzGuns.TRENCHGUN', 'MarzGuns.W1887',
+               # Post-93's Saiga-12K: its muzzle is threaded under a protector (drawn over it from `canon`)
+               'GunsOfTienPost93.SAIGA12'], bore=18.6, scale=0.00063,
          size=(32, 70, 64, 72), can=None),
     # Light machine guns (user, 2026-12-01: "LMGs get their own more durable suppressors ... also their own muzzle
     # devices, but the mount should be the same"): bigger parts on each gun's usual mount, by the gun's proportion.
@@ -347,7 +350,8 @@ for _m in MOUNTS:
     _m['guns'] = _m['guns'] + {
         '762x54R_Muzzle_Mount_Device': ['MarzGuns.SVD', 'GunsOfTien.SVU', P93 + 'A91MPROTO'],
         '3006_Muzzle_Mount_Device': ['MarzGuns.BAR'],
-        '12G_Muzzle_Mount_Device': ['MarzGuns.AA12', 'MarzGuns.SPAS12', 'MarzGuns.TRENCHGUN', 'MarzGuns.W1887'],
+        '12G_Muzzle_Mount_Device': ['MarzGuns.AA12', 'MarzGuns.SPAS12', 'MarzGuns.TRENCHGUN', 'MarzGuns.W1887',
+                                    P93 + 'SAIGA12'],
     }.get(_m['node'], [])
 for _m in MOUNTS:                                   # the guns the invented parts bring to the older new mounts
     if _m['node'] == '22LR_Muzzle_Mount_Device':

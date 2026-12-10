@@ -29,6 +29,50 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
   Commons API when Bing gives nothing; never past a captcha): one numbered contact sheet per query in
   `references/<gun>/search/`. Expect noise (other guns' stocks, AI images, game renders, CGI scenes): only real
   photos are references; game models and CGI are not, however clean they look.
+- **What worked on the Mk 14: do it this way again** (user, 2026-12-10, after one review and one correction: "I am
+  pleased with the result of this. only a few back and forths from us and only 1 review and the gun looks good
+  already"; asked to note the strengths). Which of these earned it is my reading, not the user's words:
+  1. **Scale from something certain in the photo** (19 Picatinny pitches of 10.0 mm), not from a published length
+     whose stock setting is unknown; then one known part (the magazine's depth) as the cross-check.
+  2. **Numbers before eyes**: a per-gun `*_edges.py` that prints the photo's outline and the render's in the
+     builder's mm by column AND by row, with `--diff MM`. It found every big error of pass 0 in one run and caught
+     three grid crops read 5-10 mm off. Grid crops are for finding parts, not for measuring them.
+  3. **One named weakness class a pass**, listed before touching the builder: reference matching (outline), then
+     trigger / guard / safety at 6x on the photo, then the stock, then receiver and muzzle, then slits. Big shapes
+     were settled before details, so no pass undid another.
+  4. **Thin curved parts from fitted curves**: the trigger as an arc through three read points with an even
+     width (`arc3`, `ribbon`), the guard's centre line smoothed (`smooth`), instead of hand-typed polygons.
+  5. **A second angle for every assembly before its pass** (Sage's stock module from the front), and the user's
+     correction built at once, with the reason written into the builder.
+  6. **`gap_scan.py` and `openings.py` before showing**, every spot closed or named as a real opening.
+  7. **Fast loop**: `--samples 8` builds (45 s) and one `run.sh` that builds and renders a pass; 48 samples only
+     for the last one. Six builds cost less than one careful look.
+  8. **Reuse GoM for what is the same gun** (magazine item, bolt swap, reload, sounds, sight window) and write the
+     wiring from the nearest gun's generator function; then check_refs, the tests, attachment_audit and fit_audit
+     before saying it is wired.
+  9. **Show once**: only the last pass, beside the sheet of all passes, with the guesses and the weak spots named.
+  Added on the Saiga-12K the same day (my reading again):
+  10. **A skin over sections for anything that tapers or bulges across the gun** (handguard, stock, cover): `loft`
+      / `loft3` with `arch` / `round_rect` rings. A slab narrowed by moving its vertices shades as wedges and loses
+      its paint, and a slab with a bevel near its half width folds its outline (the cover's port was then added
+      inside out instead of cut: `cut()` now checks volume and open edges, and smooths again after the solver).
+  11. **Compare at the part's own zoom**: `saiga12_compare.py` (photo over render, same window, a 10 mm grid on
+      both) at 5 px a mm for an assembly, 9 for the receiver, 14 for the trigger group, 18 for a wire fitting. The
+      outline tool cannot see inside a black gun: lift the photo (`** 0.42 * 1.25`) and read the inside there.
+  12. **Cross-check the scale three ways** when the maker gives several sizes (open and folded length, barrel
+      length, a thread): one gives the scale, the rest must land on the photo's hinge, breech and barrel.
+- **A fitting has to read as what it is for** (user, 2026-12-10, on the Saiga's first sling swivel, a thin wire
+  drawn flat in the stock's side: "fix the clip. that's supposed to be where a sling can be attached"): a sling
+  swivel is a loop a sling goes through, hinged in its eye and standing off the surface; a latch has a hook; a
+  catch has a lever. Read such parts at 15-20 px a mm before building them, and look at them in a 3/4 view.
+- **Optics forward on side mounts** (user, 2026-12-10: "can we move the AN-94 sight positions a little bit forward?
+  ... Maybe saiga 12 will also have to"): the seat's middle is 126 mm ahead of the origin on the AN-94 (was 98)
+  and the Saiga-12K; GoM's own AK-74 has it at about 150. One `scope` point carries every optic, so they all move.
+  A new gun with GoM's AK mount starts there.
+- **A gun's well-known magazines come with it** (user, 2026-12-10, the day the Saiga-12K was reported with its
+  two factory boxes only: "where's the saiga 12 drum mag?"). My reading, not a stated rule: list a new gun's
+  famous magazines (drums, extended ones, aftermarket too) before wiring and build them, or say at hand-over
+  which were left out and why.
 - **A side photo stacks the left and the right part** (user, 2026-12-10, on the Mk 14's stock after pass 0: "Don't be
   fooled from the reference. The stock uses a bar on each side (so two bars) for retractability"): two like parts
   that read one above the other in a side photo (rods, rails, struts) may be a left and a right one at ONE height,
@@ -572,7 +616,8 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
     Bramit (Mosin; 5.0 lengths to a diameter on a museum rifle, 32 mm), Maxim Model 15 (M1903; tube 176 x 24 mm
     and the coupling round the front sight off a Rock Island rifle), M2 flash hider (Garand; cone 94 x 58 mm with
     the arm to the bayonet lug), Lyman Cutts (870, 590; 30 x 150 mm, four rows of slanted slots); Post-93: TGP-V
-    (SV-98; 250 x 40 mm), Salvo 12 (870, 590, M4; SilencerCo's 310 x 56 x 75 mm, bore near the top, twelve
+    (SV-98; 250 x 40 mm), Salvo 12 (870, 590, M4, and since 2026-12-10 the Saiga-12K: SilencerCo's Echo M22x.75
+    adapter AC865 is made for the Saiga / Vepr thread; SilencerCo's 310 x 56 x 75 mm, bore near the top, twelve
     sections), Kedr-B (Kedr; the expansion chamber and the detachable can as one model reaching 61 mm back over
     the barrel), Sparrow 22 (HK416 .22; SilencerCo's 129 x 27 mm), Desert Eagle brake (GoM's barrel section carried
     on 32 mm, `DEAGLE_SECTION`, three ports a flank). Scales per gun: model length over real length (Mosin 0.612,
@@ -4749,6 +4794,10 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   burst state exists only after the first round). `tests/an94_burst_test.py` runs it on Gunworks' real RateOfFire.lua
   with the hook and burst tick copied in (`nowrap` breaks it). Client side only, where the attack hook runs.
 - **Not done**: no bayonet, scope bracket or GP-30.
+- **Optics moved forward** (user, 2026-12-10, see the working rule): `MOUNT_SHIFT = 28.0` in build_an94.py. The
+  mount's mesh stays where it was built; `rail_up` is (0, 0.0169, 0) and `scope` (0, 0.076, 0.0543), so the clamp
+  sits at the front end of its rail (L 524-608, clear of the rear sight drum behind it) and every optic 28 mm
+  further forward. an94_points.json was patched with the two values the builder now writes (no rebuild).
 
 ## 12.7x55mm for the ASh-12.7 (Post-93, 2026-12-05; built, not played; the gun is next)
 
@@ -5005,6 +5054,106 @@ not re-propose the EBR-RI, Mod 1 or Mod 2. The release's second gun, if one is w
 - **This Windows PC** (2026-12-10): no `py` launcher and no modding hub drive; Python is `python` (3.14, Pillow),
   numpy and lupa went in with `python -I -m pip install numpy lupa` (plain `pip install` put them in the user
   site, which `-I` ignores). `sed -i` on a generator turned its CRLF into LF twice: edit through Python in binary.
+
+## Saiga-12K (Post-93, 2026-12-10; five remodel passes, wired the same day; not played, model not approved yet)
+
+User, 2026-12-10: "Let's add Saiga-12 in the same branch as mk14 as the companion gun. Also do it end to end with 5
+passes with strict rechecks on weaknesses, like how we did it on Mk 14 EBR." Branch `mk14`. Izhmash's 12 gauge
+Kalashnikov, made from 1997, so Post-93. **The 12K** (430 mm barrel, AK-74M grip and side-folding stock) was my
+pick of the family, not asked: the plain Saiga-12 has a hunting stock and a 580 mm barrel, the 12S the long barrel
+with the folding stock. GoM's EN / IT ItemName.json already names a `MarzGuns.SAIGAS12` "Saiga-12 Semi-Shotgun"
+with no item behind it: GoM may ship its own one day (ours is `GunsOfTienPost93.SAIGA12`, "Saiga-12K Semi-Shotgun").
+- **Files**: `scripts/post93/build_saiga12.py` (`GunsOfTienPost93_SAIGA12.fbx` SAIGA12_BODY / SAIGA12_BOLT = carrier
+  and handle / SAIGA12_STOCK / SAIGA12_MOUNT, `SAIGA12.png` 512, `GunsOfTienPost93_SAIGA12_magazines.fbx` with
+  12GMagazine5_SAIGA12 / 12GMagazine8_SAIGA12 / 12GMagazine20_SAIGA12, `SAIGA12_parts.png` 256, `SAIGA12_drum.png`
+  512, `saiga12_points.json`; 60 s with `-- --samples 8`, 5.5 minutes in full),
+  `render_saiga12.py -- ABSOLUTE_DIR [out|folded] [fired] [mag8|drum] [mount] [OPTIC] [quick]`,
+  `saiga12_edges.py` (R1's outline against the render's by column or row, `--diff MM`, `--thr`),
+  `saiga12_compare.py` (photo over render, any window and zoom), `make_saiga12_icon.py`; sheets
+  `docs/post93_saiga12_passes.png` (side and 3/4 of passes 0-5) and `docs/post93_saiga12_preview.png`; coverage
+  `docs/saiga12_coverage.md`; comparisons `references/saiga12/passes/`, grids `references/saiga12/grids/`,
+  `references/saiga12/run.sh` / `ov.sh` (build + render a pass, overlays).
+- **References** (65 MB, ten Bing sheets and Commons' category): the English queries return Tokyo Marui's airsoft
+  12K and American conversions; **the Russian query ("Сайга-12К ружье") found the factory gun**. **Measuring photo
+  R1** = sayga.kz's right side (`r1_saygakz_right.jpg`, 1800 px, black on white, level): **1.8516 px a mm from the
+  maker's 910 mm** (a side-folding stock has one open length, unlike the Mk 14's), frame L back from the muzzle
+  (x 1756), bore H 100 at row 591. Three more published sizes land on it: barrel 21.6 mm (thread M22), hinge at
+  L 676 (670 folded), breech at L 428 (430 mm barrel). L1 (the same shop's left side) and Commons' c_005 give the
+  left; c_016 (Kuzmin, isp. 030) the eight round magazine.
+- **R1's magazine is the five** (a straight box with a seam and two ribs, as the factory five on
+  `search/saiga_12_factory_magazine_5_round_8_round/04.jpg`; 167 mm along its rake holds five 20 mm shells and a
+  follower, not eight). The eight is longer and curved: read off c_016 at 1.874 px a mm (safety pivot to front rivet
+  = 186 mm on R1), toe at L 363 / H -95, heel at L 424 / H -136, built as a 74.5 mm band on a curved middle line.
+- **The 20-round drum** `12GMagazine20_SAIGA12` (user, 2026-12-10, after the gun was reported: "where's the saiga
+  12 drum mag?"; built the same day, one build and two paint rounds, not reviewed): **MD Arms' MD-20** (2009,
+  polymer, 2 3/4 inch shells; Izhmash made no drum, MD Arms' was the first; ProMag's and the Russian ones have a
+  winding lever on the cover, this one a hole in the front hub), its black cover (it shipped with black, smoke and
+  clear). `build_drum()` / `paint_drum()` in build_saiga12.py, its own `SAIGA12_drum.png` (512), 2056 triangles,
+  render word `drum`. Photos `references/saiga12/search/md_arms_*`, `saiga_12_drum_*`, `promag_*`,
+  `сайга_12_барабанный_магазин`. **Sizes**: 187 mm across from the shells' own 22.5 mm heads on the square-on rear
+  face (`md_arms_20_round_drum_saiga_12/16.gif`: twenty in ONE ring, centres 78 mm out, which alone needs 185), the
+  six cover screws 101 mm out at 30 / 90 / 150 degrees either side, the lips 35 mm over the rim. **On the gun**
+  from `18.jpg` (a right side flat on a cloth; 1.235 px a mm twice over: the three near screws 87.5 mm apart and
+  the trunnion's rivets): the faces lean as the five's edges (17 degrees), the rear face's centre L 482 / H -32,
+  the front face meets the receiver at L 437. So **the drum is as deep as the five round magazine is long and its
+  feed tower is the five's own top**: built on the five's two edges carried down, axis along the shells, nose up
+  (drums face forward, as every drum here). The outline lands on the photo's body and all three screws
+  (`references/saiga12/passes/drum_on_gun.jpg`). A trap on the way: `12.jpg` (the gun propped against a box, so the
+  drum hangs toward the camera) shows it a third too short; only the flat-on-a-cloth photo measures. Guesses: the
+  75 mm depth to 5 mm, the ten bars round the side (photos show two mouldings, bars and chevrons), everything
+  inside the magazine well, the tower's foot. Hidden faces under the cover are left out (two blank discs took a
+  quarter of the texture). Weight 0.3 and the name's order after GoM's "12 Gauge AA-12 Drum 20Rds Magazine"; 2% on
+  a found gun and GoM's `World_HighCap_Tactical_Magazine_Spawner` (weight 2), as the add-on's other drums, not in
+  the gun kits. Icon: the MP7 drum's camera, the magazines' light (the SCAR-H drum's way). gap_scan adds two
+  spots, both outlines of parts at different depths (the top screw boss before the catch, the side boss before the
+  cover clip). **Known**: the folded stock's butt passes through the drum.
+- **Estimates, named**: every width (no straight top view: receiver 33 as an AK's, handguard 48, magazine 29, grip
+  28, stock 27-32), the carrier's travel (100 mm), the eight's lips (hidden in the isp. 030's magazine well), the
+  pocket's depth, the rail's profile.
+- **The hinge leans back 6 degrees** (L1: its top 15 px behind its foot over 133 px), so `stock_folded` is
+  `[12, 0, 180]` (a half turn about a leaning pin = Rx(2 lean) Rz(180)). That is what lays the stock's slanting left
+  pocket level over the side rail: with an upright pin the pocket's rear would hang 30 mm under the rail. The rail
+  (L 521-630, H 72-89) and the pocket (stock L 704-828) come from two photos and agree to 4 mm once folded.
+- **Passes** (each listed what was weak first):
+  0 first build off the edges tool and 5 mm grids of the lifted photo: outline within 1.5 mm at once; the cover (a
+  slab with a 7 mm bevel) took its port cutter as a cavity, so the cover became a skin over arches. 1 **reference
+  matching and big shapes**: handguard as a skin over sections (belly, cove, rims), gas block a cylinder, the tube
+  on a web (daylight under it), the cover's lower edge stepped as on R1 (H 101.5 / 111.5), sights by single
+  columns, the eight round magazine. 2 **trigger, guard, safety, catches** at 14 px a mm: the guard does not end at
+  the grip (its rear leg runs up the grip's front: the rows had counted it as the grip), front leg at L 545.4 with
+  a three-cornered flange, the trigger straight to H 50 then sweeping forward (one arc sat 2 mm back), the
+  hold-open a button, the catch's paddle a plate seen edge on. 3 **stock**: a skin over rounded sections (the
+  slab shaded as wedges: the Bizon's "plank"), the scoop on the right only (7 to 10 mm wide), the left pocket and
+  latch, the leaning hinge, the butt plate bowed with a spine, and **the user's correction** (the sling swivel: a
+  tube on a boss with a wire loop through it, see the working rule). 4 **receiver and front**: the safety's true
+  outline (top to H 110 under the cover's edge), the cover's pressed panels, the raised panels (right to H 103,
+  left to H 111), the side rail where L1 has it (pass 0 guessed 55 mm too far forward), the cover's edge on the
+  left, rivets and pins, softer cove, magazine marks. 5 **slits** (`gap_scan.py` on four states, `openings.py`):
+  guard into the grip, catch and button feet into their parts, swivel boss up to the tube, the butt's rear face
+  (a flat cap over a bowed ring stood 3 mm proud); tones a step lighter. Left as real openings: the notch between
+  the cover's slope and its button, the dip between rear sight and cover tab, the sling slot, the stock's top dip,
+  the guard's window.
+- **Weak still**: the handguard's and stock's widths are guesses, the gas tube has no scallop, no markings (a
+  texel of the 512 map is 2 mm: the chequered panels are a tone, not a chequer), the charging handle is a straight
+  pin (the real one hooks), the rail is a plain bar, the eight's lips are the five's, the folded stock passes
+  through the optic mount when both are on (as the AN-94's).
+- **Wired** (follow-GoM rule, each number derived in gen_post93_guns.py's comment): `gen_post93_guns.py saiga12()`
+  (models_saiga12.txt, items_saiga12.txt, fixing_saiga12.txt, names), `shared/GunsOfTienPost93/SAIGA12.lua`,
+  RealSingleFire.lua, Loot.lua (with the AN-94: Russian guns and mercenaries; criminals with Extend Loot Areas),
+  HotBrass.lua, Tooltips.lua, icons. **As GoM's Benelli M4** (its other semi-automatic 12 gauge): damage, crits,
+  hit, aiming, recoil, range, wear, sight window, real single fire at 600 rpm with no spread; 3.5 kg; sound
+  188 / 54 (sound_model.py, 16.9 in). **As GoM's AKs**: the bolt swap closing on empty, the "ak_rifle" reload with
+  our magazines in the off hand (`_mag_prop2` from GoM's AK-74 magazine), the AK side mount drawn as
+  SAIGA12_MOUNT (clamp on the rail's front, the seat reaching forward) with every GoM optic. Its own 5 and 8
+  round magazines in GoM's "12Gauge" family (so every shell, ours included) and their own Gunworks profile. Stock
+  on FoldingStock, found deployed; folded costs the AKS-74U's stock stats (Hit -8, Aiming +4), the AN-94's way.
+  Muzzle: `scripts/muzzle_devices.py` lists the gun in the 12 gauge family (mount, chokes, TB12 / TC12 / TF12),
+  drawn from `canon` = the thread protector's rear, over it.
+- **Checked**: check_refs.py (10461 references), the six tests, attachment_audit.py (every part fittable, tooltip
+  lines right), fit_audit.py (optics 0-1.0 off the seat, muzzle parts 0-0.8 in, magazines 2.5 in, none flagged).
+- **Not done**: a start in game, the user's model review, the Russian market gun's trigger block with the stock
+  folded, a 12K-only muzzle part, the Workshop page, loot
+  pages 33-37, changenotes and the version bump (with the Mk 14 the release now has its two guns).
 
 ## Fixed bayonets (2026-11-19; built, not played)
 

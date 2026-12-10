@@ -1,0 +1,23 @@
+# bing: Сайга-12К ружье
+01.jpg	1200x1200	https://www.huntworld.ru/upload/iblock/69c/wi5f65lyv1b0heetb2tpbg34nrrhgric/ruzhe_ir_sayga_12k_isp_030_12kh76_430mm.jpeg
+02.jpg	1000x1000	https://img.ohotaktiv.ru/upload/resize_cache/iblock/5be/1000_1000_1/wryu4fcscwvprp2ome5n3v5h09zptths.jpg
+03.jpg	1000x1000	https://img.ohotaktiv.ru/upload/resize_cache/iblock/eb7/1000_1000_1/8c9ublmdwvi4t1ycim7muv1vm21mjvrv.jpg
+04.jpg	960x575	https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Saiga_12K.JPG/960px-Saiga_12K.JPG
+05.jpg	1121x630	https://www.12kolibr.ru/sites/default/files/img_6485.jpg
+06.jpg	1700x527	https://tempgun.ru/upload/iblock/a2c/1efp2de4ljyhv2rvndpo8fcqyl77zzgr.jpg
+07.jpg	1800x1473	https://sayga.kz/images/thumbnails/1800/1473/detailed/48/458a0c06-7b63-44de-8283-2b83936e510d.jpg
+08.jpg	1121x631	https://www.12kolibr.ru/sites/default/files/img_0996.jpeg
+09.jpg	1620x1080	https://sayga.kz/images/detailed/8/IM60803.jpg
+10.jpg	1707x1280	https://forum.guns.ru/forums/icons/forum_pictures/026163/26163917_2865.jpg
+11.jpg	750x750	https://baza-v.cdn.webasyst.cloud/wa-data/public/shop/products/12/05/50512/images/47211/47211.750x0.jpg
+12.jpg	1707x1280	https://forum.guns.ru/forums/icons/forum_pictures/024879/24879149_14403.jpg
+13.jpg	900x599	https://modernweapon.ru/images/firearms/rifle/Saiga-12_2.jpg
+14.jpg	1800x618	https://www.huntworld.ru/upload/iblock/e13/e22zpfwa5ccwkq56h5qtmkhuwc8mc7km/32ef3528_ca2a_4287_81f7_92fc56fc7af3_002.jpeg
+15.jpg	1024x1024	https://gunsfriend.ru/wp-content/uploads/2/0/5/205950ee99b0df9d5c3b4d0da5c30dee.jpg
+16.jpg	1024x511	https://truehunter.ru/assets/i/ai/4/2/5/i/2859174.jpg
+17.jpg	1024x1024	https://gunsfriend.ru/wp-content/uploads/4/9/5/495fae9d3d3ff7f85559d9862970ef66.jpg
+18.webp	1000x1000	https://img.ohotaktiv.ru/upload/iblock/fdf/609ntp26r85vavqxvybz0huantujs2eb.webp
+19.jpg	1000x1000	https://img.ohotaktiv.ru/upload/resize_cache/iblock/c5a/1000_1000_1/npyap230vrqq5ks7d5e5wu69f3lk5i7a.jpg
+20.jpg	1280x720	https://i.ytimg.com/vi/PJ0o74TmxCo/maxresdefault.jpg
+21.jpg	900x900	https://izhohota.ru/upload/iblock/696/r6wa7odkb84u0s53m92ufdudnfh4akt5/saiga12K_45.jpg
+22.jpg	1920x1280	https://forum.guns.ru/forums/icons/forum_pictures/029595/29595360_10282.jpg

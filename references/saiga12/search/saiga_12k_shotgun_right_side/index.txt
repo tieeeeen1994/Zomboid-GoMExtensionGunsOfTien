@@ -1,0 +1,25 @@
+# bing: Saiga-12K shotgun right side
+01.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/495999_9.jpg
+02.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/495999_4.jpg
+03.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/495999_10.jpg
+04.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/495999_5.jpg
+05.jpg	3461x2264	https://upload.wikimedia.org/wikipedia/commons/1/10/Saiga-12K-040-02-with_Cobra.jpg
+06.jpg	800x490	https://www.softair.zone/images/product_images/original_images/007_1.jpg
+07.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/495999_6.jpg
+08.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/495999_2.jpg
+09.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/495999.jpg
+10.png	1758x734	https://cdn.webshopapp.com/shops/297312/files/437104942/tokyo-marui-saiga-12k-gbb-shotgun.jpg
+11.jpg	960x467	https://i.insider.com/5122227a69bedd814300001a?width=960&format=jpeg
+12.png	1729x709	https://cdn.webshopapp.com/shops/297312/files/437104940/tokyo-marui-saiga-12k-gbb-shotgun.jpg
+13.jpg	480x335	https://www.unlimitedairsoftshop.co.nz/cdn/shop/files/12k_2_480x480.jpg?v=1725406656
+14.png	700x700	https://cdn.webshopapp.com/shops/297312/files/437104941/700x700x2/tokyo-marui-saiga-12k-gbb-shotgun.jpg
+15.jpg	1800x1200	https://www.airsoftgi.com/images/TM-SAIGA-12_1.1.jpg
+16.jpg	1800x1200	https://www.airsoftgi.com/images/DR-TM-SAIGA-12_1.jpg
+17.jpg	601x420	https://www.unlimitedairsoftshop.co.nz/cdn/shop/files/12k_4_1024x1024.jpg?v=1725406656
+18.jpg	1800x1200	https://www.airsoftgi.com/images/TM-SAIGA-12_3.jpg
+19.jpg	1200x600	https://www.proairsoft.com/static/media/images/88/original/88bb83e1d429e6ef44cd28f88de87a90.jpg
+20.jpg	480x335	https://www.unlimitedairsoftshop.co.nz/cdn/shop/files/12k_7_480x480.jpg?v=1725406656
+21.jpg	1920x826	https://ctfirearmsauction.com/wp-content/uploads/2022/10/izhmash-saiga-12-12-ga-semi-auto-shotgun-165_2-scaled.jpg
+22.jpg	4032x1480	https://images.proxibid.com/AuctionImages/3176/244526/19.jpg
+23.jpg	480x335	https://www.unlimitedairsoftshop.co.nz/cdn/shop/files/12k_6_480x480.jpg?v=1725406656
+24.jpg	496x661	https://images.patrolbase.co.uk/products/19217/019217-026166_tokyo-marui-saiga-12k-shotgun_01.jpg?auto=format&w=496

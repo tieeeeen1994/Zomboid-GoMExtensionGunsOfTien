@@ -1,0 +1,18 @@
+# bing: Saiga 12 shotgun with drum magazine right side
+01.jpg	1800x1200	https://www.airsoftgi.com/images/ITP-B041-BK_1[1].jpg
+02.jpg	600x400	https://www.airsoftgi.com/images/imagecache/600x400_ITP-B041-FDE_3[1].jpg
+03.jpg	1000x1000	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/1000x/9df78eab33525d08d6e5fb8d27136e95/m/a/mag-561.jpg
+04.jpg	600x400	https://www.airsoftgi.com/images/imagecache/600x400_ITP-B041-FDE_4[1].jpg
+05.jpg	1800x1200	https://www.airsoftgi.com/images/ITP-B041-FDE_1[1].jpg
+06.jpg	1800x1200	https://www.airsoftgi.com/images/DR-TM-SAIGA-12-1_3.jpg
+07.jpg	400x400	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/400x/9df78eab33525d08d6e5fb8d27136e95/m/a/mag-561_a.jpg
+08.jpg	1000x1000	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/1000x/9df78eab33525d08d6e5fb8d27136e95/m/a/mag-560_a.jpg
+09.jpg	320x320	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/small_image/320x/9df78eab33525d08d6e5fb8d27136e95/m/a/mag-428-289.jpg
+10.jpg	300x300	https://academy.scene7.com/is/image/academy/10568964?$pdp-thumbnails-xl-ng$
+11.jpg	1800x1200	https://www.airsoftgi.com/images/ITP-B041-BK_2[1].jpg
+12.jpg	600x400	https://www.airsoftgi.com/images/imagecache/600x400_ITP-B041-FDE_2[1].jpg
+13.jpg	640x479	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/08/20/12336231_03_saiga_12_w_20rd_drum_mag_640.jpg
+14.jpg	740x740	https://tactgearzinc.com/cdn/shop/files/IMG_2715_740x.png?v=1736566877
+15.jpg	1080x720	https://tactgearzinc.com/cdn/shop/files/itp-b041-main_1800x1800.jpg?v=1736568584
+16.jpg	1280x853	https://static.wixstatic.com/media/53fa61_063c1bc58d1a4b49b0c1075d0551a715~mv2.jpg/v1/fill/w_1280,h_853,al_c,q_85,enc_avif,quality_auto/53fa61_063c1bc58d1a4b49b0c1075d0551a715~mv2.jpg
+17.jpg	1320x1320	https://academy.scene7.com/is/image/academy/10568964?$pdp-mobile-gallery-ng$

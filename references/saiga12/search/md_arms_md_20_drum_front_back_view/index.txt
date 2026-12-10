@@ -1,0 +1,25 @@
+# bing: MD Arms MD-20 drum front back view
+01.jpg	676x700	https://smallarmsreview.com/wp-content/uploads/2022/09/004-10.jpg
+02.jpg	700x408	https://smallarmsreview.com/wp-content/uploads/2022/09/003-11.jpg
+03.jpg	700x553	https://smallarmsreview.com/wp-content/uploads/2022/09/002-13.jpg
+04.jpg	640x853	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/07/19/12138656_01_md_20_saiga_drum_12_gauge_20_r_640.jpg
+05.jpg	700x310	https://smallarmsreview.com/wp-content/uploads/2022/09/006-8.jpg
+06.jpg	1280x720	https://i.ytimg.com/vi/7Kuj42OSNtY/maxresdefault.jpg
+07.jpg	900x675	http://forum.saiga-12.com/uploads/monthly_2021_02/849691752_MDArms.jpeg.90c75b8051cbacb793788ee4da754a21.jpeg
+08.jpg	550x512	https://p1.liveauctioneers.com/4207/140029/70967846_1_x.jpg?height=512&quality=70&version=1555033311
+09.jpg	1024x628	http://forum.saiga-12.com/uploads/gallery/monthly_2018_06/large.gallery_41785_956_889761.jpg.8d54ac884ee1c07d1cfcd8bc2aa2a0c0.jpg
+10.gif	300x335	https://akweapons.com/media/catalog/product/cache/721bf80a8426e2dd376d5586bfd33397/m/d/md-20_smoke_back.gif
+11.jpg	720x395	https://cdn-fastly.thefirearmblog.com/media/2024/05/15/14052418/md-arms-double-stack-saiga-magazine-patent.jpg?size=720x845&nocrop=1
+12.jpg	700x663	https://smallarmsreview.com/wp-content/uploads/2022/09/005-10.jpg
+13.jpg	300x335	https://akweapons.com/media/catalog/product/cache/721bf80a8426e2dd376d5586bfd33397/o/g/ogp_8306.jpg
+14.jpg	300x335	https://akweapons.com/media/catalog/product/cache/721bf80a8426e2dd376d5586bfd33397/o/g/ogp_8303.jpg
+15.jpg	650x366	https://lynxdefense.com/wp-content/uploads/2021/08/primary-arms-md-20-side-profile-650x366.jpg
+16.jpg	576x1024	https://lynxdefense.com/wp-content/uploads/2021/07/primary-arms-slx-md-25-576x1024.jpg
+17.jpg	800x600	http://forum.saiga-12.com/uploads/gallery/monthly_2018_06/large.gallery_7122_472_12355.jpg.95eb305b4f99c0eaf0675c4548d44f85.jpg
+18.jpg	300x300	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/10/09/12665796_03_saiga_12_20round_drums_640.jpg
+19.jpg	424x753	https://cdn-fastly.thefirearmblog.com/media/2024/05/15/14052412/md-arms-double-stack-saiga-magazine-patent.jpg?size=720x845&nocrop=1
+20.jpg	700x426	https://shootingindustry.com/wp-content/uploads/2020/12/SI0121-nps-primary-arms-SLX-MD-20-e1607726984355.jpg
+21.jpg	768x432	https://lynxdefense.com/wp-content/uploads/2021/08/primary-arms-md-20-no-riser-768x432.jpg
+22.jpg	480x360	https://i.ytimg.com/vi/E-psKPb_sTI/hqdefault.jpg
+23.png	1000x1019	https://ex-guard.com/wp-content/uploads/2023/12/MACK_MD-20-_GRAY.png
+24.jpg	1280x720	https://www.reloading-trade.eu/media/wysiwyg/youtube/YsXvr3ecwII-big.jpg

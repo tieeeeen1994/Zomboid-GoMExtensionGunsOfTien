@@ -1,0 +1,279 @@
+{
+  "SAIGA12": {
+    "muzzle": {
+      "offset": [
+        0.0,
+        0.395,
+        0.0241
+      ],
+      "rotate": [
+        -90.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.3793,
+        0.0241
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "magazine": {
+      "offset": [
+        0.0,
+        0.1333,
+        0.0048
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bolt_fired": {
+      "offset": [
+        0.0,
+        -0.0603,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rail_up": {
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "scope": {
+      "offset": [
+        0.0,
+        0.076,
+        0.0525
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stock": {
+      "offset": [
+        0.0103,
+        -0.0121,
+        0.0121
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stock_folded": {
+      "offset": [
+        0.0103,
+        -0.0121,
+        0.0121
+      ],
+      "rotate": [
+        12.0,
+        0.0,
+        180.0
+      ]
+    },
+    "world": {
+      "offset": [
+        0.0186,
+        0.1206,
+        0.0
+      ],
+      "rotate": [
+        180.0,
+        0.0,
+        180.0
+      ]
+    }
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the pistol grip (photo L 655, H 60)",
+    "magazine": "our 12GMagazine5_SAIGA12 / 12GMagazine8_SAIGA12 / 12GMagazine20_SAIGA12 (the drum), origin at the front of the lips",
+    "canon": "the thread protector's rear face on the bore: muzzle parts are drawn over the protector from here",
+    "stock": "SAIGA12_STOCK, origin at its hinge pin; stock_folded turns it a half turn onto the left side",
+    "bolt_fired": "SAIGA12_BOLT (the carrier and its handle) back 100 mm",
+    "mount": "SAIGA12_MOUNT (GoM's AK_Mount drawn as the gun's own) in the gun's space at rail_up; scope = its seat"
+  },
+  "_extras": {
+    "photo_origin_mm": [
+      655.0,
+      60.0
+    ],
+    "bore_mm": 100.0,
+    "k": 0.000603,
+    "half_width_mm": 16.5,
+    "stock_pivot_mm": [
+      675.0,
+      80.0
+    ],
+    "hinge_x_mm": 17.0,
+    "mag_origin_mm": [
+      434.0,
+      68.0
+    ],
+    "photo": {
+      "file": "references/saiga12/r1_saygakz_right.jpg",
+      "x0": 1756.0,
+      "y0": 591.0,
+      "s": 1.8516,
+      "size": [
+        1800,
+        1473
+      ]
+    }
+  },
+  "_bounds": {
+    "SAIGA12_BODY": {
+      "min": [
+        -0.0145,
+        -0.0154,
+        -0.0616
+      ],
+      "max": [
+        0.0145,
+        0.395,
+        0.0504
+      ],
+      "tris": 6286
+    },
+    "SAIGA12_BOLT": {
+      "min": [
+        -0.0229,
+        0.0663,
+        0.0271
+      ],
+      "max": [
+        -0.0038,
+        0.1357,
+        0.0444
+      ],
+      "tris": 244
+    },
+    "SAIGA12_STOCK": {
+      "min": [
+        -0.0218,
+        -0.1416,
+        -0.0485
+      ],
+      "max": [
+        0.0027,
+        0.0036,
+        0.013
+      ],
+      "tris": 3084
+    },
+    "SAIGA12_MOUNT": {
+      "min": [
+        -0.0054,
+        0.0193,
+        0.0109
+      ],
+      "max": [
+        0.019,
+        0.1001,
+        0.0525
+      ],
+      "tris": 268
+    },
+    "12GMagazine5_SAIGA12": {
+      "min": [
+        -0.0093,
+        -0.0488,
+        -0.0853
+      ],
+      "max": [
+        0.0093,
+        0.0245,
+        0.0048
+      ],
+      "tris": 708
+    },
+    "12GMagazine8_SAIGA12": {
+      "min": [
+        -0.0093,
+        -0.049,
+        -0.1204
+      ],
+      "max": [
+        0.0093,
+        0.0446,
+        0.0183
+      ],
+      "tris": 1236
+    },
+    "12GMagazine20_SAIGA12": {
+      "min": [
+        -0.0645,
+        -0.0488,
+        -0.1148
+      ],
+      "max": [
+        0.0645,
+        0.0295,
+        0.0048
+      ],
+      "tris": 2056
+    }
+  },
+  "_mag_prop2": {
+    "12GMagazine5_SAIGA12": {
+      "offset": [
+        0.0546,
+        0.0594,
+        -0.0017
+      ],
+      "rotate": [
+        -86.2737,
+        31.4012,
+        -93.4148
+      ]
+    },
+    "12GMagazine8_SAIGA12": {
+      "offset": [
+        0.0495,
+        0.0564,
+        -0.002
+      ],
+      "rotate": [
+        -86.2737,
+        31.4012,
+        -93.4148
+      ]
+    },
+    "12GMagazine20_SAIGA12": {
+      "offset": [
+        0.0591,
+        0.0679,
+        -0.0011
+      ],
+      "rotate": [
+        -86.2737,
+        31.4012,
+        -93.4148
+      ]
+    }
+  }
+}

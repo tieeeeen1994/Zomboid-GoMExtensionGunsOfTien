@@ -17,6 +17,8 @@ RateOfFire.RegisterMultipleWeapons({
     [M .. "MDR223"] = { rpm = 600, enableSpread = true },
     [M .. "MDR308"] = { rpm = 600, enableSpread = true },
     [M .. "MK11"] = { rpm = 600, enableSpread = true },
+    -- the semi-automatic shotgun (GoM's Benelli M4 and SPAS-12: no automatic spread)
+    [M .. "SAIGA12"] = { rpm = 600, enableSpread = false },
     -- bolt-action rifles (GoM's M24, Mosin)
     [M .. "SV98"] = { rpm = 600, enableSpread = true },
     [M .. "SV99"] = { rpm = 600, enableSpread = true },

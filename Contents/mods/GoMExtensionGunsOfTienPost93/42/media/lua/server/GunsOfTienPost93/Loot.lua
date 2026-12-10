@@ -165,6 +165,9 @@ local a91m = kit({ M .. "A91M" }, { "MarzGuns.762x39Magazine30" }, { "MarzGuns.7
 local a91mProto = kit({ M .. "A91MPROTO" }, { M .. "762x54Magazine20_SV98" }, { "MarzGuns.762x54_Box" })
 -- the AN-94 with GoM's AK-74 30 and 5.45 box, as the Groza-2
 local an94 = kit({ M .. "AN94" }, { "MarzGuns.545x39Magazine30_Bakelite" }, { "MarzGuns.545x39_Box" })
+-- the Saiga-12K with its five or eight round magazines and GoM's buckshot
+local saiga12 = kit({ M .. "SAIGA12" }, { M .. "12GMagazine5_SAIGA12", M .. "12GMagazine8_SAIGA12" },
+    { "MarzGuns.12Gauge_Box_Buckshot" })
 -- the ASh-12 with its 20 and the PS-12 box (its rounds loot only with the gun: CLAUDE.md "12.7x55mm for the ASh-12.7")
 local ash12 = kit({ M .. "ASH12" }, { M .. "127x55Magazine20_ASH12" }, { M .. "127x55_Box" })
 -- the Kedr with its magazines and the main mod's 9x18mm box (the round has no loot of its own)
@@ -233,6 +236,7 @@ local GUNS = {
     { RUSSIAN_RIFLE, a91m, 6, 6 }, { MERC_RIFLE, a91m, { 2, 4 }, { 4, 8 } },
     { RUSSIAN_RIFLE, a91mProto, 6, 6 }, { MERC_RIFLE, a91mProto, { 2, 4 }, { 4, 8 } },
     { RUSSIAN_RIFLE, an94, 6, 6 }, { MERC_RIFLE, an94, { 2, 4 }, { 4, 8 } },
+    { RUSSIAN_RIFLE, saiga12, 6, 6 }, { MERC_RIFLE, saiga12, { 2, 4 }, { 4, 8 } },
     -- the ASh-12's boxes hold 10: twice the boxes, the same rounds as the others
     { RUSSIAN_RIFLE, ash12, 6, 12 }, { MERC_RIFLE, ash12, { 2, 4 }, { 8, 16 } },
     -- the Bizon family, rifle-held and two-handed (user, 2026-11-27): with the Russian guns, as the 9A-91 (never with
@@ -247,6 +251,7 @@ local GUNS = {
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "57x28Magazine30_FIVESEVEN", M .. "57x28_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "46x30Magazine40_UCP", M .. "46x30_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "762x51Magazine50_SCARH", "MarzGuns.762x51_Box"), nil, 2 },
+    { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "12GMagazine20_SAIGA12", "MarzGuns.12Gauge_Box_Buckshot"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "45Magazine30_GLOCK21", "MarzGuns.45_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "9x19Magazine33_GLOCK", "MarzGuns.9x19_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "9x19Magazine40_GLOCK", "MarzGuns.9x19_Box"), nil, 2 },
@@ -308,7 +313,7 @@ local EXTENDED_GUNS = {
     { CRIME_RIFLE, groza4, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, a91, { 2, 4 }, { 2, 4 } },
     { CRIME_RIFLE, a91m, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, a91mProto, { 2, 4 }, { 2, 4 } },
     { CRIME_RIFLE, an94, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, ash12, { 2, 4 }, { 4, 8 } },     -- ASh-12: boxes of 10
-    { CRIME_RIFLE, ump45, { 2, 4 }, { 2, 4 } },
+    { CRIME_RIFLE, ump45, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, saiga12, { 2, 4 }, { 2, 4 } },
     -- criminals with the Bizon family, as with the 9A-91 and A-91M
     { CRIME_RIFLE, bizon, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, bizon201, { 2, 4 }, { 2, 4 } },
     { CRIME_RIFLE, bizon207, { 2, 4 }, { 2, 4 } }, { CRIME_RIFLE, vityaz, { 2, 4 }, { 2, 4 } },
