@@ -4,6 +4,13 @@ Open work on GoM Extension: Guns of Tien and its Post-93 sub-mod. Finished featu
 working once played. Design: `docs/design.md` (main mod), `docs/post93_design.md` (Post-93). Findings: `CLAUDE.md`.
 Shelved: resizing Guns of Marz's guns, `docs/gom_gun_scale.md`.
 
+## Parked
+
+- [ ] **Build 42.23 manual chambering vs Gunworks** (parked by the user 2026-12-11; CLAUDE.md "Build 42.23 manual
+      chambering vs Gunworks"): Guns of Marz bolt, lever and pump guns get vanilla's chamber step instead of the rack
+      after a reload in MP at Reloading 5+, and the Gunworks-profiled vanilla guns offer Chamber round; both skip
+      Gunworks' AmmoList. Revisit when 42.23 goes stable or Gunworks updates: report upstream, or the GoMFixes stopgap.
+
 ## Next guns (locked 2026-11-23, in this order)
 
 Picked by the user from their wish list. Releases ship two or more guns each.
