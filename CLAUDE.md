@@ -1388,6 +1388,43 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   "Vector SDP"); `scripts/post93/build_ps90.py`, `render_ps90.py`, `make_ps90_art.py` (section "PS90 Carbine"); `scripts/build_p90std.py`,
   `render_p90std.py`, `make_p90std_art.py` (the main mod's P90, section "P90 with its ring sight").
 
+## Build 42.23 manual chambering vs Gunworks (parked, 2026-12-11; user: leave the Gunworks problems alone for now)
+
+Traced in 42.23.0-RC4 (Steam build 27293642; decompile in the modding hub, `<hub>/42.23`), code reading only, nothing
+played. 42.23 adds vanilla's own "chamber a round" (`shared/TimedActions/ISChamberRound.lua`): it takes one loose round
+from the inventory (`RemoveOneOf(gun:getAmmoType():getItemKey())`) and sets `setRoundChambered(true)` without touching the
+gun's ammo count, where `ISRackFirearm:rackBullet` takes the chamber round out of the gun's own tube or magazine
+(`setCurrentAmmoCount(count - 1)`). So it is a "+1" top-off: a full tube plus one in the chamber. Offered by the
+`CHAMBER_ROUND` key (unbound by default), the radial slice `CChamberRound` and the inventory option `onChamberRound`,
+all gated by `HandWeapon.canChamberRound()` = has a chamber, none chambered, `getChamberRoundType()` not NONE (script key
+`chamberRoundType`, set on seven vanilla guns: Pistol, Pistol2, Pistol3, AssaultRifle, AssaultRifle2, JS14_Rifle,
+TrapperCarbine). And with no gate on the type: `ISReloadWeaponAction:perform` (~156, client) and `loadAmmo` (~256)
+queue `ISChamberRound` instead of `ISRackFirearm` after a reload at Reloading >= 5 for an `isRackAfterShoot` gun when
+its ammo is carried; below 5 the rack as before.
+
+Two problems for Gunworks guns, both left for now (Gunworks / Guns of Marz to fix; a GoT stopgap was offered and not
+taken):
+- **Guns of Marz bolt, lever and pump guns** (bullet-fed, `RackAfterShoot = true`, no `chamberRoundType`: MOSIN, M24,
+  M1903, REMINGTON_700, MODEL_70, W1894, M1895, W1887, W1873 and carbine, MOSSBERG_590, TRENCHGUN, REMINGTON_870) get
+  the chamber step after a reload in multiplayer, at Reloading 5+, when that gun's script ammo is carried. Gunworks' `perform` wrapper calls vanilla's
+  (ReloadAnimHooks.lua ~621-634); its own `loadAmmo` override queues only `ISRackFirearm` (CustomSystemHooks.lua
+  ~568-650), so single player is not hit. The step plays no animation (`setActionAnim("")` for type NONE), adds the
+  round without a `modData.AmmoList` entry, and Gunworks' rack rules (`vanillaQueuesRack`, Rules.lua ~465-477;
+  `unwantedRacks`, ~596-600 / 645-650) expect the rack that never comes: an `unwantedRacks` mark set for it is never
+  used up and later drops a real rack. The bolt-open flag a rack would clear may stay set (not traced to the end).
+  Tien's Ammo Bags' Reload All on those guns is hit the same way (its notes, MagazineBag_Core.lua).
+  The stopgap offered: wrap vanilla's `ISChamberRound:new` (not Gunworks) to return `ISRackFirearm:new(chr, gun)` for
+  a gun with a `ReloadAnim.GetHandlerForGun` profile; those guns would then lose the +1 until Gunworks supports it.
+  Not for vanilla's own rack-after-shot guns (shotgun, hunting rifle, MSRs): they lack a chamber animation but gain
+  the real +1 round.
+- **The seven vanilla guns above that Guns of Marz keeps on Gunworks ammo profiles** (ItemPatcher.lua ~17-24) now offer
+  Chamber round in the radial, the inventory menu and on the key. It loads a loose round of the script ammo type with no
+  AmmoList entry. A rack is no substitute (it feeds from the magazine). Needs Gunworks support, or Guns of Marz hiding the
+  option for its guns.
+- Don't give GoT guns `chamberRoundType` until Gunworks supports `ISChamberRound` (same AmmoList bypass). The new 42.23
+  script keys `AttachSound` / `DetachSound` / `ImpactSound` would give hotbar attach sounds, but an unknown key on 42.22
+  lands in every item's `defaultModData` (42.22 Item.java ~2991-3005): only through `DoParam` when running on 42.23.
+
 ## Status and how to continue
 
 See `TODO.md` (open work only; built features are taken as working once played). In short: both mods' code is written and syntax-checked; the Workshop item was last uploaded
