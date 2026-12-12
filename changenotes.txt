@@ -7,7 +7,9 @@ Two more guns in the Post-93 add-on:
 Cheek pads and risers, fitted with a screwdriver: with a magnified scope each shortens the aiming time by 5 and raises the hit chance by 3%. One design per family of guns:
 - Lace-On Leather Cheek Pad (the M1D Garand's): Mosin-Nagant, M1 Garand, M1903, M14, SKS.
 - UP-1 Cheek Riser (the Russian clamp-on riser): AK-47, AK-74, RPK, RPK-74, RPD.
-- HK Cheek Piece: MP5A2, G3. P90 Cheek Riser: P90 TR. AUG Cheek Rest: every AUG.
+- HK Cheek Piece (HK's moulded clip-on piece): MP5A2, G3.
+- P90 Cheek Riser (a cap on the butt with an M-LOK slot): P90 TR.
+- AUG Cheek Rest (a polymer riser with two adjuster knobs): every AUG.
 Found beside the scopes (the UP-1 with the Russian attachments). Guns with a cheek rest in their stock (PS90, SV-98, Mk 14, MDRx .223 and .308, PSG-1) get the same bonus with a magnified scope. Sawing off a stock hands its pad back.
 Guns of Marz's shell holder (fire 40% faster) now also fits the Remington 870, Mossberg 590 and Trench Gun stocks, and is sometimes found on them.
 AN-94: its side mount and optics sit further forward over the receiver.
