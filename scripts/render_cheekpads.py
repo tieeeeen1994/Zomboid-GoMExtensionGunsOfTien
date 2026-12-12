@@ -43,7 +43,7 @@ def load(path, texture, keep=None):
     nt.links.new(t.outputs[0], nt.nodes["Principled BSDF"].inputs[0])
     objs = []
     for o in set(bpy.data.objects) - before:
-        if keep and o.name not in keep:
+        if keep and o.name.lower() not in {k.lower() for k in keep}:
             bpy.data.objects.remove(o)
             continue
         o.data.materials.clear()
@@ -98,11 +98,20 @@ def main():
         if ONLY and gun not in ONLY:
             continue
         mm = info["mm"]
-        g = load(info["fbx"], info["tex"])
+        # only this gun's nodes: GunsOfTien_RPK.fbx holds the RPK and the RPK-74 in one place, and until 2026-12-12
+        # both were drawn, the RPK-74 body z-fighting through the RPK's wood in a camo of grey (the user asked)
+        base = info["node"][:-4]
+        g = load(info["fbx"], info["tex"], keep={base + s for s in ("BODY", "BOLT", "BIPOD_FOLDED")})
         pad = load(os.path.join(MEDIA, "models_X/weapons/parts/GunsOfTien_CheekPads.fbx"),
                    os.path.join(MEDIA, "textures/weapons/GunsOfTien/CHEEKPADS.png"),
                    keep={info["pad_node"]})
         c = Vector(info["centre"])
+        lo, hi = info["gun_bounds"]
+        if info.get("upside"):                       # a model drawn upside down (the P90 TR): shown the right way up
+            for o in g + pad:
+                o.matrix_world = Matrix.Rotation(math.pi, 4, 'Y') @ o.matrix_world
+            c = Vector((-c.x, c.y, -c.z))
+            lo, hi = [-hi[0], lo[1], -hi[2]], [-lo[0], hi[1], -lo[2]]
         w_mm, h_mm = 260, 130
         cheek, right = (-1, 0, 0), (1, 0, 0)       # (-1, 0, 0): the camera at +x, on the cheek side
         show_only(g + pad)
@@ -115,9 +124,8 @@ def main():
         render(f"{gun}_q_right_above", (0.6, 0.45, -0.55), c, 230 * mm, 1500, 1000)
         render(f"{gun}_top", (0, 0, -1), c, 260 * mm, 1500, 700)
         render(f"{gun}_back", (0, 1, 0), c, 130 * mm, 800, 900)
-        lo, hi = info["gun_bounds"]
         render(f"{gun}_whole_cheek", cheek, Vector((0.0, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2)),
-               (hi[1] - lo[1]) * 1.06, 2000, 500)
+               max(hi[1] - lo[1], 4 * (hi[2] - lo[2])) * 1.06, 2000, 500)     # a short, tall gun (P90) fits too
         show_only(g)
         render(f"{gun}_bare_cheek", cheek, c, w_mm * mm, int(w_mm * PX_MM), int(h_mm * PX_MM))
         for o in g + pad:

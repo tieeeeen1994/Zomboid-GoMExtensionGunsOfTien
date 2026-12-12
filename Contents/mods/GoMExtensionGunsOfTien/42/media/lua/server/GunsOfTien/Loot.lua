@@ -130,8 +130,8 @@ local LISTS = {
     -- cheek pads (CheekPads.lua) beside the magnified scopes they go with: gun stores, hunting lockers, garages,
     -- army storage (GoM's ItemInsertion.lua), one more choice in the scope list
     { "MarzWeapons/OnCreate/ItemSpawnerTable", "ItemSpawnerMap", "MarzGuns.World_Optics_Magnified_Spawner",
-        { "GunsOfTien.Leather_Cheek_Pad", "GunsOfTien.Cartridge_Cuff", "GunsOfTien.Shell_Holder_Cheek_Pad",
-          "GunsOfTien.Nylon_Cheek_Rest", "GunsOfTien.AR_Cheek_Riser", "GunsOfTien.HK_Cheek_Piece",
+        { "GunsOfTien.Leather_Cheek_Pad",
+          "GunsOfTien.HK_Cheek_Piece",
           "GunsOfTien.P90_Cheek_Riser", "GunsOfTien.AUG_Cheek_Rest" } },
     -- the UP-1 riser with GoM's Russian attachments (PSO-1, PBS-1, AK mount)
     { "MarzWeapons/OnCreate/ItemSpawnerTable", "ItemSpawnerMap", "MarzGuns.World_Russian_Attachment_Spawner",

@@ -9,9 +9,9 @@ CC BY-SA 3.0, levelled by 10.4 degrees; "Soviet RPK-74.JPEG", left side, public 
 - the barrel: 590 mm against the AK's 415, so everything ahead of the gas block (the bare barrel, the cleaning rod,
   the front sight block, the muzzle) moves 175 mm forward and the barrel and rod stretch over the gap. The RPK-74's
   muzzle device is short (1060 mm overall against the AK-74's 943 + 175): the AK-74's brake is squeezed to MUZZLE_74.
-- the club-foot stock: GoM's AK stock is sliced every STOCK_STEP mm along its length and each slice's heights
-  mapped from the AK's outline to the RPK's (STOCK_PROFILE, measured on the levelled RPK photo, mm against the bore,
-  over the stock's length), so the stock keeps GoM's UVs and wood.
+- the club-foot stock: GoM's AK stock replaced by a loft of rounded sections every STOCK_STEP mm on the RPK's outline
+  (STOCK_TOP / STOCK_BOTTOM, measured on the levelled RPK photo, mm against the bore, over the stock's length), GoM's
+  widest width, painted flat from a clean patch of GoM's own wood (stock()).
 - the folding bipod clamped behind the front sight block (new geometry, textured from each gun's bare barrel steel),
   two nodes in the gun's space (drawn at the origin, GoM's M60 way and our M249's): folded back under the barrel, or
   deployed with the legs splayed.
@@ -59,10 +59,13 @@ STRETCH = 175.0                 # RPK barrel 590 mm, AK 415 (Wikipedia)
 STOCK_STEP = 4.0                # mm between stock slices
 # Per gun: GoM's model, ours, everything ahead of `cut` (mm from the grip) moves STRETCH forward; the front sight
 # block's rear (bipod clamp behind it); the steel patch of GoM's texture the bipod is painted from (u0, v0, u1, v1:
-# the AK-47's bare barrel strip, the AK-74's barrel band)
+# the AK-47's bare barrel strip, the AK-74's barrel band); the clean patch of GoM's wood (AK-47) or plum polymer (AK-74)
+# the stock is painted from (read on the texture, 2026-12-12: 32 x 28 texels of wood ahead of a knot, 47 x 44 of polymer)
 GUNS = {
-    "RPK": {"gom": "AK47", "cut": 565.0, "sight": 599.0, "steel": (1 / 256, 0.47, 15 / 256, 0.98)},
-    "RPK74": {"gom": "AK74", "cut": 565.0, "sight": 596.0, "steel": (95 / 256, 0.84, 250 / 256, 0.90)},
+    "RPK": {"gom": "AK47", "cut": 565.0, "sight": 599.0, "steel": (1 / 256, 0.47, 15 / 256, 0.98),
+            "wood": (150 / 256, 1 - 142 / 256, 182 / 256, 1 - 114 / 256)},
+    "RPK74": {"gom": "AK74", "cut": 565.0, "sight": 596.0, "steel": (95 / 256, 0.84, 250 / 256, 0.90),
+              "wood": (9 / 256, 1 - 98 / 256, 56 / 256, 1 - 54 / 256)},
 }
 MUZZLE_74 = (621.0, 0.45)       # the AK-74 brake ahead of 621 mm squeezed to 45 % (38 mm, the RPK-74's short device)
 # The RPK's stock, measured on the levelled photo: (t, height in mm against the bore), t = 0 at the receiver's rear,
@@ -170,48 +173,64 @@ def bore_z(bm):
     return (min(zs) + max(zs)) / 2.0, (max(zs) - min(zs)) / 2.0
 
 
-def stock(bm, bore):
-    """Slice GoM's stock and map every slice's heights onto the club-foot outline."""
+STOCK_RING = 20                 # points round a stock section (a rounded rectangle, superellipse exponent STOCK_ROUND)
+STOCK_ROUND = 0.35
+
+
+def stock(bm, bore, spec):
+    """GoM's stock replaced by a loft of rounded sections on the club-foot outline, GoM's widest width.
+    Until 2026-12-12 GoM's stock was sliced and each slice's heights stretched onto the outline: the AK's wrist
+    detail folded into creases and its UVs stretched the wood up to twice as tall (the user: "the RPK texture
+    looks terrible"). Now every face is painted flat from one clean patch of GoM's wood (spec["wood"]) at one
+    density: u along the stock, v down from the comb (the grain follows the comb), the comb and belly by width; the
+    butt from the steel patch."""
     parts = [c for c in islands(bm) if max(gy(v) for v in c) < 12.0 and min(gy(v) for v in c) < -150.0]
     verts = {v for c in parts for v in c}
     y_front = max(gy(v) for v in verts)
     y_rear = min(gy(v) for v in verts)
-    geom = list(verts) + list({e for v in verts for e in v.link_edges}) + list({f for v in verts for f in v.link_faces})
-    y = y_rear + STOCK_STEP
-    while y < y_front - 1.0:
-        res = bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-7, plane_co=(0.0, y * R, 0.0), plane_no=(0.0, 1.0, 0.0))
-        geom = list(set(geom) | set(res["geom"]) | set(res["geom_cut"]))
-        y += STOCK_STEP
-    bm.verts.ensure_lookup_table()
-    verts = [g for g in geom if isinstance(g, bmesh.types.BMVert)]
-    # the AK's outline per slice: lowest and highest vertex within half a step
-    cols = {}
-    for v in verts:
-        k = round((gy(v) - y_rear) / STOCK_STEP)
-        lo, hi = cols.get(k, (1e9, -1e9))
-        cols[k] = (min(lo, gz(v)), max(hi, gz(v)))
-    keys = sorted(cols)
-    # GoM's AK-47 butt is slanted (bottom corner 18 mm ahead of the top): behind the bottom corner a slice cuts the
-    # rear face, so its outline is taken where the slant starts (else the face folds onto the new bottom line)
-    z_min = min(gz(v) for v in verts)
-    y_slant = min(gy(v) for v in verts if gz(v) < z_min + 2.0)
+    # one width, GoM's widest: its stock steps between 11.4 and 13 mm half-width, and each step lit as a band
+    half_w = max(abs(v.co.x) / R for v in verts)
+    bmesh.ops.delete(bm, geom=list(verts), context='VERTS')
+    n = max(2, round((y_front - y_rear) / STOCK_STEP))
+    rings, prof = [], []
+    for i in range(n + 1):
+        y = y_rear + (y_front - y_rear) * i / n
+        t = (y_front - y) / (y_front - y_rear)
+        top, bot, w = bore + lerp_profile(STOCK_TOP, t), bore + lerp_profile(STOCK_BOTTOM, t), half_w
+        ring = []
+        for j in range(STOCK_RING):
+            a = 2 * math.pi * j / STOCK_RING
+            c, s = math.cos(a), math.sin(a)
+            x = math.copysign(abs(c) ** STOCK_ROUND, c) * w
+            z = (top + bot) / 2 + math.copysign(abs(s) ** STOCK_ROUND, s) * (top - bot) / 2
+            ring.append(bm.verts.new((x * R, y * R, -z * R)))
+        rings.append(ring)
+        prof.append((y, top, w))
+    sides = []
+    for r0, r1 in zip(rings, rings[1:]):
+        for j in range(STOCK_RING):
+            sides.append(bm.faces.new((r0[j], r0[(j + 1) % STOCK_RING], r1[(j + 1) % STOCK_RING], r1[j])))
+    butt = bm.faces.new(rings[0][::-1])
+    front = bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=sides + [butt, front])
+    uv = bm.loops.layers.uv.active
+    u0, v0, u1, v1 = spec["wood"]
+    w_max = max(w for _, _, w in prof)
+    depth = max(top - (bore + lerp_profile(STOCK_BOTTOM, (y_front - y) / (y_front - y_rear))) for y, top, _ in prof)
 
-    def outline(yv):
-        k = (max(yv, y_slant) - y_rear) / STOCK_STEP
-        k0 = max(keys[0], min(keys[-1], math.floor(k)))
-        k1 = min(keys[-1], k0 + 1)
-        a, b = cols[k0], cols.get(k1, cols[k0])
-        f = min(max(k - k0, 0.0), 1.0)
-        return a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
-
-    for v in verts:
-        yv, zv = gy(v), gz(v)
-        t = (y_front - yv) / (y_front - y_rear)
-        lo, hi = outline(yv)
-        nlo, nhi = bore + lerp_profile(STOCK_BOTTOM, t), bore + lerp_profile(STOCK_TOP, t)
-        f = min(max((zv - lo) / ((hi - lo) or 1.0), 0.0), 1.0)     # no spikes where a slice is thin
-        set_gyz(v, z=nlo + (nhi - nlo) * f)
-    return y_front, y_rear
+    def comb(y):
+        k = min(max((y - y_rear) / (y_front - y_rear) * n, 0.0), n - 1e-9)
+        i = int(k)
+        return prof[i][1] + (prof[i + 1][1] - prof[i][1]) * (k - i)
+    for f in sides + [front]:
+        f.smooth = True
+        flat = abs(f.normal.z) > abs(f.normal.x)                 # comb or belly (raw z is game -z)
+        for loop in f.loops:
+            x, y, z = loop.vert.co.x / R, gy(loop.vert), gz(loop.vert)
+            fu = (y - y_rear) / (y_front - y_rear)
+            fv = (x + w_max) / (2 * w_max) if flat else (comb(y) - z) / depth
+            loop[uv].uv = (u0 + (u1 - u0) * fu, v1 - (v1 - v0) * min(max(fv, 0.0), 1.0))
+    paint(bm, uv, spec["steel"], [butt])
 
 
 def lengthen(bm, spec, gun):
@@ -516,7 +535,7 @@ def main():
         bm.from_mesh(body.data)
         bm.verts.ensure_lookup_table()
         bore, barrel_r = bore_z(bm)
-        stock(bm, bore)
+        stock(bm, bore, spec)
         move_trigger(bm, TRIGGER_MOVE[gun])
         lengthen(bm, spec, gun)
         muzzle_y = max(gy(v) for v in bm.verts if abs(gz(v) - bore) < barrel_r + 1.0)

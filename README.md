@@ -151,7 +151,8 @@ vz. 82, the Kiparis, the PM-63 RAK, the APS Stechkin and Post-93's PP-91 Kedr th
   CAR-15, XM177, AR-15, SKS and M1 Garand show their bolt held open after the last round (it was drawn closed while
   the gun counted as open); the AA-12's side rails,
   lights and lasers and the G36's bipod are drawn (they were fitted invisibly), the M16A2 takes the AimRight laser its
-  loot already gave it, and the PSG-1 and SVD the Stub, MKC and MK2 foregrips theirs gave them; the bipod no longer fits the G36C, M4A1, XM177 or the MP5s (it overlapped the foregrip or had
+  loot already gave it, and the PSG-1 and SVD the Stub, MKC and MK2 foregrips theirs gave them; the shell holder
+  also fits the Remington 870, Mossberg 590 and Trench Gun stocks (sometimes found on them); the bipod no longer fits the G36C, M4A1, XM177 or the MP5s (it overlapped the foregrip or had
   no room), and a bipod already fitted on one comes off and lies beside the gun (sandbox option Update Parts on Saved
   Guns, on by default, which also swaps the old 9mm SMG mount and fits the ASh-12's side rails on one found before 3.30.1; off once a world has been played through saves the
   checks)

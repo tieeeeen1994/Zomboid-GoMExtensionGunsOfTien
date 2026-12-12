@@ -26,58 +26,6 @@ module GunsOfTien {
         CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }
 
-    item Cartridge_Cuff {
-        DisplayCategory  = WeaponPart,
-        ItemType         = base:weaponpart,
-        Icon             = GunsOfTien_Cartridge_Cuff,
-        Weight           = 0.25,
-        WeightModifier   = 0.25,
-        MountOn          = MarzGuns.W1894;MarzGuns.M1895;MarzGuns.W1873;MarzGuns.W1873_CARBINE;MarzGuns.MODEL_70;MarzGuns.REMINGTON_700,
-        PartType         = Cheekpad,
-        WorldStaticModel = GunsOfTien.CHEEKPAD_CUFF_W1894,
-        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
-        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
-    }
-
-    item Shell_Holder_Cheek_Pad {
-        DisplayCategory  = WeaponPart,
-        ItemType         = base:weaponpart,
-        Icon             = GunsOfTien_Shell_Holder_Cheek_Pad,
-        Weight           = 0.35,
-        WeightModifier   = 0.35,
-        MountOn          = MarzGuns.REMINGTON_870;MarzGuns.MOSSBERG_590;MarzGuns.TRENCHGUN;MarzGuns.DOUBLEBARREL;MarzGuns.STEVENS_555;MarzGuns.TOZ34,
-        PartType         = Cheekpad,
-        WorldStaticModel = GunsOfTien.CHEEKPAD_SHELL_REMINGTON_870,
-        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
-        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
-    }
-
-    item Nylon_Cheek_Rest {
-        DisplayCategory  = WeaponPart,
-        ItemType         = base:weaponpart,
-        Icon             = GunsOfTien_Nylon_Cheek_Rest,
-        Weight           = 0.25,
-        WeightModifier   = 0.25,
-        MountOn          = MarzGuns.M24;MarzGuns.MINI_14;GunsOfTien.AC556;MarzGuns.CAMP_CARBINE;MarzGuns.FAL,
-        PartType         = Cheekpad,
-        WorldStaticModel = GunsOfTien.CHEEKPAD_NYLON_M24,
-        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
-        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
-    }
-
-    item AR_Cheek_Riser {
-        DisplayCategory  = WeaponPart,
-        ItemType         = base:weaponpart,
-        Icon             = GunsOfTien_AR_Cheek_Riser,
-        Weight           = 0.12,
-        WeightModifier   = 0.12,
-        MountOn          = MarzGuns.M16A1;MarzGuns.M16A2;MarzGuns.M16A3;MarzGuns.M16A2_M203;MarzGuns.AR15;GunsOfTien.SR25;GunsOfTienPost93.MK11,
-        PartType         = Cheekpad,
-        WorldStaticModel = GunsOfTien.CHEEKPAD_AR_M16A1,
-        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
-        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
-    }
-
     item HK_Cheek_Piece {
         DisplayCategory  = WeaponPart,
         ItemType         = base:weaponpart,

@@ -1071,25 +1071,19 @@ CHEEKPADS = {
     'UP1_Cheek_Riser': ('UP-1 Cheek Riser', 0.25, 'UP1', {'AK47': 'MarzGuns.AK47', 'AK74': 'MarzGuns.AK74',
                                                          'RPK': 'GunsOfTien.RPK', 'RPK74': 'GunsOfTien.RPK74',
                                                          'RPD': 'GunsOfTien.RPD'}),
-    # a Tourbon-style leather cartridge cuff for the lever guns and sporting bolt rifles
-    'Cartridge_Cuff': ('Leather Cartridge Cuff', 0.25, 'CUFF', {
-        'W1894': 'MarzGuns.W1894', 'M1895': 'MarzGuns.M1895', 'W1873': 'MarzGuns.W1873',
-        'W1873_CARBINE': 'MarzGuns.W1873_CARBINE', 'MODEL_70': 'MarzGuns.MODEL_70',
-        'REMINGTON_700': 'MarzGuns.REMINGTON_700'}),
-    # the shotgun's leather shell holder cheek pad (five shells in loops)
-    'Shell_Holder_Cheek_Pad': ('Shell Holder Cheek Pad', 0.35, 'SHELL', {
-        'REMINGTON_870': 'MarzGuns.REMINGTON_870', 'MOSSBERG_590': 'MarzGuns.MOSSBERG_590',
-        'TRENCHGUN': 'MarzGuns.TRENCHGUN', 'DOUBLEBARREL': 'MarzGuns.DOUBLEBARREL',
-        'STEVENS_555': 'MarzGuns.STEVENS_555', 'TOZ34': 'MarzGuns.TOZ34'}),
-    # a Cordura cheek rest with foam inserts and a magazine pouch
-    'Nylon_Cheek_Rest': ('Nylon Cheek Rest', 0.25, 'NYLON', {
-        'M24': 'MarzGuns.M24', 'MINI_14': 'MarzGuns.MINI_14', 'AC556': 'GunsOfTien.AC556',
-        'CAMP_CARBINE': 'MarzGuns.CAMP_CARBINE', 'FAL': 'MarzGuns.FAL'}),
+    # no pad on the shotguns: Guns of Marz's own Shellholder sits on their stocks (GoMAttachments.lua); none on the
+    # lever guns, Model 70 or Remington 700 for now (the cartridge cuff was dropped; TODO.md "Cheek pads"; user,
+    # 2026-12-12)
+    # a Cordura cheek rest with foam inserts and a magazine pouch: taken out until it is fixed (TODO.md "Cheek pads")
+    # 'Nylon_Cheek_Rest': ('Nylon Cheek Rest', 0.25, 'NYLON', {
+    #     'M24': 'MarzGuns.M24', 'MINI_14': 'MarzGuns.MINI_14', 'AC556': 'GunsOfTien.AC556',
+    #     'CAMP_CARBINE': 'MarzGuns.CAMP_CARBINE', 'FAL': 'MarzGuns.FAL'}),
     # polymer risers: the A2 fixed stocks, HK's fixed stocks, the P90 TR (Haga's), the AUGs (Tact-Wrap's, Cordura)
-    'AR_Cheek_Riser': ('A2 Stock Cheek Riser', 0.12, 'AR', {
-        'M16A1': 'MarzGuns.M16A1', 'M16A2': ['MarzGuns.M16A2', 'MarzGuns.M16A3'],
-        'M16A2_M203': 'MarzGuns.M16A2_M203', 'AR15': 'MarzGuns.AR15', 'SR25': 'GunsOfTien.SR25',
-        'MK11': 'GunsOfTienPost93.MK11'}),
+    # the A2 riser is parked until pads know the scope's height (TODO.md "Cheek pads")
+    # 'AR_Cheek_Riser': ('A2 Stock Cheek Riser', 0.12, 'AR', {
+    #     'M16A1': 'MarzGuns.M16A1', 'M16A2': ['MarzGuns.M16A2', 'MarzGuns.M16A3'],
+    #     'M16A2_M203': 'MarzGuns.M16A2_M203', 'AR15': 'MarzGuns.AR15', 'SR25': 'GunsOfTien.SR25',
+    #     'MK11': 'GunsOfTienPost93.MK11'}),
     'HK_Cheek_Piece': ('HK Cheek Piece', 0.1, 'HK', {'MP5A2': 'MarzGuns.MP5A2', 'G3': 'MarzGuns.G3'}),
     'P90_Cheek_Riser': ('P90 Cheek Riser', 0.1, 'P90', {'P90TR': 'GunsOfTienPost93.P90TR'}),
     'AUG_Cheek_Rest': ('AUG Cheek Rest', 0.15, 'AUG', {

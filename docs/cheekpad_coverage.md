@@ -101,15 +101,21 @@ family." So the Leather Cheek Pad rows above are split into designs, each its ow
 | Item | Look | Guns |
 |---|---|---|
 | Lace-On Leather Cheek Pad | the M1D pad: molded panel, grommets, open laced gap (built on the Mosin) | Mosin, M1 Garand, M1903, M14, SKS |
-| Cartridge Cuff | leather cuff with a row of rifle cartridge loops, laced underneath | W1894, M1895, W1873, W1873 Carbine, Model 70, Remington 700 |
-| Shell Holder Cheek Pad | leather / canvas with shotshell loops | Remington 870, Mossberg 590, Trench Gun, Double Barrel, Stevens 555, TOZ-34 |
-| Nylon Cheek Rest | Cordura sleeve, Velcro, foam inserts, small pouch | M24, Mini-14, AC-556, Camp Carbine, FAL |
+| Nylon Cheek Rest (taken out 2026-12-12 until fixed, TODO.md) | Cordura sleeve, Velcro, foam inserts, small pouch | M24, Mini-14, AC-556, Camp Carbine, FAL |
 | UP-1 Cheek Riser | the real Russian УП-1: polymer bar on the comb, steel I-plate screwed to the stock's left side, height slot (replaced the invented strap-on riser: a real AK part was found, references/cheekpad_strap/) | AK-47, AK-74, RPK, RPK-74, RPD |
 
-SV-99 dropped: its thumbhole stock leaves no closed section for a wrap-on pad. Stats the same for every design.
+Shell Holder Cheek Pad dropped 2026-12-12 (user: "shell holder is good enough. let's remove our version and
+just reuse GoM's shell holder"): Guns of Marz's Shellholder (Recoil Delay x0.6) already sits on the buttstock of
+the Double Barrel, Stevens 555 and TOZ-34. Leather Cartridge Cuff dropped the same day (it read as a shell holder;
+user: "These are rifles. It does not make sense it have shell holders on rifles"): the W1894, M1895, W1873, W1873
+Carbine, Model 70 and Remington 700 have no cheek pad for now (TODO.md). SV-99 dropped: its thumbhole stock leaves no closed section for a wrap-on pad. Stats the same for every design.
 
 Built and wired 2026-12-11 (items in gen_scripts.py CHEEKPADS): Leather_Cheek_Pad ("Lace-On Leather Cheek Pad"),
-UP1_Cheek_Riser, Cartridge_Cuff ("Leather Cartridge Cuff"), Shell_Holder_Cheek_Pad, Nylon_Cheek_Rest,
-AR_Cheek_Riser ("A2 Stock Cheek Riser": M16A1, M16A2 and M16A3 (one model), M16A2 M203, AR-15, SR-25, Mk 11),
-HK_Cheek_Piece, P90_Cheek_Riser, AUG_Cheek_Rest (Tact-Wrap's Cordura rest on all four AUGs). Riser references:
+UP1_Cheek_Riser, Nylon_Cheek_Rest,
+AR_Cheek_Riser (parked 2026-12-12, TODO.md; "A2 Stock Cheek Riser": M16A1, M16A2 and M16A3 (one model), M16A2 M203, AR-15, SR-25, Mk 11),
+HK_Cheek_Piece, P90_Cheek_Riser, AUG_Cheek_Rest. Reworked in review 2026-12-12 as moulded shells (build_cheekpads.py
+hk_shell): the HK piece after photos 03, 14, 16 (window over the sling slot); the P90 riser after Haga's Gen 4
+(ps90_p90_cheek_riser_haga/02-08: a cap on the butt top, M-LOK slot, two screws; centred and 18 mm up at the user's
+request); the AUG riser after the user's CoD screenshot (raised rear, scoop to a tapered tongue, side panel with two
+knobs, black polymer; Tact-Wrap's Cordura rest dropped: "that's not how an AUG riser looks like"). Riser references:
 references/cheekpad_risers/search/.

@@ -34,8 +34,7 @@ itself". CLAUDE.md "12.7x55mm for the ASh-12.7"; preview60.
 
 CLAUDE.md "Mk 14 Mod 0 EBR"; sheets docs/post93_mk14_preview.png and docs/post93_mk14_passes.png.
 
-- [ ] The user's review of the model (weak spots listed in CLAUDE.md: flat handguard sides, plain chassis side,
-      boxy butt, the estimated front end).
+- [x] The user's review of the model (approved 2026-12-11: "MK14 looks good").
 - [ ] Play it: held as a rifle, GoM's FNC / M14 reload with the M14 magazine in the off hand, the handle running
       back on each shot, Auto / Single at 725 rpm, the stock key (in / out), optics on the top rail, foregrip and
       bipod underneath, light left and laser right, the 7.62 mount with the SOCOM762-RC and the 7.62 devices over
@@ -49,16 +48,14 @@ CLAUDE.md "Mk 14 Mod 0 EBR"; sheets docs/post93_mk14_preview.png and docs/post93
 
 CLAUDE.md "Saiga-12K"; sheets docs/post93_saiga12_preview.png and docs/post93_saiga12_passes.png.
 
-- [ ] The user's review of the model (weak spots listed in CLAUDE.md: guessed widths, no markings, a plain
-      charging handle and rail, no scallop on the gas tube). The variant was my pick: the 12K (short barrel,
-      folding stock), not the hunting-stock Saiga-12 or the long 12S.
+- [x] The user's review of the model (approved 2026-12-11: "good"; the 12K variant kept).
 - [ ] Play it: held as a rifle, GoM's AK reload with the 5 and 8-round magazines in the off hand, the handle
       running back on each shot, one shot a click, buckshot / slugs / birdshot / Dragon's Breath from the
       magazines, the stock key (folded onto the left side, level over the rail), GoM's AK mount with a red dot and
       a scope (the seat forward over the receiver), the 12 gauge mount with a choke and the TB12 / TC12 / TF12
       over the thread protector, hulls out to the right, its kit with the Russian guns.
 - [ ] The 20-round drum (MD Arms' MD-20, added 2026-12-10 after "where's the saiga 12 drum mag?"; sheet
-      docs/post93_saiga12_drum.png): the user's look at it, then in game: in the off hand through the AK reload
+      docs/post93_saiga12_drum.png; look approved 2026-12-11: "good"): in game: in the off hand through the AK reload
       (its hand point is GoM's AK-74 magazine's moved by the meshes' centres: the hand sits in the drum's middle),
       on the gun from both sides, its icon, 20 shells loaded, found now and then (2% on a gun, GoM's high-capacity
       magazine spawner). Known: the folded stock's butt passes through the drum (187 mm across).
@@ -174,22 +171,36 @@ Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and 
 One design per family of guns (user, 2026-12-11: "invent a different [pad] for each gun ... like the muzzle devices
 ... close to the family"; "continue and don't stop. model everything. i will review them later"; "wire them also if
 possible"). Table: docs/cheekpad_coverage.md "One design per family"; how it is built: CLAUDE.md "Cheek pads".
-All nine items built, wired (items, models, Lua table, screwdriver, stats, tooltips, icons, loot) for 41 guns;
+Five items built, wired (items, models, Lua table, screwdriver, stats, tooltips, icons, loot) for 17 guns (the
+shell holder pad (GoM's Shellholder instead) and the cartridge cuff dropped, the nylon rest and the A2 riser taken out, 2026-12-12);
 review sheets docs/cheekpad_<gun>_review.jpg (one per gun). None played.
 - **The user reviews every pad, one sheet per gun** (user, 2026-12-11: "note these in TODO that I need to review
   them all"); docs/cheekpad_<gun>_review.jpg. Tick each off here once reviewed:
-  - Lace-On Leather Cheek Pad: [ ] mosin, [ ] m1_garand, [ ] m1903, [ ] m14, [ ] sks
-  - UP-1 Cheek Riser: [ ] ak47, [ ] ak74, [ ] rpk, [ ] rpk74, [ ] rpd
-  - Leather Cartridge Cuff: [ ] w1894, [ ] m1895, [ ] w1873, [ ] w1873_carbine, [ ] model_70, [ ] remington_700
-  - Shell Holder Cheek Pad: [ ] remington_870, [ ] mossberg_590, [ ] trenchgun, [ ] doublebarrel, [ ] stevens_555, [ ] toz34
-  - Nylon Cheek Rest: [ ] m24, [ ] mini_14, [ ] ac556, [ ] camp_carbine, [ ] fal
-  - A2 Stock Cheek Riser (the M16A3 shares the M16A2's model): [ ] m16a1, [ ] m16a2, [ ] m16a2_m203, [ ] ar15, [ ] sr25, [ ] mk11
-  - HK Cheek Piece: [ ] mp5a2, [ ] g3
-  - P90 Cheek Riser: [ ] p90tr
-  - AUG Cheek Rest: [ ] aug, [ ] auga3, [ ] augpara, [ ] aughbar
+  - Lace-On Leather Cheek Pad: [x] mosin, [x] m1_garand, [x] m1903, [x] m14, [x] sks
+  - UP-1 Cheek Riser: [x] ak47, [x] ak74, [x] rpk, [x] rpk74, [x] rpd
+  - HK Cheek Piece: [x] mp5a2, [x] g3
+  - P90 Cheek Riser: [x] p90tr
+  - AUG Cheek Rest: [x] aug, [x] auga3, [x] augpara, [x] aughbar
+- **No cheek pad for now: W1894, M1895, W1873, W1873 Carbine, Model 70, Remington 700** (user, 2026-12-12: "for now
+  take note that these guns don't have cheek pads ... remove the cheek pad attachment for those guns"). Our Leather
+  Cartridge Cuff was dropped (it read as a shell holder: big empty loops), and GoM's Shellholder is for shotguns
+  only. Option left open: a rifle cuff with rounds of each gun's own cartridge in its loops (the cuff's design is in
+  git history: build_cheekpads.py DESIGN_SPECS "CUFF", gen_scripts.py CHEEKPADS 'Cartridge_Cuff').
+- **Nylon Cheek Rest taken out until fixed: M24, Mini-14, AC-556, Camp Carbine, FAL** (user, 2026-12-12, on the M24's
+  sheet: "remove the item itself for now ... as this needs fixing"). The item, its models and loot entry are gone and
+  these five guns have no cheek pad; the design stays in build_cheekpads.py (DESIGN_SPECS "NYLON", its DESIGNS line
+  commented out) and gen_scripts.py (CHEEKPADS entry commented out), so it comes back by uncommenting both, building
+  the five by name and running cheekpads(). Its icon is in git history (item_GunsOfTien_Nylon_Cheek_Rest.png).
+- **A2 Stock Cheek Riser parked: M16A1, M16A2 / M16A3, M16A2 M203, AR-15, SR-25, Mk 11** (user, 2026-12-12: "park
+  this cheek pad item for now. we need a more sophisticated logic here"). Rendered on GoM's M16A2 with its top rail and
+  the LRX12X (scripts render at GoM's points), the scope tube sits ~6 cm above the riser's top, which lifts the cheek
+  ~1 cm: a scope above the carry handle needs a real tall riser, and the user thinks sniper rifles (SR-25, Mk 11) need
+  risers, not a pad. Needs logic for the riser's height against the fitted optic's height. Reviewed and approved
+  before parking: M16A1, M16A2, M16A2 M203, AR-15 (centred on the stock, build_cheekpads.py `centre`). Brought back by
+  uncommenting its DESIGNS line (build_cheekpads.py) and CHEEKPADS entry (gen_scripts.py); icon in git history.
 - **Built-in cheek rests (no part, the bonus only): review too** (user, 2026-12-11: "still add these in TODO for
-  those I need to review"). Checked on our models 2026-12-11: [ ] PS90, [ ] SV-98, [ ] Mk 14, [ ] MDRx .223,
-  [ ] MDRx .308, [ ] PSG-1 kept (their models show a rest); [ ] SCAR-L, [ ] SCAR-H, [ ] SVD dropped (none modelled;
+  those I need to review"). Checked on our models 2026-12-11: [x] PS90, [x] SV-98, [x] Mk 14, [x] MDRx .223,
+  [x] MDRx .308, [x] PSG-1 kept (approved 2026-12-12: "they should get a bonus") (their models show a rest); [ ] SCAR-L, [ ] SCAR-H, [ ] SVD dropped (none modelled;
   "I don't think the Scars have pads in our models"). Option left open: a real SVD cheek rest part.
 - **Reminder: go through the gun models themselves** (user, 2026-12-11: "remind me ... that i need to check the
   models if some have pads or not as integrated or if they look bad"): for every gun of both mods and GoM's, whether

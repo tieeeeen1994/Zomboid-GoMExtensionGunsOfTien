@@ -19,14 +19,9 @@ FONT = ImageFont.truetype(next(p for p in ("C:/Windows/Fonts/arial.ttf", "/Syste
 
 
 DESIGNS = {"UP1": ["AK47", "AK74", "RPK", "RPK74", "RPD"],
-           "CUFF": ["W1894", "M1895", "W1873", "W1873_CARBINE", "MODEL_70", "REMINGTON_700"],
-           "SHELL": ["REMINGTON_870", "MOSSBERG_590", "TRENCHGUN", "DOUBLEBARREL", "STEVENS_555", "TOZ34"],
-           "NYLON": ["M24", "MINI_14", "AC556", "CAMP_CARBINE", "FAL"],
-           "AR": ["M16A1", "M16A2", "M16A2_M203", "AR15", "SR25", "MK11"], "HK": ["MP5A2", "G3"],
+           "HK": ["MP5A2", "G3"],
            "P90": ["P90TR"], "AUG": ["AUG", "AUGA3", "AUGPARA", "AUGHBAR"]}
-SWEEPS = {"CUFF": "references/mosin_cheekpad/search/lace_on_leather_cheek_pad_rifle_stock/sheet.png",
-          "SHELL": "references/cheekpad_strap/search/kalashnikov_stock_cheek_pad_buckle_strap/sheet.png",
-          "NYLON": "references/mosin_cheekpad/search/mosin_nagant_leather_cheek_riser/sheet.png",
+SWEEPS = {"NYLON": "references/mosin_cheekpad/search/mosin_nagant_leather_cheek_riser/sheet.png",
           "AR": "references/cheekpad_risers/search/ar_15_a2_stock_cheek_riser/sheet.png",
           "HK": "references/cheekpad_risers/search/hk_g3_mp5_cheek_piece_stock/sheet.png",
           "P90": "references/cheekpad_risers/search/ps90_p90_cheek_riser_haga/sheet.png",
@@ -69,7 +64,7 @@ def main():
         (os.path.join(rd, gun + "_q_cheek_below.png"), "3/4 from below" if up1 else "3/4 from below: the laced gap"),
         refs[2],
         (os.path.join(rd, gun + "_q_cheek_above.png"), "3/4 from above"),
-        (os.path.join(rd, gun + "_bottom.png"), "from below: the wing round the belly"),
+        (os.path.join(rd, gun + "_bottom.png"), "from below"),
         (os.path.join(rd, gun + "_right.png"), "right side"),
     ]
     return sheet(cells, rd, gun, out)

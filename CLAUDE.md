@@ -6580,8 +6580,15 @@ Full report kept in the session; the essentials, all `require`-able public Gunwo
   it); a raised panel as a heightfield over a regular grid (rings and filled caps shaded in streaks); rigid parts on a
   plane fitted to the stock's side (conformed steel folded). Designs: LACE_ON (Mosin, Garand, M1903, M14, SKS),
   UP1 (the real Russian УП-1 riser for the AKs, RPKs and RPD, plate on the left side as in every photo), and one
-  engine for the rest (DESIGN_SPECS: CUFF, SHELL, NYLON wraps laced under the belly with cartridge / shell loops,
-  a pouch and Velcro; AR, HK, P90, AUG saddles with a straight top over the comb). Wrap / saddle sheets join
+  engine for the rest (DESIGN_SPECS: the NYLON wrap laced under the belly with a pouch and Velcro; the CUFF and
+  SHELL wraps with cartridge / shell loops were dropped 2026-12-12 (GoM's Shellholder on the shotguns, nothing on
+  the lever guns, Model 70 and Remington 700 for now); the AR saddle with a straight top over the comb (parked); HK,
+  P90 and AUG as rigid moulded shells, `hk_shell`, since 2026-12-12: a profile swept along the stock (round or
+  flat-and-rounded top, flat sides as wide as the widest point of the stock under it, solid above the comb), options
+  for a side profile `top`, a tapered tongue, a window, a straight lower edge, M-LOK slots, panels and knobs; placed
+  by `centre` / `span="flat"`, which find the flat of the comb: it ends where the comb rises or drops 3 mm or the belly
+  drops 20 mm in a step, measured past a curved butt end; guns modelled upside down (P90 TR, `upside`) are built on
+  the turned gun and shown turned in renders and icons). Wrap / saddle sheets join
   stations with a zipper by angle (an edge moving along the stock stepped a column at a time), cords follow the
   section round the belly (a straight cord showed daylight under a rounded belly), a hollow stock (MP5A2's sling
   slot) reuses the last good section. Per gun: mm from model / real length, or GoM's shotgun 0.00064 where the body

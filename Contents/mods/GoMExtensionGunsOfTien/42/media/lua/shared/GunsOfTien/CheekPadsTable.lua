@@ -21,54 +21,6 @@ T["GunsOfTien.UP1_Cheek_Riser"] = T["GunsOfTien.UP1_Cheek_Riser"] or {}
 T["GunsOfTien.UP1_Cheek_Riser"]["GunsOfTien.RPK74"] = { model = "GunsOfTien.CHEEKPAD_UP1_RPK74", gunModels = { "GunsOfTien.RPK74" } }
 T["GunsOfTien.UP1_Cheek_Riser"] = T["GunsOfTien.UP1_Cheek_Riser"] or {}
 T["GunsOfTien.UP1_Cheek_Riser"]["GunsOfTien.RPD"] = { model = "GunsOfTien.CHEEKPAD_UP1_RPD", gunModels = { "GunsOfTien.RPD" } }
-T["GunsOfTien.Cartridge_Cuff"] = T["GunsOfTien.Cartridge_Cuff"] or {}
-T["GunsOfTien.Cartridge_Cuff"]["MarzGuns.W1894"] = { model = "GunsOfTien.CHEEKPAD_CUFF_W1894", gunModels = { "MarzGuns.W1894" } }
-T["GunsOfTien.Cartridge_Cuff"] = T["GunsOfTien.Cartridge_Cuff"] or {}
-T["GunsOfTien.Cartridge_Cuff"]["MarzGuns.M1895"] = { model = "GunsOfTien.CHEEKPAD_CUFF_M1895", gunModels = { "MarzGuns.M1895" } }
-T["GunsOfTien.Cartridge_Cuff"] = T["GunsOfTien.Cartridge_Cuff"] or {}
-T["GunsOfTien.Cartridge_Cuff"]["MarzGuns.W1873"] = { model = "GunsOfTien.CHEEKPAD_CUFF_W1873", gunModels = { "MarzGuns.W1873" } }
-T["GunsOfTien.Cartridge_Cuff"] = T["GunsOfTien.Cartridge_Cuff"] or {}
-T["GunsOfTien.Cartridge_Cuff"]["MarzGuns.W1873_CARBINE"] = { model = "GunsOfTien.CHEEKPAD_CUFF_W1873_CARBINE", gunModels = { "MarzGuns.W1873_CARBINE" } }
-T["GunsOfTien.Cartridge_Cuff"] = T["GunsOfTien.Cartridge_Cuff"] or {}
-T["GunsOfTien.Cartridge_Cuff"]["MarzGuns.MODEL_70"] = { model = "GunsOfTien.CHEEKPAD_CUFF_MODEL_70", gunModels = { "MarzGuns.MODEL_70" } }
-T["GunsOfTien.Cartridge_Cuff"] = T["GunsOfTien.Cartridge_Cuff"] or {}
-T["GunsOfTien.Cartridge_Cuff"]["MarzGuns.REMINGTON_700"] = { model = "GunsOfTien.CHEEKPAD_CUFF_REMINGTON_700", gunModels = { "MarzGuns.REMINGTON_700" } }
-T["GunsOfTien.Shell_Holder_Cheek_Pad"] = T["GunsOfTien.Shell_Holder_Cheek_Pad"] or {}
-T["GunsOfTien.Shell_Holder_Cheek_Pad"]["MarzGuns.REMINGTON_870"] = { model = "GunsOfTien.CHEEKPAD_SHELL_REMINGTON_870", gunModels = { "MarzGuns.REMINGTON_870" } }
-T["GunsOfTien.Shell_Holder_Cheek_Pad"] = T["GunsOfTien.Shell_Holder_Cheek_Pad"] or {}
-T["GunsOfTien.Shell_Holder_Cheek_Pad"]["MarzGuns.MOSSBERG_590"] = { model = "GunsOfTien.CHEEKPAD_SHELL_MOSSBERG_590", gunModels = { "MarzGuns.MOSSBERG_590" } }
-T["GunsOfTien.Shell_Holder_Cheek_Pad"] = T["GunsOfTien.Shell_Holder_Cheek_Pad"] or {}
-T["GunsOfTien.Shell_Holder_Cheek_Pad"]["MarzGuns.TRENCHGUN"] = { model = "GunsOfTien.CHEEKPAD_SHELL_TRENCHGUN", gunModels = { "MarzGuns.TRENCHGUN" } }
-T["GunsOfTien.Shell_Holder_Cheek_Pad"] = T["GunsOfTien.Shell_Holder_Cheek_Pad"] or {}
-T["GunsOfTien.Shell_Holder_Cheek_Pad"]["MarzGuns.DOUBLEBARREL"] = { model = "GunsOfTien.CHEEKPAD_SHELL_DOUBLEBARREL", gunModels = { "MarzGuns.DOUBLEBARREL" } }
-T["GunsOfTien.Shell_Holder_Cheek_Pad"] = T["GunsOfTien.Shell_Holder_Cheek_Pad"] or {}
-T["GunsOfTien.Shell_Holder_Cheek_Pad"]["MarzGuns.STEVENS_555"] = { model = "GunsOfTien.CHEEKPAD_SHELL_STEVENS_555", gunModels = { "MarzGuns.STEVENS_555" } }
-T["GunsOfTien.Shell_Holder_Cheek_Pad"] = T["GunsOfTien.Shell_Holder_Cheek_Pad"] or {}
-T["GunsOfTien.Shell_Holder_Cheek_Pad"]["MarzGuns.TOZ34"] = { model = "GunsOfTien.CHEEKPAD_SHELL_TOZ34", gunModels = { "MarzGuns.TOZ34" } }
-T["GunsOfTien.Nylon_Cheek_Rest"] = T["GunsOfTien.Nylon_Cheek_Rest"] or {}
-T["GunsOfTien.Nylon_Cheek_Rest"]["MarzGuns.M24"] = { model = "GunsOfTien.CHEEKPAD_NYLON_M24", gunModels = { "MarzGuns.M24" } }
-T["GunsOfTien.Nylon_Cheek_Rest"] = T["GunsOfTien.Nylon_Cheek_Rest"] or {}
-T["GunsOfTien.Nylon_Cheek_Rest"]["MarzGuns.MINI_14"] = { model = "GunsOfTien.CHEEKPAD_NYLON_MINI_14", gunModels = { "MarzGuns.MINI_14" } }
-T["GunsOfTien.Nylon_Cheek_Rest"] = T["GunsOfTien.Nylon_Cheek_Rest"] or {}
-T["GunsOfTien.Nylon_Cheek_Rest"]["GunsOfTien.AC556"] = { model = "GunsOfTien.CHEEKPAD_NYLON_AC556", gunModels = { "GunsOfTien.AC556" } }
-T["GunsOfTien.Nylon_Cheek_Rest"] = T["GunsOfTien.Nylon_Cheek_Rest"] or {}
-T["GunsOfTien.Nylon_Cheek_Rest"]["MarzGuns.CAMP_CARBINE"] = { model = "GunsOfTien.CHEEKPAD_NYLON_CAMP_CARBINE", gunModels = { "MarzGuns.CAMP_CARBINE" } }
-T["GunsOfTien.Nylon_Cheek_Rest"] = T["GunsOfTien.Nylon_Cheek_Rest"] or {}
-T["GunsOfTien.Nylon_Cheek_Rest"]["MarzGuns.FAL"] = { model = "GunsOfTien.CHEEKPAD_NYLON_FAL", gunModels = { "MarzGuns.FAL" } }
-T["GunsOfTien.AR_Cheek_Riser"] = T["GunsOfTien.AR_Cheek_Riser"] or {}
-T["GunsOfTien.AR_Cheek_Riser"]["MarzGuns.M16A1"] = { model = "GunsOfTien.CHEEKPAD_AR_M16A1", gunModels = { "MarzGuns.M16A1" } }
-T["GunsOfTien.AR_Cheek_Riser"] = T["GunsOfTien.AR_Cheek_Riser"] or {}
-T["GunsOfTien.AR_Cheek_Riser"]["MarzGuns.M16A2"] = { model = "GunsOfTien.CHEEKPAD_AR_M16A2", gunModels = { "MarzGuns.M16A2" } }
-T["GunsOfTien.AR_Cheek_Riser"] = T["GunsOfTien.AR_Cheek_Riser"] or {}
-T["GunsOfTien.AR_Cheek_Riser"]["MarzGuns.M16A3"] = { model = "GunsOfTien.CHEEKPAD_AR_M16A2", gunModels = { "MarzGuns.M16A3" } }
-T["GunsOfTien.AR_Cheek_Riser"] = T["GunsOfTien.AR_Cheek_Riser"] or {}
-T["GunsOfTien.AR_Cheek_Riser"]["MarzGuns.M16A2_M203"] = { model = "GunsOfTien.CHEEKPAD_AR_M16A2_M203", gunModels = { "MarzGuns.M16A2_M203" } }
-T["GunsOfTien.AR_Cheek_Riser"] = T["GunsOfTien.AR_Cheek_Riser"] or {}
-T["GunsOfTien.AR_Cheek_Riser"]["MarzGuns.AR15"] = { model = "GunsOfTien.CHEEKPAD_AR_AR15", gunModels = { "MarzGuns.AR15" } }
-T["GunsOfTien.AR_Cheek_Riser"] = T["GunsOfTien.AR_Cheek_Riser"] or {}
-T["GunsOfTien.AR_Cheek_Riser"]["GunsOfTien.SR25"] = { model = "GunsOfTien.CHEEKPAD_AR_SR25", gunModels = { "GunsOfTien.SR25" } }
-T["GunsOfTien.AR_Cheek_Riser"] = T["GunsOfTien.AR_Cheek_Riser"] or {}
-T["GunsOfTien.AR_Cheek_Riser"]["GunsOfTienPost93.MK11"] = { model = "GunsOfTien.CHEEKPAD_AR_MK11", gunModels = { "GunsOfTienPost93.MK11" } }
 T["GunsOfTien.HK_Cheek_Piece"] = T["GunsOfTien.HK_Cheek_Piece"] or {}
 T["GunsOfTien.HK_Cheek_Piece"]["MarzGuns.MP5A2"] = { model = "GunsOfTien.CHEEKPAD_HK_MP5A2", gunModels = { "MarzGuns.MP5A2" } }
 T["GunsOfTien.HK_Cheek_Piece"] = T["GunsOfTien.HK_Cheek_Piece"] or {}

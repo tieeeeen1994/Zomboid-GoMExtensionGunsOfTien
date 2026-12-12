@@ -22,6 +22,13 @@
     - PSG-1 and SVD: GoM's spawn tables give them the Stub / MKC / MK2 foregrips on the bottom rail (2%) and their
       items draw them, but the foregrips' MountOn leaves both out (user, 2026-11-23: "add support"). Added; the
       PSG-1 model also gets the `foregrip` point it lacks, at the G3's offset from the bottom rail.
+    - Shell holder (user, 2026-12-12: "if their stock visually allows it why not?", after our own shell holder cheek
+      pad was dropped for GoM's): GoM's Shellholder (Recoil Delay x0.6) fits only the three break-actions. The
+      Remington 870, Mossberg 590 and Trench Gun stocks are as wide as the Stevens 555's (19-20 mm, so no scale), and
+      get a `shellholder` point placed by GoM's own rule on the break-actions: 42 mm above the stock's belly (TOZ-34
+      42.2, Stevens 555 41.4, Double Barrel 44.6), the GoM x; 80 mm ahead of the butt plate (theirs 89-121), as the
+      pump stocks reach the wrist sooner and the 87 mm sleeve must end before it (ray-cast belly lines, 2026-12-12).
+      Not on rifles (user, 2026-12-12: "These are rifles. It does not make sense it have shell holders on rifles").
 
     Model points are set on GoM's loaded ModelScripts (a model block cannot be declared again from another mod: it
     resets the mesh and texture), as MuzzlePoints.lua does. Item scripts get their model lines with Item.DoParam,
@@ -58,6 +65,13 @@ local MOUNT_ADD = {
 for _, grip in ipairs(FOREGRIPS) do
     MOUNT_ADD[grip] = { "MarzGuns.PSG1", "MarzGuns.SVD" }
 end
+-- GoM's shell holder on the pump guns' stocks (see the header)
+local SHELLHOLDER_POINTS = {                           -- offset, and a scale where the stock is wider (o[4])
+    ["MarzGuns.REMINGTON_870"] = { -0.0022, -0.0881, 0.0015 },
+    ["MarzGuns.MOSSBERG_590"] = { -0.0022, -0.0909, -0.0005 },
+    ["MarzGuns.TRENCHGUN"] = { -0.0022, -0.0829, -0.0029 },
+}
+MOUNT_ADD["MarzGuns.Shellholder"] = {}
 
 -- gun model -> new points (offset in the model's space, rotation 0 as every GoM rail point), measured by
 -- scripts/gom_points.py
@@ -107,6 +121,18 @@ local LINES = {
         { "MarzGuns.Bipod_Folded", "MarzGuns.Bipod_Folded", "bipod" },
     },
 }
+-- found fitted as GoM fits it on the break-actions (5%; user, 2026-12-12: "add it to their spawn tables too")
+local ok, spawnPoints = pcall(require, "MarzWeapons/OnCreate/AttachmentPointsTable")
+local spawnTable = ok and type(spawnPoints) == "table" and spawnPoints.weaponAttachmentTablesAndChances
+for gun, offset in pairs(SHELLHOLDER_POINTS) do        -- each gun item draws its model of the same name
+    POINTS[gun] = { shellholder = offset }
+    LINES[gun] = { { "MarzGuns.Shellholder", "MarzGuns.Shellholder", "shellholder" } }
+    table.insert(MOUNT_ADD["MarzGuns.Shellholder"], gun)
+    local entry = spawnTable and spawnTable[gun]
+    if entry and entry.optionals then                  -- require returns the same table: added once per Lua load
+        table.insert(entry.optionals, "MarzGuns.Shellholder:5")
+    end
+end
 
 local function mountOnOf(partType)
     local item = instanceItem(partType)
@@ -157,6 +183,7 @@ local function addPoints()
                 end
                 point:getOffset():set(o[1], o[2], o[3])
                 point:getRotate():set(0, 0, 0)
+                if o[4] then point:setScale(o[4]) end
             end
         end
     end
