@@ -9,5 +9,7 @@ description=
 description=An optional Post-93 add-on (enable [i]GoM Extension: Guns of Tien - Post-93[/i] as well) brings in modern guns and their ammunition for those who don't mind leaving 1993 behind.
 description=
 description=The full list of what the mod adds and changes, and its sandbox options, is in the pinned thread in the Discussions tab.
+description=
+description=[url=https://ko-fi.com/tieeeeen1994][img]https://i.imgur.com/30OK0zE.png[/img][/url]
 tags=Build 42;Balance;Items;Military;Models;Multiplayer;Realistic;WIP;Weapons
 visibility=public
