@@ -209,6 +209,8 @@ lines["MarzGuns.FIVESEVEN"] = { "Uses 5.7x28mm rounds" }
 lines[M .. "57x28Magazine20_FIVESEVEN"] = { "Uses 5.7x28mm rounds." }
 lines[M .. "57x28Magazine30_FIVESEVEN"] = { "Uses 5.7x28mm rounds." }
 lines[M .. "UCP"] = { "Uses 4.6x30mm rounds" }
+lines[M .. "50Magazine30_DEAGLE"] = { "Uses .50 rounds" }
+lines[M .. "DEAGLEAUTO"] = { "Uses .50 rounds" }          -- GoM's words for its Desert Eagle
 lines[M .. "46x30Magazine20_UCP"] = { "Uses 4.6x30mm rounds." }
 lines[M .. "46x30Magazine40_UCP"] = { "Uses 4.6x30mm rounds." }
 for _, mag in ipairs({ "46x30Magazine20_MP7", "46x30Magazine30_MP7", "46x30Magazine40_MP7", "46x30Magazine60_MP7" }) do

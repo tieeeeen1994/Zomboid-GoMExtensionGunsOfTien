@@ -41,6 +41,8 @@ DRUMS = {
                                "762x51Magazine50_HK417", 0.0),
     "223Magazine65_Mini14": (P93, "GunsOfTienPost93", "models_X/weapons/magazines/GunsOfTienPost93_MINI14_drum.fbx",
                              "223Magazine65_Mini14", 0.0),
+    "50Magazine30_DEAGLE": (P93, "GunsOfTienPost93", "models_X/weapons/magazines/GunsOfTienPost93_DEAGLE_drum.fbx",
+                            "50Magazine30_DEAGLE", 180.0),
 }
 
 

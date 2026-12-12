@@ -128,11 +128,12 @@ local LISTS = {
           "GunsOfTien.223Magazine100_Mini14",                                           -- beside GoM's own
           "GunsOfTien.556x45Magazine50_GALIL" } },                                      -- the Galil ARM's 50
     -- cheek pads (CheekPads.lua) beside the magnified scopes they go with: gun stores, hunting lockers, garages,
-    -- army storage (GoM's ItemInsertion.lua), one more choice in the scope list
+    -- army storage (GoM's ItemInsertion.lua), one more choice in the scope list. The P90 riser fits only
+    -- Post-93's P90 TR, so Post-93's Loot.lua adds it
     { "MarzWeapons/OnCreate/ItemSpawnerTable", "ItemSpawnerMap", "MarzGuns.World_Optics_Magnified_Spawner",
         { "GunsOfTien.Leather_Cheek_Pad",
           "GunsOfTien.HK_Cheek_Piece",
-          "GunsOfTien.P90_Cheek_Riser", "GunsOfTien.AUG_Cheek_Rest" } },
+          "GunsOfTien.AUG_Cheek_Rest" } },
     -- the UP-1 riser with GoM's Russian attachments (PSO-1, PBS-1, AK mount)
     { "MarzWeapons/OnCreate/ItemSpawnerTable", "ItemSpawnerMap", "MarzGuns.World_Russian_Attachment_Spawner",
         { "GunsOfTien.UP1_Cheek_Riser" } },

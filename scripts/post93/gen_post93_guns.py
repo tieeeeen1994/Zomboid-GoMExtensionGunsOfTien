@@ -47,6 +47,7 @@ GOM_EQUIVALENT = {
     'AN94': 'AK74',                                                                    # assault rifles (AK 6-16)
     'ASH12': 'ASVAL',                                                                  # short carbines 4-13
     'MK14': 'M14',                                                                     # battle rifles 9-20
+    'DEAGLEAUTO': 'DEAGLE',                                                            # its own base (3-9)
     'SAIGA12': 'BENELLI_M4',                                                           # semi-automatic shotguns 2-7
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
@@ -5816,6 +5817,125 @@ def mini14_drum():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# Desert Eagle Auto Prototype (user, 2026-12-13: "Let's add an extra then. Dessert Eagle Auto Prototype."; model:
+# scripts/post93/build_deagle_auto.py; registries: shared/GunsOfTienPost93/DeagleAuto.lua). Invented: the real gun was only
+# ever semi-automatic. GoM's DEAGLE item copied at every run (its round, damage, range, magazines, sounds), with
+# - Auto / Single by its selector, starting on Single;
+# - a barrel 2 in longer (8 in): Max Damage 2.0 -> 2.1, Hit Chance 35 -> 36, range 20 -> 22, and with the selector's
+#   works heavier (2.0 -> 2.2) and slower to aim (40 -> 44);
+# - a prototype's reliability: jams twice as often (1 -> 2) and wears a quarter faster (1 in 200 -> 150 shots);
+# - sound_model.py's .50 AE from 8 in, 170 / 49 (GoM's 6 in gun 185 / 53);
+# - today's Mark XIX's two built-in rails (the user's photo, the same day), hidden parts that cannot come off: the top one
+#   takes GoM's pistol sights and PRL-1 without its Heavy Pistol Rail, and its red dots (at `scope_rail`, turned for a
+#   gun held like a pistol); the bottom one GoM's pistol lasers and lights, or a foregrip.
+DEAGLE_AUTO_NAME = 'Desert Eagle Auto Prototype Pistol'     # as "UCP Prototype Pistol"
+DEAGLE_DRUM = '50Magazine30_DEAGLE'                        # build_deagle_drum.py: an invented drum for both Desert Eagles
+DEAGLE_AUTO_RAILS = [('DEAGLEAUTO_Integrated_Rail_Up', 'RailUp'), ('DEAGLEAUTO_Integrated_Rail_Down', 'RailDown')]
+DEAGLE_AUTO_OPTICS = ['EXPS1_Sight', 'EXPS3_Sight', 'Aimpoint_Sight', 'OKP3_Sight', 'ReflexS2_Sight', 'JS14_Sight',
+                      'Kobra_Sight']                       # IronSights.lua's RED_DOTS
+
+
+def deagle_auto():
+    import re
+    pts = load_points('deagle_auto_points.json')
+    rel = 'scripts/MarzWeapons/items/weapons/pistols.txt'
+    path = next(os.path.join(r, rel) for r in gom_data.GOM if os.path.isfile(os.path.join(r, rel)))
+    gom = open(path, encoding='utf-8').read().replace('\r\n', '\n')
+    a = gom.index('    item DEAGLE {')
+    item = gom[a:gom.index('\n    }\n', a) + 7].replace('    item DEAGLE {', '    item DEAGLEAUTO {')
+    rep = {'Weight': '2.2', 'Aimingtime': '44', 'MaxDamage': '2.1', 'HitChance': '36', 'MaxRange': '22.0', 'JamGunChance': '2', 'ConditionLowerChanceOneIn': '150',
+           'FireModePossibilities': 'Auto/Single', 'Tags': 'base:hasmetal;base:firearm',
+           'Icon': 'GunsOfTienPost93_DEAGLEAUTO', 'WeaponSprite': f'{M}.DEAGLEAUTO',
+           'SoundRadius': '170', 'SoundVolume': '49',
+           'MinSightRange': str(SIGHT['DEAGLEAUTO'][0]), 'MaxSightRange': str(SIGHT['DEAGLEAUTO'][1])}
+    for k, v in rep.items():
+        item, n = re.subn(r'(\n        %s\s*=\s*)[^,\n]+,' % re.escape(k), r'\g<1>%s,' % v, item)
+        assert n == 1, k
+    assert item.count('MarzGuns.DEAGLE_SLIDE') == 2
+    item = item.replace('MarzGuns.DEAGLE_SLIDE', f'{M}.DEAGLEAUTO_SLIDE')
+    item = item.replace('        FireModePossibilities ', '        CyclicRateMultiplier        = 1.0,\n        FireModePossibilities ', 1)
+    w = "        ModelWeaponPart             = "
+    rail = f"{w}MarzGuns.Heavy_Pistol_Rail MarzGuns.Heavy_Pistol_Rail rail_up rail_up,\n"
+    assert item.count(rail) == 1
+    item = item.replace(rail, '')
+    lines = [l for l in pistol_laser_lines() if 'LaserBeam_' in l]
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} scope_rail scope_rail," for o in DEAGLE_AUTO_OPTICS]
+    lines.append(f"{w}{M}.{DEAGLE_DRUM} {M}.{DEAGLE_DRUM} magazine magazine,")
+    lines += [f"{w}MarzGuns.{g} MarzGuns.{g} foregrip foregrip," for g in FOREGRIPS]
+    item = item.replace('        KnockBackOnNoDeath', '\n'.join(lines) + '\n        KnockBackOnNoDeath', 1)
+    for part, ptype in DEAGLE_AUTO_RAILS:
+        item += f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = {ptype},
+        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+"""
+    item += f"""
+    item {DEAGLE_DRUM} {{
+        AmmoType         = swmg:bullet_50,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTienPost93_{DEAGLE_DRUM},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = 30,
+        MountOn          = MarzGuns.DEAGLE;{M}.DEAGLEAUTO,
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:pistolmagazine,
+        Weight           = 0.3,
+        WeightModifier   = 0.3,
+        StaticModel      = {M}.{DEAGLE_DRUM},
+        WorldStaticModel = {M}.{DEAGLE_DRUM},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+"""
+    write(f'scripts/{M}/items_deagle_auto.txt', f"module {M} {{\n\n{item}}}\n")
+    out = [f"""module {M} {{
+
+    model DEAGLEAUTO {{
+        mesh     = weapons/firearms/GunsOfTienPost93_DEAGLEAUTO|DEAGLEAUTO_BODY,
+        texture  = {TEX}/DEAGLEAUTO,
+        cullFace = None,
+"""]
+    out += [attachment(name, pt) for name, pt in pts.items()]
+    out.append(f"""    }}
+
+    model DEAGLEAUTO_SLIDE {{
+        mesh     = weapons/firearms/GunsOfTienPost93_DEAGLEAUTO|DEAGLEAUTO_SLIDE,
+        texture  = {TEX}/DEAGLEAUTO,
+        cullFace = None,
+    }}
+
+    model {DEAGLE_DRUM} {{
+        mesh     = weapons/magazines/GunsOfTienPost93_DEAGLE_drum|{DEAGLE_DRUM},
+        texture  = {TEX}/{DEAGLE_DRUM},
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+        attachment Bip01_Prop2 {{ offset = -0.0107 0.0022 -0.0624, rotate = 7.4929 -4.9199 -40.7737, }}
+    }}
+}}
+""")
+    write(f'scripts/{M}/models_deagle_auto.txt', ''.join(out))
+    write(f'scripts/{M}/fixing_deagle_auto.txt', f"""module Base {{
+    fixing Fix DEAGLEAUTO {{
+        Require = {M}.DEAGLEAUTO,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    names[f'{M}.DEAGLEAUTO'] = DEAGLE_AUTO_NAME
+    names[f'{M}.{DEAGLE_DRUM}'] = '.50 AE 30Rds Drum Magazine'           # GoM's ".50 AE 8Rds Magazine"
+    for part, ptype in DEAGLE_AUTO_RAILS:
+        names[f'{M}.{part}'] = 'Desert Eagle Auto Integrated Rail (%s)' % ptype[4:]
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 if __name__ == '__main__':
     mp7 = load_points('mp7_points.json')
     mp7a2 = load_points('mp7a2_points.json')
@@ -5845,6 +5965,7 @@ if __name__ == '__main__':
     ash12()
     mk14()
     saiga12()
+    deagle_auto()
     kedr()
     bizon()
     muzzle_devices()

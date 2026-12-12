@@ -21,7 +21,7 @@ preview44.png (1024x1024, the Tokarev TT-33 and the PPSh-41, the same),
 preview45.png (1024x1024, the Skorpion vz. 82, the same), preview46.png (Post-93's PP-91 Kedr), preview47.png
 (the main mod's ammunition of 3.25.0: two calibres and eleven special loads), preview48.png (Post-93's thirteen
 later loads), preview59.png (Post-93's AN-94), preview60.png (Post-93's ASh-12 and its 12.7x55mm),
-preview63.png (Post-93's Mk 14 EBR), preview64.png (Post-93's Saiga-12K), preview65.png (the cheek pads and
+preview63.png (Post-93's Mk 14 EBR), preview64.png (Post-93's Saiga-12K), preview66.png (Post-93's Desert Eagle Auto Prototype), preview65.png (the cheek pads and
 risers, from tmp/cheekpads); the main mod and the add-on each get pages of their own (user, 2026-11-26),
 preview39 / 40 (the real muzzle devices, one page per mod), preview50 / 51 (the real suppressors, one per mod),
 preview52 (the made-up TS / TB / TC / TF line), preview53 (the shotgun chokes),
@@ -1790,6 +1790,33 @@ def preview64(path, W=1024):
     caption(page, 478, "FOUND WITH THE RUSSIAN GUNS")
     save_under(page.convert("RGB"), path)
 
+def preview66(path, W=1024):
+    """Post-93's Desert Eagle Auto Prototype (2026-12-13): two guns at one scale in the bottom left and top right
+    corners (the user's pick over four, stacked or side by side): fitted out on its two rails, and with the 30-round drum
+    (render_ad_guns.py "deagleauto_fitted" / "_drum"), then a slot row and what plays."""
+    page = background((W, W)).convert("RGBA")
+    title(page, "DESERT EAGLE AUTO", 34, "OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION")
+    caption(page, 86, "PROTOTYPE  ·  .50 AE  ·  AUTOMATIC OR SINGLE AT 600 RPM", big=True)
+    k = W / 512
+    ims = []
+    for name in ("deagleauto_fitted", "deagleauto_drum"):
+        im = Image.open(os.path.join(RENDERS, "ad_%s.png" % name)).convert("RGBA").transpose(Image.FLIP_LEFT_RIGHT)
+        ims.append(im.crop(im.getchannel("A").getbbox()))
+    s = 255 * k / max(im.width for im in ims)
+    for im, x, y in zip(ims, (52, 205), (228, 114)):
+        im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+        paste_with_shadow(page, placed(page.size, im, (round(x * k), round(y * k))), (0, round(6 * k)),
+                          round(6 * k), 160)
+    post = lambda n: os.path.join(POST, "item_GunsOfTienPost93_%s.png" % n)
+    gom = lambda n: os.path.join(GOM, "item_%s.png" % n)
+    slot_row(page, [post("DEAGLEAUTO"), gom("50Magazine8_DEAGLE"), gom("50Magazine12_DEAGLE"), post("50Magazine30_DEAGLE"),
+                    gom("50_Box"), gom("EXPS3_Sight"), gom("TL_Light"), gom("Stub_Foregrip")],
+             256, 398, "DESERT EAGLE MAGAZINES  ·  30-ROUND DRUM, FITS THE ORIGINAL TOO")
+    caption(page, 462, "TOP AND BOTTOM RAILS BUILT IN: SIGHTS, A FOREGRIP OR A LIGHT OR LASER")
+    caption(page, 478, "RARE: LATE HOMES, SURVIVOR AND BANDIT BAGS")
+    save_under(page.convert("RGB"), path)
+
+
 def preview61(path, W=1024):
     """The main mod's Sa vz. 26 and vz. 24 (2026-12-08), as gun_pair at one scale (render_ad_guns.py "sa26": stock
     open, "sa24"; both with the 32)."""
@@ -2409,6 +2436,8 @@ if __name__ == "__main__":
         preview63(os.path.join(ROOT, "preview63.png"))   # Post-93's Mk 14 EBR (2026-12-10)
     if want("preview64"):
         preview64(os.path.join(ROOT, "preview64.png"))   # Post-93's Saiga-12K (2026-12-10)
+    if want("preview66"):
+        preview66(os.path.join(ROOT, "preview66.png"))   # Post-93's Desert Eagle Auto Prototype (2026-12-13)
     if want("preview65"):
         preview65(os.path.join(ROOT, "preview65.png"))   # the cheek pads and risers (2026-12-12)
     if want("preview55"):

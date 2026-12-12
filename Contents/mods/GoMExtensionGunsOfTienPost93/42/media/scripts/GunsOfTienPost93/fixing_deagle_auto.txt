@@ -1,0 +1,6 @@
+module Base {
+    fixing Fix DEAGLEAUTO {
+        Require = GunsOfTienPost93.DEAGLEAUTO,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

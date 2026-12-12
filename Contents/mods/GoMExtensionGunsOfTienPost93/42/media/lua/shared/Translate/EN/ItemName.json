@@ -300,5 +300,9 @@
   "GunsOfTienPost93.12GMagazine8_SAIGA12": "12 Gauge Saiga-12 8Rds Magazine",
   "GunsOfTienPost93.SAIGA12_Integrated_Stock_Folded": "Saiga-12 Integrated Stock (Folded)",
   "GunsOfTienPost93.SAIGA12_Integrated_Stock_Deployed": "Saiga-12 Integrated Stock (Deployed)",
-  "GunsOfTienPost93.12GMagazine20_SAIGA12": "12 Gauge Saiga-12 Drum 20Rds Magazine"
+  "GunsOfTienPost93.12GMagazine20_SAIGA12": "12 Gauge Saiga-12 Drum 20Rds Magazine",
+  "GunsOfTienPost93.DEAGLEAUTO": "Desert Eagle Auto Prototype Pistol",
+  "GunsOfTienPost93.DEAGLEAUTO_Integrated_Rail_Up": "Desert Eagle Auto Integrated Rail (Up)",
+  "GunsOfTienPost93.DEAGLEAUTO_Integrated_Rail_Down": "Desert Eagle Auto Integrated Rail (Down)",
+  "GunsOfTienPost93.50Magazine30_DEAGLE": ".50 AE 30Rds Drum Magazine"
 }

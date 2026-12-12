@@ -12,7 +12,7 @@ return {
         ["GunsOfTien.3006_Muzzle_Mount_Device"] = { family = ".30-06", guns = { "MarzGuns.M1903", "MarzGuns.M1_GARAND", "MarzGuns.BAR" } },
         ["GunsOfTien.12G_Muzzle_Mount_Device"] = { family = "12 Gauge", guns = { "MarzGuns.REMINGTON_870", "MarzGuns.MOSSBERG_590", "MarzGuns.BENELLI_M4", "MarzGuns.AA12", "MarzGuns.SPAS12", "MarzGuns.TRENCHGUN", "MarzGuns.W1887", "GunsOfTienPost93.SAIGA12" } },
         ["GunsOfTien.9x18_Muzzle_Mount_Device"] = { family = "9x18mm", guns = { "GunsOfTien.SKORPION", "GunsOfTien.MAKAROV", "GunsOfTien.KIPARIS", "GunsOfTienPost93.BIZON", "GunsOfTienPost93.KEDR" } },
-        ["GunsOfTien.50AE_Muzzle_Mount_Device"] = { family = ".50 AE", guns = { "MarzGuns.DEAGLE" } },
+        ["GunsOfTien.50AE_Muzzle_Mount_Device"] = { family = ".50 AE", guns = { "MarzGuns.DEAGLE", "GunsOfTienPost93.DEAGLEAUTO" } },
         ["GunsOfTien.22LR_Muzzle_Mount_Device"] = { family = ".22 LR", guns = { "GunsOfTien.PPK", "GunsOfTienPost93.HK416QR22" } },
         ["GunsOfTien.762x25_Muzzle_Mount_Device"] = { family = "7.62x25mm", guns = { "GunsOfTien.PPSH41", "GunsOfTien.TT33", "GunsOfTienPost93.BIZON207" } },
         ["GunsOfTien.3030_Muzzle_Mount_Device"] = { family = ".30-30", guns = { "MarzGuns.W1894" } },

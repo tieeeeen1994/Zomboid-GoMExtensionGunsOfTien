@@ -65,7 +65,7 @@ MOUNTS = [
     dict(node='9x18_Muzzle_Mount_Device', name='9x18mm Family Muzzle Mounting Device', family='9x18mm',
          guns=['GunsOfTienPost93.KEDR']),
     dict(node='50AE_Muzzle_Mount_Device', name='.50 AE Family Muzzle Mounting Device', family='.50 AE',
-         guns=['MarzGuns.DEAGLE']),
+         guns=['MarzGuns.DEAGLE', 'GunsOfTienPost93.DEAGLEAUTO']),
     dict(node='22LR_Muzzle_Mount_Device', name='.22 LR Family Muzzle Mounting Device', family='.22 LR',
          guns=['GunsOfTienPost93.HK416QR22']),
 ]
@@ -192,7 +192,8 @@ DEVICES = [
          mounts=[LR22_MOUNT], family='.22 LR', guns=['GunsOfTienPost93.HK416QR22'], scale=0.000603, weight=0.5,
          tex=256, cut=(50, 14, 0.05, 0.05)),
     dict(node='Deagle_Muzzle_Brake', mod='post93', kind='brake', name='Desert Eagle Muzzle Brake (.50 AE)',
-         mounts=[AE50_MOUNT], family='.50 AE', guns=['MarzGuns.DEAGLE'], scale=0.000636, tex=256),
+         mounts=[AE50_MOUNT], family='.50 AE', guns=['MarzGuns.DEAGLE', 'GunsOfTienPost93.DEAGLEAUTO'], scale=0.000636,
+         tex=256),
 ]
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -217,7 +218,7 @@ DEVICES = [
 TURNED = {
     'GunsOfTien.GLOCK21', 'GunsOfTien.MICROUZI', 'GunsOfTien.MINIUZI', 'GunsOfTien.P90', 'GunsOfTien.PPK',
     'GunsOfTien.MAKAROV', 'GunsOfTien.SKORPION', 'GunsOfTien.KIPARIS', 'GunsOfTien.TMP', 'GunsOfTien.TT33', 'GunsOfTien.UZI', 'GunsOfTienPost93.HK416QR22',
-    'GunsOfTienPost93.KEDR', 'GunsOfTienPost93.MP7A1', 'GunsOfTienPost93.MP7A2', 'GunsOfTienPost93.P90TR',
+    'GunsOfTienPost93.DEAGLEAUTO', 'GunsOfTienPost93.KEDR', 'GunsOfTienPost93.MP7A1', 'GunsOfTienPost93.MP7A2', 'GunsOfTienPost93.P90TR',
     'GunsOfTienPost93.UCP', 'GunsOfTienPost93.VECTOR9', 'GunsOfTienPost93.VECTORSDP', 'MarzGuns.COLT_SINGLE',
     'MarzGuns.DEAGLE', 'MarzGuns.DETECTIVE_38', 'MarzGuns.FIVESEVEN', 'MarzGuns.GLOCK17', 'MarzGuns.HIPOWER',
     'MarzGuns.M1911', 'MarzGuns.M92FS', 'MarzGuns.M93R', 'MarzGuns.MAC10', 'MarzGuns.MP412', 'MarzGuns.MP5K',
@@ -291,7 +292,7 @@ FAMILIES = {f['tag']: f for f in [
          scale=0.00068, size=(24,) + PISTOL, can=(38, 180)),
     dict(tag='4570', mounts=['GunsOfTien.4570_Muzzle_Mount_Device'], family='.45-70', guns=['MarzGuns.M1895'],
          bore=11.9, scale=0.00064, size=(25,) + RIFLE, can=(44, 210)),
-    dict(tag='50AE', mounts=[AE50_MOUNT], family='.50 AE', guns=['MarzGuns.DEAGLE'], bore=13.0, scale=0.000636,
+    dict(tag='50AE', mounts=[AE50_MOUNT], family='.50 AE', guns=['MarzGuns.DEAGLE', P93 + 'DEAGLEAUTO'], bore=13.0, scale=0.000636,
          size=(26,) + PISTOL, can=(40, 185)),
     dict(tag='12G', mounts=[G12_MOUNT], family='12 Gauge',
          guns=['MarzGuns.REMINGTON_870', 'MarzGuns.MOSSBERG_590', 'MarzGuns.BENELLI_M4', 'MarzGuns.AA12',

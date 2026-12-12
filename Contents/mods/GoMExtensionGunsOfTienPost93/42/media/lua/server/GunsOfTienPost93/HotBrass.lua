@@ -102,6 +102,17 @@ SpentCasingPhysics.RegisterWeaponParams({
         heightSpread  = 60,
         spinForce     = { 12, 16 },
     },
+    -- the Desert Eagle Auto Prototype: GoM's Desert Eagle's values
+    ["GunsOfTienPost93.DEAGLEAUTO"] = {
+        forwardOffset = 0.35,
+        sideOffset    = 0.0,
+        heightOffset  = 0.50,
+        shellForce    = 0.35,
+        sideSpread    = 30,
+        heightSpread  = { 100, 130 },
+        ejectAngle    = 0,
+        spinForce     = { 14, 20 },
+    },
     -- The SCARs eject to the right like GoM's M4A1 / FAL (their values; the SCAR-H's casings fly a little further).
     ["GunsOfTienPost93.SCARL"] = {
         forwardOffset = 0.291,

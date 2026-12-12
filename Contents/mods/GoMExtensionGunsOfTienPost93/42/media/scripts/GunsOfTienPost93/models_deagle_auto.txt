@@ -1,0 +1,30 @@
+module GunsOfTienPost93 {
+
+    model DEAGLEAUTO {
+        mesh     = weapons/firearms/GunsOfTienPost93_DEAGLEAUTO|DEAGLEAUTO_BODY,
+        texture  = weapons/GunsOfTienPost93/DEAGLEAUTO,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1899 -0.0343, rotate = -90.0000 0.0000 -180.0000, }
+        attachment slide_fired { offset = 0.0000 -0.0385 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = -0.0090 0.0782 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.1228 -0.0405, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope_large { offset = 0.0000 0.1132 -0.0413, rotate = 0.0000 0.0000 0.0000, }
+        attachment underbarrel { offset = 0.0000 0.1116 -0.0100, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope_rail { offset = 0.0000 0.1120 -0.0395, rotate = -180.0000 0.0000 -180.0000, }
+        attachment foregrip { offset = 0.0000 0.1599 -0.0106, rotate = -180.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.1896 -0.0342, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model DEAGLEAUTO_SLIDE {
+        mesh     = weapons/firearms/GunsOfTienPost93_DEAGLEAUTO|DEAGLEAUTO_SLIDE,
+        texture  = weapons/GunsOfTienPost93/DEAGLEAUTO,
+        cullFace = None,
+    }
+
+    model 50Magazine30_DEAGLE {
+        mesh     = weapons/magazines/GunsOfTienPost93_DEAGLE_drum|50Magazine30_DEAGLE,
+        texture  = weapons/GunsOfTienPost93/50Magazine30_DEAGLE,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = -0.0107 0.0022 -0.0624, rotate = 7.4929 -4.9199 -40.7737, }
+    }
+}

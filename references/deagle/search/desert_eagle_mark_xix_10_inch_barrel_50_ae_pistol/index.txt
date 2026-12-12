@@ -1,0 +1,19 @@
+# bing: Desert Eagle Mark XIX 10 inch barrel 50 AE pistol
+01.jpg	900x568	https://www.sportsmansoutdoorsuperstore.com/prodimages/17236-DEFAULT-l.jpg
+02.jpg	1350x775	https://www.sportsmansoutdoorsuperstore.com/prodimages/alt_images/de50sr-mark-xix-stainless.jpg
+03.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/38985-DEFAULT-l.jpg
+04.jpg	1500x859	https://www.egatactical.com/uploads/products/761226091325-1.jpg
+05.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/alt_images/DE50BB-31.JPG
+06.jpg	1320x1320	https://academy.scene7.com/is/image/academy/20074451?$pdp-mobile-gallery-ng$
+07.jpg	1320x1320	https://academy.scene7.com/is/image/academy/21336376?$pdp-mobile-gallery-ng$
+08.jpg	1000x1000	https://cdn11.bigcommerce.com/s-i8lklasqiy/images/stencil/1280x1280/products/192624/236556/Desert_Eagle_Mark_XIX_L6_50_AE_6in_7rd_Pistol_2__44963.1779474758.jpg?c=1?imbypass=on
+09.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/177492-DEFAULT-l.jpg
+10.jpg	600x400	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2025/02/02/15324781_01_magnum_research_desert_eagle_m_640.jpg
+11.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/164317-DEFAULT-l.jpg
+12.jpg	1320x1320	https://academy.scene7.com/is/image/academy/20074463?$pdp-gallery-ng$
+13.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/alt_images/DE50CBG-2.JPG
+14.jpg	1320x1320	https://academy.scene7.com/is/image/academy/20077698?$pdp-gallery-ng$
+15.jpg	1500x1000	https://www.magnumresearch.com/wp-content/uploads/2018/09/DE50SRMB-L4.jpg
+16.jpg	1500x912	https://www.selwayarmory.com/wp-content/uploads/2025/12/38224.jpg
+17.jpg	1320x1320	https://academy.scene7.com/is/image/academy/21611541?$pdp-mobile-gallery-ng$
+18.jpg	1200x900	https://www.magnumresearch.com/wp-content/uploads/2025/12/MR-DE-Mark-XIX-50-AE-1.jpg

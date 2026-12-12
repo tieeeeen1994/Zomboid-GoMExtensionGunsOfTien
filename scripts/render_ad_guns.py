@@ -157,6 +157,15 @@ G21_BARE = [(G21_FBX, "GLOCK21_BODY", os.path.join(MAIN_TEX, "GLOCK21.png"), Non
              "45Magazine13_GLOCK21", os.path.join(MAIN_TEX, "45Magazine13_GLOCK21.png"), None)]
 G21_VIEW, G21_SCALE, G21_SIZE = (-0.8, -0.3, -0.35), 0.46, (2400, 1400)
 
+# preview66: Post-93's Desert Eagle Auto Prototype (2026-12-13), bare and fitted out on its two rails
+DEAGLEAUTO_FBX = os.path.join(POST_FIRE, "GunsOfTienPost93_DEAGLEAUTO.fbx")
+DEAGLEAUTO_BARE = [(DEAGLEAUTO_FBX, n, os.path.join(TEX, "DEAGLEAUTO.png"), None)
+                   for n in ("DEAGLEAUTO_BODY", "DEAGLEAUTO_SLIDE")] + [
+    (os.path.join(GOM, "models_X/weapons/magazines/pistols.fbx"), "50Magazine8_DEAGLE",
+     os.path.join(GOM, "textures/weapons/magazines/pistols/50Magazine8_DEAGLE.png"), None)]
+DEAGLE_DRUM = [(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_DEAGLE_drum.fbx"),
+                "50Magazine30_DEAGLE", os.path.join(TEX, "50Magazine30_DEAGLE.png"), None)]
+
 # preview30, the main mod's Walther PPK .22 LR (3.16.0, 2026-11-19): bare, its 8-round magazine in (modelled in gun
 # space, no point), turned upright like the Glock 21 and from its view, so the slide's left-side inscriptions and the
 # safety lever face the camera after make_workshop_art.py mirrors it back; scaled to its 155 mm against the Glock's 208
@@ -605,6 +614,16 @@ GUNS = {
                                  gom_part("suppressors", "P45_Suppressor", "canon")],
         "view": G21_VIEW, "scale": G21_SCALE, "size": G21_SIZE,
     },
+    "deagleauto": {"points": "post93/deagle_auto_points.json", "assembled": DEAGLEAUTO_BARE, "upright": True,
+                   "centre_on_assembled": True, "view": G21_VIEW, "scale": G21_SCALE, "size": G21_SIZE},
+    "deagleauto_fitted": {
+        "points": "post93/deagle_auto_points.json", "upright": True, "centre_on_assembled": True,
+        "assembled": DEAGLEAUTO_BARE + [gom_part("scopes", "EXPS3_Sight", "scope_rail"),
+                                        gom_part("foregrips", "Stub_Foregrip", "foregrip")],
+        "view": G21_VIEW, "scale": G21_SCALE, "size": G21_SIZE},
+    "deagleauto_drum": {"points": "post93/deagle_auto_points.json", "assembled": DEAGLEAUTO_BARE[:2] + DEAGLE_DRUM,
+                        "upright": True, "centre_on_assembled": True, "view": G21_VIEW, "scale": G21_SCALE,
+                        "size": G21_SIZE},
     "ppk": {"points": "ppk_points.json", "assembled": PPK_BARE, "upright": True, "centre_on_assembled": True,
             "view": G21_VIEW, "scale": PPK_SCALE, "size": G21_SIZE},
     "tt33": {"points": "tt_points.json", "assembled": TT33_BARE, "upright": True, "centre_on_assembled": True,

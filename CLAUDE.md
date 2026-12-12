@@ -1027,6 +1027,24 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   `addRandomAttachedWeapon` over vanilla's file plus GoM's additions (2026-11-21). GoM places `World_Anachronistic_Spawner` only in `FirearmWeapons_Late` 5, `SafehouseBin_Late`
   5, `SurvivorBag_Late` 2, `BanditBag_Late` 1 (no gun store, no zombie), and puts no gun spawner in
   `SWATStorageGuns`. Checked with lupa against GoM's real ItemSpawnerTable with both mods' Loot.lua (2026-11-21).
+- **One Gun Pool** (user, 2026-12-13: "a union of all gun spawns into one big spawner", since the Russian spawner had
+  grown from GoM's 4 kits to 32; the old Loot Equalizer idea is dropped, "that one is a fail", don't re-propose):
+  sandbox `GunsOfTien.OneGunPool`, off by default, `server/GunsOfTien/OneGunPool.lua` (built, not played). At
+  OnLoadMapZones every gun spawner of GoM's `ItemSpawnerMap` and every gun of its `VanillaWeaponMap` (three quarters of
+  all gun loot) points at one list, a kit per gun (the kit with most groups, then the smallest), so a new gun added to
+  any GoM spawner joins by itself. No spawner item of our own: GoM swaps a zombie's attached item only once, so a
+  spawner giving a spawner would stay on it. Zombies draw by slot (AttachmentType: holster / ankle / back); rifle and
+  shotgun cases give long guns, bags of capacity 6 or less (pistol cases, purses), pockets and
+  the containers where the game only ever puts handguns (`SMALL_PLACES`: glove box, desk, side table, dresser, fridge,
+  freezer, stove) holster guns; a gun lying in the world follows the one it replaces. Outside the pool: guns other
+  mods place themselves (Guns of Yor, XM-556, Heavy Ordnance, Vanilla Weapons Plus). Container
+  score per gun (`scripts/loot/audit.py`, which now runs all four combinations): RPK 11, with Extend Loot Areas 24;
+  with the pool long guns 99 and holster guns 137, with both 120 and 159 (Desert Eagle +30: in `PistolCase3` directly).
+  **Ammunition too** (user, 2026-12-13, who leaves Normal and Extend Loot Areas' ammunition as it is: GoM's four
+  Russian calibres, 12.7x55 and slugs stay with their guns there): GoM's box and carton swaps (`VanillaAmmoMap`) draw
+  from the pool's calibres, one entry per gun using it; boxes put straight into loot lists (GoM's .223, .308, .30-06,
+  .50, .45-70 and ours) are turned into swapped ones at OnPostDistributionMerge. A new round of ours joins by itself.
+  Test: `tests/one_gun_pool_test.py <lupa dir>` on GoM's real spawner code.
 - **FN SCAR-L and SCAR-H** (user, 2026-10-20): Mk 16 STD and Mk 17 LB (20" barrel, chosen over the TPRS of the
   user's photo) in FDE, select fire, standard side-folding stock; the SCAR-L on GoM's 5.56 family and STANAG
   magazines, the SCAR-H on its 7.62x51 family with its own 20 / 10-round magazines and its own SOCOM762-RC suppressor +
@@ -5024,6 +5042,33 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   had the error. Bodies whose teeth are welded, or rails that are part models (main mod's build_rails.py, GoM's
   optional rails), show no rows; their wiring was checked by slot lists instead (all fine).
 
+## Desert Eagle Auto Prototype (Post-93, 2026-12-13; built and wired, not played)
+
+User: "is there an automatic desert eagle weapon in reality?" (no: only ever semi-automatic), "Let's add an extra then.
+Dessert Eagle Auto Prototype", then a photo of a black and gold Mark XIX ("is it possible that this version already has a
+top and bottom rails?") and "should be coated in copper". Post-93 as the other invented gun (A-91M 54 Prototype), named
+as the "UCP Prototype Pistol". `GunsOfTienPost93.DEAGLEAUTO`.
+- **Model**: `scripts/post93/build_deagle_auto.py` (4 s): GoM's DEAGLE body and slide, with the photo's parts measured off it
+  (3.845 px a mm; `Y` / `Z` turn its pixels into game units): 8 slots cut in the barrel's top, a Picatinny rail with
+  10 slots (15 with the longer barrel) under the frame, the Mark XIX's 4 brake ports a side (real, on its integral-brake barrels), the L6's finger
+  swells. The barrel is 2 in longer, the same shape (user: "increase the barrel by 2 inches only longer"; the real
+  10 in gun's thin tube was refused: "I don't want that"), both rails with it, the foregrip near the front end. Invented: the selector. References: `references/deagle/` (the user's photo, `search/` sheets).
+- **Texture** (`make_deagle_auto_art.py`, also the icon): GoM's 256 layout twice side by side, copper left, dark right;
+  the builder moves the small controls' faces (`DARK_PIECES`, GoM's loose pieces by their lowest corner; the assert
+  names one that a GoM update moved) to the dark half.
+- **Wiring**: `gen_post93_guns.py` `deagle_auto()` copies GoM's item at every run; `DeagleAuto.lua`. The rails are hidden
+  parts; pistol sights stay at `scope`, red dots hang at `scope_rail` (turned), pistol lights / lasers and foregrips
+  share the bottom rail (UpgradeExclusives, only this gun takes both). .50 AE muzzle parts through `muzzle_devices.py`.
+- **Drum** (user: "let's add a drum mag... should only be available in post93 tho"): `50Magazine30_DEAGLE` ".50 AE 30Rds
+  Drum Magazine", `scripts/post93/build_deagle_drum.py` on `scripts/drums.py` (ProMag's G21 shape, r 44 x 46 deep:
+  `capacity()` lays real 13.9 x 40.9 mm rounds, 15 + 8 and 8 in the tower; the first, guessed at r 56, would have held
+  49: "that looks big"), fitted to GoM's 8, the tower 2.3 mm further back than `fit_to` puts it; the drum
+  swings 12 degrees forward round the tower's foot after the bake (`TILT`, the user's ask), about 3 past plumb. Invented, no
+  real one found. Also on GoM's DEAGLE (DoParam line and spawn chance in DeagleAuto.lua); loot in GoM's tactical
+  high-capacity spawner.
+- **Loot**: GoM's `World_Anachronistic_Spawner`, with Extend Loot Areas also its imported pistols; One Gun Pool by itself.
+- **Release pages**: preview66 (`render_ad_guns.py deagleauto deagleauto_fitted`), loot pages 35 / 36, page 41.
+
 ## Mk 14 Mod 0 EBR (Post-93, 2026-12-10; five remodel passes, wired the same day; not played, model not approved yet)
 
 User, 2026-12-10: "Let's add a gun today. MK 14 EBR ... the usual pipeline and do 5 remodel passes, each pass noting
@@ -6607,6 +6652,7 @@ Full report kept in the session; the essentials, all `require`-able public Gunwo
   sawn and UpgradeExclusives hides it on every sawn-off stock. Tooltips: the pad's lines (Tooltips.lua), "Can attach
   a cheek pad", "Integrated: cheek rest" and its bonus line (GunLines.lua). Loot: one more choice in GoM's
   World_Optics_Magnified_Spawner (gun stores, hunting lockers, garages, army storage).
+  The P90 riser (main mod item, fits only the P90 TR) is added there by Post-93's Loot.lua (2026-12-13).
 - **One design per family** (user, 2026-12-11: "invent a different [pad] for each gun ... like the muzzle devices ...
   close to the family"; table in docs/cheekpad_coverage.md). The first Mosin model was rejected ("the bottom part ...
   are shoe laces ... our model looks like shit"): the lace-on pad is one piece whose two grommet rows are laced across

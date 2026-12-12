@@ -148,6 +148,9 @@ local hk416qr22 = kit({ M .. "HK416QR22" }, { M .. "22LRMagazine20_HK416" }, { "
 -- Pistols (the Five-seveN's 30 and the UCP's drum only on found guns, 5%)
 local fiveseven = kit({ "MarzGuns.FIVESEVEN" }, { M .. "57x28Magazine20_FIVESEVEN" }, { M .. "57x28_Box" })
 local ucp = kit({ M .. "UCP" }, { M .. "46x30Magazine20_UCP" }, { M .. "46x30_Box" })
+-- the Desert Eagle Auto Prototype (2026-12-13) was never made: with GoM's other guns out of their time (late homes and
+-- bags), and with Extend Loot Areas beside GoM's imported pistols
+local deagleAuto = kit({ M .. "DEAGLEAUTO" }, { "MarzGuns.50Magazine8_DEAGLE" }, { "MarzGuns.50_Box" })
 local vectorSdp = kit({ M .. "VECTORSDP" }, { "MarzGuns.9x19Magazine17_GLOCK" }, { "MarzGuns.9x19_Box" })
 
 -- Russian guns: the Grozas with GoM's standard magazines of their calibre (the Groza-1's alternative gives it or the
@@ -202,6 +205,7 @@ local ARMY_SNIPER = G .. "Zombie_Army_SemiRifle_Spawner"    -- M24 / Remington 7
 local CRIME_RIFLE = G .. "Zombie_Crime_Rifle_Spawner"       -- FNC / AKs / AS VAL: 2-4, 2-4
 local SURVIVALIST_RIFLE = G .. "Zombie_Survivalist_Rifle_Spawner" -- AKs: 4, 4
 local CIVILIAN_HANDGUN = G .. "Zombie_Civilian_Handgun_Spawner"   -- M92FS / Glock 17 / M1911 / Hi-Power: 2-4, 3
+local ANACHRONISTIC = G .. "World_Anachronistic_Spawner"    -- G36 / Benelli M4 / AA-12 / Rhino / MP-412
 local RANGE = { 3, 6 }
 
 local GUNS = {
@@ -225,6 +229,7 @@ local GUNS = {
     { IMPORT_PISTOL, fiveseven, RANGE, RANGE }, { IMPORT_PISTOL, vectorSdp, RANGE, RANGE },
     { POLICE_HANDGUN, fiveseven, 4, 4 }, { SWAT_HANDGUN, fiveseven, 4, 4 },
     { POLICE_HANDGUN, ucp, 4, 4 }, { SWAT_HANDGUN, ucp, 4, 4 },
+    { ANACHRONISTIC, deagleAuto, 4, 4 },
     -- Russian guns
     { RUSSIAN_RIFLE, groza1, 6, 6 }, { RUSSIAN_RIFLE, groza2, 6, 6 }, { RUSSIAN_RIFLE, groza4, 6, 6 },
     { RUSSIAN_RIFLE, sv98, 6, 6 }, { RUSSIAN_RIFLE, sv99, 6, 6 },
@@ -258,6 +263,7 @@ local GUNS = {
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "762x51Magazine50_PMAG", "MarzGuns.762x51_Box"), nil, 2 },
     -- the drums of the 2026-12-02 drum audit (the main mod's C-Mags go with GoM's long STANAGs)
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "45Magazine40_DRUM", "MarzGuns.45_Box"), nil, 2 },
+    { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "50Magazine30_DEAGLE", "MarzGuns.50_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "9x19Magazine50_D50", "MarzGuns.9x19_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "9x19Magazine100_CMAG", "MarzGuns.9x19_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "762x51Magazine50_HK417", "MarzGuns.762x51_Box"), nil, 2 },
@@ -305,6 +311,7 @@ local LORE_GUNS = {
 
 -- Sandbox GunsOfTien.ExtendLootAreas: places that bend reality but still make sense in game.
 local EXTENDED_GUNS = {
+    { IMPORT_PISTOL, deagleAuto, RANGE, RANGE },
     -- the Kedr with GoM's holstered machine pistols (MP5K, TEC-9, MAC-10; the main mod's Uzis, TMP and Skorpion):
     -- gun stores, pawn shops, glove boxes, bandit bags, homes, shoulder holsters, drug labs, shacks and stashes
     { G .. "World_Short_SMG_Spawner", kedr, 6, 6 },
@@ -469,6 +476,9 @@ local function addSpawners()
             print("[GunsOfTienPost93] " .. entry[1] .. " not found, its parts will not spawn there")
         end
     end
+    -- the main mod's P90 riser, which fits only the P90 TR, beside the main mod's other cheek pads
+    addParts(map["MarzGuns.World_Optics_Magnified_Spawner"], "MarzGuns.World_Optics_Magnified_Spawner",
+        { "GunsOfTien.P90_Cheek_Riser" })
     local okR, replacer = pcall(require, "MarzWeapons/OnCreate/VanillaReplacerTable")
     local attachments = okR and type(replacer) == "table" and replacer.VanillaAttachmentMap
     for _, entry in ipairs(VANILLA_ATTACHMENTS) do
