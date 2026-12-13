@@ -79,7 +79,7 @@ def icon_image(full, px):
 
 
 def mod_of(full):
-    if full.startswith("GunsOfTienPost93.") or full == "MarzGuns.FIVESEVEN":   # the Five-seveN spawns with the add-on
+    if full.startswith("GunsOfTienPost93.") or full in ("MarzGuns.FIVESEVEN", "GunsOfTien.P90_Cheek_Riser"):   # these spawn with the add-on
         return POST_C
     if full.startswith("GunsOfTien."):
         return TIEN_C
