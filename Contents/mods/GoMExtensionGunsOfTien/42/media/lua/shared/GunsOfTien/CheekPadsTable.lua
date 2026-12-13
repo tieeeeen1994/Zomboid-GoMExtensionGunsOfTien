@@ -21,6 +21,40 @@ T["GunsOfTien.UP1_Cheek_Riser"] = T["GunsOfTien.UP1_Cheek_Riser"] or {}
 T["GunsOfTien.UP1_Cheek_Riser"]["GunsOfTien.RPK74"] = { model = "GunsOfTien.CHEEKPAD_UP1_RPK74", gunModels = { "GunsOfTien.RPK74" } }
 T["GunsOfTien.UP1_Cheek_Riser"] = T["GunsOfTien.UP1_Cheek_Riser"] or {}
 T["GunsOfTien.UP1_Cheek_Riser"]["GunsOfTien.RPD"] = { model = "GunsOfTien.CHEEKPAD_UP1_RPD", gunModels = { "GunsOfTien.RPD" } }
+T["GunsOfTien.Nylon_Cheek_Rest"] = T["GunsOfTien.Nylon_Cheek_Rest"] or {}
+T["GunsOfTien.Nylon_Cheek_Rest"]["MarzGuns.MINI_14"] = { model = "GunsOfTien.CHEEKPAD_NYLON_MINI_14", gunModels = { "MarzGuns.MINI_14" } }
+T["GunsOfTien.Nylon_Cheek_Rest"] = T["GunsOfTien.Nylon_Cheek_Rest"] or {}
+T["GunsOfTien.Nylon_Cheek_Rest"]["GunsOfTien.AC556"] = { model = "GunsOfTien.CHEEKPAD_NYLON_AC556", gunModels = { "GunsOfTien.AC556" } }
+T["GunsOfTien.Nylon_Cheek_Rest"] = T["GunsOfTien.Nylon_Cheek_Rest"] or {}
+T["GunsOfTien.Nylon_Cheek_Rest"]["MarzGuns.CAMP_CARBINE"] = { model = "GunsOfTien.CHEEKPAD_NYLON_CAMP_CARBINE", gunModels = { "MarzGuns.CAMP_CARBINE" } }
+T["GunsOfTien.Nylon_Cheek_Rest"] = T["GunsOfTien.Nylon_Cheek_Rest"] or {}
+T["GunsOfTien.Nylon_Cheek_Rest"]["MarzGuns.FAL"] = { model = "GunsOfTien.CHEEKPAD_NYLON_FAL", gunModels = { "MarzGuns.FAL" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["MarzGuns.M16A1"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_M16A1", gunModels = { "MarzGuns.M16A1" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["MarzGuns.M16A2"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_M16A2", gunModels = { "MarzGuns.M16A2" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["MarzGuns.M16A3"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_M16A2", gunModels = { "MarzGuns.M16A3" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["MarzGuns.M16A2_M203"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_M16A2_M203", gunModels = { "MarzGuns.M16A2_M203" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["MarzGuns.AR15"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_AR15", gunModels = { "MarzGuns.AR15" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["GunsOfTien.SR25"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_SR25", gunModels = { "GunsOfTien.SR25" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["GunsOfTienPost93.MK11"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_MK11", gunModels = { "GunsOfTienPost93.MK11" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["MarzGuns.MP5A2"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_MP5A2", gunModels = { "MarzGuns.MP5A2" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["MarzGuns.G3"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_G3", gunModels = { "MarzGuns.G3" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["GunsOfTien.AUG"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_AUG", gunModels = { "GunsOfTien.AUG" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["GunsOfTienPost93.AUGA3"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_AUGA3", gunModels = { "GunsOfTienPost93.AUGA3" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["GunsOfTienPost93.AUGPARA"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_AUGPARA", gunModels = { "GunsOfTienPost93.AUGPARA" } }
+T["GunsOfTien.Universal_Cheek_Pad"] = T["GunsOfTien.Universal_Cheek_Pad"] or {}
+T["GunsOfTien.Universal_Cheek_Pad"]["GunsOfTienPost93.AUGHBAR"] = { model = "GunsOfTien.CHEEKPAD_UNIVERSAL_AUGHBAR", gunModels = { "GunsOfTienPost93.AUGHBAR" } }
 T["GunsOfTien.HK_Cheek_Piece"] = T["GunsOfTien.HK_Cheek_Piece"] or {}
 T["GunsOfTien.HK_Cheek_Piece"]["MarzGuns.MP5A2"] = { model = "GunsOfTien.CHEEKPAD_HK_MP5A2", gunModels = { "MarzGuns.MP5A2" } }
 T["GunsOfTien.HK_Cheek_Piece"] = T["GunsOfTien.HK_Cheek_Piece"] or {}

@@ -133,10 +133,18 @@ local LISTS = {
     { "MarzWeapons/OnCreate/ItemSpawnerTable", "ItemSpawnerMap", "MarzGuns.World_Optics_Magnified_Spawner",
         { "GunsOfTien.Leather_Cheek_Pad",
           "GunsOfTien.HK_Cheek_Piece",
+          "GunsOfTien.Nylon_Cheek_Rest",
+          "GunsOfTien.Universal_Cheek_Pad",
           "GunsOfTien.AUG_Cheek_Rest" } },
     -- the UP-1 riser with GoM's Russian attachments (PSO-1, PBS-1, AK mount)
     { "MarzWeapons/OnCreate/ItemSpawnerTable", "ItemSpawnerMap", "MarzGuns.World_Russian_Attachment_Spawner",
         { "GunsOfTien.UP1_Cheek_Riser" } },
+    -- the bolt-action rifles' cartridge holder (StockAmmo.lua) where GoM's Shellholder comes from: vanilla's ammo straps
+    { "MarzWeapons/OnCreate/VanillaReplacerTable", "VanillaAttachmentMap", "Base.AmmoStraps",
+        { "GunsOfTien.Cartridge_Holder" } },
+    -- the stock pads (StockPads.lua) where the game's own Recoil Pad, which GoM replaces, would be
+    { "MarzWeapons/OnCreate/VanillaReplacerTable", "VanillaAttachmentMap", "Base.RecoilPad",
+        { "GunsOfTien.P90_Stock_Pad", "GunsOfTien.AUG_Stock_Pad" } },
 }
 
 -- the real muzzle devices (MuzzleFamilies.lua): one alternative per family in GoM's muzzle device spawner, the

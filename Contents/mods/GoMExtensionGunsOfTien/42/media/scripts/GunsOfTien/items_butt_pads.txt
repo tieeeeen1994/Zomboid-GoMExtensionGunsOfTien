@@ -1,0 +1,28 @@
+module GunsOfTien {
+
+    item P90_Stock_Pad {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_P90_Stock_Pad,
+        Weight           = 0.1,
+        WeightModifier   = 0.1,
+        MountOn          = GunsOfTien.P90;GunsOfTienPost93.P90TR;GunsOfTienPost93.PS90,
+        PartType         = RecoilPad,
+        WorldStaticModel = GunsOfTien.BUTTPAD_P90,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item AUG_Stock_Pad {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_AUG_Stock_Pad,
+        Weight           = 0.1,
+        WeightModifier   = 0.1,
+        MountOn          = GunsOfTien.AUG;GunsOfTienPost93.AUGA3;GunsOfTienPost93.AUGPARA;GunsOfTienPost93.AUGHBAR,
+        PartType         = RecoilPad,
+        WorldStaticModel = GunsOfTien.BUTTPAD_AUG,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+}

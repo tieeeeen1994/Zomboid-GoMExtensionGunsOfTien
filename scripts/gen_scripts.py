@@ -1071,19 +1071,20 @@ CHEEKPADS = {
     'UP1_Cheek_Riser': ('UP-1 Cheek Riser', 0.25, 'UP1', {'AK47': 'MarzGuns.AK47', 'AK74': 'MarzGuns.AK74',
                                                          'RPK': 'GunsOfTien.RPK', 'RPK74': 'GunsOfTien.RPK74',
                                                          'RPD': 'GunsOfTien.RPD'}),
-    # no pad on the shotguns: Guns of Marz's own Shellholder sits on their stocks (GoMAttachments.lua); none on the
-    # lever guns, Model 70 or Remington 700 for now (the cartridge cuff was dropped; TODO.md "Cheek pads"; user,
-    # 2026-12-12)
-    # a Cordura cheek rest with foam inserts and a magazine pouch: taken out until it is fixed (TODO.md "Cheek pads")
-    # 'Nylon_Cheek_Rest': ('Nylon Cheek Rest', 0.25, 'NYLON', {
-    #     'M24': 'MarzGuns.M24', 'MINI_14': 'MarzGuns.MINI_14', 'AC556': 'GunsOfTien.AC556',
-    #     'CAMP_CARBINE': 'MarzGuns.CAMP_CARBINE', 'FAL': 'MarzGuns.FAL'}),
+    # no pad on the shotguns (Guns of Marz's Shellholder, GoMAttachments.lua), the lever guns, Model 70, Remington 700
+    # or M24 (the Cartridge Holder, round_holders())
+    # a laced Cordura cheek rest with a foam roll (build_nylon_rest.py, files of its own; the first was taken out)
+    'Nylon_Cheek_Rest': ('Nylon Cheek Rest', 0.25, 'NYLON', {
+        'MINI_14': 'MarzGuns.MINI_14', 'AC556': 'GunsOfTien.AC556', 'CAMP_CARBINE': 'MarzGuns.CAMP_CARBINE',
+        'FAL': 'MarzGuns.FAL'}),
     # polymer risers: the A2 fixed stocks, HK's fixed stocks, the P90 TR (Haga's), the AUGs (Tact-Wrap's, Cordura)
-    # the A2 riser is parked until pads know the scope's height (TODO.md "Cheek pads")
-    # 'AR_Cheek_Riser': ('A2 Stock Cheek Riser', 0.12, 'AR', {
-    #     'M16A1': 'MarzGuns.M16A1', 'M16A2': ['MarzGuns.M16A2', 'MarzGuns.M16A3'],
-    #     'M16A2_M203': 'MarzGuns.M16A2_M203', 'AR15': 'MarzGuns.AR15', 'SR25': 'GunsOfTien.SR25',
-    #     'MK11': 'GunsOfTienPost93.MK11'}),
+    # the adjustable saddle (build_universal_pad.py), beside the HK piece and the AUG rest, and the A2 stocks' only pad
+    'Universal_Cheek_Pad': ('Universal Cheek Pad', 0.3, 'UNIVERSAL', {
+        'M16A1': 'MarzGuns.M16A1', 'M16A2': ['MarzGuns.M16A2', 'MarzGuns.M16A3'], 'M16A2_M203': 'MarzGuns.M16A2_M203',
+        'AR15': 'MarzGuns.AR15', 'SR25': 'GunsOfTien.SR25', 'MK11': 'GunsOfTienPost93.MK11',
+        'MP5A2': 'MarzGuns.MP5A2', 'G3': 'MarzGuns.G3',
+        'AUG': 'GunsOfTien.AUG', 'AUGA3': 'GunsOfTienPost93.AUGA3', 'AUGPARA': 'GunsOfTienPost93.AUGPARA',
+        'AUGHBAR': 'GunsOfTienPost93.AUGHBAR'}),
     'HK_Cheek_Piece': ('HK Cheek Piece', 0.1, 'HK', {'MP5A2': 'MarzGuns.MP5A2', 'G3': 'MarzGuns.G3'}),
     'P90_Cheek_Riser': ('P90 Cheek Riser', 0.1, 'P90', {'P90TR': 'GunsOfTienPost93.P90TR'}),
     'AUG_Cheek_Rest': ('AUG Cheek Rest', 0.15, 'AUG', {
@@ -1094,6 +1095,8 @@ CHEEKPADS = {
 
 def cheekpads():
     bounds = json.load(open(CHEEKPAD_BOUNDS))
+    bounds.update(json.load(open(os.path.join(os.path.dirname(CHEEKPAD_BOUNDS), 'nylon_rests.json'))))
+    universal = json.load(open(os.path.join(os.path.dirname(CHEEKPAD_BOUNDS), 'universal_pads.json')))
     models = [f"module {MODULE} {{\n"]
     items = [f"module {MODULE} {{\n"]
     names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
@@ -1102,13 +1105,16 @@ def cheekpads():
     for item, (name, weight, kind, guns) in CHEEKPADS.items():
         for suffix in guns:
             node = f"CHEEKPAD_{kind}_{suffix}"
+            mesh, texture = {'NYLON': ('NylonRests', 'NYLONREST'), 'UNIVERSAL': ('UniversalPads', 'UNIVERSALPAD')}.get(
+                kind, ('CheekPads', 'CHEEKPADS'))
+            box = (universal if kind == 'UNIVERSAL' else bounds)[suffix]['bounds']
             models.append(f"""
     model {node} {{
-        mesh     = weapons/parts/GunsOfTien_CheekPads|{node},
-        texture  = weapons/GunsOfTien/CHEEKPADS,
+        mesh     = weapons/parts/GunsOfTien_{mesh}|{node},
+        texture  = weapons/GunsOfTien/{texture},
 
         attachment world {{
-            offset = {floor_point(bounds[suffix]['bounds'])},
+            offset = {floor_point(box)},
             rotate = 90.0000 0.0000 -90.0000,
         }}
     }}
@@ -1149,6 +1155,94 @@ def cheekpads():
     lua.append("return T\n")
     write('lua/shared/GunsOfTien/CheekPadsTable.lua', ''.join(lua))
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+# Cartridge Holder (user, 2026-12-13: the bolt-action rifles, then the lever guns but the 1873 Short Carbine, get GoM's shell holder "but it's their calibre instead"):
+# scripts/build_round_holders.py's models, one per rifle; GoM's Shellholder's part type, weight and tools (none).
+# shared/GunsOfTien/StockAmmo.lua adds the points and lines and the faster reload.
+ROUND_HOLDER_GUNS = ['M24', 'REMINGTON_700', 'MODEL_70', 'M1903', 'MOSIN', 'W1894', 'M1895', 'W1873']
+
+
+def round_holders():
+    bounds = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'round_holders.json')))
+    models = ''.join(f"""
+    model ROUNDHOLDER_{gun} {{
+        mesh     = weapons/parts/GunsOfTien_RoundHolders|ROUNDHOLDER_{gun},
+        texture  = weapons/GunsOfTien/ROUNDHOLDERS,
+
+        attachment world {{
+            offset = {floor_point(bounds[gun]['bounds'])},
+            rotate = 90.0000 0.0000 -90.0000,
+        }}
+    }}
+""" for gun in ROUND_HOLDER_GUNS)
+    write('scripts/GunsOfTien/models_round_holders.txt', f"module {MODULE} {{\n{models}}}\n")
+    write('scripts/GunsOfTien/items_round_holders.txt', f"""module {MODULE} {{
+
+    item Cartridge_Holder {{
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_Cartridge_Holder,
+        Weight           = 0.7,
+        WeightModifier   = 0.7,
+        MountOn          = {';'.join('MarzGuns.' + gun for gun in ROUND_HOLDER_GUNS)},
+        PartType         = Shellholder,
+        WorldStaticModel = {MODULE}.ROUNDHOLDER_{ROUND_HOLDER_GUNS[0]},
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }}
+}}
+""")
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    names[f"{MODULE}.Cartridge_Holder"] = 'Cartridge Holder'
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
+# P90 and AUG stock pads (user, 2026-12-13): scripts/build_buttpads.py's models, vanilla's Recoil Pad part type, weight and
+# tool; shared/GunsOfTien/StockPads.lua adds the points, lines and the bonus. item: (name, {gun: model node}), the first
+# gun's model on the floor
+BUTT_PADS = {
+    'P90_Stock_Pad': ('P90 Stock Pad', {'GunsOfTien.P90': 'P90', 'GunsOfTienPost93.P90TR': 'P90',
+                                        'GunsOfTienPost93.PS90': 'PS90'}),
+    'AUG_Stock_Pad': ('AUG Stock Pad', {'GunsOfTien.AUG': 'AUG', 'GunsOfTienPost93.AUGA3': 'AUG',
+                                        'GunsOfTienPost93.AUGPARA': 'AUG', 'GunsOfTienPost93.AUGHBAR': 'AUG'}),
+}
+
+
+def butt_pads():
+    bounds = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'butt_pads.json')))
+    models = ''.join(f"""
+    model BUTTPAD_{node} {{
+        mesh     = weapons/parts/GunsOfTien_ButtPads|BUTTPAD_{node},
+        texture  = weapons/GunsOfTien/BUTTPADS,
+
+        attachment world {{
+            offset = {floor_point(bounds[node]['bounds'])},
+            rotate = 90.0000 0.0000 -90.0000,
+        }}
+    }}
+""" for node in ('P90', 'PS90', 'AUG'))
+    write('scripts/GunsOfTien/models_butt_pads.txt', f"module {MODULE} {{\n{models}}}\n")
+    items = ''.join(f"""
+    item {item} {{
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_{item},
+        Weight           = 0.1,
+        WeightModifier   = 0.1,
+        MountOn          = {';'.join(guns)},
+        PartType         = RecoilPad,
+        WorldStaticModel = {MODULE}.BUTTPAD_{next(iter(guns.values()))},
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }}
+""" for item, (_, guns) in BUTT_PADS.items())
+    write('scripts/GunsOfTien/items_butt_pads.txt', f"module {MODULE} {{\n{items}}}\n")
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    names.update({f"{MODULE}.{item}": name for item, (name, _) in BUTT_PADS.items()})
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
 
 # Sawn-off stocks (shared/GunsOfTien/SawnStock.lua, scripts/build_sawn_stocks.py): GoM's three break-action shotguns,
 # the guns whose barrels GoM lets you saw off, get a hidden integrated stock part (the wooden stock, fitted at spawn)
@@ -6577,6 +6671,8 @@ if __name__ == '__main__':
     smg_suppressor()
     muzzle_devices()
     cheekpads()
+    round_holders()
+    butt_pads()
     stanag_got()
     m249()
     belt_links()

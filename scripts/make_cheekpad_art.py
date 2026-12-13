@@ -24,20 +24,31 @@ FBX = os.path.join(MEDIA, "models_X/weapons/parts/GunsOfTien_CheekPads.fbx")
 TEX = os.path.join(MEDIA, "textures/weapons/GunsOfTien")
 ITEMS = {"Leather_Cheek_Pad": "CHEEKPAD_LEATHER_MOSIN", "UP1_Cheek_Riser": "CHEEKPAD_UP1_AK74",
          "HK_Cheek_Piece": "CHEEKPAD_HK_G3", "P90_Cheek_Riser": "CHEEKPAD_P90_P90TR",
-         "AUG_Cheek_Rest": "CHEEKPAD_AUG_AUG"}
-# the nylon rest showed its right side (pouch); the rest the cheek side
-YAW = {"Nylon_Cheek_Rest": 120.0}       # item -> the node its icon shows
+         "AUG_Cheek_Rest": "CHEEKPAD_AUG_AUG", "Cartridge_Holder": "ROUNDHOLDER_M24",
+         "Nylon_Cheek_Rest": "CHEEKPAD_NYLON_MINI_14",
+         "Universal_Cheek_Pad": "CHEEKPAD_UNIVERSAL_G3",
+         "P90_Stock_Pad": "BUTTPAD_PS90", "AUG_Stock_Pad": "BUTTPAD_AUG"}
+# the parts with files of their own (build_round_holders.py, build_nylon_rest.py): node prefix -> FBX, texture
+FILES = {"ROUNDHOLDER": ("GunsOfTien_RoundHolders.fbx", "ROUNDHOLDERS.png"),
+         "CHEEKPAD_NYLON": ("GunsOfTien_NylonRests.fbx", "NYLONREST.png"),
+         "CHEEKPAD_UNIVERSAL": ("GunsOfTien_UniversalPads.fbx", "UNIVERSALPAD.png"),
+         "BUTTPAD": ("GunsOfTien_ButtPads.fbx", "BUTTPADS.png")}
 # pads of guns modelled upside down (the P90 TR): turned upright about the bore for the icon (it rendered upside down)
 UPSIDE = {"P90_Cheek_Riser"}
 CAMERA = {"yaw": 300.0, "pitch": 20.0, "roll": 0.0, "bbox": [1, 4, 31, 28]}
+# the stock pads: the P90's teeth, the AUG's from the front as in the user's picture
+CAMERAS = {"P90_Stock_Pad": {"yaw": 315.0, "pitch": 0.0}, "AUG_Stock_Pad": {"yaw": 228.0, "pitch": 15.0}}
 
 
 def icon(node, camera, upside=False):
     light = json.load(open(A.CAMERAS_JSON))["mount"]["light"]
-    tris = A.load_game(FBX, node)
+    if any(node.startswith(p) for p in FILES):          # cloth and brass: the mount's light, meant for steel, is blue
+        light = dict(light, coef=[[1.35, 0.3] if "UNIVERSAL" in node or "BUTT" in node else [0.95, 0.19]] * 3)     # all black: lit up
+    fbx, tex = next((f for p, f in FILES.items() if node.startswith(p)), (os.path.basename(FBX), "CHEEKPADS.png"))
+    tris = A.load_game(os.path.join(os.path.dirname(FBX), fbx), node)
     if upside:                               # 180 degrees about the bore (y): x and z flip
         tris = [([(-x, y, -z) for x, y, z in ps], uvs) for ps, uvs in tris]
-    return A.shade([(tris, 0)], [A.img(os.path.join(TEX, "CHEEKPADS.png"))], dict(camera), light)
+    return A.shade([(tris, 0)], [A.img(os.path.join(TEX, tex))], dict(camera), light)
 
 
 def main():
@@ -55,7 +66,7 @@ def main():
         return
     for item, node in ITEMS.items():
         path = os.path.join(MEDIA, "textures", "item_GunsOfTien_%s.png" % item)
-        icon(node, dict(CAMERA, yaw=YAW.get(item, CAMERA["yaw"])), item in UPSIDE).save(path)
+        icon(node, dict(CAMERA, **CAMERAS.get(item, {})), item in UPSIDE).save(path)
         print("wrote", os.path.relpath(path, A.ROOT))
 
 

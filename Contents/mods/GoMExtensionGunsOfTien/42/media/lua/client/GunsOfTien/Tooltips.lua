@@ -91,6 +91,30 @@ if okPads and type(CheekPads) == "table" then
     end
 end
 
+-- pads on the end of the stock (shared/GunsOfTien/StockPads.lua)
+local okStock, StockPads = pcall(require, "GunsOfTien/StockPads")
+if okStock and type(StockPads) == "table" then
+    for pad in pairs(StockPads.PADS) do
+        lines[pad] = {
+            string.format("Automatic fire spread reduced by %d%%", math.floor((1 - StockPads.SPREAD) * 100 + 0.5)),
+            "Hit Chance increased by " .. StockPads.HIT_CHANCE .. "%",
+            "Needs Screwdriver to install or remove.",
+            "Can be mounted on",
+        }
+    end
+end
+
+-- ammunition on the stock (shared/GunsOfTien/StockAmmo.lua); GoM's line promised "fire 40% faster", which nothing does
+local okAmmo, StockAmmo = pcall(require, "GunsOfTien/StockAmmo")
+if okAmmo and type(StockAmmo) == "table" then
+    for _, holder in ipairs({ "MarzGuns.Shellholder", StockAmmo.HOLDER }) do
+        lines[holder] = {
+            string.format("Reloading is %d%% faster", math.floor((StockAmmo.RELOAD_SPEED - 1) * 100 + 0.5)),
+            "Can be mounted on",
+        }
+    end
+end
+
 lines["MarzGuns.Pistol_Muzzle_Mount_Device"] = NINE_MOUNT
 lines["GunsOfTien.SMG9_Muzzle_Mount_Device"] = NINE_MOUNT
 -- Effects in GoM's November 2026 wording: flat numbers for the calibre's usual gun (GoM's own lines; the stats stay

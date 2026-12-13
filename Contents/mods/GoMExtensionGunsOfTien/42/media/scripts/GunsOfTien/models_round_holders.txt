@@ -1,0 +1,82 @@
+module GunsOfTien {
+
+    model ROUNDHOLDER_M24 {
+        mesh     = weapons/parts/GunsOfTien_RoundHolders|ROUNDHOLDER_M24,
+        texture  = weapons/GunsOfTien/ROUNDHOLDERS,
+
+        attachment world {
+            offset = -0.0126 -0.0988 -0.0331,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model ROUNDHOLDER_REMINGTON_700 {
+        mesh     = weapons/parts/GunsOfTien_RoundHolders|ROUNDHOLDER_REMINGTON_700,
+        texture  = weapons/GunsOfTien/ROUNDHOLDERS,
+
+        attachment world {
+            offset = -0.0127 -0.1203 -0.0377,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model ROUNDHOLDER_MODEL_70 {
+        mesh     = weapons/parts/GunsOfTien_RoundHolders|ROUNDHOLDER_MODEL_70,
+        texture  = weapons/GunsOfTien/ROUNDHOLDERS,
+
+        attachment world {
+            offset = -0.0094 -0.1238 -0.0445,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model ROUNDHOLDER_M1903 {
+        mesh     = weapons/parts/GunsOfTien_RoundHolders|ROUNDHOLDER_M1903,
+        texture  = weapons/GunsOfTien/ROUNDHOLDERS,
+
+        attachment world {
+            offset = -0.0120 -0.1090 -0.0393,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model ROUNDHOLDER_MOSIN {
+        mesh     = weapons/parts/GunsOfTien_RoundHolders|ROUNDHOLDER_MOSIN,
+        texture  = weapons/GunsOfTien/ROUNDHOLDERS,
+
+        attachment world {
+            offset = -0.0113 -0.1240 -0.0343,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model ROUNDHOLDER_W1894 {
+        mesh     = weapons/parts/GunsOfTien_RoundHolders|ROUNDHOLDER_W1894,
+        texture  = weapons/GunsOfTien/ROUNDHOLDERS,
+
+        attachment world {
+            offset = -0.0105 -0.1024 -0.0332,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model ROUNDHOLDER_M1895 {
+        mesh     = weapons/parts/GunsOfTien_RoundHolders|ROUNDHOLDER_M1895,
+        texture  = weapons/GunsOfTien/ROUNDHOLDERS,
+
+        attachment world {
+            offset = -0.0104 -0.1045 -0.0347,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model ROUNDHOLDER_W1873 {
+        mesh     = weapons/parts/GunsOfTien_RoundHolders|ROUNDHOLDER_W1873,
+        texture  = weapons/GunsOfTien/ROUNDHOLDERS,
+
+        attachment world {
+            offset = -0.0107 -0.1365 -0.0458,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+}

@@ -48,6 +48,7 @@ CheekPads.INTEGRATED = {
     ["GunsOfTienPost93.MDR223"] = true,
     ["GunsOfTienPost93.MDR308"] = true,
     ["MarzGuns.PSG1"] = true,
+    ["GunsOfTien.SVU"] = true,              -- the rest on its receiver cover (build_svu.py CHEEK)
 }
 
 CheekPads.AIMING_TIME = -5

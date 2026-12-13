@@ -1,0 +1,32 @@
+module GunsOfTien {
+
+    model BUTTPAD_P90 {
+        mesh     = weapons/parts/GunsOfTien_ButtPads|BUTTPAD_P90,
+        texture  = weapons/GunsOfTien/BUTTPADS,
+
+        attachment world {
+            offset = -0.0195 -0.1623 0.0012,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model BUTTPAD_PS90 {
+        mesh     = weapons/parts/GunsOfTien_ButtPads|BUTTPAD_PS90,
+        texture  = weapons/GunsOfTien/BUTTPADS,
+
+        attachment world {
+            offset = -0.0195 -0.1623 -0.0012,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model BUTTPAD_AUG {
+        mesh     = weapons/parts/GunsOfTien_ButtPads|BUTTPAD_AUG,
+        texture  = weapons/GunsOfTien/BUTTPADS,
+
+        attachment world {
+            offset = -0.0157 -0.2032 -0.0119,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+}

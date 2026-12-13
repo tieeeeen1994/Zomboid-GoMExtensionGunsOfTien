@@ -168,8 +168,6 @@ GUNS = {
 # Only LACE_ON is built so far; the other guns' entries above wait for their designs.
 DESIGNS = {"LACE_ON": ["MOSIN", "M1_GARAND", "M1903", "M14", "SKS"],
            "UP1": ["AK47", "AK74", "RPK", "RPK74", "RPD"],
-           # "NYLON": ["M24", "MINI_14", "AC556", "CAMP_CARBINE", "FAL"],  # needs fixing (TODO.md)
-           # "AR": ["M16A1", "M16A2", "M16A2_M203", "AR15", "SR25", "MK11"],  # parked: scope height (TODO.md)
            "HK": ["MP5A2", "G3"],
            "P90": ["P90TR"],
            "AUG": ["AUG", "AUGA3", "AUGPARA", "AUGHBAR"]}
@@ -1122,26 +1120,38 @@ def hk_shell(st, mm, bm, y0, y1, spec):
             if f.normal.dot(raw(Vector((sd, 0, 0)))) < 0:
                 f.normal_flip()
             slots.append(f)
-    pins = []
+    pins, hubs = [], []
     for t in spec.get("pins_at", (0.15, 0.66)):      # two pins low on each side
         y = lin(y0, y1, t)
         zt, zb = stations(t)
         z = zb + spec.get("pin_h", 0.3) * (zt - r - zb)
-        pr, pl = spec.get("pin_r", 2.2), spec.get("pin_len", 1.0)          # the AUG riser's knobs are bigger
+        pr, pl = spec.get("pin_r", 2.2), spec.get("pin_len", 1.0)
+        if spec.get("knob_r"):                       # the AUG riser: star knobs on the left, their bolts on the right
+            def turned(sd, x, rr, ln, faces, seg=12, shape=None):
+                cyl(bm, Vector((xc + sd * (W + x * mm), y, z)), Vector((sd, 0, 0)), rr * mm, ln * mm, faces, seg, shape=shape)
+            kr = spec["knob_r"]
+            turned(1, -0.2, kr * 0.6, 1.8, pins)
+            turned(1, 1.5, kr, 6.5, pins, 48, lambda a: 1 - 0.27 * max(0.0, math.cos(6 * a)) ** 5)
+            turned(1, 8.0, kr * 0.42, 0.4, hubs)
+            turned(1, 8.4, kr * 0.24, 0.1, slots)
+            turned(-1, -0.2, 5.0, 2.0, hubs)
+            turned(-1, 1.8, 2.2, 0.1, slots, 6)
+            continue
         for sd in (1, -1):
             cyl(bm, Vector((xc + sd * (W - 0.2 * mm), y, z)), Vector((sd, 0, 0)), pr * mm, pl * mm, pins, seg=12)
-    return [("polymer", faces), ("metal", pins), ("dark", slots)]
+    return [("polymer", faces), ("metal", pins), ("screw", hubs), ("dark", slots)]
 
 
-def cyl(bm, c, axis, r, h, faces, seg=10, r2=None):
-    """A closed cylinder (or a frustum, r2) from c along axis, game units."""
+def cyl(bm, c, axis, r, h, faces, seg=10, r2=None, shape=None):
+    """A closed cylinder (or a frustum, r2; or a star, shape = radius factor by angle) from c along axis, game units."""
     axis = axis.normalized()
     u = axis.cross(Vector((1, 0, 0)) if abs(axis.x) < 0.9 else Vector((0, 1, 0))).normalized()
     v = axis.cross(u)
     rings = []
     for k, rr in ((0, r), (1, r2 if r2 is not None else r)):
         rings.append([bm.verts.new(raw(c + axis * h * k + (u * math.cos(2 * math.pi * q / seg)
-                                                             + v * math.sin(2 * math.pi * q / seg)) * rr))
+                                                             + v * math.sin(2 * math.pi * q / seg))
+                                 * rr * (shape(2 * math.pi * q / seg) if shape else 1)))
                       for q in range(seg)])
     made = [bm.faces.new((rings[0][q], rings[0][(q + 1) % seg], rings[1][(q + 1) % seg], rings[1][q]))
             for q in range(seg)]
@@ -1268,12 +1278,7 @@ def box_on(st, mm, bm, px0, px1, py0, py1, side, depth_mm, faces, lift_mm=0.0):
 
 
 DESIGN_SPECS = {
-    # nylon cheek rest (references/mosin_cheekpad/search/mosin_nagant_leather_cheek_riser/03, 05, 11, 12, 21;
-    # cheekpad_strap/search/kalashnikov_.../03-05, 07, 13, 16, 20): a Cordura sleeve over the butt, shock-cord laced
-    # under the belly, a Velcro panel with foam inserts raising the cheek side, a magazine pouch on the right
-    "NYLON": dict(rear=1085, front=470, edge=lambda px: interp(BELLY_PX, px) - 30,
-                  lace_px=[620, 720, 820, 920, 1020], pouch=(760, 1000, 330, 560), pad=12.0, colour="nylon",
-                  thick=4.0, cord=True),
+    # (the nylon cheek rest has a builder of its own since 2026-12-13: build_nylon_rest.py)
     # polymer cheek risers: a saddle over the comb with wings down both sides. AR: a snap-on A2 stock riser
     # (invented, the user's call 2026-12-11: no maker sells one for the A2 fixed stock that the sweep found);
     # HK: HK's clip-on cheek piece (hkparts / robertrtg pages: held by the stock's push-pin bushings: two pins a
@@ -1299,7 +1304,9 @@ DESIGN_SPECS = {
     "AUG": dict(rear=1135, front=640, wing=0.33, rise=16.0, colour="polymer", thick=3.0, shell=True, round=0.3,
                 span="flat", span_frac=0.8, span_centre=True, rear_gap=3.0, window=False, nose=False,
                 top=[(0.0, 16.0), (0.48, 16.0), (0.62, 5.0), (1.0, 4.0)], taper=0.62,
-                panel=(0.08, 0.46, 0.18, 0.85), pins_at=(0.22, 0.34), pin_h=0.5, pin_r=4.5, pin_len=3.0,
+                # the screenshot's knobs are lobed star knobs like the Universal pad's (user, 2026-12-13: "Don't they use
+                # these too?"; plain 9 mm discs until then), about two of their widths apart
+                panel=(0.08, 0.46, 0.18, 0.85), pins_at=(0.17, 0.37), pin_h=0.5, knob_r=10.5,
                 flat_edge=True),
 }
 

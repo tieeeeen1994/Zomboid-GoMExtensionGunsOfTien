@@ -1,0 +1,15 @@
+module GunsOfTien {
+
+    item Cartridge_Holder {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_Cartridge_Holder,
+        Weight           = 0.7,
+        WeightModifier   = 0.7,
+        MountOn          = MarzGuns.M24;MarzGuns.REMINGTON_700;MarzGuns.MODEL_70;MarzGuns.M1903;MarzGuns.MOSIN;MarzGuns.W1894;MarzGuns.M1895;MarzGuns.W1873,
+        PartType         = Shellholder,
+        WorldStaticModel = GunsOfTien.ROUNDHOLDER_M24,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+}

@@ -19,7 +19,7 @@ FONT = ImageFont.truetype(next(p for p in ("C:/Windows/Fonts/arial.ttf", "/Syste
 
 
 DESIGNS = {"UP1": ["AK47", "AK74", "RPK", "RPK74", "RPD"],
-           "HK": ["MP5A2", "G3"],
+           "HK": ["MP5A2", "G3"], "NYLON": ["MINI_14", "AC556", "CAMP_CARBINE", "FAL"],
            "P90": ["P90TR"], "AUG": ["AUG", "AUGA3", "AUGPARA", "AUGHBAR"]}
 SWEEPS = {"NYLON": "references/mosin_cheekpad/search/mosin_nagant_leather_cheek_riser/sheet.png",
           "AR": "references/cheekpad_risers/search/ar_15_a2_stock_cheek_riser/sheet.png",

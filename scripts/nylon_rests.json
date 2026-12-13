@@ -1,0 +1,146 @@
+{
+ "MINI_14": {
+  "bounds": [
+   [
+    -0.01244,
+    -0.14657,
+    -0.06798
+   ],
+   [
+    0.0136,
+    -0.04535,
+    0.02691
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.008439425379037857,
+    -0.16616381704807281,
+    -0.06336577981710434
+   ],
+   [
+    0.008591008372604847,
+    0.4515970051288605,
+    0.04640556126832962
+   ]
+  ],
+  "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/MINI_14.fbx",
+  "node": "MINI_14_BODY",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/semi_rifles/MINI_14.png",
+  "mm": 0.0006530241249227624,
+  "pad_node": "CHEEKPAD_NYLON_MINI_14",
+  "centre": [
+   0.0,
+   -0.09596372361887585,
+   -0.017506852746009827
+  ]
+ },
+ "AC556": {
+  "bounds": [
+   [
+    -0.01244,
+    -0.14657,
+    -0.06798
+   ],
+   [
+    0.0136,
+    -0.04535,
+    0.02691
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.009533192031085491,
+    -0.16616381704807281,
+    -0.06336577981710434
+   ],
+   [
+    0.008591008372604847,
+    0.4515970051288605,
+    0.04640556126832962
+   ]
+  ],
+  "fbx": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/models_X/weapons/firearms/GunsOfTien_AC556.fbx",
+  "node": "AC556_BODY",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/semi_rifles/MINI_14.png",
+  "mm": 0.0006530241249227624,
+  "pad_node": "CHEEKPAD_NYLON_AC556",
+  "centre": [
+   0.0,
+   -0.09596372361887585,
+   -0.017506852746009827
+  ]
+ },
+ "CAMP_CARBINE": {
+  "bounds": [
+   [
+    -0.01598,
+    -0.17078,
+    -0.10303
+   ],
+   [
+    0.01724,
+    -0.06104,
+    0.01539
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.012064618989825249,
+    -0.1962691694498062,
+    -0.09748140722513199
+   ],
+   [
+    0.011825128458440304,
+    0.4466111958026886,
+    0.031092973425984383
+   ]
+  ],
+  "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/CAMP_CARBINE.fbx",
+  "node": "CAMP_CARBINE_BODY",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/semi_rifles/CAMP_CARBINE.png",
+  "mm": 0.0007080180234058312,
+  "pad_node": "CHEEKPAD_NYLON_CAMP_CARBINE",
+  "centre": [
+   0.0,
+   -0.11590912379324436,
+   -0.03913144767284393
+  ]
+ },
+ "FAL": {
+  "bounds": [
+   [
+    -0.01203,
+    -0.15417,
+    -0.04835
+   ],
+   [
+    0.01303,
+    -0.05968,
+    0.04534
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.021797562018036842,
+    -0.17413242161273956,
+    -0.05810651183128357
+   ],
+   [
+    0.03025669977068901,
+    0.5511764287948608,
+    0.0598687082529068
+   ]
+  ],
+  "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/FAL.fbx",
+  "node": "FAL_BODY",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/battle_rifles/FAL.png",
+  "mm": 0.0006654209636766976,
+  "pad_node": "CHEEKPAD_NYLON_FAL",
+  "centre": [
+   0.0,
+   -0.1069249042813931,
+   0.0026899874210357666
+  ]
+ }
+}

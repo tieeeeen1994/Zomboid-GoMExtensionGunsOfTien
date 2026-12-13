@@ -100,6 +100,166 @@ module GunsOfTien {
         }
     }
 
+    model CHEEKPAD_NYLON_MINI_14 {
+        mesh     = weapons/parts/GunsOfTien_NylonRests|CHEEKPAD_NYLON_MINI_14,
+        texture  = weapons/GunsOfTien/NYLONREST,
+
+        attachment world {
+            offset = -0.0124 -0.0960 -0.0205,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_NYLON_AC556 {
+        mesh     = weapons/parts/GunsOfTien_NylonRests|CHEEKPAD_NYLON_AC556,
+        texture  = weapons/GunsOfTien/NYLONREST,
+
+        attachment world {
+            offset = -0.0124 -0.0960 -0.0205,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_NYLON_CAMP_CARBINE {
+        mesh     = weapons/parts/GunsOfTien_NylonRests|CHEEKPAD_NYLON_CAMP_CARBINE,
+        texture  = weapons/GunsOfTien/NYLONREST,
+
+        attachment world {
+            offset = -0.0160 -0.1159 -0.0438,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_NYLON_FAL {
+        mesh     = weapons/parts/GunsOfTien_NylonRests|CHEEKPAD_NYLON_FAL,
+        texture  = weapons/GunsOfTien/NYLONREST,
+
+        attachment world {
+            offset = -0.0120 -0.1069 -0.0015,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_M16A1 {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_M16A1,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0154 -0.1021 0.0259,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_M16A2 {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_M16A2,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0159 -0.1030 0.0262,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_M16A2_M203 {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_M16A2_M203,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0159 -0.1016 0.0263,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_AR15 {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_AR15,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0153 -0.1027 0.0260,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_SR25 {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_SR25,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0157 -0.1101 0.0280,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_MK11 {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_MK11,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0152 -0.1171 0.0291,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_MP5A2 {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_MP5A2,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0121 -0.0951 0.0268,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_G3 {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_G3,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0178 -0.1353 0.0302,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_AUG {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_AUG,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0214 -0.1373 0.0290,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_AUGA3 {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_AUGA3,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0214 -0.1373 0.0290,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_AUGPARA {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_AUGPARA,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0214 -0.1374 0.0290,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
+    model CHEEKPAD_UNIVERSAL_AUGHBAR {
+        mesh     = weapons/parts/GunsOfTien_UniversalPads|CHEEKPAD_UNIVERSAL_AUGHBAR,
+        texture  = weapons/GunsOfTien/UNIVERSALPAD,
+
+        attachment world {
+            offset = -0.0214 -0.1373 0.0290,
+            rotate = 90.0000 0.0000 -90.0000,
+        }
+    }
+
     model CHEEKPAD_HK_MP5A2 {
         mesh     = weapons/parts/GunsOfTien_CheekPads|CHEEKPAD_HK_MP5A2,
         texture  = weapons/GunsOfTien/CHEEKPADS,
@@ -135,7 +295,7 @@ module GunsOfTien {
         texture  = weapons/GunsOfTien/CHEEKPADS,
 
         attachment world {
-            offset = -0.0201 -0.1172 0.0317,
+            offset = -0.0196 -0.1172 0.0317,
             rotate = 90.0000 0.0000 -90.0000,
         }
     }
@@ -145,7 +305,7 @@ module GunsOfTien {
         texture  = weapons/GunsOfTien/CHEEKPADS,
 
         attachment world {
-            offset = -0.0201 -0.1082 0.0320,
+            offset = -0.0196 -0.1082 0.0320,
             rotate = 90.0000 0.0000 -90.0000,
         }
     }
@@ -155,7 +315,7 @@ module GunsOfTien {
         texture  = weapons/GunsOfTien/CHEEKPADS,
 
         attachment world {
-            offset = -0.0201 -0.1082 0.0319,
+            offset = -0.0196 -0.1082 0.0319,
             rotate = 90.0000 0.0000 -90.0000,
         }
     }
@@ -165,7 +325,7 @@ module GunsOfTien {
         texture  = weapons/GunsOfTien/CHEEKPADS,
 
         attachment world {
-            offset = -0.0201 -0.1081 0.0320,
+            offset = -0.0196 -0.1081 0.0320,
             rotate = 90.0000 0.0000 -90.0000,
         }
     }

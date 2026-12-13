@@ -21,7 +21,7 @@ preview44.png (1024x1024, the Tokarev TT-33 and the PPSh-41, the same),
 preview45.png (1024x1024, the Skorpion vz. 82, the same), preview46.png (Post-93's PP-91 Kedr), preview47.png
 (the main mod's ammunition of 3.25.0: two calibres and eleven special loads), preview48.png (Post-93's thirteen
 later loads), preview59.png (Post-93's AN-94), preview60.png (Post-93's ASh-12 and its 12.7x55mm),
-preview63.png (Post-93's Mk 14 EBR), preview64.png (Post-93's Saiga-12K), preview66.png (Post-93's Desert Eagle Auto Prototype), preview65.png (the cheek pads and
+preview63.png (Post-93's Mk 14 EBR), preview64.png (Post-93's Saiga-12K), preview66.png (Post-93's Desert Eagle Auto Prototype), preview67.png (3.33.0's stock parts), preview65.png (the cheek pads and
 risers, from tmp/cheekpads); the main mod and the add-on each get pages of their own (user, 2026-11-26),
 preview39 / 40 (the real muzzle devices, one page per mod), preview50 / 51 (the real suppressors, one per mod),
 preview52 (the made-up TS / TB / TC / TF line), preview53 (the shotgun chokes),
@@ -1352,6 +1352,28 @@ def preview26(path, W=1024):
     save_under(page.convert("RGB"), path)
 
 
+def stock_closeup(path):
+    """A render_cheekpads.py close-up, faded out on the sides where its frame cuts the gun."""
+    im = Image.open(path).convert("RGBA")
+    im = im.crop(im.getchannel("A").getbbox())
+    # the close-ups cut the gun at the frame: fade each side that the cut runs along (alpha still full there)
+    a = im.getchannel("A")
+    fade = Image.new("L", im.size, 255)
+    fw, fh = im.width // 4, im.height // 4
+    for side, run in (("l", [a.getpixel((0, y)) for y in range(im.height)]),
+                      ("t", [a.getpixel((x, 0)) for x in range(im.width)]),
+                      ("r", [a.getpixel((im.width - 1, y)) for y in range(im.height)])):
+        if sum(v > 200 for v in run) < len(run) * 0.2:
+            continue
+        g = Image.linear_gradient("L").rotate({"l": 90, "t": 0, "r": 270}[side])     # 0 at the cut
+        g = g.resize((fw, im.height) if side in "lr" else (im.width, fh))
+        box = {"l": (0, 0), "t": (0, 0), "r": (im.width - fw, 0)}[side]
+        region = fade.crop(box + (box[0] + g.width, box[1] + g.height))
+        fade.paste(ImageChops.multiply(region, g), box)
+    im.putalpha(ImageChops.multiply(a, fade))
+    return im
+
+
 def preview65(path, W=1024):
     """The cheek pads and risers (3.32.0, 2026-12-12; user: "can we add a cheek pads preview"): one stock close-up per
     design, the cheek side from a little above and behind as the review sheets show it (scripts/render_cheekpads.py
@@ -1376,23 +1398,7 @@ def preview65(path, W=1024):
         cols = 3 if row == 0 else len(cards) - 3
         cx = 256 + (col - (cols - 1) / 2) * (cw + 6)
         y = top + row * (ch + 30)
-        im = Image.open(os.path.join(renders, "%s_q_cheek_above.png" % gun)).convert("RGBA")
-        im = im.crop(im.getchannel("A").getbbox())
-        # the close-ups cut the gun at the frame: fade each side that the cut runs along (alpha still full there)
-        a = im.getchannel("A")
-        fade = Image.new("L", im.size, 255)
-        fw, fh = im.width // 4, im.height // 4
-        for side, run in (("l", [a.getpixel((0, y)) for y in range(im.height)]),
-                          ("t", [a.getpixel((x, 0)) for x in range(im.width)]),
-                          ("r", [a.getpixel((im.width - 1, y)) for y in range(im.height)])):
-            if sum(v > 200 for v in run) < len(run) * 0.2:
-                continue
-            g = Image.linear_gradient("L").rotate({"l": 90, "t": 0, "r": 270}[side])     # 0 at the cut
-            g = g.resize((fw, im.height) if side in "lr" else (im.width, fh))
-            box = {"l": (0, 0), "t": (0, 0), "r": (im.width - fw, 0)}[side]
-            region = fade.crop(box + (box[0] + g.width, box[1] + g.height))
-            fade.paste(ImageChops.multiply(region, g), box)
-        im.putalpha(ImageChops.multiply(a, fade))
+        im = stock_closeup(os.path.join(renders, "%s_q_cheek_above.png" % gun))
         s = min(u(cw - 8) / im.width, u(ch - 8) / im.height)
         im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
         paste_with_shadow(page, placed(page.size, im, (u(cx) - im.width // 2, u(y + ch / 2) - im.height // 2)),
@@ -1409,6 +1415,44 @@ def preview65(path, W=1024):
                 "HK piece: MP5A2, G3    AUG riser: every AUG",
                 "P90 riser: P90 TR (Post-93 add-on)",
                 "Built in: PSG-1, PS90, SV-98, Mk 14, MDRx"], 376)
+    save_under(page.convert("RGB"), path)
+
+
+def preview67(path, W=1024):
+    """The stock parts of 3.33.0 (user, 2026-12-13: a page of their own, preview65 stays): the rifles' cartridge holder,
+    the nylon cheek rest, the universal pad and the P90 and AUG stock pads, laid out as preview65 (tmp/cheekpads,
+    render_cheekpads.py), what each does under its name."""
+    page = background((W, W)).convert("RGBA")
+    k = W / 512
+
+    def u(v):
+        return round(v * k)
+
+    title(page, "NEW STOCK PARTS", 34, "GUNS OF MARZ EXTENSION")
+    for cx, y, shot, item, name, line in (
+            (94, 88, "HOLDER_M24_q_cheek_above", "Cartridge_Holder", "CARTRIDGE HOLDER", "RELOADING 15% FASTER"),
+            (256, 88, "MINI_14_q_cheek_above", "Nylon_Cheek_Rest", "NYLON CHEEK REST", "SCOPED: AIMING -5, HIT +3%"),
+            (418, 88, "UNIVERSAL_G3_q_cheek_above", "Universal_Cheek_Pad", "UNIVERSAL PAD", "SCOPED: AIMING -5, HIT +3%"),
+            (166, 232, "BUTT_PS90_q_cheek_behind", "P90_Stock_Pad", "P90 STOCK PAD", "AUTO SPREAD -10%, HIT +2%"),
+            (346, 232, "BUTT_AUG_q_cheek_behind", "AUG_Stock_Pad", "AUG STOCK PAD", "AUTO SPREAD -10%, HIT +2%")):
+        im = stock_closeup(os.path.join(ROOT, "tmp/cheekpads", "%s.png" % shot))
+        s = min(u(150) / im.width, u(98) / im.height)
+        im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+        paste_with_shadow(page, placed(page.size, im, (u(cx) - im.width // 2, u(y + 50) - im.height // 2)), (0, u(4)), u(5), 160)
+        ic = icon(os.path.join(MAIN, "item_GunsOfTien_%s.png" % item), 32 * round(k))
+        lab = font(BOLD, u(11), b"Bold")
+        tw = ImageDraw.Draw(page).textlength(name, font=lab)
+        x0 = u(cx) - (ic.width + u(4) + tw) / 2
+        page.alpha_composite(ic, (round(x0), u(y + 98)))
+        page.alpha_composite(text_layer(page.size, (round(x0 + ic.width + u(4)), u(y + 98) + ic.height // 2), name, lab,
+                                        (28, 30, 34, 255), anchor="lm", spacing=u(1)))
+        page.alpha_composite(text_layer(page.size, (u(cx), u(y + 129)), line, font(BOLD, u(9), b"Bold"), (60, 64, 70, 255),
+                                        anchor="ma", spacing=u(0.4)))
+    band(page, ["Holder: five bolt-action and three lever-action rifles",
+                "Nylon rest: Mini-14, AC-556, Camp Carbine, FAL",
+                "Universal pad: M16s, AR-15, SR-25, MP5A2, G3, AUGs",
+                "Stock pads: P90, P90 TR, PS90 and every AUG",
+                "Shell holder on shotguns: reloading 15% faster too"], 376)
     save_under(page.convert("RGB"), path)
 
 
@@ -2436,6 +2480,8 @@ if __name__ == "__main__":
         preview63(os.path.join(ROOT, "preview63.png"))   # Post-93's Mk 14 EBR (2026-12-10)
     if want("preview64"):
         preview64(os.path.join(ROOT, "preview64.png"))   # Post-93's Saiga-12K (2026-12-10)
+    if want("preview67"):
+        preview67(os.path.join(ROOT, "preview67.png"))   # the cartridge holder and the nylon rest (2026-12-13)
     if want("preview66"):
         preview66(os.path.join(ROOT, "preview66.png"))   # Post-93's Desert Eagle Auto Prototype (2026-12-13)
     if want("preview65"):

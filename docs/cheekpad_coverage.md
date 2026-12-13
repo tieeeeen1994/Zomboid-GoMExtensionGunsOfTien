@@ -27,6 +27,7 @@ Zhukov-S stocks, which no AK here has (GoM's AK-47 wood, AK-74 standard stock); 
 |---|---|---|
 | PS90 | P93 | our PS90 uses the stock with the cheek riser (user, 2026-12-11; CLAUDE.md "PS90 Carbine", build_ps90.py; the user's first example) |
 | PSG-1 | GoM | adjustable comb |
+| SVU | GoT | fixed cheek rest on the receiver cover, wood on Kuzmin's SVU-A (references/svu/SOURCES.txt); build_svu.py models it. Listed under None until 2026-12-13 (user: "shouldn't SVU also get this?") |
 | SV-98 | P93 | adjustable cheek piece |
 | Mk 14 EBR | P93 | adjustable cheek piece on the Sage stock |
 | MDRx .223, .308 | P93 | the cheek riser on the butt (build_mdr.py models it; first listed under None) |
@@ -80,7 +81,6 @@ upper bar needs its own wrap).
 | FNC, Galil SAR / ARM, Saiga-12K | folding stocks (FoldingStock toggles) |
 | CAR-15, XM177, M4A1, Colt 635, HK416, HK417, HK417S, MP5, MP5SD | collapsible stocks (GoM's Stocks.lua / our FoldingStock toggles; GoM's MP5SD is the SD3 style). Real AR risers fit them, but none for now (user, 2026-12-11: "let's make all collapsible stocks not have pads for now"; until then planned as a second batch) |
 | VSK-94 | fixed polymer thumbhole stock joined to the grip (weaponsystems.net, rambler.ru); nothing made for it |
-| SVU | bullpup with a sprung buttplate; no cheek rest found in English or Russian sources |
 | P90 (main mod) | smooth factory stock; the risers made for it are modern (see "P90 Cheek Riser") |
 | BAR, M60, AA-12, Benelli M4, Double Deuce, Thompson, PPSh-41, M249, PKM, ASh-12 | fixed or skeleton stocks that rarely or never wear one (SMGs, belt-feds, shotguns without optics); proposed none 2026-12-10, the user added only the MP5A2 |
 
@@ -101,8 +101,13 @@ family." So the Leather Cheek Pad rows above are split into designs, each its ow
 | Item | Look | Guns |
 |---|---|---|
 | Lace-On Leather Cheek Pad | the M1D pad: molded panel, grommets, open laced gap (built on the Mosin) | Mosin, M1 Garand, M1903, M14, SKS |
-| Nylon Cheek Rest (taken out 2026-12-12 until fixed, TODO.md) | Cordura sleeve, Velcro, foam inserts, small pouch | M24, Mini-14, AC-556, Camp Carbine, FAL |
+| Universal Cheek Pad (2026-12-13, build_universal_pad.py; replaces the parked AR riser) | adjustable saddle on two side plates, star knobs (the user's picture) | M16A1, M16A2 / A3, M16A2 M203, AR-15, SR-25, Mk 11; beside their own pads MP5A2, G3, the AUGs |
+| Nylon Cheek Rest (rebuilt 2026-12-13, build_nylon_rest.py) | laced Cordura sleeve, webbing edges, Velcro panels, a foam roll on the comb | Mini-14, AC-556, Camp Carbine, FAL |
 | UP-1 Cheek Riser | the real Russian УП-1: polymer bar on the comb, steel I-plate screwed to the stock's left side, height slot (replaced the invented strap-on riser: a real AK part was found, references/cheekpad_strap/) | AK-47, AK-74, RPK, RPK-74, RPD |
+
+Cartridge Holder (2026-12-13): not a cheek pad, GoM's shell holder with the rifle's own rounds for the M24, Remington 700,
+Model 70, M1903, Mosin, W1894, M1895 and W1873 (CLAUDE.md "Cartridge Holder"). The W1873 Short Carbine gets nothing
+(user, 2026-12-13: "carbine gets no pads and no slots").
 
 Shell Holder Cheek Pad dropped 2026-12-12 (user: "shell holder is good enough. let's remove our version and
 just reuse GoM's shell holder"): Guns of Marz's Shellholder (Recoil Delay x0.6) already sits on the buttstock of

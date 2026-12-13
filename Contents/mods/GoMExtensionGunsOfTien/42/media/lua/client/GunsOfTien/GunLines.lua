@@ -23,6 +23,7 @@
         Compatible Muzzle Device: <names>           muzzle mount devices whose MountOn lists the gun (item names)
         Can attach a bayonet                        Gunworks' bayonet registry
         Can attach a cheek pad                      a cheek part (CheekPads.lua) whose MountOn lists the gun
+        Can attach a stock pad                      a pad of StockPads.lua whose MountOn lists the gun
         <RULES below>                               rules the game applies that nothing above says
 
     Each magazine in a Gunworks magazine profile gets "Fits: <guns>" (every gun registered to a profile it is in,
@@ -317,6 +318,11 @@ local function buildGun(gun)
             break
         end
     end
+    if mountOn("GunsOfTien.P90_Stock_Pad")[gun] or mountOn("GunsOfTien.AUG_Stock_Pad")[gun] then
+        out[#out + 1] = "Can attach a stock pad"
+    end
+    if mountOn("GunsOfTien.Cartridge_Holder")[gun] then out[#out + 1] = "Can attach a cartridge holder" end
+    if mountOn("MarzGuns.Shellholder")[gun] then out[#out + 1] = "Can attach a shell holder" end
     if cheekRest then
         out[#out + 1] = "Cheek rest with a magnified scope: Aiming Time reduced by " .. -CheekPads.AIMING_TIME
             .. ", Hit Chance increased by " .. CheekPads.HIT_CHANCE .. "%"

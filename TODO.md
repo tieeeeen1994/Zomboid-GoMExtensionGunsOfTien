@@ -178,8 +178,8 @@ Prototype, AA-12, SPAS-12, Trench Gun, Model 1887 got their calibre's mount and 
 One design per family of guns (user, 2026-12-11: "invent a different [pad] for each gun ... like the muzzle devices
 ... close to the family"; "continue and don't stop. model everything. i will review them later"; "wire them also if
 possible"). Table: docs/cheekpad_coverage.md "One design per family"; how it is built: CLAUDE.md "Cheek pads".
-Five items built, wired (items, models, Lua table, screwdriver, stats, tooltips, icons, loot) for 17 guns (the
-shell holder pad (GoM's Shellholder instead) and the cartridge cuff dropped, the nylon rest and the A2 riser taken out, 2026-12-12);
+Seven items built, wired (items, models, Lua table, screwdriver, stats, tooltips, icons, loot) for 27 guns (the
+shell holder pad (GoM's Shellholder instead) and the cartridge cuff dropped 2026-12-12, the A2 riser 2026-12-13);
 review sheets docs/cheekpad_<gun>_review.jpg (one per gun). None played.
 - **The user reviews every pad, one sheet per gun** (user, 2026-12-11: "note these in TODO that I need to review
   them all"); docs/cheekpad_<gun>_review.jpg. Tick each off here once reviewed:
@@ -188,27 +188,36 @@ review sheets docs/cheekpad_<gun>_review.jpg (one per gun). None played.
   - HK Cheek Piece: [x] mp5a2, [x] g3
   - P90 Cheek Riser: [x] p90tr
   - AUG Cheek Rest: [x] aug, [x] auga3, [x] augpara, [x] aughbar
-- **No cheek pad for now: W1894, M1895, W1873, W1873 Carbine, Model 70, Remington 700** (user, 2026-12-12: "for now
-  take note that these guns don't have cheek pads ... remove the cheek pad attachment for those guns"). Our Leather
-  Cartridge Cuff was dropped (it read as a shell holder: big empty loops), and GoM's Shellholder is for shotguns
-  only. Option left open: a rifle cuff with rounds of each gun's own cartridge in its loops (the cuff's design is in
-  git history: build_cheekpads.py DESIGN_SPECS "CUFF", gen_scripts.py CHEEKPADS 'Cartridge_Cuff').
-- **Nylon Cheek Rest taken out until fixed: M24, Mini-14, AC-556, Camp Carbine, FAL** (user, 2026-12-12, on the M24's
-  sheet: "remove the item itself for now ... as this needs fixing"). The item, its models and loot entry are gone and
-  these five guns have no cheek pad; the design stays in build_cheekpads.py (DESIGN_SPECS "NYLON", its DESIGNS line
-  commented out) and gen_scripts.py (CHEEKPADS entry commented out), so it comes back by uncommenting both, building
-  the five by name and running cheekpads(). Its icon is in git history (item_GunsOfTien_Nylon_Cheek_Rest.png).
-- **A2 Stock Cheek Riser parked: M16A1, M16A2 / M16A3, M16A2 M203, AR-15, SR-25, Mk 11** (user, 2026-12-12: "park
-  this cheek pad item for now. we need a more sophisticated logic here"). Rendered on GoM's M16A2 with its top rail and
-  the LRX12X (scripts render at GoM's points), the scope tube sits ~6 cm above the riser's top, which lifts the cheek
-  ~1 cm: a scope above the carry handle needs a real tall riser, and the user thinks sniper rifles (SR-25, Mk 11) need
-  risers, not a pad. Needs logic for the riser's height against the fitted optic's height. Reviewed and approved
-  before parking: M16A1, M16A2, M16A2 M203, AR-15 (centred on the stock, build_cheekpads.py `centre`). Brought back by
-  uncommenting its DESIGNS line (build_cheekpads.py) and CHEEKPADS entry (gen_scripts.py); icon in git history.
+- **Cartridge Holder built 2026-12-13** (user: "I want the bolt action ones to be the same as shell holder but it's their
+  calibre instead on the side"): M24, Remington 700, Model 70, M1903, Mosin, W1894, M1895, W1873; CLAUDE.md "Cartridge
+  Holder". Not played. The W1873 Short Carbine gets no pad and no holder (user, 2026-12-13).
+- **Nylon Cheek Rest back, rebuilt 2026-12-13** (user: "this is such an improvement I like it"): Mini-14, AC-556, Camp
+  Carbine, FAL (the M24 has the Cartridge Holder instead). Not played.
+- **Universal Cheek Pad built 2026-12-13** (the user's picture; "the G3 one looks good. make all use the G3 setting"):
+  M16A1, M16A2 / A3, M16A2 M203, AR-15, SR-25, Mk 11, and a second choice on the MP5A2, G3 and AUGs. It takes the place
+  of the parked A2 riser (dropped). Not played. Open: GoM's AR-15 takes no optic, so the pad gives it no bonus.
 - **Built-in cheek rests (no part, the bonus only): review too** (user, 2026-12-11: "still add these in TODO for
   those I need to review"). Checked on our models 2026-12-11: [x] PS90, [x] SV-98, [x] Mk 14, [x] MDRx .223,
-  [x] MDRx .308, [x] PSG-1 kept (approved 2026-12-12: "they should get a bonus") (their models show a rest); [ ] SCAR-L, [ ] SCAR-H, [ ] SVD dropped (none modelled;
+  [x] MDRx .308, [x] PSG-1 kept (approved 2026-12-12: "they should get a bonus"), [x] SVU (added 2026-12-13) (their models show a rest); [ ] SCAR-L, [ ] SCAR-H, [ ] SVD dropped (none modelled;
   "I don't think the Scars have pads in our models"). Option left open: a real SVD cheek rest part.
+- **Cheek pads on moving stocks: shelved, audited 2026-12-13** (user: "note these in TODO"; every moving stock open:
+  docs/moving_stocks_audit.jpg). Skipped until now by the user's rule of 2026-12-11 ("let's make all collapsible stocks
+  not have pads for now"). One web search per gun, so "nothing found" is no proof:
+  - [ ] M4A1: real, CAA's snap-on cheek piece CP1 / CP2 for ribbed M4 stocks (iammo.com; photo
+    references/cheekpad_risers/search/ar_15_a2_stock_cheek_riser/15.jpg). A part of its own.
+  - [ ] G36C: real, Haga Defense's G36 riser, +20 mm (hkparts.net "hk-g36-cheek-riser-for-folding-stock"), and HK's own
+    short G36C stock with a removable riser. Not the plain G36: GoM lets it take no scope, so no bonus.
+  - [ ] CAR-15 (with M203 too), XM177, Colt 635: only with the M4 piece on a smooth stock (not confirmed real).
+  - Solid enough, nothing real found: AN-94, Saiga-12K, SCAR-L / H and HK417 / HK417S (a whole new stock instead),
+    HK416, Vector CRB. The Universal Cheek Pad could clamp on them (undecided).
+  - No: every metal frame, bar or wire stock, the pistols' stocks, the UMPs (A3's riser is for B&T's stock).
+  - How: the pad must move with the stock. Gunworks' FoldingStock swaps the stock part on a toggle
+    (SwapStockAttachment); swap the pad between two parts in the same step (not tried). Check it clears the gun folded.
+- **P90 and AUG Stock Pads built 2026-12-13** (user's pictures): not played. Check: fitting together with a cheek pad, the
+  pad on the P90 and P90 TR the right way up, on the back and in hand, loot.
+- **AK Stock Recoil Pad: shelved** (user's picture references/buttpads/user_KWUM4.png, a hollow rubber shoe over the
+  butt; 2026-12-13: "for now only add P90 butt and AUG butt pads"). Stocks: docs/ak_stocks.jpg. Fits the fixed solid ones:
+  AK-47, AK-74, RPK, RPK-74, Bizon-2-07; AN-94 and Saiga-12K only if it folds with the stock; not the metal frames.
 - **Reminder: go through the gun models themselves** (user, 2026-12-11: "remind me ... that i need to check the
   models if some have pads or not as integrated or if they look bad"): for every gun of both mods and GoM's, whether
   its model already shows a cheek pad / riser (then it belongs in CheekPads.INTEGRATED, not a part list), whether one

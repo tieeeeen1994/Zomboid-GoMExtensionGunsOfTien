@@ -28,6 +28,10 @@ GOM = next((p for p in (os.path.expanduser("~/Library/Application Support/Steam/
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 OUT, ONLY = ARGS[0], ARGS[1:]
 GUNS = json.load(open(os.path.join(HERE, "cheekpad_bounds.json")))     # build_cheekpads.py: mesh, texture, mm, centre
+GUNS.update(json.load(open(os.path.join(HERE, "nylon_rests.json"))))    # build_nylon_rest.py
+GUNS.update({"UNIVERSAL_" + g: d for g, d in json.load(open(os.path.join(HERE, "universal_pads.json"))).items()})
+GUNS.update({"HOLDER_" + g: d for g, d in json.load(open(os.path.join(HERE, "round_holders.json"))).items()})
+GUNS.update({"BUTT_" + g: d for g, d in json.load(open(os.path.join(HERE, "butt_pads.json"))).items()})
 PX_MM = 12.0
 
 
@@ -102,8 +106,12 @@ def main():
         # both were drawn, the RPK-74 body z-fighting through the RPK's wood in a camo of grey (the user asked)
         base = info["node"][:-4]
         g = load(info["fbx"], info["tex"], keep={base + s for s in ("BODY", "BOLT", "BIPOD_FOLDED")})
-        pad = load(os.path.join(MEDIA, "models_X/weapons/parts/GunsOfTien_CheekPads.fbx"),
-                   os.path.join(MEDIA, "textures/weapons/GunsOfTien/CHEEKPADS.png"),
+        mesh, tex = next((f for k, f in (("NYLON", ("NylonRests", "NYLONREST")),
+                                               ("UNIVERSAL", ("UniversalPads", "UNIVERSALPAD")), ("HOLDER", ("RoundHolders", "ROUNDHOLDERS")),
+                                               ("BUTTPAD", ("ButtPads", "BUTTPADS")))
+                          if k in info["pad_node"]), ("CheekPads", "CHEEKPADS"))
+        pad = load(os.path.join(MEDIA, f"models_X/weapons/parts/GunsOfTien_{mesh}.fbx"),
+                   os.path.join(MEDIA, f"textures/weapons/GunsOfTien/{tex}.png"),
                    keep={info["pad_node"]})
         c = Vector(info["centre"])
         lo, hi = info["gun_bounds"]

@@ -3557,7 +3557,7 @@ Second audit (user, 2026-10-19: "let's fix every bad tooltip"), every line of Go
   mods' profiles (`client/GunsOfTien/RoundTooltips.lua`, replacing GoM's per round; NOTES for what a number cannot
   say; the plain rounds' RealisticPiercing lines added on OnGameStart, when the option is known). Post-93's hand
   written round lines matched its profiles.
-- **Parts and guns** (gen_handling_tooltips.py `info_rows`): shell holder "fire 40% faster" = Recoil Delay ×0.6;
+- **Parts and guns** (gen_handling_tooltips.py `info_rows`): shell holder "fire 40% faster" = Recoil Delay ×0.6 (gone from GoM since November 2026: section "Cartridge Holder");
   bayonets: any of the five fits any of 16 guns (`Bayonet.RegisterMountableWeapon` in Bayonets.lua; the M4A1 and XM177
   take them but did not say so), a fixed bayonet stabs with `MarzGuns.Attack_Bayonet`'s stats (1.2-1.7 damage,
   reach 1.48, crit 20%; since 2026-11-19 through our own items, section "Fixed bayonets"), and none fits with a suppressor, muzzle device or M203 (`SetExclusives`); the Picatinny Rail becomes the
@@ -5067,7 +5067,7 @@ as the "UCP Prototype Pistol". `GunsOfTienPost93.DEAGLEAUTO`.
   real one found. Also on GoM's DEAGLE (DoParam line and spawn chance in DeagleAuto.lua); loot in GoM's tactical
   high-capacity spawner.
 - **Loot**: GoM's `World_Anachronistic_Spawner`, with Extend Loot Areas also its imported pistols; One Gun Pool by itself.
-- **Release pages**: preview66 (`render_ad_guns.py deagleauto deagleauto_fitted`), loot pages 35 / 36, page 41.
+- **Release pages**: preview66 (`render_ad_guns.py deagleauto_fitted deagleauto_drum`: one gun each, top right and bottom left), loot pages 35 / 36, page 41.
 
 ## Mk 14 Mod 0 EBR (Post-93, 2026-12-10; five remodel passes, wired the same day; not played, model not approved yet)
 
@@ -6626,6 +6626,24 @@ Full report kept in the session; the essentials, all `require`-able public Gunwo
   round, casing models and items for 4.6x30 and 5.7x28). Gunworks registers `swmg:bullet_57x28` with no item. Use our
   own module and ids, never `MarzGuns.` / `SWMG.` names.
 
+## Cartridge Holder (main mod, 2026-12-13; built, not played; models approved: "let's keep what we have right now")
+
+- **What** (user: "I want the bolt action ones to be the same as shell holder but it's their calibre instead on the
+  side"): `GunsOfTien.Cartridge_Holder` on GoM's M24, Remington 700, Model 70, M1903 and Mosin, then its W1894, M1895
+  and W1873 with flat-nosed rounds ("carbine gets no pads and no slots": never the W1873 Short Carbine): GoM's Shellholder
+  (its part type `Shellholder`, weight 0.7, no tool) with five of the rifle's own cartridges. Not the SV-98 (own cheek
+  rest) or SV-99 (thumbhole stock). Excludes the cheek pads (same place) and the Mosin's sawn stock.
+- **Model**: `scripts/build_round_holders.py` (seconds): the sleeve is the stock's convex hull per station, pushed out
+  where a corner falls between two rays (the corners poked through at first); rounds lathed from CIP / SAAMI sizes at
+  the gun's own mm. Review photos: references/round_holder/search/ (about 4 in 5 carry the bullets down; most sit on the
+  stock's right side with loops over most of the case: offered, the user kept GoM's left side and the short loops).
+- **Effect** (user: "shell holder should just make reloading faster. remove that fire faster crap"): `StockAmmo.lua`
+  wraps `ISReloadWeaponAction.setReloadSpeed` (client and server alike): ReloadSpeed x1.15 while loading, as vanilla's
+  ammo strap, for both holders. GoM's Shellholder did nothing: no GoM or Gunworks Lua reads it since November 2026
+  (searched 2026-12-13), only its tooltip still said "fire 40% faster". Test: `tests/stock_ammo_test.py`.
+- **Loot**: 5% fitted on the eight rifles, and GoM's replacement of vanilla's ammo straps, as its Shellholder.
+- **Page**: preview67 with the nylon rest (user: a new page, preview65 stays as it is).
+
 ## Cheek pads (main mod, 2026-12-11; built, not played; model approved: "it looks good")
 
 - **What** (user, 2026-12-10 / 11; coverage in docs/cheekpad_coverage.md, open work in TODO.md "Cheek pads"): a cheek
@@ -6647,12 +6665,31 @@ Full report kept in the session; the essentials, all `require`-able public Gunwo
   through GoMAttachments.lua, also on our MOSIN_SAWNBARREL. Screwdriver via `RegisterPartTools`. Stats only with a
   magnified optic (a fitted Scope whose type ends in "Scope": GoM's *_Scope vs *_Sight, our *_Integrated_Scope):
   Aiming Time -5, Hit Chance +3% (CustomStatsAttachments for the pad, our layer `GunsOfTien_CheekRest` for
-  CheekPads.INTEGRATED: guns whose MODEL has a cheek rest: PS90, SV-98, Mk 14, MDRx .223 / .308, PSG-1; not the
+  CheekPads.INTEGRATED: guns whose MODEL has a cheek rest: PS90, SV-98, Mk 14, MDRx .223 / .308, PSG-1, SVU; not the
   SCARs or GoM's SVD, whose models show none (user, 2026-12-11)). SawnStock.lua takes the pad off when a stock is
   sawn and UpgradeExclusives hides it on every sawn-off stock. Tooltips: the pad's lines (Tooltips.lua), "Can attach
   a cheek pad", "Integrated: cheek rest" and its bonus line (GunLines.lua). Loot: one more choice in GoM's
   World_Optics_Magnified_Spawner (gun stores, hunting lockers, garages, army storage).
   The P90 riser (main mod item, fits only the P90 TR) is added there by Post-93's Loot.lua (2026-12-13).
+- **Nylon Cheek Rest** (rebuilt 2026-12-13, approved: "this is such an improvement I like it"; Mini-14, AC-556, Camp
+  Carbine, FAL): `scripts/build_nylon_rest.py`, files of its own (GunsOfTien_NylonRests.fbx, NYLONREST.png,
+  scripts/nylon_rests.json) on build_round_holders.py's `Stock`. What made it work where the first failed: read off one
+  clear photo part by part; the sleeve as the stock's convex hull; Velcro, webbing and stitching in a texture laid over
+  the whole side (u along the stock, v from the lower edge to the comb) instead of geometry in flat colour cells.
+- **Universal Cheek Pad** (2026-12-13, from the user's picture references/cheekpad_universal/; "keep MP5 AUG and G3 pads,
+  but this universal cheek pad should also fit" them and the M16s, AR-15, SR-25, Mk 11): `scripts/build_universal_pad.py`
+  (files of its own, as the nylon rest). Outlines read off the picture; plates at the stock's widest point; the saddle's
+  top 21 mm over the comb on every gun (the G3's: "make all use the G3 setting", after a height per scope was shown).
+  The AR stocks have their buffer tube inside: `Stock.ring` casts from outside, only the belly from the middle.
+- **Stock pads** (2026-12-13, the user's pictures references/buttpads/; "for now only add P90 butt and AUG butt pads"; the
+  AK's shelved, TODO.md): P90 Stock Pad (P90, P90 TR, PS90) and AUG Stock Pad (all four), `scripts/build_buttpads.py`
+  (lofts and exact booleans in mm; `BUTT_<GUN>` in render_cheekpads.py), `shared/GunsOfTien/StockPads.lua`. The P90s
+  share one butt, the AUGs another, so three nodes (the P90 and P90 TR are modelled upside down, the PS90 is not). Part type
+  `RecoilPad` (vanilla's), a slot beside the cheek pad's. Bonus: automatic spread x0.9 and Hit Chance +2. **Recoil Delay
+  bonuses do nothing on a Gunworks gun**: RateOfFire.lua's layer sets it to 1 in RealAuto, RealBurst and RealSingle.
+- **AUG riser's knobs** (2026-12-13, user: "Don't they use these too?"): star knobs like the Universal pad's, on the left,
+  bolt heads on the right, as the user's CoD screenshot shows (references/cheekpad_universal/user_aug_riser_cod.png);
+  plain discs until then. The HK cheek piece has none: pegs inside it snap into the stock's bushings.
 - **One design per family** (user, 2026-12-11: "invent a different [pad] for each gun ... like the muzzle devices ...
   close to the family"; table in docs/cheekpad_coverage.md). The first Mosin model was rejected ("the bottom part ...
   are shoe laces ... our model looks like shit"): the lace-on pad is one piece whose two grommet rows are laced across
@@ -6663,7 +6700,7 @@ Full report kept in the session; the essentials, all `require`-able public Gunwo
   it); a raised panel as a heightfield over a regular grid (rings and filled caps shaded in streaks); rigid parts on a
   plane fitted to the stock's side (conformed steel folded). Designs: LACE_ON (Mosin, Garand, M1903, M14, SKS),
   UP1 (the real Russian УП-1 riser for the AKs, RPKs and RPD, plate on the left side as in every photo), and one
-  engine for the rest (DESIGN_SPECS: the NYLON wrap laced under the belly with a pouch and Velcro; the CUFF and
+  engine for the rest (DESIGN_SPECS: the first NYLON wrap, replaced (above); the CUFF and
   SHELL wraps with cartridge / shell loops were dropped 2026-12-12 (GoM's Shellholder on the shotguns, nothing on
   the lever guns, Model 70 and Remington 700 for now); the AR saddle with a straight top over the comb (parked); HK,
   P90 and AUG as rigid moulded shells, `hk_shell`, since 2026-12-12: a profile swept along the stock (round or

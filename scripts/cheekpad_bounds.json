@@ -471,12 +471,12 @@
   "AUG": {
     "bounds": [
       [
-        -0.02013,
+        -0.01959,
         -0.17445,
         0.01377
       ],
       [
-        0.02013,
+        0.02356,
         -0.05993,
         0.04972
       ]
@@ -493,9 +493,9 @@
         0.082007996737957
       ]
     ],
-    "fbx": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/models_X/weapons/firearms/GunsOfTien_AUG.fbx",
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/models_X/weapons/firearms/GunsOfTien_AUG.fbx",
     "node": "AUG_BODY",
-    "tex": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/textures/weapons/GunsOfTien/AUG.png",
+    "tex": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTien/42/media/textures/weapons/GunsOfTien/AUG.png",
     "mm": 0.0006014734317984763,
     "pad_node": "CHEEKPAD_AUG_AUG",
     "centre": [
@@ -507,12 +507,12 @@
   "AUGA3": {
     "bounds": [
       [
-        -0.02013,
+        -0.01959,
         -0.17265,
         0.0142
       ],
       [
-        0.02013,
+        0.02356,
         -0.04369,
         0.04972
       ]
@@ -529,9 +529,9 @@
         0.051858000457286835
       ]
     ],
-    "fbx": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGA3.fbx",
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGA3.fbx",
     "node": "AUGA3_BODY",
-    "tex": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGA3.png",
+    "tex": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGA3.png",
     "mm": 0.0006014734317984763,
     "pad_node": "CHEEKPAD_AUG_AUGA3",
     "centre": [
@@ -543,12 +543,12 @@
   "AUGPARA": {
     "bounds": [
       [
-        -0.02013,
+        -0.01959,
         -0.17266,
         0.01419
       ],
       [
-        0.02013,
+        0.02356,
         -0.04377,
         0.04971
       ]
@@ -565,9 +565,9 @@
         0.051858000457286835
       ]
     ],
-    "fbx": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGPARA.fbx",
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGPARA.fbx",
     "node": "AUGPARA_BODY",
-    "tex": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGPARA.png",
+    "tex": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGPARA.png",
     "mm": 0.0006011864744630971,
     "pad_node": "CHEEKPAD_AUG_AUGPARA",
     "centre": [
@@ -579,12 +579,12 @@
   "AUGHBAR": {
     "bounds": [
       [
-        -0.02013,
+        -0.01959,
         -0.17264,
         0.01421
       ],
       [
-        0.02013,
+        0.02356,
         -0.04365,
         0.04972
       ]
@@ -601,9 +601,9 @@
         0.051858000457286835
       ]
     ],
-    "fbx": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGHBAR.fbx",
+    "fbx": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGHBAR.fbx",
     "node": "AUGHBAR_BODY",
-    "tex": "C:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGHBAR.png",
+    "tex": "c:\\Users\\Chen\\Zomboid\\Workshop\\GoMExtensionGunsOfTien\\Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGHBAR.png",
     "mm": 0.0006016599966420068,
     "pad_node": "CHEEKPAD_AUG_AUGHBAR",
     "centre": [

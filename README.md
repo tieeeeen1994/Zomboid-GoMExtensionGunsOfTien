@@ -127,13 +127,23 @@ vz. 82, the Kiparis, the PM-63 RAK, the APS Stechkin and Post-93's PP-91 Kedr th
   as often), on each gun's usual muzzle mount: M249 and AUG HBAR on the AR mount, RPD, RPK and RPK-74 on the AK mount,
   M60 on the 7.62x51mm mount, BAR on the .30-06 mount. The SVD, SVU and A-91M Prototype take the 7.62x54mmR mount and
   the .30 class parts, the AA-12, SPAS-12, Trench Gun, Model 1887 and Saiga-12K the 12 gauge mount and its parts
+- Cartridge Holder for the bolt-action rifles (Mosin-Nagant, M1903, M24, Remington 700, Model 70) and the lever guns
+  (Winchester 1894 and 1873, Marlin 1895): Guns of Marz's shell holder with five of the rifle's own cartridges on the stock. Reloading is 15% faster with it, and now with the shell
+  holder on a shotgun too (its "fire 40% faster" had no effect any more). Goes on without tools; the Mosin and M1903
+  take it or the leather cheek pad. Found fitted now and then, and among Guns of Marz's stock accessories.
 - Cheek pads and risers, fitted with a screwdriver: with a magnified scope each shortens the aiming time by 5 and
   raises the hit chance by 3%. The lace-on leather pad of the M1D Garand (Mosin-Nagant, M1 Garand, M1903, M14, SKS),
-  the Russian UP-1 clamp-on riser (AK-47, AK-74, RPK, RPK-74, RPD), HK's moulded cheek piece (MP5A2, G3) and a
-  polymer AUG riser with two adjuster knobs (AUG A1; with the Post-93 add-on also the A3, Para and HBAR, and a cap
-  riser for the P90 TR). Guns whose stock has a cheek rest of its own (PSG-1; with the add-on the PS90, SV-98, Mk 14
+  the Russian UP-1 clamp-on riser (AK-47, AK-74, RPK, RPK-74, RPD), HK's moulded cheek piece (MP5A2, G3), a laced
+  nylon rest with a foam roll (Mini-14, AC-556, Camp Carbine, FAL), an adjustable saddle with star knobs (Universal
+  Cheek Pad: M16A1, M16A2, M16A3, M16A2 M203, AR-15, SR-25, MP5A2, G3, AUG A1; with the add-on the Mk 11 and the other
+  AUGs) and a polymer AUG riser with two star knobs (AUG A1; with the Post-93 add-on also the A3, Para and HBAR, and a cap
+  riser for the P90 TR). Guns whose stock has a cheek rest of its own (PSG-1, SVU; with the add-on the PS90, SV-98, Mk 14
   and both MDRx) get the same bonus with a magnified scope. Found beside the scopes (the UP-1 with the Russian
   attachments); sawing off the Mosin's stock hands its pad back
+- Pads for the end of the stock, fitted with a screwdriver and together with a cheek pad if you like: a ribbed rubber
+  shoe for the P90 (with the add-on the P90 TR and PS90) and a rubber block for the AUG A1 (with the add-on the A3,
+  Para and HBAR). Automatic fire spreads 10% less and the hit chance is 2% higher. Found where the game's own recoil
+  pads would be
 - Shotgun chokes on the 12 gauge muzzle mount, in the same slot as the other muzzle parts (one or the other): a full choke (pellet spread -0.4, range +2, vanilla's numbers), an improved cylinder choke (-0.2, +1) and a spreader choke (+0.4, range -2) for a wider pattern up close, on every shotgun that takes the mount. Found where the muzzle devices are
 - Guns of Marz's MP5 is named for what it is, the MP5A3 (retractable stock). In game no gun name carries its maker, Guns of Marz's included, and every pistol's ends in "Pistol": the Remington 870 shows as "Model 870 Shotgun", the Colt M1911 as "M1911 Pistol", the Steyr AUG A1 as "AUG A1 Assault Rifle"; this list gives the full names
 - Follows Guns of Marz's November 2026 update on every gun of this mod and the Post-93 add-on: each gun has its

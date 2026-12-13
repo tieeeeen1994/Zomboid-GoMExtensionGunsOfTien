@@ -26,6 +26,32 @@ module GunsOfTien {
         CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }
 
+    item Nylon_Cheek_Rest {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_Nylon_Cheek_Rest,
+        Weight           = 0.25,
+        WeightModifier   = 0.25,
+        MountOn          = MarzGuns.MINI_14;GunsOfTien.AC556;MarzGuns.CAMP_CARBINE;MarzGuns.FAL,
+        PartType         = Cheekpad,
+        WorldStaticModel = GunsOfTien.CHEEKPAD_NYLON_MINI_14,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
+    item Universal_Cheek_Pad {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTien_Universal_Cheek_Pad,
+        Weight           = 0.3,
+        WeightModifier   = 0.3,
+        MountOn          = MarzGuns.M16A1;MarzGuns.M16A2;MarzGuns.M16A3;MarzGuns.M16A2_M203;MarzGuns.AR15;GunsOfTien.SR25;GunsOfTienPost93.MK11;MarzGuns.MP5A2;MarzGuns.G3;GunsOfTien.AUG;GunsOfTienPost93.AUGA3;GunsOfTienPost93.AUGPARA;GunsOfTienPost93.AUGHBAR,
+        PartType         = Cheekpad,
+        WorldStaticModel = GunsOfTien.CHEEKPAD_UNIVERSAL_M16A1,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }
+
     item HK_Cheek_Piece {
         DisplayCategory  = WeaponPart,
         ItemType         = base:weaponpart,

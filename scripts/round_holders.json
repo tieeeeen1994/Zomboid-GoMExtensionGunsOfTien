@@ -1,0 +1,290 @@
+{
+ "M24": {
+  "bounds": [
+   [
+    -0.0126,
+    -0.12918,
+    -0.07026
+   ],
+   [
+    0.0205,
+    -0.06832,
+    0.00414
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.018477559089660645,
+    -0.1738945096731186,
+    -0.07574297487735748
+   ],
+   [
+    0.018483638763427734,
+    0.5042709112167358,
+    0.02639542892575264
+   ]
+  ],
+  "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/M24.fbx",
+  "node": "M24_BODY",
+  "mm": 0.0006210306052104894,
+  "pad_node": "ROUNDHOLDER_M24",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/bolt_rifles/M24.png",
+  "centre": [
+   0.0,
+   -0.09874980644264937,
+   -0.02874527871608734
+  ]
+ },
+ "REMINGTON_700": {
+  "bounds": [
+   [
+    -0.01266,
+    -0.15199,
+    -0.07997
+   ],
+   [
+    0.0208,
+    -0.08868,
+    0.00465
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.013020794838666916,
+    -0.18106025457382202,
+    -0.08534648269414902
+   ],
+   [
+    0.012923557311296463,
+    0.5036903023719788,
+    0.024874817579984665
+   ]
+  ],
+  "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/REMINGTON_700.fbx",
+  "node": "REMINGTON_700_BODY",
+  "mm": 0.0006459910914583026,
+  "pad_node": "ROUNDHOLDER_REMINGTON_700",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/bolt_rifles/REMINGTON_700.png",
+  "centre": [
+   0.0,
+   -0.12033709197674158,
+   -0.032545387744903564
+  ]
+ },
+ "MODEL_70": {
+  "bounds": [
+   [
+    -0.0094,
+    -0.14802,
+    -0.08456
+   ],
+   [
+    0.01541,
+    -0.0996,
+    -0.00453
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.0126414829865098,
+    -0.1736486703157425,
+    -0.08948477357625961
+   ],
+   [
+    0.0126454196870327,
+    0.4699869751930237,
+    0.034871071577072144
+   ]
+  ],
+  "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/MODEL_70.fbx",
+  "node": "Model_70_Body",
+  "mm": 0.0005695890668219169,
+  "pad_node": "ROUNDHOLDER_MODEL_70",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/bolt_rifles/MODEL_70.png",
+  "centre": [
+   0.0,
+   -0.12380962696882475,
+   -0.040937572717666626
+  ]
+ },
+ "M1903": {
+  "bounds": [
+   [
+    -0.01203,
+    -0.14005,
+    -0.07712
+   ],
+   [
+    0.02033,
+    -0.07796,
+    -0.0014
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.011631646193563938,
+    -0.1685539335012436,
+    -0.08155933767557144
+   ],
+   [
+    0.0127305518835783,
+    0.5270615816116333,
+    0.0351838655769825
+   ]
+  ],
+  "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/M1903.fbx",
+  "node": "M1903_BODY",
+  "mm": 0.000633529613035407,
+  "pad_node": "ROUNDHOLDER_M1903",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/bolt_rifles/M1903.png",
+  "centre": [
+   0.0,
+   -0.10900214987591533,
+   -0.03524985909461975
+  ]
+ },
+ "MOSIN": {
+  "bounds": [
+   [
+    -0.01128,
+    -0.15397,
+    -0.07057
+   ],
+   [
+    0.01946,
+    -0.09395,
+    0.00205
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.010053068399429321,
+    -0.18152101337909698,
+    -0.07417583465576172
+   ],
+   [
+    0.010053068399429321,
+    0.5728996396064758,
+    0.04133884236216545
+   ]
+  ],
+  "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/MOSIN.fbx",
+  "node": "MOSIN_BODY",
+  "mm": 0.0006123544261246532,
+  "pad_node": "ROUNDHOLDER_MOSIN",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/bolt_rifles/MOSIN.png",
+  "centre": [
+   0.0,
+   -0.12395969732337958,
+   -0.0313686728477478
+  ]
+ },
+ "W1894": {
+  "bounds": [
+   [
+    -0.01053,
+    -0.13546,
+    -0.07526
+   ],
+   [
+    0.01597,
+    -0.06938,
+    0.00884
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.009984131902456284,
+    -0.16580119729042053,
+    -0.07822829484939575
+   ],
+   [
+    0.007684643380343914,
+    0.48150333762168884,
+    0.05073358491063118
+   ]
+  ],
+  "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/W1894.fbx",
+  "node": "W1894_BODY",
+  "mm": 0.000674275557200114,
+  "pad_node": "ROUNDHOLDER_W1894",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/lever_rifles/W1894.png",
+  "centre": [
+   0.0,
+   -0.10241929491360982,
+   -0.028367862105369568
+  ]
+ },
+ "M1895": {
+  "bounds": [
+   [
+    -0.01042,
+    -0.13623,
+    -0.07714
+   ],
+   [
+    0.01996,
+    -0.07278,
+    0.00779
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.011595423333346844,
+    -0.16536900401115417,
+    -0.08439410477876663
+   ],
+   [
+    0.012040652334690094,
+    0.4820936620235443,
+    0.04748981073498726
+   ]
+  ],
+  "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/M1895.fbx",
+  "node": "M1895_BODY",
+  "mm": 0.0006474626660346984,
+  "pad_node": "ROUNDHOLDER_M1895",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/lever_rifles/M1895.png",
+  "centre": [
+   0.0,
+   -0.10450751340389253,
+   -0.03064325451850891
+  ]
+ },
+ "W1873": {
+  "bounds": [
+   [
+    -0.0107,
+    -0.16374,
+    -0.08857
+   ],
+   [
+    0.01734,
+    -0.10919,
+    -0.00298
+   ]
+  ],
+  "gun_bounds": [
+   [
+    -0.010449410416185856,
+    -0.1986229121685028,
+    -0.09192250669002533
+   ],
+   [
+    0.010552643798291683,
+    0.505391001701355,
+    0.03888389468193054
+   ]
+  ],
+  "fbx": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/models_X/weapons/firearms/W1873.fbx",
+  "node": "W1873_BODY",
+  "mm": 0.0006342467692521241,
+  "pad_node": "ROUNDHOLDER_W1873",
+  "tex": "C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/textures/weapons/firearms/lever_rifles/W1873.png",
+  "centre": [
+   0.0,
+   -0.13646672878179464,
+   -0.04251885414123535
+  ]
+ }
+}

@@ -378,6 +378,7 @@ for _, entry in pairs(SawnStock.GUNS) do allSawn[#allSawn + 1] = entry.sawn end
 local okPads, CheekPads = pcall(require, "GunsOfTien/CheekPads")
 if okPads and type(CheekPads) == "table" then
     for pad in pairs(CheekPads.PADS) do UpgradeExclusives.SetExclusives(pad, allSawn) end
+    UpgradeExclusives.SetExclusives("GunsOfTien.Cartridge_Holder", allSawn)      -- StockAmmo.lua
 end
 
 -- GoM's bayonets for rifles (Bayonets.lua lists the Mosin), all PartType BayonetKnife

@@ -23,12 +23,13 @@
       items draw them, but the foregrips' MountOn leaves both out (user, 2026-11-23: "add support"). Added; the
       PSG-1 model also gets the `foregrip` point it lacks, at the G3's offset from the bottom rail.
     - Shell holder (user, 2026-12-12: "if their stock visually allows it why not?", after our own shell holder cheek
-      pad was dropped for GoM's): GoM's Shellholder (Recoil Delay x0.6) fits only the three break-actions. The
+      pad was dropped for GoM's): GoM's Shellholder (StockAmmo.lua: faster reload) fits only the three break-actions. The
       Remington 870, Mossberg 590 and Trench Gun stocks are as wide as the Stevens 555's (19-20 mm, so no scale), and
       get a `shellholder` point placed by GoM's own rule on the break-actions: 42 mm above the stock's belly (TOZ-34
       42.2, Stevens 555 41.4, Double Barrel 44.6), the GoM x; 80 mm ahead of the butt plate (theirs 89-121), as the
       pump stocks reach the wrist sooner and the 87 mm sleeve must end before it (ray-cast belly lines, 2026-12-12).
-      Not on rifles (user, 2026-12-12: "These are rifles. It does not make sense it have shell holders on rifles").
+      Not on rifles (user, 2026-12-12: "These are rifles. It does not make sense it have shell holders on rifles"):
+      the bolt-actions have a holder with their own cartridges (StockAmmo.lua).
 
     Model points are set on GoM's loaded ModelScripts (a model block cannot be declared again from another mod: it
     resets the mesh and texture), as MuzzlePoints.lua does. Item scripts get their model lines with Item.DoParam,

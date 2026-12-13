@@ -1,0 +1,256 @@
+{
+ "P90": {
+  "fbx": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTien/42/media/models_X/weapons/firearms/GunsOfTien_P90.fbx",
+  "node": "P90_BODY",
+  "tex": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTien/42/media/textures/weapons/GunsOfTien/P90.png",
+  "mm": 0.000602,
+  "gun_bounds": [
+   [
+    -0.017185499891638756,
+    -0.15858900547027588,
+    -0.07899300009012222
+   ],
+   [
+    0.017185499891638756,
+    0.14291100203990936,
+    0.04805909842252731
+   ]
+  ],
+  "bounds": [
+   [
+    -0.0195,
+    -0.17153,
+    -0.03859
+   ],
+   [
+    0.0195,
+    -0.15317,
+    0.041
+   ]
+  ],
+  "pad_node": "BUTTPAD_P90",
+  "centre": [
+   0.0,
+   -0.1345090054702759,
+   0.0012050000000000012
+  ],
+  "upside": true
+ },
+ "P90TR": {
+  "fbx": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_P90TR.fbx",
+  "node": "P90TR_BODY",
+  "tex": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/P90TR.png",
+  "mm": 0.000602,
+  "gun_bounds": [
+   [
+    -0.01688399910926819,
+    -0.15858900547027588,
+    -0.060903001576662064
+   ],
+   [
+    0.01688399910926819,
+    0.14291100203990936,
+    0.04805909842252731
+   ]
+  ],
+  "bounds": [
+   [
+    -0.0195,
+    -0.17153,
+    -0.03859
+   ],
+   [
+    0.0195,
+    -0.15317,
+    0.041
+   ]
+  ],
+  "pad_node": "BUTTPAD_P90",
+  "centre": [
+   0.0,
+   -0.1345090054702759,
+   0.0012050000000000012
+  ],
+  "upside": true
+ },
+ "PS90": {
+  "fbx": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_PS90.fbx",
+  "node": "PS90_BODY",
+  "tex": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/PS90.png",
+  "mm": 0.000602,
+  "gun_bounds": [
+   [
+    -0.018150299787521362,
+    -0.15858900547027588,
+    -0.04805909842252731
+   ],
+   [
+    0.018150299787521362,
+    0.2423456907272339,
+    0.060903001576662064
+   ]
+  ],
+  "bounds": [
+   [
+    -0.0195,
+    -0.17153,
+    -0.041
+   ],
+   [
+    0.0195,
+    -0.15317,
+    0.03859
+   ]
+  ],
+  "pad_node": "BUTTPAD_PS90",
+  "centre": [
+   0.0,
+   -0.1345090054702759,
+   -0.0012050000000000012
+  ]
+ },
+ "AUG": {
+  "fbx": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTien/42/media/models_X/weapons/firearms/GunsOfTien_AUG.fbx",
+  "node": "AUG_BODY",
+  "tex": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTien/42/media/textures/weapons/GunsOfTien/AUG.png",
+  "mm": 0.000602,
+  "gun_bounds": [
+   [
+    -0.017185499891638756,
+    -0.20079900324344635,
+    -0.058490999042987823
+   ],
+   [
+    0.017185499891638756,
+    0.27436500787734985,
+    0.082007996737957
+   ]
+  ],
+  "bounds": [
+   [
+    -0.01565,
+    -0.21324,
+    -0.05207
+   ],
+   [
+    0.01565,
+    -0.19313,
+    0.02829
+   ]
+  ],
+  "pad_node": "BUTTPAD_AUG",
+  "centre": [
+   0.0,
+   -0.17671900324344636,
+   -0.01189
+  ]
+ },
+ "AUGA3": {
+  "fbx": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGA3.fbx",
+  "node": "AUGA3_BODY",
+  "tex": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGA3.png",
+  "mm": 0.000602,
+  "gun_bounds": [
+   [
+    -0.017185499891638756,
+    -0.20079900324344635,
+    -0.058490999042987823
+   ],
+   [
+    0.017185499891638756,
+    0.27436500787734985,
+    0.051858000457286835
+   ]
+  ],
+  "bounds": [
+   [
+    -0.01565,
+    -0.21324,
+    -0.05207
+   ],
+   [
+    0.01565,
+    -0.19313,
+    0.02829
+   ]
+  ],
+  "pad_node": "BUTTPAD_AUG",
+  "centre": [
+   0.0,
+   -0.17671900324344636,
+   -0.01189
+  ]
+ },
+ "AUGPARA": {
+  "fbx": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGPARA.fbx",
+  "node": "AUGPARA_BODY",
+  "tex": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGPARA.png",
+  "mm": 0.000602,
+  "gun_bounds": [
+   [
+    -0.017185499891638756,
+    -0.20079900324344635,
+    -0.058490999042987823
+   ],
+   [
+    0.017185499891638756,
+    0.19899000227451324,
+    0.051858000457286835
+   ]
+  ],
+  "bounds": [
+   [
+    -0.01565,
+    -0.21324,
+    -0.05207
+   ],
+   [
+    0.01565,
+    -0.19313,
+    0.02829
+   ]
+  ],
+  "pad_node": "BUTTPAD_AUG",
+  "centre": [
+   0.0,
+   -0.17671900324344636,
+   -0.01189
+  ]
+ },
+ "AUGHBAR": {
+  "fbx": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTienPost93/42/media/models_X/weapons/firearms/GunsOfTienPost93_AUGHBAR.fbx",
+  "node": "AUGHBAR_BODY",
+  "tex": "C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/GoMExtensionGunsOfTienPost93/42/media/textures/weapons/GunsOfTienPost93/AUGHBAR.png",
+  "mm": 0.000602,
+  "gun_bounds": [
+   [
+    -0.017185499891638756,
+    -0.20079900324344635,
+    -0.058490999042987823
+   ],
+   [
+    0.017185499891638756,
+    0.34069499373435974,
+    0.051858000457286835
+   ]
+  ],
+  "bounds": [
+   [
+    -0.01565,
+    -0.21324,
+    -0.05207
+   ],
+   [
+    0.01565,
+    -0.19313,
+    0.02829
+   ]
+  ],
+  "pad_node": "BUTTPAD_AUG",
+  "centre": [
+   0.0,
+   -0.17671900324344636,
+   -0.01189
+  ]
+ }
+}
