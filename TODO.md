@@ -122,6 +122,35 @@ Then, in this order:
 - [ ] Wikimedia Commons answered 429 during the sweep (1 file for the Sa guns, 10 for the PM-63):
       `ref_hunt.py search sa26 commons "Sa vz. 26 samopal"` and the PM-63's again another day.
 
+### 8. M7 and M250 with the 6.8x51mm (Post-93; picked by the user 2026-12-13; nothing started)
+
+User: "M250 and M7 will be a good duo" (over FN MAG + Ruger 10/22). Figures below are from a first web search, not
+measured references: settle them in the reference sweep.
+
+- [ ] Decide: the first M7 / M250 (2022) or the shortened M7A1 / M250A1; the loads (below: all four, or
+      only FMJ / Hybrid / AP); whether the M250 belt takes links under Belt-Fed Guns Need Links (a 6.8 link of its own).
+- [ ] Round first: 6.8x51mm (.277 Fury), box / carton / crate, Ammo Maker, Hot Brass, muzzle mount. Case 51.2 mm,
+      whole round 71.8 mm, the .308's length and diameter (Wikipedia ".277 Fury").
+- [ ] Loads (researched 2026-12-13; FMJ / Hybrid / AP from the user's picture of an ammo list, Hunting proposed;
+      FMJ the plain round and the only one found, the rest Ammo Maker only, also proposed):
+  - **FMJ** (real): SIG's 135 gr Elite Ball, all-brass case, 2,750 ft/s.
+  - **Hybrid** (real): stainless steel base, brass body, aluminium washer, so a two-tone casing; SIG's 113 gr solid
+    copper, 3,200 ft/s. The Army's general purpose XM1186 is a hybrid too. More damage and range, louder, more wear.
+  - **AP** (not confirmed): the nearest is the Army's Special Purpose XM1184, a war reserve combat round; no reliable
+    source found calls it armour piercing, so the tooltip must not name it. Pierces more, a little less damage.
+  - **Hunting** (real): SIG's 150 gr Hybrid Hunter, bonded Nosler AccuBond. In place of a soft point: more damage, no
+    piercing.
+  - Real, not planned: 155 gr Sierra MatchKing match, tracer (no number found); training only: reduced range XM1188,
+    blank XM1192, marking, drill.
+  - Army card GTA 09-15-002 (rdl.train.army.mil) should settle the Special Purpose round, the tip colours and the
+    belt link; the site refused the connection on 2026-12-13, try again.
+- [ ] Ammo Maker has no 6.8x51mm (checked 2026-12-13), not even the plain round: every load is a type of its own copied
+      from its `762x51NATO` (medium rifle bullet, medium bottleneck casing), mapped in Post-93's AmmoMaker.lua with
+      Make / Produce placeholders. Its generic casing is shared with 7.62x51mm.
+- [ ] M7: 20-round magazine, select fire, SLX suppressor. Barrel length conflicts between sources (13 / 15.3 in).
+- [ ] M250: open bolt, belt from a 100-round pouch (50 and 200 exist), auto and single, about 800 rpm, bipod, about
+      13 lb. Barrel length conflicts between sources (16 / 17.5 in).
+
 ## Muzzle devices for every calibre (user, 2026-12-01)
 
 User: "We need to add suppressor, muzzle brakes, compensators and flash hiders for each ... Base this on reality, only
@@ -235,6 +264,7 @@ Asked "what can we make more with GoT?". Check each against GoM's own list befor
 - Main mod (before 1993): **M1 Carbine** (needs .30 Carbine; common US surplus), **Ruger 10/22 and Mk II** (the
   .22 LR has only two guns), **VSS Vintorez** (9x39, beside GoM's AS VAL), vz. 58, SIG SG 550, HK21, Sten, MP40,
   **KS-23** (a 23x75mmR round: buckshot, slug, the "Zvezda" flash-bang).
+  Also **FN MAG** (7.62x51mm, M13 links, beside GoM's M60; the user's idea, 2026-12-13, set aside for the M7 / M250).
 - Offered with the 7.62x25 / 9x18 picks and not taken: PPS-43, CZ 52, PPD-40; PB silenced pistol, CZ 82, P-64, PA-63.
 - **9x21mm Gyurza** (Post-93; dropped "for now"): SR-1 Vektor and SR-2 Veresk as the release pair; the SR-2M
   (folding foregrip, suppressor mount) differs in play, the SR-1M does not; the Udav (2019) later. Loads SP-10
