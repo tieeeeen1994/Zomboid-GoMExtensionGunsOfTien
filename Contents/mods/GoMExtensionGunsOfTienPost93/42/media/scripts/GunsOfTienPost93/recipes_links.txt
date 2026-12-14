@@ -1,0 +1,54 @@
+/* The M250's belt link: open / pack a box, and stamp links from a small sheet of metal (the main mod's link
+   recipes; shared/GunsOfTienPost93/BeltLinks.lua hides them with its sandbox option BeltLinks). */
+
+module Base {
+
+    craftRecipe GunsOfTienPost93_OpenLinkBox_68x51 {
+        timedAction = OpenAmmoBox,
+        time        = 15,
+        category    = Packing,
+        recipeGroup = OpenBox,
+        canWalk     = true,
+        Tags        = InHandCraft;CanBeDoneInDark;CanBeDoneWhileWalking,
+        inputs {
+            item 1 [GunsOfTienPost93.LinkBox_68x51] flags[Prop2;AllowFavorite;InheritFavorite],
+        }
+        outputs {
+            item 100 GunsOfTienPost93.68x51_Link,
+        }
+    }
+
+    craftRecipe GunsOfTienPost93_PackLinkBox_68x51 {
+        timedAction = PlaceAmmoInBox,
+        time        = 15,
+        category    = Packing,
+        canWalk     = true,
+        Tags        = InHandCraft;CanBeDoneWhileWalking,
+        inputs {
+            item 100 [GunsOfTienPost93.68x51_Link] flags[AllowFavorite;InheritFavorite],
+        }
+        outputs {
+            item 1 GunsOfTienPost93.LinkBox_68x51,
+        }
+    }
+
+    craftRecipe GunsOfTienPost93_Make68x51_Links {
+        timedAction   = MakingHammer_Surface,
+        time          = 300,
+        Tags          = AnySurfaceCraft,
+        SkillRequired = MetalWelding:2,
+        xpAward       = MetalWelding:5,
+        category      = AmmoMakerParts,
+        NeedToBeLearn = False,
+        ToolTip       = Tooltip_Recipe_GunsOfTienPost93_Make68x51_Links,
+        inputs {
+            item 1 [Base.SmallSheetMetal],
+            item 1 tags[base:sheetmetalsnips] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
+            item 1 tags[base:metalworkingpunch] mode:keep flags[MayDegradeLight],
+        }
+        outputs {
+            item 44 GunsOfTienPost93.68x51_Link,
+        }
+    }
+}

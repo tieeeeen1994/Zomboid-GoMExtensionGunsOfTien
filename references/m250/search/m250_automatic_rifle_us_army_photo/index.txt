@@ -1,0 +1,20 @@
+# bing: M250 automatic rifle US Army photo
+01.jpg	2048x1365	https://s3.amazonaws.com/usma-media/inline-images/1NFM126/about/academy-news/news-articles/2026/April/wp-news-innovative-weapons-slider-3-2026-April.jpg
+02.jpg	768x399	https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1StyEd.img?w=768&h=399&m=6
+03.jpg	704x396	https://taskandpurpose.com/wp-content/uploads/2025/05/8490447.jpg?w=704&h=396
+04.png	1920x775	https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/M250_Automatic_Rifle.png/1920px-M250_Automatic_Rifle.png
+05.jpg	910x568	https://www.stripes.com/incoming/wytnw7-220525machine-gunphoto01.jpg/alternates/LANDSCAPE_910/220525MACHINE-GUNphoto01.jpg
+06.jpg	2048x1365	https://s3.amazonaws.com/usma-media/inline-images/1NFM126/about/academy-news/news-articles/2026/April/wp-news-innovative-weapons-slider-2-2026-April.jpg
+07.jpg	2048x1365	https://s3.amazonaws.com/usma-media/inline-images/1NFM126/about/academy-news/news-articles/2026/April/wp-news-innovative-weapons-slider-1-2026-April.jpg
+08.jpg	500x333	https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Operation_Lethal_Eagle_26.1_3MBDE_CALFEX_07.jpg/500px-Operation_Lethal_Eagle_26.1_3MBDE_CALFEX_07.jpg
+09.png	640x424	https://hips.hearstapps.com/hmg-prod/images/screen-shot-2023-08-16-at-4-30-16-pm-64dd31ef626b1.png?resize=640:*
+10.jpg	1000x688	https://www.militaryfactory.com/smallarms/imgs/lrg/sig-sauer-xm250-light-machine-gun-usarmy_2.jpg
+11.jpg	1024x576	https://www.19fortyfive.com/wp-content/uploads/2022/04/Sig-Sauer-1-1024x576.jpg
+12.jpg	960x540	https://s.yimg.com/ny/api/res/1.2/Vtxo6VifOA0SmL_nrFV2hg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTU0MA--/https://media.zenfs.com/en/army_times_607/e43e0dcc283125aeb3a2aeb8d3933f95
+13.jpg	660x371	https://taskandpurpose.com/wp-content/uploads/2025/07/Army-240B-Machine-Gun.jpg?w=660&h=371
+14.jpg	1920x1080	https://www.ammoland.com/wp-content/uploads/2022/04/SIG-Sauer-XM250-Automatic-Rifle.jpg
+15.jpg	4637x2757	https://www.armytimes.com/resizer/v2/7TM5VO6IURBF3JHECFICPXBZ74.jpg?auth=6255c22c173ea5e9540db367a3cf4fe3ab192b1796f27625f65b6004ad477504&width=4637&height=2757
+16.webp	1920x1080	https://www.fie.undef.edu.ar/ceptm/wp-content/uploads/2024/04/Sig-Sauer-XM250.webp
+17.jpg	768x576	https://hips.hearstapps.com/hmg-prod/images/sig-sauer-m7-m250-rifle-machine-gun-64dd28dd02bcf.jpg?crop=0.836xw:0.695xh;0.0879xw,0.141xh&resize=768:*
+18.jpg	600x600	https://www.19fortyfive.com/wp-content/uploads/2022/04/Sig-Sauer-1-600x600.jpg
+19.jpg	4097x2821	https://www.armytimes.com/resizer/v2/VTQVQ4IOGZBAXKFNWN5PDMM4DI.jpg?auth=73a5895b0e4a71d293ab3b71ef334e92b30d3b8cb32a7588e5f3923fb26ffbf8&width=4097&height=2821

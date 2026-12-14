@@ -39,7 +39,7 @@ option GunsOfTien.AmmoPartCartons {
 option GunsOfTien.FirearmCritRule {
     type        = enum,
     numValues   = 3,
-    default     = 1,
+    default     = 2,
     page        = GunsOfTien,
     translation = GunsOfTien_FirearmCritRule,
 }
@@ -53,11 +53,11 @@ option GunsOfTien.FirearmCritLead {
     translation = GunsOfTien_FirearmCritLead,
 }
 
-option GunsOfTien.FirearmMinimumDamage {
+option GunsOfTien.FirearmMinimumDamage2 {
     type        = integer,
     min         = 0,
     max         = 100,
-    default     = 0,
+    default     = 100,
     page        = GunsOfTien,
     translation = GunsOfTien_FirearmMinimumDamage,
 }

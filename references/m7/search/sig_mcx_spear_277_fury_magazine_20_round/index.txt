@@ -1,0 +1,25 @@
+# bing: SIG MCX Spear 277 Fury magazine 20 round
+01.jpg	1920x1080	https://www.sigsauer.com/media/wysiwyg/sig_fury_1.jpg
+02.jpg	760x532	https://cdn11.bigcommerce.com/s-6faujhppx4/images/stencil/760x760/products/2652/6472/mag-spear-multi-coy-gen-web-5__48544.1773074426.jpg?c=1
+03.jpg	550x550	https://www.robertrtg.com/images/thumbs/0109859_sig-mcx-spear-multi-cal-20rd-magazine-coy_550.jpeg
+04.jpg	550x550	https://www.robertrtg.com/images/thumbs/0109858_sig-mcx-spear-multi-cal-20rd-magazine-coy_550.jpeg
+05.jpg	550x550	https://www.robertrtg.com/images/thumbs/0109860_sig-mcx-spear-multi-cal-20rd-magazine-coy_550.jpeg
+06.jpg	1000x700	https://cdn11.bigcommerce.com/s-6faujhppx4/images/stencil/1280x1280/products/2652/6473/mag-spear-multi-coy-gen-web-1__85281.1773074422.jpg?c=1
+07.jpg	640x460	https://www.magazineblocks.com/magento/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/s/i/sig_sauer_mcx-spear_10_20_6.8x51_this_block_is_made_for_the_sig_sauer_branded_20-round_277_fury_6.8x51_7.762nato_magazines.jpg
+08.jpg	1024x683	https://blogmedia.wideners.com/blog/wp-content/uploads/DSC0930-Web-3.jpg
+09.jpg	380x608	https://cdn11.bigcommerce.com/s-6faujhppx4/images/stencil/760x760/products/2652/5758/232907__29673__51980.1773074426.jpg?c=1
+10.jpg	2000x750	https://www.sigsauer.com/media/amasty/blog/PR-Large-1-13-2022.jpg
+11.jpg	1250x828	https://d1w4q6ldc8l0qo.cloudfront.net/media/AN/images/sig-sauer-mcx-spear-rifle-2.jpg
+12.webp	1000x700	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/1280w/products/4231/36733/rspear-16-762-right_2__72370.1726607960.jpg?c=2
+13.jpg	960x672	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/960w/products/4231/36724/MCX-SPEAR-FEATURE-2__11580.1726607977.jpg?c=2
+14.jpg	2000x700	https://www.sigsauer.com/media/sigsauer/gallery/mcx-spear-gallery-5.jpg
+15.jpg	1000x700	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/2560w/products/4231/36725/rspear-16-762-left-folded-stock_2__66794.1726607962.jpg?c=2
+16.jpg	412x517	https://www.magazineblocks.com/magento/media/catalog/product/cache/1/thumbnail/412x517/9df78eab33525d08d6e5fb8d27136e95/l/a/lancer_mcx-spear_10_20_6.8x51_277_fury_this_block_is_for_the_277_fury_lancer_20-round_magazine.jpg
+17.jpg	640x510	https://www.magazineblocks.com/magento/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/l/a/lancer_mcx-spear_10_20_6.8x51_277_fury_we_offer_this_in_a_5_10_and_15_round_magazine.jpg
+18.webp	750x750	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/1280w/products/4231/36730/MCX_Spear_6.8__98568.1726607983.png?c=2
+19.jpg	1000x700	https://cdn11.bigcommerce.com/s-6faujhppx4/images/stencil/1280x1280/products/2652/6471/mag-spear-multi-coy-gen-web-3__14280.1773074422.jpg?c=1
+20.jpg	1601x700	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/1920w/products/4231/36731/mcx-gal-2023-5__92381.1726607979.jpg?c=2
+21.jpg	1080x1080	https://images.eurooptic.com/images/products/Rside_sig_spear.jpg?w=3840&q=75
+22.jpg	624x351	https://gununiversity.com/wp-content/uploads/2024/01/Sig-Sauer-MCX-Spear-LT-Hero-edited.jpg
+23.png	1000x630	https://gununiversity.com/wp-content/uploads/2024/01/Sig-Sauer-MCX-Spear-LT-Review.png
+24.jpg	1200x800	https://content.osgnetworks.tv/gunsandammo/content/photos/sig-sauer-ngsw-r-mcx-spear-02-03-1200x800.jpg

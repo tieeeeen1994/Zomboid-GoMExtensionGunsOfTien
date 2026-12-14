@@ -1,0 +1,21 @@
+module GunsOfTienPost93 {
+
+    item 68x51_Link {
+        DisplayCategory  = AmmoParts,
+        ItemType         = base:normal,
+        Icon             = GunsOfTienPost93_68x51_Link,
+        WorldStaticModel = GunsOfTienPost93.68x51_Link,
+        Weight           = 0.0025,
+        Tags             = base:hasmetal,
+        ToolTip          = Tooltip_Item_GunsOfTienPost93_68x51_Link,
+    }
+
+    item LinkBox_68x51 {
+        DisplayCategory  = AmmoParts,
+        ItemType         = base:normal,
+        Icon             = GunsOfTienPost93_LinkBox_68x51,
+        WorldStaticModel = GunsOfTienPost93.LinkBox_68x51,
+        Weight           = 0.225,
+        ToolTip          = Tooltip_Item_GunsOfTienPost93_LinkBox_68x51,
+    }
+}

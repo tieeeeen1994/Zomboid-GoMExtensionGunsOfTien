@@ -1,0 +1,180 @@
+module GunsOfTienPost93 {
+
+    model M7 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M7|M7_BODY,
+        texture  = weapons/GunsOfTienPost93/M7,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3455 0.0301, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.1176 0.0072, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0482 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment charging_handle_open { offset = 0.0000 -0.0452 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.3148 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0633 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0663 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2111 0.0168, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2774 0.0144, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0164 0.2653 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0161 0.2653 0.0293, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0124 -0.0356 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0124 -0.0356 0.0301, rotate = 0.0000 0.0000 180.0000, }
+    }
+
+    model M7_RD {
+        mesh     = weapons/firearms/GunsOfTienPost93_M7|M7_BODY_RD,
+        texture  = weapons/GunsOfTienPost93/M7,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3455 0.0301, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.1176 0.0072, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0482 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment charging_handle_open { offset = 0.0000 -0.0452 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.3148 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0633 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0663 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2111 0.0168, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2774 0.0144, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0164 0.2653 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0161 0.2653 0.0293, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0124 -0.0356 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0124 -0.0356 0.0301, rotate = 0.0000 0.0000 180.0000, }
+    }
+
+    model M7_FD {
+        mesh     = weapons/firearms/GunsOfTienPost93_M7|M7_BODY_FD,
+        texture  = weapons/GunsOfTienPost93/M7,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3455 0.0301, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.1176 0.0072, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0482 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment charging_handle_open { offset = 0.0000 -0.0452 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.3148 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0633 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0663 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2111 0.0168, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2774 0.0144, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0164 0.2653 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0161 0.2653 0.0293, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0124 -0.0356 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0124 -0.0356 0.0301, rotate = 0.0000 0.0000 180.0000, }
+    }
+
+    model M7_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_M7|M7_BOLT,
+        texture  = weapons/GunsOfTienPost93/M7,
+        cullFace = None,
+    }
+
+    model M7_CHARGING_HANDLE {
+        mesh     = weapons/firearms/GunsOfTienPost93_M7|M7_CHARGING_HANDLE,
+        texture  = weapons/GunsOfTienPost93/M7,
+        cullFace = None,
+    }
+
+    model M7_STOCK {
+        mesh     = weapons/firearms/GunsOfTienPost93_M7|M7_STOCK,
+        texture  = weapons/GunsOfTienPost93/M7,
+        cullFace = None,
+    }
+
+    model M8 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M8|M8_BODY,
+        texture  = weapons/GunsOfTienPost93/M8,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3060 0.0301, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.1176 0.0072, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0482 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment charging_handle_open { offset = 0.0000 -0.0452 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.2753 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0633 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0663 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.1836 0.0169, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2499 0.0145, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0164 0.2379 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0161 0.2379 0.0293, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model M8_RD {
+        mesh     = weapons/firearms/GunsOfTienPost93_M8|M8_BODY_RD,
+        texture  = weapons/GunsOfTienPost93/M8,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3060 0.0301, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.1176 0.0072, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0482 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment charging_handle_open { offset = 0.0000 -0.0452 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.2753 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0633 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0663 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.1836 0.0169, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2499 0.0145, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0164 0.2379 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0161 0.2379 0.0293, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model M8_FD {
+        mesh     = weapons/firearms/GunsOfTienPost93_M8|M8_BODY_FD,
+        texture  = weapons/GunsOfTienPost93/M8,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3060 0.0301, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.1176 0.0072, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0482 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment charging_handle_open { offset = 0.0000 -0.0452 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.2753 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0633 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0663 0.0578, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.1836 0.0169, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2499 0.0145, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0164 0.2379 0.0301, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0161 0.2379 0.0293, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model M8_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_M8|M8_BOLT,
+        texture  = weapons/GunsOfTienPost93/M8,
+        cullFace = None,
+    }
+
+    model M8_CHARGING_HANDLE {
+        mesh     = weapons/firearms/GunsOfTienPost93_M8|M8_CHARGING_HANDLE,
+        texture  = weapons/GunsOfTienPost93/M8,
+        cullFace = None,
+    }
+
+    model 68x51Magazine20_M7 {
+        mesh     = weapons/magazines/GunsOfTienPost93_M7_magazines|68x51Magazine20_M7,
+        texture  = weapons/GunsOfTienPost93/M7_parts,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0375 0.0271 -0.0121, rotate = -94.9600 23.4300 -89.8200, }
+    }
+
+    model 68x51Magazine25_M7 {
+        mesh     = weapons/magazines/GunsOfTienPost93_M7_magazines|68x51Magazine25_M7,
+        texture  = weapons/GunsOfTienPost93/M7_parts,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0401 0.0331 -0.0126, rotate = -94.9600 23.4300 -89.8200, }
+    }
+
+    model SLX68_Suppressor {
+        mesh     = weapons/parts/GunsOfTienPost93_M7_parts|SLX68_Suppressor,
+        texture  = weapons/GunsOfTienPost93/M7_parts,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model SLX68_Suppressor_Short {
+        mesh     = weapons/parts/GunsOfTienPost93_M7_parts|SLX68_Suppressor_Short,
+        texture  = weapons/GunsOfTienPost93/M7_parts,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model 68x51_Muzzle_Mount_Device {
+        mesh     = weapons/parts/GunsOfTienPost93_M7_parts|68x51_Muzzle_Mount_Device,
+        texture  = weapons/GunsOfTienPost93/M7_parts,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+}

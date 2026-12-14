@@ -1,0 +1,25 @@
+# bing: XM8 carbine Army 6.8x51 right side
+01.png	1200x675	https://cdn.sanity.io/images/1sxbvyx9/production/db05289a65184aa9424bbbbb11d20dabd0cb8119-2048x1152.png?w=1200&q=85&fit=crop&auto=format
+02.jpg	1128x634	https://www.twz.com/wp-content/uploads/2026/03/new-army-xm8-carbine.jpg?quality=85&w=1128
+03.jpg	1523x1080	https://taskandpurpose.com/wp-content/uploads/2026/03/NGSW-Weapons.jpg?strip=all&quality=85&w=1523
+04.jpg	1024x680	https://www.twz.com/wp-content/uploads/2026/03/xm8-army-testing.jpg?strip=all&quality=85&w=1024
+05.jpg	1920x1280	https://www.armyrecognition.com/images/stories/news/2026/april/U.S._Army_Takes_Delivery_of_First_XM8_Carbine_6.8mm_for_Close-Combat_Speed_and_Lethality_1920_002.jpg
+06.jpg	1920x1080	https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1Z4QCb.img?w=1920&h=1080&m=4&q=86
+07.jpg	500x332	https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/XM8Compact.jpg/500px-XM8Compact.jpg
+08.jpg	533x689	https://www.twz.com/wp-content/uploads/2026/03/xm8-fact-sheet.jpg?w=533&h=690&quality=85
+09.jpg	330x484	https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/XM8_and_Marine.jpg/330px-XM8_and_Marine.jpg
+10.jpg	1200x630	https://cdn.prod.website-files.com/5e4ad712e7052345e042bb50/6a4d26e61f91f9f5b44750ce_SIG-XM8-Open-Graph.jpg
+11.jpg	1200x685	https://defence-blog.com/wp-content/uploads/2026/04/DB_image_141.jpg
+12.jpg	500x365	https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/XM8.jpg/500px-XM8.jpg
+13.jpg	1536x899	https://admin.spartanat.com/storage/Jfm02dUcUVY4ZdMmnDdZbKIIx3SqIyv46NCjt3M4.jpg
+14.webp	1315x740	https://ugcmods.bethesda.net/image/eyJidWNrZXQiOiJ1Z2Ntb2RzLmJldGhlc2RhLm5ldCIsImtleSI6InB1YmxpYy9jb250ZW50L0ZBTExPVVQ0LzcxNDg2NC9DTEFTU0lGSUNBVElPTl9DT1ZFUl9JTUFHRS9HYnBfTFJXLVlqazZGN1FQS3J6V1pRPT0vMTY1ODE5OTUzNzYzMS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnt9fSwib3V0cHV0Rm9ybWF0Ijoid2VicCJ9
+15.jpg	1337x752	https://www.wearethemighty.com/wp-content/uploads/2026/03/IMG_7765.webp?strip=all&quality=85&%3Bw=1024
+16.gif	800x315	http://www.inetres.com/gp/military/infantry/rifle/XM8/XM8_autorifle.gif
+17.jpg	800x533	https://bna.1cdn.vn/2026/03/20/img_e341817e.jpg
+18.jpg	987x551	https://www.americanrifleman.org/media/osrlkbls/hkxm8weblead.jpg?anchor=center&mode=crop&width=987&height=551&rnd=132860187420100000&quality=70
+19.jpg	1920x1080	https://media.sketchfab.com/models/84e33e4bedc14f56998cac4401a37d2d/thumbnails/134800f72953483ba7bcc9452e862a64/62dcdd55c1b94b7c97901b6aba42f508.jpeg
+20.jpg	768x345	https://imgv2-2-f.scribdassets.com/img/document/280926903/original/edc8842b61/1711326183?v=1
+21.jpg	1920x1080	https://img-new.cgtrader.com/items/4520714/85a1eb4d3f/xm8-rifle-3d-model-85a1eb4d3f.jpg
+22.jpg	1920x1080	https://media.sketchfab.com/models/02691b534bb2457f85b0ceb0534f1bc4/thumbnails/e37dd6c9c9204095b5c6c81c22550f9f/6a2e33ab94234d629309a791674904c1.jpeg
+23.jpg	1300x1274	https://c8.alamy.com/comp/HEN6MR/early-prototype-xm8-assault-rifle-demonstrating-design-features-modular-HEN6MR.jpg
+24.jpg	1280x720	https://www.19fortyfive.com/wp-content/uploads/2023/07/XM7.jpg

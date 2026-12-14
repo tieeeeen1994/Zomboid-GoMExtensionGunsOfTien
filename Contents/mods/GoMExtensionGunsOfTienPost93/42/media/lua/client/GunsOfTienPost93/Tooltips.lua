@@ -109,6 +109,24 @@ GunsOfTien_TooltipStates[M .. "MK14_Integrated_Stock_Deployed"] = {
     "Aiming Time reduced by 3",
     "Hit Chance increased by 8%",
 }
+-- The M7 and M8 (shared/GunsOfTienPost93/M7.lua): the HK416's stock stats on the M7's folding stock
+lines[M .. "M7"] = { "Uses 6.8x51mm rounds" }
+lines[M .. "M8"] = { "Uses 6.8x51mm rounds" }
+lines[M .. "68x51Magazine20_M7"] = { "Uses 6.8x51mm rounds." }
+lines[M .. "68x51Magazine25_M7"] = { "Uses 6.8x51mm rounds." }
+GunsOfTien_TooltipStates[M .. "M7_Integrated_Stock_Deployed"] = {
+    "Folding stock deployed:",
+    "Aiming Time reduced by 3",
+    "Hit Chance increased by 8%",
+}
+-- The M250 and M250A1 (shared/GunsOfTienPost93/M250.lua); the pouches' link line: the 6.8x51mm block below
+lines[M .. "M250"] = { "Uses 6.8x51mm rounds" }
+lines[M .. "M250A1"] = { "Uses 6.8x51mm rounds" }
+GunsOfTien_TooltipStates[M .. "M250_Integrated_Stock_Deployed"] = {
+    "Telescoping stock deployed:",
+    "Aiming Time reduced by 3",
+    "Hit Chance increased by 8%",
+}
 -- The Saiga-12K (shared/GunsOfTienPost93/SAIGA12.lua): its folded stock costs the AKS-74U stock's stats
 lines[M .. "SAIGA12"] = { "Uses 12-gauge shells" }
 lines[M .. "12GMagazine5_SAIGA12"] = { "Uses 12-gauge shells." }
@@ -250,6 +268,14 @@ for part, can in pairs({
     ASH12_Suppressor_Long = { "12.7x55mm",
         "Sound Radius reduced by 110 and Volume by 31",
         "Min Damage reduced by 0.15 and Max Damage by 0.2" },
+    -- the M7's 246 / 70 down to 74 / 21 (x0.3, GoM's rifle cans) and 86 / 25 (x0.35, the short one; M7.lua); the
+    -- other 6.8x51mm guns start a little louder or quieter. 1.3-1.8 x0.9 (cuts 0.13 / 0.18, to 0.05 as every can's)
+    SLX68_Suppressor = { "6.8x51mm",
+        "Sound Radius reduced by 70% and Volume by 70%",
+        "Min Damage reduced by 0.15 and Max Damage by 0.2" },
+    SLX68_Suppressor_Short = { "6.8x51mm",
+        "Sound Radius reduced by 65% and Volume by 65%",
+        "Min Damage reduced by 0.15 and Max Damage by 0.2" },
 }) do
     local t = { "Requires " .. can[1] .. " Muzzle Mount", can[2] }
     if can[3] then t[#t + 1] = can[3] end
@@ -261,7 +287,7 @@ end
 -- update, its OnCreate/AttachAndDetach.lua)
 for part, calibre in pairs({ MP7_Muzzle_Mount_Device = "4.6x30mm", P90_Muzzle_Mount_Device = "5.7x28mm",
     ["9A91_Muzzle_Mount_Device"] = "9x39mm",                  -- the 7.62x51mm one: the main mod's Tooltips.lua
-    ASH12_Muzzle_Mount_Device = "12.7x55mm" }) do
+    ASH12_Muzzle_Mount_Device = "12.7x55mm", ["68x51_Muzzle_Mount_Device"] = "6.8x51mm" }) do
     lines[M .. part] = {
         "No Direct Stat Changes",
         "Enables " .. calibre .. " Muzzle Attachments",
@@ -394,6 +420,50 @@ lines[M .. "127x55_Bullet_PD12"] = {
     "Damage of each decreased by 40%",
     "Does not pierce",
 }
+-- 6.8x51mm, the M7's, M8's and M250s' (2026-12-14; Ammunition.lua)
+lines[M .. "68x51_Bullet"] = { "Brass-cased full metal jacket", "Piercing targets", "Able to hit up to 2 targets" }
+lines[M .. "68x51_Bullet_Hybrid"] = {
+    "Steel-based hybrid case, high pressure",
+    "Damage to targets increased by 25%",
+    "Critical Damage increased by 25%",
+    "Critical Chance increased by 5%",
+    "Range increased by 15%",
+    "Sound radius and volume increased by 15%",
+    "Chance to degrade weapon condition increased by 33%",
+    "Piercing targets",
+    "Able to hit up to 2 targets",
+}
+lines[M .. "68x51_Bullet_AP"] = {
+    "Damage to targets decreased by 15%",
+    "Critical Damage decreased by 5%",
+    "Critical Chance decreased by 10%",
+    "Piercing targets",
+    "Able to hit up to 5 targets",
+}
+lines[M .. "68x51_Bullet_Hunting"] = {
+    "Bonded bullet that opens in the target",
+    "Damage to targets increased by 20%",
+    "Critical Damage increased by 15%",
+    "Critical Chance increased by 5%",
+    "Chance to degrade weapon condition increased by 18%",
+    "Does not pierce",
+}
+-- The M250's belt pouches take a link per round, only while the main mod's sandbox option BeltLinks is on (its
+-- client/GunsOfTien/M249Tooltips.lua does the same for its belt boxes): set at OnGameStart, taken out first so that
+-- another world loaded in the same session starts clean. The pouches' other lines are written where the guns are.
+local LINK_LINE = "Takes one 6.8mm Belt Link per round"
+Events.OnGameStart.Add(function()
+    local BeltLinks = GunsOfTien_BeltLinks
+    local enabled = BeltLinks ~= nil and BeltLinks.isEnabled()
+    for _, box in ipairs({ M .. "68x51Box100_M250", M .. "68x51Box50_M250" }) do
+        local list = lines[box] or {}
+        for i = #list, 1, -1 do
+            if list[i] == LINK_LINE then table.remove(list, i) end
+        end
+        if enabled then list[#list + 1] = LINK_LINE end
+        lines[box] = list
+    end
+end)
 lines[M .. "12Gauge_Shell_DragonsBreath"] = {
     "Damage to targets decreased by 99%",
     "Critical Damage decreased by 50%",

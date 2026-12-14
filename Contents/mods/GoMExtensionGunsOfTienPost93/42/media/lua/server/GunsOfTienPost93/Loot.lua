@@ -135,6 +135,18 @@ local hk417 = kit({ M .. "HK417", M .. "HK417S" }, { M .. "762x51Magazine20_HK41
 local mk11 = kit({ M .. "MK11" }, { "GunsOfTien.762x51Magazine20_SR25" }, { "MarzGuns.762x51_Box" })
 local mk14 = kit({ M .. "MK14" }, { "MarzGuns.762x51Magazine20_M14" }, { "MarzGuns.762x51_Box" })    -- GoM's M14 magazine
 local hk417s = kit({ M .. "HK417S" }, { M .. "762x51Magazine20_HK417" }, { "MarzGuns.762x51_Box" })     -- the Marksman alone
+-- the Army's 6.8x51mm rifle and carbine (the round is found only with its guns: plain ball in their kits)
+local m7 = kit({ M .. "M7", M .. "M8" }, { M .. "68x51Magazine20_M7" }, { M .. "68x51_Box" })
+-- its automatic rifle beside the main mod's M249 (GoM's M60 spawners): the gun, its 100-round pouches, ball, and a box
+-- of its links while Belt-Fed Guns Need Links is on (the main mod's option, read when the kit is built)
+local function m250(pouches, boxes)
+    local alternative = { group({ M .. "M250", M .. "M250A1" }, 1), group({ M .. "68x51Box100_M250" }, pouches),
+        group({ M .. "68x51_Box" }, boxes) }
+    if GunsOfTien_BeltLinks ~= nil and GunsOfTien_BeltLinks.isEnabled() then
+        alternative[#alternative + 1] = group({ M .. "LinkBox_68x51" }, pouches)
+    end
+    return alternative
+end
 
 -- Civilian rifles (civilian boxes: .223 and .308 where the gun takes them)
 local mdr223 = kit({ M .. "MDR223" }, { "MarzGuns.556x45Magazine30_STANAG" }, { "MarzGuns.223_Box" })
@@ -216,9 +228,10 @@ local GUNS = {
     { POLICE_RIFLE, hk416, 4, 4 }, { POLICE_RIFLE, scarl, 4, 4 },
     -- modern military rifles
     { ARMY_WORLD, scarl, 6, 6 }, { ARMY_WORLD, scarh, 6, 6 }, { ARMY_WORLD, hk416, 6, 6 }, { ARMY_WORLD, hk417, 6, 6 },
-    { ARMY_WORLD, mk11, 6, 6 }, { ARMY_WORLD, mk14, 6, 6 },
+    { ARMY_WORLD, mk11, 6, 6 }, { ARMY_WORLD, mk14, 6, 6 }, { ARMY_WORLD, m7, 6, 6 },
     { ARMY_ZOMBIE, scarl, 4, 4 }, { ARMY_ZOMBIE, scarh, 4, 4 }, { ARMY_ZOMBIE, hk416, 4, 4 },
-    { ARMY_ZOMBIE, hk417, 4, 4 }, { ARMY_ZOMBIE, mk11, 4, 4 }, { ARMY_ZOMBIE, mk14, 4, 4 },
+    { ARMY_ZOMBIE, hk417, 4, 4 }, { ARMY_ZOMBIE, mk11, 4, 4 }, { ARMY_ZOMBIE, mk14, 4, 4 }, { ARMY_ZOMBIE, m7, 4, 4 },
+    { ARMY_ZOMBIE, m250, 2, 4 }, { G .. "World_Army_Heavy_Spawner", m250, 3, 4 },      -- the M249's places and counts
     -- the army's marksman rifles beside the M24 (Ghillie zombies)
     { ARMY_SNIPER, mk11, 4, 4 }, { ARMY_SNIPER, hk417s, 4, 4 },
     -- civilian rifles, the AUG A3 and HBAR beside the main mod's AUG A1
@@ -368,6 +381,8 @@ local PART_ALTERNATIVES = {
     { "MarzGuns.World_Suppressor_Spawner", { M .. "ASH12_Suppressor", M .. "ASH12_Suppressor_Long" },
         M .. "ASH12_Muzzle_Mount_Device" },
     { "MarzGuns.World_Muzzle_Device_Spawner", { M .. "ASH12_Muzzle_Brake" }, M .. "ASH12_Muzzle_Mount_Device" },
+    { "MarzGuns.World_Suppressor_Spawner", { M .. "SLX68_Suppressor", M .. "SLX68_Suppressor_Short" },
+        M .. "68x51_Muzzle_Mount_Device" },
     { "MarzGuns.World_Muzzle_Device_Spawner",
         { M .. "SF3P_Flash_Hider", M .. "SFMB_Muzzle_Brake", M .. "WarComp_Flash_Hider" }, M .. "SCARH_Muzzle_Mount_Device" },
     -- the real devices that filled calibre gaps (2026-12-01), each with the mount it needs
@@ -385,7 +400,8 @@ local PART_ALTERNATIVES = {
 -- Parts added to the item list of a GoM vanilla attachment replacement's first alternative.
 local VANILLA_ATTACHMENTS = {
     { "Base.ChokeTubeImproved", { M .. "MP7_Muzzle_Mount_Device", M .. "P90_Muzzle_Mount_Device",
-        M .. "SCARH_Muzzle_Mount_Device", M .. "9A91_Muzzle_Mount_Device", M .. "ASH12_Muzzle_Mount_Device" } },
+        M .. "SCARH_Muzzle_Mount_Device", M .. "9A91_Muzzle_Mount_Device", M .. "ASH12_Muzzle_Mount_Device",
+        M .. "68x51_Muzzle_Mount_Device" } },
 }
 
 local added = {}

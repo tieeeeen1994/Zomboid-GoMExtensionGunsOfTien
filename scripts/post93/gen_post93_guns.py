@@ -49,6 +49,8 @@ GOM_EQUIVALENT = {
     'MK14': 'M14',                                                                     # battle rifles 9-20
     'DEAGLEAUTO': 'DEAGLE',                                                            # its own base (3-9)
     'SAIGA12': 'BENELLI_M4',                                                           # semi-automatic shotguns 2-7
+    'M7': 'FAL', 'M8': 'M4A1',                                                         # battle rifle 9-20, carbine 5-14
+    'M250': 'M60', 'M250A1': 'M60',                                                    # LMGs 9-20
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -810,8 +812,9 @@ STANAG_MODEL = {s['item']: s['model'] for s in GOM_STANAGS}
 # (100 / 15), the 7.62x51mm SOCOM762-RC as its MKI (60 / 15). The Groza-4's integral can is part of the gun.
 CAN_DURABILITY = {'MP7_Suppressor': (100, 15), 'P90_Suppressor': (100, 15), 'FIVESEVEN_Suppressor': (100, 15),
                   'SCARH_Suppressor': (60, 15), '9A91_Suppressor': (75, 10),      # the 9x39mm can as GoM's PBS-1
-                  'ASH12_Suppressor': (60, 10), 'ASH12_Suppressor_Long': (75, 10)}  # the ASh-12's: as the 9A-91's,
+                  'ASH12_Suppressor': (60, 10), 'ASH12_Suppressor_Long': (75, 10),  # the ASh-12's: as the 9A-91's,
                                                                                     # the compact one a little less
+                  'SLX68_Suppressor': (60, 15), 'SLX68_Suppressor_Short': (60, 15)}  # the 6.8x51mm cans: the SOCOM762-RC's
 
 def can_durability(part):
     """The durability lines of a suppressor item ("" for any other part)."""
@@ -5037,6 +5040,543 @@ def saiga12():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# The US Army's M7 rifle and M8 carbine (SIG's MCX-SPEAR in 6.8x51mm; user, 2026-12-14: "let's implement the four of
+# them"; model: scripts/post93/build_m7.py, CLAUDE.md "M7 and M8"; registries: shared/GunsOfTienPost93/M7.lua). The M7
+# (XM5 / XM7, chosen 2022): 13 in barrel, SIG's stock on a hinge (Gunworks' FoldingStock: one mesh at `stock` /
+# `stock_folded`, folded onto the left side). The M8 (XM8, 2026): 11 in barrel, the handguard 45 mm shorter, no
+# hinge (its stock is part of the body: no toggle). Both: 6.8x51mm from their own 20 and 25-round magazines (SR-25
+# pattern; the Army issues 20s, SIG sells both), Auto / Single, GoM's AR-15 reload with the rear T-handle
+# (<GUN>_CHARGING_HANDLE) and the bolt carrier in the port (<GUN>_BOLT), four integrated rails (hidden parts, shared)
+# for GoM's optics, foregrips, bipods, lights and lasers, and at `canon` the 6.8x51mm mount device with SIG's SLX
+# suppressor and the XM8's shorter one (drawn over the flash hider).
+# Stats (follow-GoM rule, from our 16 in 7.62x51mm HK417: 1.3-1.8, crit 30 x5, Hit 53, Aimingtime 50, range 60, 4.1):
+# the 135 gr ball from 13 in carries about what the 7.62 does from 16 (Wikipedia ".277 Fury": 2,750 ft/s from 16 in),
+# so the M7 keeps its damage and range, lighter (3.8 kg: 8.38 lb) and handier (Aimingtime 48); the M8's 11 in barrel
+# loses about 150 ft/s (SIG, twz.com 2026-03: 2,850 against 3,000 with the hybrid load): max 1.7, range 55, Hit 51,
+# Aimingtime 44, 3.3 kg (7.33 lb). The round goes through two targets (the family's rule, Ammunition.lua).
+# Sound by sound_model.py's formula with the 7.62x51's 46 grains and 22 in reference (the case is the .308's; the
+# 80,000 psi loads are louder still: not modelled): 13 in 246 / 70, 11 in 259 / 74; the HK417's shot and GoM's M16
+# handling sounds. 700 rpm is an estimate (no published cyclic rate found).
+# Damage x 10/11 (user, 2026-12-14: the round "smaller than 7.62 counterpart, but bigger/heavier than the smaller
+# rounds", and for the guns' damage "by the same percentage you used on weight": 0.015 / 0.0165), 2 decimals: the M7
+# 1.18-1.64 (the 1.3-1.8 above; our 5.56mm HK416 does 1.0-1.4), the M8 1.18-1.55. Nothing else scaled.
+M7_GUNS = {
+    'M7': dict(name='M7 Battle Rifle', min=1.18, max=1.64, crit=30.0, critmult=5.0, hit=53, aim=48, recoil=15,
+               range=60.0, cond=250, weight=3.8, radius=246, volume=70, stock=True),
+    'M8': dict(name='M8 Carbine', min=1.18, max=1.55, crit=28.0, critmult=5.0, hit=51, aim=44, recoil=15,
+               range=55.0, cond=250, weight=3.3, radius=259, volume=74, stock=False),
+}
+# (item, rounds, weight, name): GoM's 20-round rifle magazines weigh 0.15
+M7_MAGS = [('68x51Magazine20_M7', 20, 0.15, 'M7 20Rds 6.8x51mm Magazine'),
+           ('68x51Magazine25_M7', 25, 0.2, 'M7 25Rds 6.8x51mm Magazine')]
+M7_PARTS = [('M7_Integrated_Stock_Folded', 'StockIntegrated', None, 'M7 Integrated Stock (Folded)'),
+            ('M7_Integrated_Stock_Deployed', 'StockIntegrated', 0.2, 'M7 Integrated Stock (Deployed)'),
+            ('M7_Integrated_Rail_Up', 'RailUp', None, 'M7 Integrated Rail (Up)'),
+            ('M7_Integrated_Rail_Down', 'RailDown', None, 'M7 Integrated Rail (Down)'),
+            ('M7_Integrated_Rail_Left', 'RailLeft', None, 'M7 Integrated Rail (Left)'),
+            ('M7_Integrated_Rail_Right', 'RailRight', None, 'M7 Integrated Rail (Right)')]
+# (item, part type, weight, name): SIG's SLX is 1.46 lb, the XM8's shorter can 1.31 (twz.com); GoM's cans weigh 0.5-0.7
+# on this scale, the mount GoM's 0.3. Every 6.8x51mm gun takes them (the M250s list themselves in M68_GUNS).
+M68_MUZZLE = [('SLX68_Suppressor', 'Canon', 0.7, 'SLX68 Suppressor (6.8x51mm Weapons)'),
+              ('SLX68_Suppressor_Short', 'Canon', 0.6, 'SLX68 Short Suppressor (6.8x51mm Weapons)'),
+              ('68x51_Muzzle_Mount_Device', 'CanonMount', 0.3, '6.8x51mm Family Muzzle Mounting Device')]
+M68_GUNS = ['M7', 'M8', 'M250', 'M250A1']
+FLIP_SIGHT_STATES = ['', '_RD', '_FD']        # scripts/post93/flip_sights.py: sights up / rear folded / both folded
+
+
+def m68_muzzle_lines(w):
+    return [f"{w}{M}.{part} {M}.{part} canon canon," for part, _, _, _ in M68_MUZZLE]
+
+
+def rail_part_lines(w, bipods=True):
+    lines = [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
+    lines += [f"{w}MarzGuns.{f} MarzGuns.{f} foregrip foregrip," for f in FOREGRIPS]
+    if bipods:
+        lines += [f"{w}MarzGuns.{b} MarzGuns.{b} bipod bipod," for b in ('Bipod_Deployed', 'Bipod_Folded')]
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} laser_right laser_right," for o in LASERS]
+    lines += [f"{w}GunsOfTien.LaserBeam_{o.replace('-', '')} GunsOfTien.LaserBeam_{o.replace('-', '')} "
+              f"laser_right laser_right," for o in LASERS]
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} light_left light_left," for o in LIGHTS]
+    return lines
+
+
+def m7():
+    allpts = load_points('m7_points.json')
+    prop2 = allpts['_mag_prop2']
+    out = [f"module {M} {{\n"]
+    for gun, s in M7_GUNS.items():
+        pts = allpts[gun]
+        # the iron sights' states (IronSights.lua): up, the rear folded under a red dot, both under a scope
+        for state in FLIP_SIGHT_STATES:
+            out.append(f"""
+    model {gun}{state} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_{gun}|{gun}_BODY{state},
+        texture  = {TEX}/{gun},
+        cullFace = None,
+""")
+            for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'charging_handle_open', 'canon', 'rail_up',
+                         'scope', 'foregrip', 'bipod', 'light_left', 'laser_right') + (
+                             ('stock', 'stock_folded') if s['stock'] else ()):
+                out.append(attachment(name, pts[name]))
+            out.append("    }\n")
+        for node in ('BOLT', 'CHARGING_HANDLE') + (('STOCK',) if s['stock'] else ()):
+            out.append(f"""
+    model {gun}_{node} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_{gun}|{gun}_{node},
+        texture  = {TEX}/{gun},
+        cullFace = None,
+    }}
+""")
+    for mag, _, _, _ in M7_MAGS:
+        o, r = prop2[mag]['offset'], prop2[mag]['rotate']
+        out.append(f"""
+    model {mag} {{
+        mesh     = weapons/magazines/GunsOfTienPost93_M7_magazines|{mag},
+        texture  = {TEX}/M7_parts,
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+        attachment Bip01_Prop2 {{ offset = {o[0]:.4f} {o[1]:.4f} {o[2]:.4f}, rotate = {r[0]:.4f} {r[1]:.4f} {r[2]:.4f}, }}
+    }}
+""")
+    for part, _, _, _ in M68_MUZZLE:
+        out.append(f"""
+    model {part} {{
+        mesh     = weapons/parts/GunsOfTienPost93_M7_parts|{part},
+        texture  = {TEX}/M7_parts,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+    }}
+""")
+    out.append("}\n")
+    write(f'scripts/{M}/models_m7.txt', ''.join(out))
+
+    w = "        ModelWeaponPart              = "
+    items = [f"module {M} {{\n"]
+    for gun, s in M7_GUNS.items():
+        lines = [f"{w}MarzGuns.Bolt_Lock {M}.{gun}_BOLT bolt_lock bolt_lock,",
+                 f"{w}MarzGuns.Bolt_Fired {M}.{gun}_BOLT bolt_fired bolt_fired,",
+                 f"{w}MarzGuns.Charging_Handle_Close {M}.{gun}_CHARGING_HANDLE charging_handle_lock charging_handle_lock,",
+                 f"{w}MarzGuns.Charging_Handle_Open {M}.{gun}_CHARGING_HANDLE charging_handle_open charging_handle_open,"]
+        if s['stock']:
+            lines += [f"{w}{M}.M7_Integrated_Stock_Folded {M}.M7_STOCK stock_folded stock_folded,",
+                      f"{w}{M}.M7_Integrated_Stock_Deployed {M}.M7_STOCK stock stock,"]
+        lines += [f"{w}{M}.{mag} {M}.{mag} magazine magazine," for mag, _, _, _ in M7_MAGS]
+        lines += m68_muzzle_lines(w) + rail_part_lines(w)
+        items.append(f"""
+    item {gun} {{
+        MinDamage                    = {s['min']},
+        MaxDamage                    = {s['max']},
+        CriticalChance               = {s['crit']},
+        AimingPerkCritModifier       = 5,
+        CritDmgMultiplier            = {s['critmult']},
+        HitChance                    = {s['hit']},
+        AimingPerkHitChanceModifier  = 5,
+        Aimingtime                   = {s['aim']},
+        RecoilDelay                  = {s['recoil']},
+        MaxRange                     = {s['range']},
+        AimingPerkRangeModifier      = 0,
+        MinSightRange                = {SIGHT[gun][0]},
+        MaxSightRange                = {SIGHT[gun][1]},
+        MinRange                     = 0.61,
+        MinAngle                     = 0.965,
+        AimingPerkMinAngleModifier   = 0.01,
+        JamGunChance                 = 0.5,
+        ConditionLowerChanceOneIn    = {s['cond']},
+        ConditionMax                 = 10,
+        PushBackMod                  = 0.3,
+        StopPower                    = 2.0,
+        DoorDamage                   = 6,
+        Projectilecount              = 1,
+        MaxHitcount                  = 2,
+        PiercingBullets              = true,
+        DisplayCategory              = Weapon,
+        ItemType                     = base:weapon,
+        SubCategory                  = Firearm,
+        AttachmentType               = Rifle,
+        Tags                         = base:hasmetal;base:firearm,
+        Weight                       = {s['weight']},
+        MetalValue                   = 45.0,
+        FireMode                     = Single,
+        FireModePossibilities        = Auto/Single,
+        CyclicRateMultiplier         = 1.0,
+        IsAimedFirearm               = true,
+        Ranged                       = true,
+        AmmoType                     = gunsoftienpost93:bullet_68x51,
+        AmmoBox                      = {M}.68x51_Box,
+        ClipSize                     = 20,
+        MagazineType                 = {M}.{M7_MAGS[0][0]},
+        MaxAmmo                      = 20,
+        Reloadtime                   = 25,
+        WeaponReloadType             = boltaction,
+        TwoHandWeapon                = true,
+        RequiresEquippedBothHands    = true,
+        UseEndurance                 = false,
+        MinimumSwingtime             = 0.5,
+        Swingtime                    = 0.5,
+        SwingAmountBeforeImpact      = 0.0,
+        Icon                         = GunsOfTienPost93_{gun},
+        IdleAnim                     = Idle_Weapon2,
+        RunAnim                      = Run_Weapon2,
+        SwingAnim                    = Rifle,
+        WeaponSprite                 = {M}.{gun},
+        AimReleaseSound              = M16AimRelease,
+        BreakSound                   = M16Break,
+        BringToBearSound             = M16BringToBear,
+        ClickSound                   = M16Jam,
+        DropSound                    = M16Drop,
+        EjectAmmoStartSound          = M16EjectAmmoStart,
+        EjectAmmoSound               = M16EjectAmmo,
+        EjectAmmoStopSound           = M16EjectAmmoStop,
+        EquipSound                   = M16Equip,
+        HitSound                     = BulletImpact,
+        ImpactSound                  = null,
+        InsertAmmoStartSound         = M16InsertAmmoStart,
+        InsertAmmoSound              = M16InsertAmmo,
+        InsertAmmoStopSound          = M16InsertAmmoStop,
+        RackSound                    = M16Rack,
+        ShellFallSound               = M16CartridgeFall,
+        SwingSound                   = MSR788Shoot,
+        UnequipSound                 = M16UnEquip,
+        SoundGain                    = 2.5,
+        SoundRadius                  = {s['radius']},
+        SoundVolume                  = {s['volume']},
+        NPCSoundBoost                = 1.5,
+        MuzzleFlashModelKey          = muzzle_flash_shotgun,
+        SplatBloodOnNoDeath          = true,
+        SplatNumber                  = 3,
+        SplatSize                    = 3,
+        OnCreate                     = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(lines)}
+        KnockBackOnNoDeath           = true,
+    }}
+""")
+    for mag, rounds, weight, _ in M7_MAGS:
+        items.append(f"""
+    item {mag} {{
+        AmmoType         = gunsoftienpost93:bullet_68x51,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTienPost93_{mag},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = {rounds},
+        MountOn          = {';'.join(f'{M}.{g}' for g in M7_GUNS)},
+        PartType         = Clip,
+        Tags             = base:riflemagazine,
+        Weight           = {weight},
+        WeightModifier   = {weight},
+        StaticModel      = {M}.{mag},
+        WorldStaticModel = {M}.{mag},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+""")
+    for part, ptype, weight, _ in M68_MUZZLE:
+        items.append(f"""
+    item {part} {{{can_durability(part)}
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTienPost93_{part},
+        Weight           = {weight},
+        WeightModifier   = {weight},
+        MountOn          = {';'.join(f'{M}.{g}' for g in M68_GUNS)},
+        PartType         = {ptype},
+        WorldStaticModel = {M}.{part},
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }}
+""")
+    for part, ptype, weight, _ in M7_PARTS:
+        wl = f"        Weight          = {weight},\n        WeightModifier  = {weight},\n" if weight else ''
+        items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = {ptype},
+{wl}        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+    items.append("}\n")
+    write(f'scripts/{M}/items_m7.txt', ''.join(items))
+    # GoM repairs its battle rifles with Aiming=3
+    write(f'scripts/{M}/fixing_m7.txt', "module Base {\n" + ''.join(f"""    fixing Fix {gun} {{
+        Require = {M}.{gun},
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+""" for gun in M7_GUNS) + "}\n")
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    for gun, s in M7_GUNS.items():
+        names[f'{M}.{gun}'] = s['name']
+    for item, _, _, name in M7_MAGS + M68_MUZZLE + M7_PARTS:
+        names[f'{M}.{item}'] = name
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
+# The US Army's M250 automatic rifle and its M250A1 (SIG's LMG-6.8; user, 2026-12-14: "let's implement the four of
+# them"; model: scripts/post93/build_m250.py, CLAUDE.md "M250 and M250A1"; registries: shared/GunsOfTienPost93/
+# M250.lua). Belt-fed 6.8x51mm on GoM's M60 pattern, as the main mod's PKM: the body, the feed cover and both bipods
+# as hidden integrated parts drawn in the gun's space, the 100-round pouch (and the 50) as the Clip, nine belt rounds
+# (GoM's Bullet_1..9), GoM's M60 reload with the pouch in the off hand. Unlike the PKM: Auto / Single (the M250 has
+# a semi-automatic setting), a telescoping stock on Gunworks' FoldingStock (one mesh at `stock` / `stock_folded`),
+# hidden integrated rails for GoM's optics (top), foregrips (under the handguard), lights and lasers (its sides), the
+# 6.8x51mm mount with SIG's two cans at `canon` (M68_MUZZLE), and the 6.8 belt link (Post-93's BeltLinks.lua).
+# The M250 (type classified 2025): the fielded 16 in barrel. The M250A1 (AUSA, October 2026; not yet adopted): 13 in
+# tapered barrel with a carrying handle, Magpul stock, wider trigger guard.
+# Stats from GoM's M60 (1.6-2.0, crit 25 x5, Hit 20, Aimingtime 70, range 60, 7.5 for its 10.5 kg) by the follow-GoM
+# rule: the 6.8 from 16 in against the 7.62 from 22 (our M7's 1.3-1.8 against GoM's battle rifles' 1.2-2.2: an LMG
+# keeps the higher floor) 1.5-1.9, the A1's 13 in 1.5-1.8; 5.9 kg against 10.5, so far handier (Aimingtime 62, the A1
+# 58) and, from a closed feed tray on a light gun with a recoil buffer, steadier in the hand (Hit 24); 4.2 on GoM's
+# scale (5.9 kg x 7.5 / 10.5), the A1 3.9 (its weight is not published: a guess of 5.5 kg). 800 rpm (the Army's fact
+# sheet). Sound by sound_model.py's formula (see M7_GUNS): 16 in 231 / 66, 13 in 246 / 70; the M7's shot.
+# Damage x 10/11 as the M7's (see M7_GUNS): 1.36-1.73 and 1.36-1.64 for the 1.5-1.9 / 1.5-1.8 above (GoM's M60
+# 1.6-2.0, the main mod's 5.56mm M249 1.0-1.8).
+M250_GUNS = {
+    'M250': dict(name='M250 Light Machine Gun', min=1.36, max=1.73, crit=25.0, hit=24, aim=62, range=60.0,
+                 weight=4.2, radius=231, volume=66),
+    'M250A1': dict(name='M250A1 Light Machine Gun', min=1.36, max=1.64, crit=25.0, hit=24, aim=58, range=57.0,
+                   weight=3.9, radius=246, volume=70),
+}
+# (item, rounds, weight, name): GoM's "M60 100Rds 7.62x51mm Box" weighs 0.9; a soft pouch is lighter than a steel box
+M250_BOXES = [('68x51Box100_M250', 100, 0.6, 'M250 100Rds 6.8x51mm Pouch'),
+              ('68x51Box50_M250', 50, 0.4, 'M250 50Rds 6.8x51mm Pouch')]
+M250_PARTS = [('M250_Feed_Cover', 'FeedCover', None, 'M250 Feed Cover'),
+              ('M250_Integrated_Bipod_Folded', 'BipodIntegrated', None, 'M250 Integrated Bipod (Folded)'),
+              ('M250_Integrated_Bipod_Deployed', 'BipodIntegrated', None, 'M250 Integrated Bipod (Deployed)'),
+              ('M250_Integrated_Stock_Folded', 'StockIntegrated', None, 'M250 Integrated Stock (Folded)'),
+              ('M250_Integrated_Stock_Deployed', 'StockIntegrated', 0.2, 'M250 Integrated Stock (Deployed)'),
+              ('M250_Integrated_Rail_Up', 'RailUp', None, 'M250 Integrated Rail (Up)'),
+              ('M250_Integrated_Rail_Down', 'RailDown', None, 'M250 Integrated Rail (Down)'),
+              ('M250_Integrated_Rail_Left', 'RailLeft', None, 'M250 Integrated Rail (Left)'),
+              ('M250_Integrated_Rail_Right', 'RailRight', None, 'M250 Integrated Rail (Right)')]
+# GoM's M60 box's hand point and bounds (gen_scripts.py GOM_M60_BOX_PROP2 / _BOUNDS): ours is moved onto its pouch
+GOM_M60_BOX_PROP2 = {'offset': [-0.0657, 0.0593, -0.0856], 'rotate': [-64.1581, 20.8578, -90.9064]}
+GOM_M60_BOX_BOUNDS = ([0.0354, 0.0406, -0.0201], [0.1242, 0.0878, 0.0689])
+
+
+def rotate_xyz(rotate, v):
+    """The engine's rotateXYZ (degrees, Rx . Ry . Rz) applied to v (gen_scripts.py's)."""
+    x, y, z = v
+    for axis, deg in reversed(list(zip('xyz', rotate))):
+        c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+        if axis == 'x':
+            y, z = c * y - s * z, s * y + c * z
+        elif axis == 'y':
+            x, z = c * x + s * z, -s * x + c * z
+        else:
+            x, y = c * x - s * y, s * x + c * y
+    return [x, y, z]
+
+
+def prop2_moved(point, bounds_from, bounds_to):
+    """`point` (a magazine's Bip01_Prop2) for a model with bounds_to, so that its bounding-box middle lands where the
+    middle of bounds_from does in the hand (gen_scripts.py's)."""
+    d = [(bounds_from[0][i] + bounds_from[1][i] - bounds_to[0][i] - bounds_to[1][i]) / 2 for i in range(3)]
+    t = rotate_xyz(point['rotate'], d)
+    return {'offset': [round(point['offset'][i] + t[i], 4) for i in range(3)], 'rotate': list(point['rotate'])}
+
+
+def m250():
+    allpts = load_points('m250_points.json')
+    out = [f"module {M} {{\n"]
+    for gun in M250_GUNS:
+        pts = allpts[gun]
+        for state in FLIP_SIGHT_STATES:                 # the iron sights' states, as the M7's
+            out.append(f"""
+    model {gun}{state} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_{gun}|{gun}_BODY{state},
+        texture  = {TEX}/{gun},
+        cullFace = None,
+""")
+            for name in ('muzzle', 'world', 'box', 'belt', 'bolt_fired', 'canon', 'cover', 'bipod_folded',
+                         'bipod_deployed', 'rail_up', 'scope', 'foregrip', 'light_left', 'laser_right', 'stock',
+                         'stock_folded', 'carry_handle'):
+                if name in pts:
+                    out.append(attachment(name, pts[name]))
+            out.append("    }\n")
+        for node in ('BOLT', 'COVER', 'BIPOD_FOLDED', 'BIPOD_DEPLOYED', 'STOCK'):
+            out.append(f"""
+    model {gun}_{node} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_{gun}|{gun}_{node},
+        texture  = {TEX}/{gun},
+        cullFace = None,
+    }}
+""")
+    for box, _, _, _ in M250_BOXES:
+        bd = allpts['_bounds'][box]
+        p2 = prop2_moved(GOM_M60_BOX_PROP2, GOM_M60_BOX_BOUNDS, (bd['min'], bd['max']))
+        o, r = p2['offset'], p2['rotate']
+        out.append(f"""
+    model {box} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|{box},
+        texture  = {TEX}/68x51Box_M250,
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+        attachment Bip01_Prop2 {{ offset = {o[0]:.4f} {o[1]:.4f} {o[2]:.4f}, rotate = {r[0]:.4f} {r[1]:.4f} {r[2]:.4f}, }}
+    }}
+""")
+    for i in range(1, 10):                  # the belt's nine visible rounds, in the gun's space (the M249's way)
+        out.append(f"""
+    model 68x51_M250_{i} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51_M250_{i},
+        texture  = {TEX}/68x51Box_M250,
+        cullFace = None,
+    }}
+""")
+    out.append("}\n")
+    write(f'scripts/{M}/models_m250.txt', ''.join(out))
+
+    w = "        ModelWeaponPart              = "
+    items = [f"module {M} {{\n"]
+    for gun, s in M250_GUNS.items():
+        lines = [f"{w}MarzGuns.Bolt_Lock {M}.{gun}_BOLT bolt_lock bolt_lock,",
+                 f"{w}MarzGuns.Bolt_Fired {M}.{gun}_BOLT bolt_fired bolt_fired,",
+                 f"{w}{M}.M250_Feed_Cover {M}.{gun}_COVER cover cover,",
+                 f"{w}{M}.M250_Integrated_Bipod_Folded {M}.{gun}_BIPOD_FOLDED bipod_folded bipod_folded,",
+                 f"{w}{M}.M250_Integrated_Bipod_Deployed {M}.{gun}_BIPOD_DEPLOYED bipod_deployed bipod_deployed,",
+                 f"{w}{M}.M250_Integrated_Stock_Folded {M}.{gun}_STOCK stock_folded stock_folded,",
+                 f"{w}{M}.M250_Integrated_Stock_Deployed {M}.{gun}_STOCK stock stock,"]
+        lines += [f"{w}{M}.{box} {M}.{box} box box," for box, _, _, _ in M250_BOXES]
+        lines += [f"{w}MarzGuns.Bullet_{i} {M}.68x51_M250_{i} belt belt," for i in range(1, 10)]
+        lines += m68_muzzle_lines(w) + rail_part_lines(w, bipods=False)
+        items.append(f"""
+    item {gun} {{
+        MinDamage                    = {s['min']},
+        MaxDamage                    = {s['max']},
+        CriticalChance               = {s['crit']},
+        AimingPerkCritModifier       = 5,
+        CritDmgMultiplier            = 5.0,
+        HitChance                    = {s['hit']},
+        AimingPerkHitChanceModifier  = 4,
+        Aimingtime                   = {s['aim']},
+        RecoilDelay                  = 15,
+        MaxRange                     = {s['range']},
+        AimingPerkRangeModifier      = 0,
+        MinSightRange                = {SIGHT[gun][0]},
+        MaxSightRange                = {SIGHT[gun][1]},
+        MinRange                     = 0.61,
+        MinAngle                     = 0.965,
+        AimingPerkMinAngleModifier   = 0.01,
+        JamGunChance                 = 0.8,
+        ConditionLowerChanceOneIn    = 260,
+        ConditionMax                 = 10,
+        PushBackMod                  = 0.3,
+        StopPower                    = 2.0,
+        DoorDamage                   = 7,
+        Projectilecount              = 1,
+        MaxHitcount                  = 2,
+        PiercingBullets              = true,
+        DisplayCategory              = Weapon,
+        ItemType                     = base:weapon,
+        SubCategory                  = Firearm,
+        AttachmentType               = Rifle,
+        Tags                         = base:hasmetal;base:firearm,
+        Weight                       = {s['weight']},
+        MetalValue                   = 80.0,
+        FireMode                     = Auto,
+        FireModePossibilities        = Auto/Single,
+        CyclicRateMultiplier         = 1.0,
+        IsAimedFirearm               = true,
+        Ranged                       = true,
+        AmmoType                     = gunsoftienpost93:bullet_68x51,
+        AmmoBox                      = {M}.68x51_Box,
+        MagazineType                 = {M}.{M250_BOXES[0][0]},
+        MaxAmmo                      = 100,
+        Reloadtime                   = 25,
+        WeaponReloadType             = boltaction,
+        TwoHandWeapon                = true,
+        RequiresEquippedBothHands    = true,
+        UseEndurance                 = false,
+        MinimumSwingtime             = 0.5,
+        Swingtime                    = 0.5,
+        SwingAmountBeforeImpact      = 0.0,
+        Icon                         = GunsOfTienPost93_{gun},
+        IdleAnim                     = Idle_Weapon2,
+        RunAnim                      = Run_Weapon2,
+        SwingAnim                    = Rifle,
+        WeaponSprite                 = {M}.{gun},
+        AimReleaseSound              = M16AimRelease,
+        BreakSound                   = M16Break,
+        BringToBearSound             = M16BringToBear,
+        ClickSound                   = M16Jam,
+        DropSound                    = M16Drop,
+        EjectAmmoStartSound          = M16EjectAmmoStart,
+        EjectAmmoSound               = M16EjectAmmo,
+        EjectAmmoStopSound           = M16EjectAmmoStop,
+        EquipSound                   = M16Equip,
+        HitSound                     = BulletImpact,
+        ImpactSound                  = null,
+        InsertAmmoStartSound         = M16InsertAmmoStart,
+        InsertAmmoSound              = M16InsertAmmo,
+        InsertAmmoStopSound          = M16InsertAmmoStop,
+        RackSound                    = M16Rack,
+        ShellFallSound               = M16CartridgeFall,
+        SwingSound                   = MSR788Shoot,
+        UnequipSound                 = M16UnEquip,
+        SoundGain                    = 2.5,
+        SoundRadius                  = {s['radius']},
+        SoundVolume                  = {s['volume']},
+        NPCSoundBoost                = 1.5,
+        MuzzleFlashModelKey          = muzzle_flash_shotgun,
+        SplatBloodOnNoDeath          = true,
+        SplatNumber                  = 3,
+        SplatSize                    = 3,
+        OnCreate                     = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(lines)}
+        KnockBackOnNoDeath           = true,
+    }}
+""")
+    for box, rounds, weight, _ in M250_BOXES:
+        items.append(f"""
+    item {box} {{
+        AmmoType         = gunsoftienpost93:bullet_68x51,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTienPost93_{box},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = {rounds},
+        MountOn          = {';'.join(f'{M}.{g}' for g in M250_GUNS)},
+        PartType         = Clip,
+        Tags             = base:riflemagazine,
+        Weight           = {weight},
+        WeightModifier   = {weight},
+        StaticModel      = {M}.{box},
+        WorldStaticModel = {M}.{box},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+""")
+    for part, ptype, weight, _ in M250_PARTS:
+        wl = f"        Weight          = {weight},\n        WeightModifier  = {weight},\n" if weight else ''
+        items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = {ptype},
+{wl}        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+    items.append("}\n")
+    write(f'scripts/{M}/items_m250.txt', ''.join(items))
+    # GoM repairs both its machine guns with Aiming=6
+    write(f'scripts/{M}/fixing_m250.txt', "module Base {\n" + ''.join(f"""    fixing Fix {gun} {{
+        Require = {M}.{gun},
+        Fixer   = MarzGuns.RepairPack; Aiming=6,
+    }}
+""" for gun in M250_GUNS) + "}\n")
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    for gun, s in M250_GUNS.items():
+        names[f'{M}.{gun}'] = s['name']
+    for item, _, _, name in M250_BOXES + M250_PARTS:
+        names[f'{M}.{item}'] = name
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 def muzzle_devices():
     models = [f"module {M} {{\n"]
     items = [f"module {M} {{\n"]
@@ -5965,6 +6505,8 @@ if __name__ == '__main__':
     ash12()
     mk14()
     saiga12()
+    m7()
+    m250()
     deagle_auto()
     kedr()
     bizon()

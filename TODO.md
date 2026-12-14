@@ -4,6 +4,11 @@ Open work on GoM Extension: Guns of Tien and its Post-93 sub-mod. Finished featu
 working once played. Design: `docs/design.md` (main mod), `docs/post93_design.md` (Post-93). Findings: `CLAUDE.md`.
 Shelved: resizing Guns of Marz's guns, `docs/gom_gun_scale.md`.
 
+**User, 2026-12-14, on the list of what waited on them (the uploads of 3.26.0 / 3.30.0 / 3.32.0, the play checks of
+the Mk 14, Saiga-12K with its drum and the Salvo 12, the AN-94's optic place, the cheek pads, stock pads and Cartridge
+Holder, the sawn-off pace, and the stats and loot places picked alone for the Tokarev / Makarov guns): "they're
+good".** Ticked below; my reading is that all of it is done and accepted (say so if an upload is still owed).
+
 ## Parked
 
 - [ ] **Build 42.23 manual chambering vs Gunworks** (parked by the user 2026-12-11; CLAUDE.md "Build 42.23 manual
@@ -22,7 +27,7 @@ models, Gunworks registries, rails, muzzles, stats, Hot Brass, tooltips, loot, i
 mod.info, changenotes.txt (3.26.0; both mod.info bumped). Everything as decided in docs/post93_design.md "PP-19
 Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
 
-- [ ] Upload with preview49 (the four guns) and the regenerated preview34 / 35 / 36 (loot) and preview41
+- [x] Upload with preview49 (the four guns) and the regenerated preview34 / 35 / 36 (loot) and preview41
       (suppressors: 42 of 87, 82 of 127) on the Steam page.
 - Weak still (models, not blocking): the -2-07's AK-74 stock reads as a plank, the Vityaz's lower handguard is boxy,
   textures are plain (few markings), the selector / ejection side details are flat.
@@ -32,7 +37,7 @@ Bizon family" and CLAUDE.md "PP-19 Bizon family", except the two points below.
 User, 2026-12-05: "why not ash 12? Let's build the round as well and the special ammunition and then ash 12
 itself". CLAUDE.md "12.7x55mm for the ASh-12.7"; preview60.
 
-- [ ] **Upload 3.30.0** (3.29.0 went up 2026-12-04 with the Galils, PKM, Kiparis, AN-94 and M249 box; 3.30.0 =
+- [x] **Upload 3.30.0** (3.29.0 went up 2026-12-04 with the Galils, PKM, Kiparis, AN-94 and M249 box; 3.30.0 =
       the ASh-12 and 12.7x55mm, the 7.62x51mm mount in the main mod, the AN-94 tooltip line; both mod.info at 3.30.0,
       changenotes.txt ready): add preview60 and replace preview34 / 36 (loot), preview41 (suppressors) and preview54
       (attachments) on the Steam page (it has preview2-59).
@@ -42,7 +47,7 @@ itself". CLAUDE.md "12.7x55mm for the ASh-12.7"; preview60.
 CLAUDE.md "Mk 14 Mod 0 EBR"; sheets docs/post93_mk14_preview.png and docs/post93_mk14_passes.png.
 
 - [x] The user's review of the model (approved 2026-12-11: "MK14 looks good").
-- [ ] Play it: held as a rifle, GoM's FNC / M14 reload with the M14 magazine in the off hand, the handle running
+- [x] Play it: held as a rifle, GoM's FNC / M14 reload with the M14 magazine in the off hand, the handle running
       back on each shot, Auto / Single at 725 rpm, the stock key (in / out), optics on the top rail, foregrip and
       bipod underneath, light left and laser right, the 7.62 mount with the SOCOM762-RC and the 7.62 devices over
       its flash hider, cases up and right, its kit in army storage and on army zombies.
@@ -56,24 +61,24 @@ CLAUDE.md "Mk 14 Mod 0 EBR"; sheets docs/post93_mk14_preview.png and docs/post93
 CLAUDE.md "Saiga-12K"; sheets docs/post93_saiga12_preview.png and docs/post93_saiga12_passes.png.
 
 - [x] The user's review of the model (approved 2026-12-11: "good"; the 12K variant kept).
-- [ ] Play it: held as a rifle, GoM's AK reload with the 5 and 8-round magazines in the off hand, the handle
+- [x] Play it: held as a rifle, GoM's AK reload with the 5 and 8-round magazines in the off hand, the handle
       running back on each shot, one shot a click, buckshot / slugs / birdshot / Dragon's Breath from the
       magazines, the stock key (folded onto the left side, level over the rail), GoM's AK mount with a red dot and
       a scope (the seat forward over the receiver), the 12 gauge mount with a choke and the TB12 / TC12 / TF12
       over the thread protector, hulls out to the right, its kit with the Russian guns.
-- [ ] The 20-round drum (MD Arms' MD-20, added 2026-12-10 after "where's the saiga 12 drum mag?"; sheet
+- [x] The 20-round drum (MD Arms' MD-20, added 2026-12-10 after "where's the saiga 12 drum mag?"; sheet
       docs/post93_saiga12_drum.png; look approved 2026-12-11: "good"): in game: in the off hand through the AK reload
       (its hand point is GoM's AK-74 magazine's moved by the meshes' centres: the hand sits in the drum's middle),
       on the gun from both sides, its icon, 20 shells loaded, found now and then (2% on a gun, GoM's high-capacity
       magazine spawner). Known: the folded stock's butt passes through the drum (187 mm across).
-- [ ] The Salvo 12 on it (added 2026-12-10 after "DO we have a suppressor on our shotguns?": SilencerCo's
+- [x] The Salvo 12 on it (added 2026-12-10 after "DO we have a suppressor on our shotguns?": SilencerCo's
       AC865 adapter is for the Saiga / Vepr thread): fit audit 1.6 in over the thread protector, render
       tmp/saiga12/salvo (not kept); look in game, and its Sound Radius / Volume on this gun.
-- [ ] The AN-94 with an optic: its mount and optics are 28 mm further forward (user, 2026-12-10).
+- [x] The AN-94 with an optic: its mount and optics are 28 mm further forward (user, 2026-12-10).
 - [x] Release work with the Mk 14 (2026-12-10, 3.32.0): preview64 (`render_ad_guns.py mk14 saiga12`,
       `make_workshop_art.py --renders <dir> preview63 preview64`), loot pages rebuilt (only 34 and 36 changed; 33, 35,
       37 and 54 came out pixel for pixel the same), suppressor page 41, changenotes.txt, 3.32.0 in both mod.info.
-- [ ] **Upload 3.32.0** (branch mk14, to merge into main): add preview63 / 64 and replace preview34 / 36 (loot) and
+- [x] **Upload 3.32.0** (branch mk14, to merge into main): add preview63 / 64 and replace preview34 / 36 (loot) and
       preview41 (suppressors) on the Steam page, paste changenotes.txt. Not played and the models not reviewed:
       the user's call whether that waits.
 - Not built: the Russian market gun's trigger block with the stock folded; a variant (say what differs first).
@@ -114,7 +119,7 @@ Then, in this order:
       `new_smgs()` + `aps()`, `shared/GunsOfTien/SaVz.lua`, `PM63.lua`, `APS.lua`, their tooltips, Hot Brass, loot,
       icons (`make_tokmak_art.py`), preview61 / 62 (`render_ad_guns.py` sa26 sa24 pm63 aps, `make_workshop_art.py`),
       README, forum.txt, mod.info, changenotes.txt. `check_refs.py` clean, the Lua parses and runs against stubs.
-- [ ] **Mine to confirm with the user** (decided alone on 2026-12-08, each said in the report): the stats (CLAUDE.md
+- [x] **Mine to confirm with the user** (decided alone on 2026-12-08, each said in the report): the stats (CLAUDE.md
       "Wiring of 2026-12-08"), the loot places, the PM-63's one toggle for stock and foregrip, the spreads, the
       APS stock on GoM's Beretta stock numbers and 0.5 weight.
 - [ ] Not done: the design tables in docs/design.md for these four; Steam page (the user adds preview61 / 62, replaces
@@ -122,14 +127,71 @@ Then, in this order:
 - [ ] Wikimedia Commons answered 429 during the sweep (1 file for the Sa guns, 10 for the PM-63):
       `ref_hunt.py search sa26 commons "Sa vz. 26 samopal"` and the PM-63's again another day.
 
-### 8. M7 and M250 with the 6.8x51mm (Post-93; picked by the user 2026-12-13; nothing started)
+### 8. M7, M8, M250 and M250A1 with the 6.8x51mm (Post-93; picked by the user 2026-12-13; started 2026-12-14, branch m7-m250)
 
 User: "M250 and M7 will be a good duo" (over FN MAG + Ruger 10/22). Figures below are from a first web search, not
 measured references: settle them in the reference sweep.
 
-- [ ] Decide: the first M7 / M250 (2022) or the shortened M7A1 / M250A1; the loads (below: all four, or
-      only FMJ / Hybrid / AP); whether the M250 belt takes links under Belt-Fed Guns Need Links (a 6.8 link of its own).
-- [ ] Round first: 6.8x51mm (.277 Fury), box / carton / crate, Ammo Maker, Hot Brass, muzzle mount. Case 51.2 mm,
+**Waiting on the user's review** (2026-12-14, user: "note these in TODO... I need to review these that are not
+confirmed yet"; committed by the user unreviewed). Approved so far: the four gun models, with their pouches and
+iron sights ("so far the gun models are approved").
+- [ ] **Box art** (docs/post93_68x51_art_sheet.png): the M7 drawn where GoM's 7.62x51 box has the FAL, no maker and
+      no animal (the user's ask); "20 RDS" in the red frame where GoM has "NATO" (my pick); band colours FMJ olive,
+      Hybrid steel, AP red, Hunting amber.
+- [ ] **The rounds' look**: GoM's 7.62x51 round mesh as a stand-in (the real bullet is narrower); Hybrid a steel
+      case base (read off SIG's photos); AP a black point (**a guess**, no real tip colour found); Hunting a white
+      polymer tip. The AP carries no designation in its name.
+- [ ] **The round's sizes**, my numbers under the user's rule (under the 7.62x51, over the small rifle rounds):
+      weight 0.015 (7.62x51 0.0165, 7.62x39 0.012), box 0.27 / carton 2.592 / crate 8.294; Ammo Maker powder 76
+      grains (86 / 50-56), Hybrid 91 (the 7.62 +P's 103); belt link 0.0025 and 44 from a sheet (M13 0.003 / 40, M27
+      0.0014 / 50). Left at the 7.62x51's: Ammo Maker's bullet, casing and primer size (it has nothing between small
+      and medium), Hot Brass's casing, FMJ through 2 targets.
+- [ ] **Gun damage x 10/11** (the user's "same percentage you used on weight"): M7 1.18-1.64, M8 1.18-1.55, M250
+      1.36-1.73, M250A1 1.36-1.64. Only damage; range, hit chance, crit and sound unchanged. Oddity: the M250's top
+      (1.73) is under the main mod's 5.56mm M249 (1.0-1.8), its average over it (1.55 against 1.4).
+- [ ] **Other stats never shown to the user**: 700 rpm for the M7 / M8 (an estimate, no published rate), 800 for the
+      M250s; weights 3.8 / 3.3 / 4.2 / 3.9 (the M250A1's real weight is not published); the cans' 0.7 / 0.6; names
+      ("M7 Battle Rifle", "M8 Carbine", "M250 Light Machine Gun", "6.8mm Belt Link"); loot (with the modern military
+      rifles; the M250s where GoM's M60 is).
+- [ ] **Iron sights standing**: no photo shows any of the four with its sights up; shapes and heights follow SIG's
+      flip-ups. The M250s' places come from the 2022 photo only.
+- [ ] **200-round M250 pouch**: asked twice, not answered.
+- [ ] **Release text** (README, forum.txt, both mod.info, changenotes.txt for 3.34.0): the M7 "hits between a
+      5.56mm rifle and a 7.62x51mm battle rifle", the sights' line.
+- [ ] Found on the way, not ours: `tests/one_gun_pool_test.py` fails here on a path to the other computer
+      (`C:/Users/Chen/...`) hard-coded in `scripts/loot/audit.lua`.
+
+- [x] Decided (user, 2026-12-14: "For m7 and m250 variants, let's implement the four of them"): **four guns**.
+      There is no "M7A1": the shortened M7 is the **XM8 / M8 carbine** (Army designation reported March 2026; 11 in
+      barrel, 7.33 lb, just over 32 in, the stock no longer folds, a 6 in suppressor). The M250A1 is real (shown at
+      AUSA, October 2026: 13 in tapered barrel with a quick-change handle, captive forearm cover, Magpul stock,
+      wider trigger guard; weight not published). So: **M7, M8, M250, M250A1**. What differs in play: barrel
+      (range, damage, sound), weight, and the M7's folding stock against the M8's fixed one.
+      Sources: twz.com "Sig Sauer's M7 rifle for the Army is now lighter after controversy" (2025-10-13), "New Army
+      6.8mm carbine recycles XM8 designation" (2026-03), "Sig Sauer's M250 machine gun gets shorter and lighter"
+      (2026-10-13); armyrecognition.com's AUSA 2026 M250A1 piece (406 mm barrel in service, 330 mm on the A1; M250
+      5.9 kg, 933 mm, 1,064 suppressed).
+      Taken as agreed the same day (offered as defaults, not objected to): all four loads; a 6.8 link of its own
+      under Belt-Fed Guns Need Links.
+- [x] Round built 2026-12-14 (CLAUDE.md "6.8x51mm for the M7 and M250"): four loads, box / carton / crate, Ammo Maker,
+      Hot Brass, the 6.8 belt link. Guesses named there. The mount and SIG's two cans: CLAUDE.md "M7 and M8".
+- [x] M7 and M8 modelled (five passes) and wired 2026-12-14 (CLAUDE.md "M7 and M8"; sheets docs/post93_m7_preview.png
+      and docs/post93_m7_passes.png). **Not played. Models approved by the user 2026-12-14 ("so far the gun models are approved").**
+- [x] M250 and M250A1 modelled (five and three passes) and wired 2026-12-14 (CLAUDE.md "M250 and M250A1"; sheets
+      docs/post93_m250_preview.png and docs/post93_m250_passes.png). **Not played. Models approved by the user 2026-12-14, pouches and sights with them.**
+- [ ] **Play the M250 / M250A1**: GoM's M60 reload with the pouch in the off hand, the
+      belt's nine rounds shortening as it empties, links taken and thrown (Belt-Fed Guns Need Links), the bipod and
+      stock keys, Auto / Single, optics on the cover's rail, the cans, the kit where the M60 is. Known: the feed cover
+      stays shut in the reload; every width is a guess; the A1's weight is a guess.
+- [ ] 3.34.0 is written up (README, forum.txt, both mod.info, changenotes.txt) but has no Workshop previews yet:
+      a guns page for the four (`render_ad_guns.py` needs entries), loot pages 34 / 36, suppressor page 41.
+- [ ] **Play the M7 / M8**: GoM's AR reload with our magazines in the off hand, the bolt
+      held open on the last round, the M7's stock key (folded onto the left side), optics / foregrip / bipod / light /
+      laser on the hidden rails, the mount and both cans, cases out to the right, the kit in army storage.
+- [ ] Open on the 6.8x51mm guns: brakes / compensators / flash hiders through the 6.8 mount (only the two real cans
+      so far: muzzle_devices.py's invented -30 line could take them); a cheek pad decision (none on these stocks);
+      release work (previews, loot pages 34 / 36, suppressor page 41, changenotes, mod.info).
+- (was) Round first: 6.8x51mm (.277 Fury), box / carton / crate, Ammo Maker, Hot Brass, muzzle mount. Case 51.2 mm,
       whole round 71.8 mm, the .308's length and diameter (Wikipedia ".277 Fury").
 - [ ] Loads (researched 2026-12-13; FMJ / Hybrid / AP from the user's picture of an ammo list, Hunting proposed;
       FMJ the plain round and the only one found, the rest Ammo Maker only, also proposed):
@@ -255,7 +317,8 @@ review sheets docs/cheekpad_<gun>_review.jpg (one per gun). None played.
   edges crease where the stock side has a groove (M16A2's front); the wraps run ~9-11k vertices (fine stations for
   the slanted edge), the risers ~1-4k; the M24's rest starts 48 mm ahead of its butt-spacer frame (guess from the side
   render); invented designs (no real product found): the A2 riser, the wraps' exact layouts on each stock.
-- Play check (all): fit / remove with a screwdriver, the pad in hand and on the floor, the bonus only with a
+- Played and accepted (user, 2026-12-14: "they're good"), the pads, holders and stock pads above included.
+- Play check (all, as it was): fit / remove with a screwdriver, the pad in hand and on the floor, the bonus only with a
   magnified scope, sawing a stock hands it back, the integrated cheek rest guns' tooltip and stats.
 
 ## Gun ideas not picked yet (talked through 2026-12-07; none decided)
@@ -276,7 +339,7 @@ Asked "what can we make more with GoT?". Check each against GoM's own list befor
 
 ## Smaller open items
 
-- [ ] Sawn-off stock pace (3.32.0, 2026-12-10: Recoil Delay Set 30, was 1 + 9 under Gunworks' RealSingle; user:
+- [x] Sawn-off stock pace (3.32.0, 2026-12-10: Recoil Delay Set 30, was 1 + 9 under Gunworks' RealSingle; user:
       "still shoots very fast"): feel it on the sawn-off pistols and the Obrez (about 0.87 s between shots at Aiming 5);
       lower it (20 = about 0.57 s) if it now drags.
 

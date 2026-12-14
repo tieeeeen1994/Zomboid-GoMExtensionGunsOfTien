@@ -86,4 +86,16 @@ module Base {
         Fixer   = GunsOfTienPost93.ASH12_Suppressor_Long; MetalWelding=2,
     }
 
+    fixing Fix SLX68_Suppressor {
+        Require = GunsOfTienPost93.SLX68_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTienPost93.SLX68_Suppressor; MetalWelding=2,
+    }
+
+    fixing Fix SLX68_Suppressor_Short {
+        Require = GunsOfTienPost93.SLX68_Suppressor_Short,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTienPost93.SLX68_Suppressor_Short; MetalWelding=2,
+    }
+
 }

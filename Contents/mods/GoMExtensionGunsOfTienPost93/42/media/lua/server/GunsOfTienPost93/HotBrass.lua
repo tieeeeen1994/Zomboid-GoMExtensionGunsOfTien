@@ -37,6 +37,11 @@ SpentCasingPhysics.RegisterCasingToAmmo({
     ["GunsOfTienPost93.127x55_Bullet_PS12A"] = "HBVCEF.4570_Casing",
     ["GunsOfTienPost93.127x55_Bullet_PS12B"] = "HBVCEF.4570_Casing",
     ["GunsOfTienPost93.127x55_Bullet_PD12"] = "HBVCEF.4570_Casing",
+    -- 6.8x51mm (Hot Brass has none): the 7.62x51's, the same case but for the neck
+    ["GunsOfTienPost93.68x51_Bullet"] = "HBVCEF.762x51_Casing",
+    ["GunsOfTienPost93.68x51_Bullet_Hybrid"] = "HBVCEF.762x51_Casing",
+    ["GunsOfTienPost93.68x51_Bullet_AP"] = "HBVCEF.762x51_Casing",
+    ["GunsOfTienPost93.68x51_Bullet_Hunting"] = "HBVCEF.762x51_Casing",
 })
 
 -- Hot Brass launches a casing from a point in front of the shooter (forward / side / height, tiles and levels from
@@ -177,6 +182,25 @@ SpentCasingPhysics.RegisterWeaponParams({
         heightSpread  = { 80, 90 },
         ejectAngle    = 25,
         spinForce     = { 86, 124 },
+    },
+    -- The M7 and M8 throw their 6.8x51mm cases out of an AR-type port: the Mk 11's values (GoM's AR15's angles, a
+    -- 7.62x51-size case's force)
+    ["GunsOfTienPost93.M7"] = {
+        forwardOffset = 0.30, sideOffset = 0.10, heightOffset = 0.45, shellForce = 1.0,
+        sideSpread = 60, heightSpread = 30, ejectAngle = 75, spinForce = { 74, 86 },
+    },
+    ["GunsOfTienPost93.M8"] = {
+        forwardOffset = 0.30, sideOffset = 0.10, heightOffset = 0.45, shellForce = 1.0,
+        sideSpread = 60, heightSpread = 30, ejectAngle = 75, spinForce = { 74, 86 },
+    },
+    -- The M250s drop their cases from the receiver's right as the main mod's M249 (its values, a 7.62x51-size case)
+    ["GunsOfTienPost93.M250"] = {
+        forwardOffset = 0.288, sideOffset = 0.08, heightOffset = 0.44, shellForce = 0.45,
+        sideSpread = 30, heightSpread = { 0, 10 }, ejectAngle = 80, verticalForce = -0.05, spinForce = { 46, 64 },
+    },
+    ["GunsOfTienPost93.M250A1"] = {
+        forwardOffset = 0.288, sideOffset = 0.08, heightOffset = 0.44, shellForce = 0.45,
+        sideSpread = 30, heightSpread = { 0, 10 }, ejectAngle = 80, verticalForce = -0.05, spinForce = { 46, 64 },
     },
     -- The Saiga-12K throws its hulls to the right from an AK-type port: the AN-94's port place and angle, the throw
     -- and spin GoM gives its AA-12's 12 gauge hulls
@@ -490,6 +514,8 @@ SpentCasingPhysics.RegisterWeaponParams({
 SpentCasingPhysics.RegisterPressureProfiles({
     ["GunsOfTienPost93_46x30Subsonic"] = 0.4,
     ["GunsOfTienPost93_57x28SB193"] = 0.4,
+    -- the 6.8x51 hybrid case's high pressure: the main mod's +P value
+    ["GunsOfTienPost93_68x51Hybrid"] = 1.3,
 })
 
 SpentCasingPhysics.RegisterItemSound({

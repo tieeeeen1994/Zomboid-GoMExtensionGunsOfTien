@@ -1,14 +1,22 @@
 --[[
-    Guns of Tien -- minimum firearm damage (user, 2026-11-11; sandbox FirearmMinimumDamage, 0-100 %, default 0).
+    Guns of Tien -- minimum firearm damage (user, 2026-11-11; sandbox FirearmMinimumDamage2, 0-100 %; default 100 since
+    2026-12-14, the Build 42.23 rule). The key was FirearmMinimumDamage (default 0) until 2026-12-14 and was renamed
+    so every server starts again at the new default (user: "rename the option key"); its translation keys keep the
+    old name.
 
-    Since Build 42.22 a gun's failed hit roll on a zombie (vanilla sandbox "Firearms Use Damage Chance", Zombies only
-    or All types of target) staggers it for no damage: `CombatManager.getHitData` (~677) rolls
-    `Rand.Next(100) <= hitChance`, and a failed roll returns `calculateHitData(..., ignoreDamage = true)`, so `Hit`
-    works the damage out and `hitConsequences` skips applying it. In 42.21 the flag was only added after `Hit` had run
-    (`attackCollisionCheck` ~1159 / ~1212), so every hit that reached a zombie did full damage: a bug, fixed in 42.22.
-    This option gives a failed roll a share of the damage the same hit would have done had it landed (after body part,
-    clothing, range and the gun's damage roll; without the crit multiplier, which vanilla never gives a failed roll).
-    0 = vanilla, 100 = 42.21 (every hit lands).
+    What a gun's failed hit roll on a zombie does (vanilla sandbox "Firearms Use Damage Chance", Zombies only or All
+    types of target) changes with the build:
+    - 42.21: full damage (`attackCollisionCheck` ~1159 / ~1212 added the failed roll's flag only after `Hit` had run).
+    - 42.22: a stagger for no damage: `CombatManager.getHitData` (~677) rolls `Rand.Next(100) <= hitChance`, and a
+      failed roll returns `calculateHitData(..., ignoreDamage = true)`, so `hitConsequences` skips the damage.
+    - 42.23 (traced in 42.23.0-RC4, 2026-12-14): full damage again. `getHitData` (~681-693) now sets a separate
+      `isMiss` flag and leaves `ignoreDamage` alone; `isMiss` only stops the Aiming XP (`attackCollisionCheck` ~1157,
+      server `fields/hit/Hit.process` ~218) and, for players and animals the server rolls, the whole hit
+      (`Hit.process` ~149: `!isMiss || isHitRolledByClient`, zombies only). The statistic is still "Bullets Damage
+      Ignored", so it may be an RC bug; this file works the same either way.
+    This option gives a failed roll on a zombie a share of the damage the same hit does when it lands (after body part,
+    clothing, range, the gun's damage roll and a crit), the same on every build: 100 = the 42.23 rule (and 42.21's),
+    0 = the 42.22 rule. On the build whose own rule the share already is (42.23 at 100, 42.22 at 0) this does nothing.
 
     How (Lua never sees the game's roll: no event fires between `getHitData` and `Hit`, and the statistics it bumps are
     not exposed):
@@ -21,25 +29,35 @@
       (`getHitDistanceSquared`: centres, floors 3 apart; the client's hit list measures to the nearest bone).
     - A failed roll on a zombie scales that hit: BASE_WEAPON_DAMAGE_MULTIPLIER and
       WEAPON_LEVEL_DAMAGE_MULTIPLIER_INCREMENT (`applyWeaponLevelDamageModifier`, a factor of every hit's damage in
-      `processHitDamage`) times share / crit multiplier when the shot is a crit, put back at the next hit and on the
-      next tick. Everything after is vanilla's: the hit counts as landed, the damage it returns is what the hit packet
-      carries (42.22 has the server and the zombie's owner apply a client's zombie damage as sent), kills and
-      corpses. A crit pull still knocks the zombie down, as on a vanilla failed roll. Hits that were failed rolls
-      give Aiming XP (the server awards it for every hit not flagged ignored).
-    - 100 skips the roll for zombies: every hit lands, crits included, as in 42.21.
+      `processHitDamage`, crit included) times the share, put back at the next hit and on the next tick. Everything
+      after is vanilla's: the hit counts as landed, the damage it returns is what the hit packet carries (the server
+      and the zombie's owner apply a client's zombie damage as sent, 42.22 and 42.23), kills and corpses. A crit pull
+      still knocks the zombie down, as on a vanilla failed roll. Hits that were failed rolls give Aiming XP (Java's
+      roll succeeded, so neither `ignoreDamage` (42.22) nor `isMiss` (42.23) is set).
+    - 100 on 42.22 skips the roll for zombies: every hit lands, crits included.
     - Players and animals are rolled by the server in MP, which this never touches. In single player this client
-      rolls them too: a failed roll is made a miss again (`setAvoidDamage`, consumed by `Hit` right after the event;
-      the blood and hit sound already played) under Zombies only, and a no-damage hit (share 0) under All types.
+      rolls them too and puts the build's own rule back: under Zombies only a failed roll misses (`setAvoidDamage`,
+      consumed by `Hit` right after the event; the blood and hit sound already played); under All types 42.22 makes
+      it a no-damage hit (share 0) and 42.23 a full hit (single player's `attackCollisionCheck` passes `isMiss` to
+      nothing but the XP test).
     Read live at each shot. Off while "Firearms Use Damage Chance" is Disabled (a failed roll is a clean miss there).
 --]]
 
 GunsOfTien_FirearmMinimumDamage = GunsOfTien_FirearmMinimumDamage or {}
 local Fire = GunsOfTien_FirearmMinimumDamage
 
---- The share (0..1) from the sandbox; 0 when unknown.
+--- True from Build 42.23 on, where a failed roll on a zombie does full damage by itself.
+function Fire.fullDamageBuild()
+    if Fire.fullDamage == nil then
+        Fire.fullDamage = getCore():getGameVersion():getInt() >= 42023000
+    end
+    return Fire.fullDamage
+end
+
+--- The share (0..1) from the sandbox; 1 when unknown (the default).
 function Fire.share()
     local vars = SandboxVars and SandboxVars.GunsOfTien
-    local v = vars and tonumber(vars.FirearmMinimumDamage) or 0
+    local v = vars and tonumber(vars.FirearmMinimumDamage2) or 100
     if v < 0 then v = 0 elseif v > 100 then v = 100 end
     return v / 100
 end
@@ -261,9 +279,10 @@ local function onSwingHitPoint(owner, weapon)
     if not owner:isLocalPlayer() or not weapon:isAimedFirearm() or owner:getVehicle() then return end
     local share = Fire.share()
     local mode = Fire.damageChanceMode()
-    if share <= 0 or mode == 1 then return end
+    local full = Fire.fullDamageBuild()
+    if mode == 1 or share == (full and 1 or 0) then return end   -- the build's own rule
     local config = getCombatConfig()
-    shot = { owner = owner, weapon = weapon, share = share, mode = mode,
+    shot = { owner = owner, weapon = weapon, share = share, mode = mode, full = full,
         minimum = config:get(CombatConfigKey.MINIMUM_TO_HIT_CHANCE) }
     config:set(CombatConfigKey.MINIMUM_TO_HIT_CHANCE, 100)
 end
@@ -275,7 +294,7 @@ local function onWeaponHitCharacter(wielder, target, weapon, damage)
     if not shot or wielder ~= shot.owner or weapon ~= shot.weapon or not target then return end
     local zombie = instanceof(target, "IsoZombie")
     if not zombie and isClient() then return end   -- the server rolls players and animals
-    if zombie and shot.share >= 1 then return end  -- 100 %: every hit lands, as in 42.21
+    if zombie and shot.share >= 1 then return end  -- 100 % (42.22 here): every hit lands
 
     local ok, chance = pcall(Fire.hitChance, wielder, weapon, target, Fire.distance(wielder, target), shot.minimum)
     if not ok then
@@ -290,16 +309,12 @@ local function onWeaponHitCharacter(wielder, target, weapon, damage)
     if not zombie then
         if shot.mode == 2 then
             target:setAvoidDamage(true)          -- Zombies only: a failed roll misses
-        else
-            scale(0)                             -- All types of target: a hit for no damage
-        end
+        elseif not shot.full then
+            scale(0)                             -- All types, 42.22: a hit for no damage
+        end                                      -- All types, 42.23: a full hit
         return
     end
-    local factor = shot.share
-    if wielder:isCriticalHit() then
-        factor = factor / math.max(2, weapon:getCriticalDamageMultiplier())
-    end
-    scale(factor)
+    scale(shot.share)
 end
 
 Events.OnWeaponSwingHitPoint.Add(onSwingHitPoint)

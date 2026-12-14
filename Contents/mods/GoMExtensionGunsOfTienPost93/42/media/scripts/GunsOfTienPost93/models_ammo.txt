@@ -251,4 +251,52 @@ module GunsOfTienPost93 {
         texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_127x55_Box_PD12,
         attachment world { offset = 0.0000 -0.0023 0.0012, rotate = 90.0000 0.0000 -90.0000, }
     }
+
+    model GunsOfTienPost93_68x51_Round_FMJ {
+        mesh    = Worlditems/Ammunition/Rounds|762x51_Round,
+        texture = worlditems/GunsOfTienPost93/Rounds/GunsOfTienPost93_68x51_Round_FMJ,
+        scale   = 0.015,
+    }
+
+    model GunsOfTienPost93_68x51_Box_FMJ {
+        mesh    = WorldItems/RifleAmmoBox,
+        texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_68x51_Box_FMJ,
+        scale   = 0.6,
+    }
+
+    model GunsOfTienPost93_68x51_Round_Hybrid {
+        mesh    = Worlditems/Ammunition/Rounds|762x51_Round,
+        texture = worlditems/GunsOfTienPost93/Rounds/GunsOfTienPost93_68x51_Round_Hybrid,
+        scale   = 0.015,
+    }
+
+    model GunsOfTienPost93_68x51_Box_Hybrid {
+        mesh    = WorldItems/RifleAmmoBox,
+        texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_68x51_Box_Hybrid,
+        scale   = 0.6,
+    }
+
+    model GunsOfTienPost93_68x51_Round_AP {
+        mesh    = Worlditems/Ammunition/Rounds|762x51_Round,
+        texture = worlditems/GunsOfTienPost93/Rounds/GunsOfTienPost93_68x51_Round_AP,
+        scale   = 0.015,
+    }
+
+    model GunsOfTienPost93_68x51_Box_AP {
+        mesh    = WorldItems/RifleAmmoBox,
+        texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_68x51_Box_AP,
+        scale   = 0.6,
+    }
+
+    model GunsOfTienPost93_68x51_Round_Hunting {
+        mesh    = Worlditems/Ammunition/Rounds|762x51_Round,
+        texture = worlditems/GunsOfTienPost93/Rounds/GunsOfTienPost93_68x51_Round_Hunting,
+        scale   = 0.015,
+    }
+
+    model GunsOfTienPost93_68x51_Box_Hunting {
+        mesh    = WorldItems/RifleAmmoBox,
+        texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_68x51_Box_Hunting,
+        scale   = 0.6,
+    }
 }

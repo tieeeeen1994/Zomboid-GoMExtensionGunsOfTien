@@ -1,0 +1,20 @@
+# bing: M250A1 machine gun 13 inch barrel handle
+01.jpg	960x537	https://inews.gtimg.com/news_bt/OZ2UJ5yJKmxkW9aEkc3Llaei3b0VlfPx8Rh6QTI18eHJQAA/641
+02.jpg	1920x1080	https://media.sketchfab.com/models/6de480dcd58f411caeefd19c738f5e8d/thumbnails/232597a7300744af920387ae042477c0/2e2ab9c01e0e4682ada6443e732cfb6f.jpeg
+03.jpg	704x396	https://taskandpurpose.com/wp-content/uploads/2025/07/Army-240B-Machine-Gun.jpg?w=704&h=396
+04.jpg	1920x1080	https://www.twz.com/wp-content/uploads/2025/01/israel-m250-sig-machine-gun.jpg
+05.jpg	1920x1080	https://media.sketchfab.com/models/4d5dd60cef644d6fb1766b0a185a6b64/thumbnails/b2fbe196a1a94e5cac90985966398d18/2ee5b6226d874f6eb56633430e9aedaf.jpeg
+06.jpg	880x586	https://npr.brightspotcdn.com/dims4/default/87da489/2147483647/strip/true/crop/1280x853+0+0/resize/880x586!/quality/90/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F83%2F07%2Fd29527bd43269637e3d1b2ba14ac%2Fmachine-gun-range-3.jpeg
+07.png	960x387	https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/M250_Automatic_Rifle.png/960px-M250_Automatic_Rifle.png
+08.jpg	2400x1800	https://www.modarmory.com/wp-content/uploads/2026/02/Para-Barrel-handle.jpg
+09.png	772x469	https://o.quizlet.com/P.810mFnkOoWv7nOJ6aYSw_b.png
+10.jpg	2000x801	https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1T80de.img?w=2000&h=801&m=4&q=79
+11.png	960x422	https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/SIG_Sauer_XM250.png/960px-SIG_Sauer_XM250.png
+12.jpg	1920x1018	https://cdn11.bigcommerce.com/s-6glek58n9o/images/stencil/1920w/products/7/31/M2_50_Cal_Carry_Handle_11__81885.1583450145.JPG?c=1
+13.jpg	400x300	https://i.ebayimg.com/images/g/SnQAAOSwWzVbsPKM/s-l400.jpg
+14.jpg	750x422	https://media.wltx.com/assets/WLTX/images/fe8c790d-3032-4ce2-a89d-dc6a5da8e005/20250910T134822/fe8c790d-3032-4ce2-a89d-dc6a5da8e005_750x422.jpg
+15.jpg	1024x768	https://smallarmsreview.com/wp-content/uploads/2023/02/2-1024x768.jpg
+16.jpg	1280x1013	https://www.modarmory.com/wp-content/uploads/2024/07/M2A1-Carry-Handle.jpg
+17.jpg	854x421	https://armyfacts.com/wp-content/uploads/2020/07/M2A1.jpg
+18.jpg	500x333	https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/M250_light_machine_gun_with_2nd_Battalion%2C_35th_Infantry_Regiment.jpg/500px-M250_light_machine_gun_with_2nd_Battalion%2C_35th_Infantry_Regiment.jpg
+19.jpg	2560x1314	https://rdusa.com/wp-content/uploads/2023/01/50_UPDATED-scaled.jpg

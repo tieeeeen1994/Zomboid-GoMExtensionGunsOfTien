@@ -885,10 +885,11 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   `RealisticPiercing`, `ModdedSlotsUpright` (default on, `client/GunsOfTien/SlotTurns.lua`, applies from the next
   world load),
   `SubsonicRackRule` (1 always / 2 unless PBS-1 (default) / 3 never), `BeltLinks` (default on, see "Belt links"),
-  `FirearmCritRule` (1 Default = 42.22 per shot / 2 Old = 42.21 per target / 3 Enhanced = per target led by the
-  shot),
-  `FirearmCritLead` (0-100, default 50), see "Firearm crits per target", `FirearmMinimumDamage` (0-100 %,
-  default 0), see "Minimum firearm damage", `FixedBayonets` ("Toggle Bayonet Usage", default off, read live), see "Fixed bayonets", and `MigrateSavedParts2` ("Update Parts on Saved Guns", default on, read live by `server/GunsOfTien/RemovedParts.lua`: off = no chunk, player or vehicle checks; user, 2026-11-23). **Versioned key** (user, 2026-12-01: "MigrateSavedParts2 ... because this may happen again soon"): every time parts are removed or merged again, bump the number in sandbox-options.txt and `OPTION` in RemovedParts.lua (translation key `GunsOfTien_MigrateSavedParts` stays), so it is on again on every server; tell admins in forum.txt's option line. 1 was `UpdateSavedParts` (until 2026-12-01), 2 the Clark merge, 3 the ASh-12's side rails (2026-12-07: `GunsOfTien_AddedParts`, gun -> built-in parts a saved gun lacks, fitted by RemovedParts.lua). `RescaleGuns` ("[BETA] Resize Guns of Marz",
+  `FirearmCritRule` (values kept, labels and default moved 2026-12-14: 1 Old = 42.22 per shot / 2 Default = per
+  target, 42.21's and 42.23's rule, the default / 3 Enhanced = per target led by the shot),
+  `FirearmCritLead` (0-100, default 50), see "Firearm crits per target", `FirearmMinimumDamage2` (0-100 %,
+  default 100; `FirearmMinimumDamage`, default 0, until 2026-12-14: renamed so every server resets, translation keys
+  kept), see "Minimum firearm damage", `FixedBayonets` ("Toggle Bayonet Usage", default off, read live), see "Fixed bayonets", and `MigrateSavedParts2` ("Update Parts on Saved Guns", default on, read live by `server/GunsOfTien/RemovedParts.lua`: off = no chunk, player or vehicle checks; user, 2026-11-23). **Versioned key** (user, 2026-12-01: "MigrateSavedParts2 ... because this may happen again soon"): every time parts are removed or merged again, bump the number in sandbox-options.txt and `OPTION` in RemovedParts.lua (translation key `GunsOfTien_MigrateSavedParts` stays), so it is on again on every server; tell admins in forum.txt's option line. 1 was `UpdateSavedParts` (until 2026-12-01), 2 the Clark merge, 3 the ASh-12's side rails (2026-12-07: `GunsOfTien_AddedParts`, gun -> built-in parts a saved gun lacks, fitted by RemovedParts.lua). `RescaleGuns` ("[BETA] Resize Guns of Marz",
   `GunScale.lua`) was removed on 2026-10-26 (user: "remove that option for now"); a server that had it keeps no
   value (its data and where the code is kept: `docs/gom_gun_scale.md`).
 - **Art** (all generated, deterministic): rounds and boxes recoloured from GoM's renders / textures
@@ -1439,6 +1440,9 @@ taken):
   Chamber round in the radial, the inventory menu and on the key. It loads a loose round of the script ammo type with no
   AmmoList entry. A rack is no substitute (it feeds from the magazine). Needs Gunworks support, or Guns of Marz hiding the
   option for its guns.
+- 42.23 renamed the vanilla sound `DesertEagleUnequip` to `DesertEagleUnEquip` (2026-12-14). GoM's Desert Eagle,
+  Marz Vanilla Guns and our Desert Eagle Auto name the old one; `GoMFixes.lua` renames it in every item script at
+  OnLoadMapZones on 42.23 only (`getUnequipSound` reads the script live). Scripts keep the old name for 42.22.
 - Don't give GoT guns `chamberRoundType` until Gunworks supports `ISChamberRound` (same AmmoList bypass). The new 42.23
   script keys `AttachSound` / `DetachSound` / `ImpactSound` would give hotbar attach sounds, but an unknown key on 42.22
   lands in every item's `defaultModData` (42.22 Item.java ~2991-3005): only through `DoParam` when running on 42.23.
@@ -5042,6 +5046,72 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   had the error. Bodies whose teeth are welded, or rails that are part models (main mod's build_rails.py, GoM's
   optional rails), show no rows; their wiring was checked by slot lists instead (all fine).
 
+## 6.8x51mm for the M7 and M250 (Post-93, 2026-12-14; built, not played)
+
+- **What** (TODO.md section 8; user, 2026-12-13: "M250 and M7 will be a good duo"; the four loads and a link of its
+  own offered as defaults on 2026-12-14 and not objected to): the round of the M7, M8, M250 and M250A1, built before
+  the guns. 6.8x51mm (.277 Fury): the 7.62x51's case length and diameter (case 51.2 mm, round 71.8 mm; Wikipedia
+  ".277 Fury").
+- **Loads** (gen_post93_ammo.py `68x51`; family "6.8x51mm" in Post-93's Ammunition.lua, the FMJ first = the reload
+  default): **FMJ** = the plain round `GunsOfTienPost93.68x51_Bullet` (SIG's brass-cased 135 gr ball, 2,750 ft/s;
+  profile `GunsOfTienPost93_68x51FMJ` = `standard()`, 2 targets, as the plain 7.62x51 under Realistic Piercing);
+  **Hybrid** `_Hybrid` (steel-based case, 113 gr at 3,200 ft/s; `GunsOfTienPost93_68x51Hybrid`: the main mod's +P
+  numbers x1.25 / crit x1.25 / x1.05 / wear x0.75, range x1.15 as the FTX, sound x1.15, 2 targets); **AP** `_AP`
+  (the main mod's `GunsOfTien_RifleAP`, the M61's x0.85 and 5 targets; names no designation: no reliable source
+  calls the Army's Special Purpose XM1184 armour piercing); **Hunting** `_Hunting` (SIG's 150 gr bonded load; the
+  main mod's `GunsOfTien_RifleSoftPoint`, x1.2 and no piercing). AmmoTypes `gunsoftienpost93:bullet_68x51`,
+  `_hybrid`, `_ap`, `_hunting` (enums `T.BULLET_68x51`, `_Hybrid`, `_AP`, `_Hunting`).
+- **The guns must carry** (the plain round gets no Gunworks profile on its own gun): `AmmoType =
+  gunsoftienpost93:bullet_68x51`, `AmmoBox = GunsOfTienPost93.68x51_Box`, `PiercingBullets = true`, `MaxHitcount = 2`
+  (the ASh-12's way), and their magazines / belt pouches in the "6.8x51mm" family (`RegisterMultipleItemsWithFamilies`
+  where the guns are defined). Loot only with the guns: `kit({ gun }, { magazines }, { M .. "68x51_Box" })`; a
+  `GunsOfTienPost93.LinkBox_68x51` group in the M250 kits while `GunsOfTien_BeltLinks.isEnabled()` (the main mod's
+  `m249Alternative`).
+- **Boxes**: 20 (`gunsoftienpost93:ammobox20`, the shared `GunsOfTienPost93_OpenBoxOf20Bullets` /
+  `Place20BulletsInBox` recipes), cartons of 12 and crates of 4 on GoM's parcel and crate art, weights by
+  `packed_weights`. **Sized between the small rifle rounds and the 7.62x51** (user, 2026-12-14: "for crafting and
+  weight and other properties, make it smaller than 7.62 counterpart, but bigger/heavier than the smaller rounds";
+  first built as a copy of the 7.62x51 everywhere): round weight 0.015 (7.62x51 0.0165, 7.62x39 0.012; no published
+  cartridge weight found), Ammo Maker powder 76 grains (7.62x51 86, small rifle rounds 50-56), the hybrid 91 (the
+  7.62x51 +P's 103), the link 0.0025 and 44 from a sheet (M13 0.003 / 40, M27 0.0014 / 50). Left at the 7.62x51's:
+  bullet, casing and primer size (Ammo Maker has only small and medium rifle parts, and the case is the .308's),
+  Hot Brass's casing, 2 targets. **Gun damage x 10/11** (asked; user: "Yes, by the same percentage you used on
+  weight and stuff" = 0.015 / 0.0165): M7 1.18-1.64, M8 1.18-1.55, M250 1.36-1.73, M250A1 1.36-1.64 (the barrel
+  reasoning's 1.3-1.8 / 1.3-1.7 / 1.5-1.9 / 1.5-1.8 scaled; 5.56mm for comparison: HK416 1.0-1.4, M249 1.0-1.8).
+  Range, hit chance, crit and sound unchanged.
+- **Art** (`scripts/post93/make_68x51_art.py`, on make_art.py's helpers but run alone: a full make_art.py run on
+  Windows redraws every released label in another font; sheet docs/post93_68x51_art_sheet.png): GoM's `762x51_Round`
+  mesh and `Nato_Round_Base` texture as a **stand-in** (the real bullet is narrower); Hybrid's case base in stainless
+  steel (the rear 15 % of the round, read off SIG's photos), AP a black point (the M61's paint; **no real tip colour
+  found**), Hunting a white polymer tip. Boxes: GoM's 7.62x51 rifle box with its prints blanked and redrawn as
+  6.8x51mm, the FAL drawing replaced by **the M7** (`box_art/box_m7.png`: `render_m7.py ... m7 fd`, cropped, in
+  the FAL drawing's greys) and "NATO" by "20 RDS". Two wrong turns first: the 5.7x28's IRON WASP maker (user: "why
+  are we reusing the wasp logo too?"), then a maker of its own, BLACK RAM with a ram's head (user: "I don't like
+  the box art. can we just remove the animal text and use the GUN like the other rifle boxes?"). Rule: a rifle
+  calibre's box shows its rifle, as GoM's; makers with mascots are for the handgun-style boxes, one per calibre,
+  never reused. Then then GoM's variant treatment (band and label: FMJ olive, Hybrid
+  steel, AP GoM's red, Hunting amber). Cartons and crates keep GoM's art.
+- **Ammo Maker** has no 6.8x51mm (checked again in 42.20's ammoData): `68x51`, `68x51Hybrid` (91 grains, x1.2 as
+  the +P loads), `68x51AP` (its medium AP bullet), `68x51Hunting` (the main mod's filed soft point
+  `GunsOfTien.BulletRifleMSP`), each a copy of its `762x51NATO` with 76 grains for its 86 (medium rifle bullet, medium bottleneck
+  casing; the generic casing is shared with 7.62x51mm), with Make / Produce placeholders.
+- **Hot Brass**: `HBVCEF.762x51_Casing` for all four; pressure 1.3 for the Hybrid profile (the main mod's +P value).
+- **Belt link** (`gen_post93_ammo.py belt_link()`, `shared/GunsOfTienPost93/BeltLinks.lua`):
+  `GunsOfTienPost93.68x51_Link` "6.8mm Belt Link" and `LinkBox_68x51` (100, one M250 belt), recipes
+  `GunsOfTienPost93_OpenLinkBox_68x51` / `_PackLinkBox_68x51` / `_Make68x51_Links` (44 from a small sheet, weight
+  0.0025: between the M27 and the M13). The main mod's BeltLinks keeps plain global tables, so the Post-93 file only adds to
+  them: `BOXES` (`GunsOfTienPost93.68x51Box100_M250` and `68x51Box50_M250`, items the guns' wiring writes),
+  `RECIPES` (hidden with the sandbox option), `EJECT` (the M13 link's launch values), Hot Brass's "Link" sound
+  family; the belt pouches' tooltip line is set in Post-93's Tooltips.lua at OnGameStart; without Ammo Maker
+  Post-93's AmmoMaker.lua moves the Make recipe to Welding as the main mod's. Model: the main mod's `M13_Link` /
+  `LinkBox_M13` mesh nodes (the same case, so the same size of link) with tan textures and icons of its own, the
+  box's "LINK M13" stencil taken off. **The real link's designation was not found** (two searches, 2026-12-14), so
+  it carries none; nor was the Army card GTA 09-15-002 (tip colours, the Special Purpose round).
+- **Checked**: check_refs.py (10836 references), the tests (duplicate keys 0; one_gun_pool_test fails here on
+  scripts/loot/audit.lua's fixed path of another PC, unrelated), the six edited Lua files parse, BeltLinks.lua and
+  AmmoMaker.lua run against mocks (lupa). **Not done**: a start in game; the guns, their magazines and pouches;
+  loot; README / forum / changenotes.
+
 ## Desert Eagle Auto Prototype (Post-93, 2026-12-13; built and wired, not played)
 
 User: "is there an automatic desert eagle weapon in reality?" (no: only ever semi-automatic), "Let's add an extra then.
@@ -5146,6 +5216,160 @@ not re-propose the EBR-RI, Mod 1 or Mod 2. The release's second gun, if one is w
 - **This Windows PC** (2026-12-10): no `py` launcher and no modding hub drive; Python is `python` (3.14, Pillow),
   numpy and lupa went in with `python -I -m pip install numpy lupa` (plain `pip install` put them in the user
   site, which `-I` ignores). `sed -i` on a generator turned its CRLF into LF twice: edit through Python in binary.
+
+## M7 and M8 (Post-93, 2026-12-14; modelled in five passes and wired the same day; models approved by the user that day, not played)
+
+User, 2026-12-14: "For m7 and m250 variants, let's implement the four of them" (M7, M8, M250, M250A1; branch
+`m7-m250`). **There is no M7A1**: the shortened M7 is the XM8 / M8 carbine (designation reported March 2026). The
+round: "6.8x51mm for the M7 and M250"; the machine guns: "M250 and M250A1".
+- **Files**: `scripts/post93/build_m7.py` (both guns: `GunsOfTienPost93_M7.fbx` M7_BODY / M7_BOLT (carrier in the
+  port) / M7_STOCK (origin at the hinge pin) / M7_CHARGING_HANDLE (rear T-handle), `GunsOfTienPost93_M8.fbx` M8_BODY
+  (stock in the body) / M8_BOLT / M8_CHARGING_HANDLE, `GunsOfTienPost93_M7_magazines.fbx` 68x51Magazine20_M7 /
+  25_M7, `GunsOfTienPost93_M7_parts.fbx` 68x51_Muzzle_Mount_Device / SLX68_Suppressor / SLX68_Suppressor_Short,
+  `M7.png` / `M8.png` 1024, `M7_parts.png` 512, `m7_points.json`; `-- --samples 8 [--only m7|m8|mags]`),
+  `render_m7.py -- ABS_DIR [m7|m8] [folded] [fired] [mag25] [can|shortcan] [quick] [OPTIC]`, `photo_edges.py`
+  (mk14_edges for any photo in its PHOTOS table: `m7`, `m7r`, `spear16`, `m8`; `--diff`, `--rows`, `--poly`),
+  `make_m7_icon.py`; sheets `docs/post93_m7_passes.png`, `docs/post93_m7_preview.png`; coverage
+  `docs/m7_coverage.md`; grids `references/m7/grids/`.
+- **Method that held**: scale from the rail's pitch by FFT over 50 teeth (three photos); two guns in one frame (the
+  M8 measured in the M7's (L, H), anchored on the grip); the handguard's slots as a **mask taken off the photo**
+  (`references/m7/m1_slots.npy`, `m8/x1_slots.npy`, 0.5 mm cells: see-through or dark pixels inside the handguard)
+  painted on the side faces: 60 slots would not be modelled. A studio photo taken from above (X1) reads everything
+  under the bore 5 % short: check a second span before trusting one scale.
+- **Estimates, named**: every width (no straight top view: handguard 42, upper 39, lower 35, grip 29, stock 38,
+  magazine 29 mm); the flash hider under the can (S1's); bolt and handle travel; the 25's length; the short can's
+  53 mm width (X1 alone); 700 rpm (no published cyclic rate found).
+- **Passes**: 0 first build. 1 reference matching by `photo_edges.py --diff` (rail teeth, grip, magazine well lip,
+  pad, chin; the upper as body + narrower riser; colours). 2 stock as a frame round a sunk web with its lever, hinge,
+  trigger on one arc (S1 at 24 px a mm), pins, 1024 textures. 3 M8 re-scaled (X1: 2.27), rail teeth placed, grip
+  sole, pad. 4 M8 chin and rear, slits (`gap_scan.py`: guard into the well, stock into the hinge). 5 the rear
+  charging handle as its own node, the mount and both cans, the magazines' off-hand points.
+- **Weak still**: the handguard's slots are paint (no depth), its section an eight-sided guess; the upper receiver's
+  side is flat with painted lines; the left charging handle is a block; the grip has no finger shapes or texture
+  worth the name; the dust cover hangs open as a plain plate; tones are duller than the photos' tan; the M8's left
+  side is the M7's (C1 shows the same controls); no bare-muzzle photo of an Army M7.
+- **Wired** (`gen_post93_guns.py m7()`: models_m7.txt, items_m7.txt, fixing_m7.txt, names; `shared/GunsOfTienPost93/
+  M7.lua`; Loot.lua (army storage and army zombies, with the plain ball box), HotBrass.lua (the Mk 11's values),
+  Tooltips.lua; icons): as our HK417 where the guns are alike (GoM's "ar15_rifle" reload with its bolt catch rule
+  and HoldOpen, bolt swap, four hidden integrated rails for GoM's optics, foregrips, bipods, lights and lasers, the
+  HK417's sounds), their own magazine profile "6.8x51mm M7" (20 and 25), Auto / Single at 700 rpm, the M7's stock
+  on Gunworks' FoldingStock (folded onto the left side; +8 Hit / -3 Aiming out, the HK417's), the M8 with no stock
+  toggle. Stats and their derivation: the comment over `M7_GUNS`. **Muzzle**: `68x51_Muzzle_Mount_Device` ("6.8x51mm
+  Family Muzzle Mounting Device") and the two real cans, `SLX68_Suppressor` (sound x0.3, GoM's rifle cans) and
+  `SLX68_Suppressor_Short` (x0.35), every 6.8x51mm gun (`M68_GUNS`); worn and repaired as the SOCOM762-RC.
+- **Iron sights** (2026-12-14, user on the first sheets: "even the M7 doesn't have iron sights", "M250 should have
+  an iron sight too. where is it?"; all four had theirs built folded flat as the photos show them): flip-ups built
+  UP in the body by `scripts/post93/flip_sights.py` (`build` = base + leaf, `states` = copies of the painted body
+  with the leaf collapsed onto its base or, the M8's front on its gas block, turned about its hinge), exported as
+  `<GUN>_BODY`, `_BODY_RD`, `_BODY_FD`; models `<GUN>`, `<GUN>_RD`, `<GUN>_FD` (`FLIP_SIGHT_STATES` in the
+  generator, same points) and `IronSights.Register(gun)` in M7.lua / M250.lua. No photo shows any of them up: the
+  standing shapes and heights are guesses after SIG's flip-ups. Lesson: a gun photographed with its sights folded
+  still gets them up, the "Iron sights under optics" rule says so.
+- **Not done**: a start in game; the invented TB / TC / TF line through the 6.8 mount (muzzle_devices.py: the
+  calibre has cans only, its flash hider is part of the model); cheek pad review (their stocks have none); Workshop
+  page previews, loot pages, changenotes, mod.info (release work).
+
+## M250 and M250A1 (Post-93, 2026-12-14; modelled and wired the same day; models approved by the user that day, not played)
+
+User, 2026-12-14: "For m7 and m250 variants, let's implement the four of them" (M7, M8, M250, M250A1; TODO section 8).
+SIG's LMG-6.8: the Army's M250 (type classified May 2025) and the M250A1 shown at AUSA in October 2026 (not adopted
+yet). Models, textures, points and sheets only; the wiring is the parent session's.
+- **Files**: `scripts/post93/build_m250.py` (`-- --samples 8 --only m250|m250a1|box` while iterating: one gun about
+  90 s; writes `GunsOfTienPost93_M250.fbx`, `_M250A1.fbx` (nodes `<GUN>_BODY`, `_BOLT` = the left charging handle,
+  `_COVER`, `_BIPOD_FOLDED`, `_BIPOD_DEPLOYED`, `_STOCK`), `_M250_box.fbx` (`68x51Box100_M250`, `68x51Box50_M250`,
+  `68x51_M250_1..9`), `M250.png` / `M250A1.png` 1024, `68x51Box_M250.png` 256, `m250_points.json`),
+  `render_m250.py -- ABS_DIR [M250|M250A1] [open] [folded] [out|in] [fired] [beltN] [box50|nobox] [sides]`,
+  `m250_compare.py` (photo over render, one window, 10 mm grid), `photo_edges.py` keys `m250`, `xm250`, `m250a1`;
+  coverage `docs/m250_coverage.md`; sheets `docs/post93_m250_passes.png`, `docs/post93_m250_preview.png`; overlays
+  `references/m250/passes/`, grids `references/m250/grids/`.
+- **References and scale**: the measuring photo A1 = the Army's right-side photo of the fielded gun (Commons
+  "File:M250 Automatic Rifle.jpg", public domain), turned 5.8 degrees level (`references/m250/a1_level.png`):
+  **3.42 px a mm from 8 pitches of the forearm's top rail**; the receiver's rivets then stand 40.0 and 30.2 mm apart,
+  the same as on the level 2022 photo (1.202 px a mm from its own rail), and the gun reads 935 mm bare and 1068 with
+  its can against the published 933 / 1,064. Frame: L back from the forearm's nose at the bore, H up, bore H 100.
+  The M250A1 has no level photo: TWZ's show photo was **rectified into A1's frame by a homography through 14
+  receiver rivets** (`t1_rectified.png`; the receiver is the same part, so its rivets are control points with known
+  L, H). Only the right side's plane is true there; parts on the gun's middle read about 7 mm off at the nose.
+  A studio photo can hide a tilt: A1's rails looked to run at three different angles until the rivet rows were
+  measured (both 5.7-6.0 degrees): measure a row of like features before calling a photo perspective.
+- **What the two differ in** (built): the M250A1's barrel is shorter (hider tip L -157 against -218; the photo gives
+  61 mm, the published 406 / 330 mm barrels 76), it has the **barrel handle** (a collar on the barrel in the forearm's
+  window, the ribbed grip lying along the top cover's right shoulder; `carry_handle` point), a short rail stub on the
+  gas block, a **side rail** on each side of the forearm in place of the slanted cuts and M-LOK row, black **tripod lug
+  blocks** under the forearm and the receiver's front, a **longer trigger guard** (window 54 mm against 39), a
+  **Magpul carbine stock on a round tube** (photographed 78 mm out) and a bipod with round ribbed legs.
+- **The feed cover opens sideways**: hinged on a rod along the gun's RIGHT side (TWZ's "top look" photo shows it
+  standing up over the right side). `<GUN>_COVER`'s origin is on that rod; `cover_open` = rotate [0, -100, 0] (about
+  the gun's long axis). Checked in `render_m250.py ... open`.
+- **Not on the model on purpose**: the riser under A1's XM157 (an optic's spacer: the 2022 photo and the open-cover
+  photo have the rail straight on the cover); the sling. (Back-up sights were left off at first, A1 and T1 show
+  none: wrong, see "Iron sights" in the M7 section. Only B1 has them, both folded, bases 27 mm long: the rear's
+  30-57 mm ahead of the rear rail's rear end, the front's 15-42 behind the forearm rail's front end; B1's own L is
+  30 / 67 mm off this frame at the two rails, so they are placed from the rail ends.)
+- **Estimates, named**: every width (receiver and forearm 56 mm, trigger housing 34, grip 30, stock 40, pouch 76: by
+  eye off two 3/4 photos, no top view exists); the M250's flash hider (under its can on every photo: the M250A1's
+  bare one); the charging handle's place (left, L 300-338 at H 72) and its 110 mm pull; the M250 stock's travel
+  (60 mm) and tube; the bipod legs' 19 degree splay; the 50-round pouch (the 100's with half the depth: no photo of
+  one); the M250A1's left side (mirrored); the M250A1's lengths ahead of the nose (rectified photo, about 8 mm).
+- **Suppressor** (not modelled: a part for the wiring): on A1 the SLX can is 183 mm long (L -168 to -351), 43.6 mm
+  across, the black collar its rear 50 mm; `canon` is the hider's shoulder 3 mm inside the can's rear face.
+- **Passes** (each listed its weakness class first; M250, with the M250A1 built on it from pass 3):
+  0 first build. 1 **reference matching**: the grip module's block ahead of the grip and its curved top under the
+  housing, the nose by column, the forearm's window as A1 has it, the slanted cuts leaning the wrong way, texture
+  512 to 1024 (slots read as blocks). 2 **trigger and guard** at 8 px a mm: the guard was a thin strap; it is part
+  of the housing, its front strut a wedge 10 mm thick at the top, the window an oval (superellipse through the rows'
+  edges), the blade an even arc. 3 **stock, hanger, pouch**: the stock's sunk frame, the hanger's two depths and
+  the latch bar from L 301 to 236, the pouch as a fabric body with the rigid black lid standing out of it. 4
+  **slits** (`gap_scan.py` on five states, `openings.py`): stock against the rear plate, bipod head into the
+  handguard, hanger against the lid, the regulator's end rebuilt as the flat lug with its hole where the photo has
+  it (L -116.5; `openings.py` flagged the first ring as "not background"), the bipod rebuilt as box legs on a yoke.
+  5 **slits left over and the left side**: the folded legs up against the handguard, the M250A1's latch lever and
+  pad, the feed tray's lip under the mouth. Left as real openings: the hider's prongs, the space behind the hanger
+  (belt rounds 8 and 9 show through it), the trigger clear of the guard, the sling slots, the regulator lug's hole,
+  the gap between barrel and gas tube, the wedge over the folded legs' root where the handguard's underside rises.
+- **Weak still**: the receiver's sides are flat (the real ones have ribs and sunk panels: only the seam, the slot
+  band and the rivets are painted); every forearm slot is painted, none cut; the bipod heads are blocks; the
+  cover's left side and the whole left of the M250A1 have no level photo; the rounds' links are a band and a tab; no
+  maker's marks.
+- **Wired** (2026-12-14, `gen_post93_guns.py m250()`: models_m250.txt, items_m250.txt, fixing_m250.txt, names;
+  `shared/GunsOfTienPost93/M250.lua`; Loot.lua, HotBrass.lua (the M249's values), Tooltips.lua; `make_m250_icon.py`):
+  on GoM's M60 pattern as the main mod's PKM. Pouches `68x51Box100_M250` / `68x51Box50_M250` as the Clip (profile
+  "6.8x51mm M250", the 6.8 link through Post-93's BeltLinks.lua), GoM's Bullet_1..9 drawn with `68x51_M250_1..9` at
+  `belt`, GoM's "m60_lmg" reload with the pouch in the off hand (GoM's M60 box's hand point moved onto it,
+  `prop2_moved`), `<GUN>_BOLT` on GoM's bolt swap, FoldingBipod, the stock on FoldingStock (found pushed in; out:
+  the HK417's +8 Hit / -3 Aiming), Auto / Single at 800 rpm. **The feed cover is one hidden part, `M250_Feed_Cover`,
+  drawn shut**: `cover_open` is not used (GoM's M60 reload has no cover step for it; the M249's clips are that gun's).
+  Hidden rails for GoM's optics (top), foregrips (the flat M-LOK underside), lights and lasers; none of GoM's bipods.
+  The 6.8x51mm mount and both cans (M7.lua). Stats and their derivation: the comment over `M250_GUNS` (GoM's M60
+  scaled: 1.5-1.9 / 1.5-1.8, Hit 24, Aimingtime 62 / 58, weights 4.2 / 3.9, the A1's a guess). Loot: army zombies
+  and GoM's heavy weapon storage, with a box of links while Belt-Fed Guns Need Links is on.
+- **fit_audit.py after wiring**: the pouch hung 4.6 mm clear (BOX_O raised 5 mm), lights sank 5 mm and lasers 3-5
+  (moved out); it flags every optic as floating 12 mm because the top rail is on the cover, which is a part and
+  not the body: a false alarm (the scope point is 0.7 mm over the teeth).
+- **Pouches rebuilt** (2026-12-14, user: "i don't agree with the models of the M250 mags. You'll need to get several
+  angles of it"; `build_pouch`, docs/m250_coverage.md "The pouch", sheet docs/post93_m250_pouch.png): hung ACROSS the
+  gun, 96 along x 105 deep x 172 across (the 50: 80 x 72 x 158), the belt leaving at the left end between two black
+  plates, the sleeve and spring tongue on that end, the X flap, the front strap and snap, a handle down the right
+  end, the screwed black top plate and its T block 2 mm up into the hanger (BOX_O H 20). The belt's lower rounds now
+  run out to the mouth (`BELT`, x 36.5 to 72.5). The first build (a 76 x 101 brick under a black lid) was a guess
+  from A1 alone. Lesson: a soft part needs its own photo sweep, not the gun's.
+- **Pouch shut under the hanger, belt plumb, feed 25 mm forward** (2026-12-14, user on the rebuilt pouch: "the
+  bullets don't even go in the pouch", then on a SIG sheet of the three guns: "I don't like the M250 alignment with
+  its mag and belt feed"). Three misreadings, all from taking A1 alone: (1) A1's pouch is EMPTY and OPEN, its fabric
+  folded down to H -20 round a black stiffener standing to H +18; built that way it hung 40 mm under the hanger on
+  a black tower. Now `POUCH_TOP` = 18 (the hanger's underside is 19.5), the 100 is 96 along x 143 deep x 172 across
+  (bottom at A1's H -125), the 50 is 90 x 72 x 172 (A2 and the sheet's M250A1: about 1.25 along to 1 deep); 172
+  across holds 11 rounds a layer, so 100 / 50 fit. (2) `BELT_L` was 285-357; A1's right flank has the links' window
+  at L 285-335 and a link sits 14-35 mm from the base, so the tray's rounds lie at L 260-332, over the hanger and
+  the pouch (L 240-335). The tray lip and the painted feed mouth moved with it. (3) The belt ran out sideways to the
+  pouch's far left end, 21 mm a round. A2 has seven rounds a link apart, plumb beside the left wall, into the
+  pouch's top with a black guide plate outboard: `BELT` = one round on the tray and eight down the wall 14.7 mm
+  apart (x 36.5-40), the last half in the mouth (`MOUTH_X`, a black frame in the top plate, the guide plate 22 mm
+  high). The two end plates, the T block and the rear gusset are gone. fit_audit's "gap 5.3" for the pouch is its
+  vertex sampling (the top plate has no vertices under the hanger; they overlap 0.3 mm). Lesson: an accessory on a
+  photo may be empty, open or turned round; read it with the photo that shows it in use.
+- **Not done**: a start in game (the belt against the pouch, the M60 reload's hands on this gun, the bipod on a
+  wall); the cover opening in the reload; the invented muzzle line; release previews and loot pages.
 
 ## Saiga-12K (Post-93, 2026-12-10; five remodel passes, wired the same day; not played, model not approved yet)
 
@@ -6384,11 +6608,24 @@ taken: PPS-43, CZ 52, PPD-40; PB, CZ 82 / P-64 / PA-63). All four predate 1993: 
   has GoM, Gunworks, Ammo Maker and Hot Brass on disk, `check_refs.py`, `gom_data.py`, `gen_scripts.py`'s GoM
   copies and the loot pages cannot run here.
 
-## Firearm crits per target (42.22.2, built 2026-11-11, not played)
+## Firearm crits per target (42.22.2, built 2026-11-11, not played; 42.23 rework 2026-12-14)
 
 User, 2026-11-11: "Crit rework" with three choices (default: no change from 42.22.2; old: per target; enhanced: per
 target, "trigger pull crit will influence the crit per target ... Kind of like DnD"), the enhanced weight as a second
 sandbox option. `shared/GunsOfTien/FirearmCrits.lua` (its header has the Java trace).
+- **42.23 (traced in 42.23.0-RC4, 2026-12-14; same day the user asked for the crit option to follow the minimum
+  damage rework)**: `processHit` (~2928) rolls per target again for a local wielder (client's own player, single
+  player), before `resolveHitReaction`, the first target included, without the NoCriticals test; the server never
+  calls `processHit`, so MP hits on players and animals stay per shot. So 42.23's rule is 42.21's. Labels moved so
+  the default is 42.23's rule: value 2 (per target) is now "Default" and the default, value 1 (per shot) "Old";
+  values kept their meaning, so a server keeps its rule under the new name (forum.txt says so). Same result on
+  both builds: where the game rolls per target (42.23, not a server), rules 1 and 3 and NoCriticals guns force that
+  roll to the trigger pull with the gun's crit chance at +/- 10000 from `OnWeaponSwingHitPoint` to the next tick
+  (`IsoPlayer.calculateCritChance` adds `getCriticalChance` and clamps nothing; put back unconditionally, which
+  leaves Tien's Skill Mastery's own +crit change undone cleanly: it restores only a value still its own); rule 2
+  leaves it alone and skips our step-2 roll there. Rule 3's later targets now take their head reaction from the
+  pull on 42.23 (from the previous target's roll on 42.22). `Crits.gameRollsPerTarget` reads the build once
+  (`getGameVersion():getInt() >= 42023000`).
 - 42.22 dropped 42.21's per-target firearm crit re-roll (`CombatManager.processHit` under hit reaction SHOT, and
   `IsoPlayer.hitConsequences`), leaving the one `pressedAttack` roll per trigger pull, so pellets and pierced targets
   crit all together or not at all. Per target the flag sets the head hit reaction for a target not under the reticle
@@ -6408,7 +6645,7 @@ sandbox option. `shared/GunsOfTien/FirearmCrits.lua` (its header has the Java tr
   `getCriticalChance()` for the shot at `OnWeaponSwingHitPoint`, which `calculateCritChance` reads for Old /
   Enhanced's later targets. Its melee crit reroll is per swing; 42.22 did not change melee.
 
-## Minimum firearm damage (42.22.2, built 2026-11-11, not played)
+## Minimum firearm damage (42.22.2, built 2026-11-11, not played; 42.23 rework 2026-12-14)
 
 User, 2026-11-11: instead of a minimum hit chance, "the minimum firearm % damage. So when the zombie staggers, it will
 still hit the minimum percentage damage ... basically it's like a clamp on the final damage"; tooltip to say that 100
@@ -6433,6 +6670,20 @@ equals 42.21 and that 42.21's behaviour was a bug. Sandbox `FirearmMinimumDamage
 - Players and animals: an MP client never rolls them (server), so they keep 42.22's rule. Single player rolls them
   here: a failed roll misses again (`setAvoidDamage`, consumed by `Hit` after the event; blood and sound already
   played) under Zombies only, or does 0 under All types. Vehicles (drive-by penalties) and Disabled are left alone.
+- **42.23 (traced in 42.23.0-RC4, 2026-12-14; reworked the same day, user: "the new defaults would be the same default
+  as B42.23 behaviour")**: `getHitData` (~681-693) sets a new `HitData.isMiss` on a failed roll and leaves
+  `ignoreDamage` alone, so a failed roll on a zombie does full damage again (crit included); `isMiss` only stops the
+  Aiming XP (`attackCollisionCheck` ~1157, server `Hit.process` ~218) and, for players and animals (server-rolled in
+  MP), the whole hit (`Hit.process` ~149); in single player a failed roll on them under All types is a full hit. The
+  statistic is still "Bullets Damage Ignored" (maybe an RC bug). The option is now one rule on both builds: share x
+  the whole landed hit (crit no longer divided out), 100 = 42.23's rule, 0 = 42.22's; default 100. The file does
+  nothing where the share is the build's own rule (`Fire.fullDamageBuild`: `getCore():getGameVersion():getInt() >=
+  42023000`, 42.23 at 100, 42.22 at 0); otherwise it takes the roll over as above (42.23 at 0 scales failed rolls to
+  nothing; 42.22 at 100 never rolls zombies). Single player players and animals get their build's rule back. XP
+  differs by build only where vanilla's does: the file's forced landings give XP, 42.23's own failed rolls none.
+  The key was renamed `FirearmMinimumDamage2` (user: "rename the option key"), so every server starts at 100 again,
+  custom values included (the old key is dropped from `<server>_SandboxVars.lua` on the next start, see Zomboid Fixes'
+  CLAUDE.md "Mod conventions"); forum.txt and the change notes tell admins. Translation keys keep the old name.
 
 ## Combat mechanics that matter here (42.21 Java, traced 2026-10-14; decompiles in the session scratchpad)
 

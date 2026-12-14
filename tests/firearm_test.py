@@ -4,13 +4,16 @@
   hand from the 42.22.2 Java (a Hunting Rifle: hit chance 50, +4 per Aiming level, with the x8 scope's 15-22 tiles
   and with iron sights' 2-10, settled and with 40 aim delay; combat config defaults), plus the penalties it adds.
 - Minimum damage: the shot's minimum hit chance is 100 while it runs and back on the next tick; a failed roll on a
-  zombie scales the weapon damage multipliers to the share (divided by the crit multiplier on a crit) for that one
-  hit; 100 % never rolls zombies; 0 % or "Firearms Use Damage Chance" Disabled do nothing; in single player a failed
-  roll on a player or animal misses (Zombies only) or does no damage (All types); an MP client leaves them alone.
-- Crits: Default / Old / Enhanced per-target rates on 9-pellet shots.
+  zombie scales the weapon damage multipliers to the share (crit included) for that one hit; the build's own rule
+  (0 % on 42.22, 100 % on 42.23) or "Firearms Use Damage Chance" Disabled do nothing; 100 % on 42.22 never rolls
+  zombies; 0 % on 42.23 scales failed rolls to nothing; in single player a failed roll on a player or animal misses
+  (Zombies only) or does no damage (All types, 42.22) or a full hit (All types, 42.23); an MP client leaves them alone.
+- Crits: per shot / per target / led per-target rates on 9-pellet shots (42.22); on 42.23 the game's own per-target
+  roll is forced to the pull for per shot and led (crit chance +/- 10000 for the shot, back on the next tick) and left
+  alone, with no reroll of ours, for per target; the default rule is per target.
 
 Setup once: py -m pip install --target tests/.lupa lupa      Run: py tests/firearm_test.py
-Breaks (each should print FAILED): nopointblank, nocritdivide, nominrestore."""
+Breaks (each should print FAILED): nopointblank, nobuildcheck, nominrestore."""
 import sys
 from pathlib import Path
 
@@ -26,8 +29,8 @@ crits = (LUA / 'FirearmCrits.lua').read_bytes().decode('utf-8').replace('\r\n', 
 m = sys.argv[1] if len(sys.argv) > 1 else ''
 if m == 'nopointblank':
     dmg = dmg.replace('chance = chance / (base * 1.1)', '')
-if m == 'nocritdivide':
-    dmg = dmg.replace('factor = factor / math.max(2, weapon:getCriticalDamageMultiplier())', '')
+if m == 'nobuildcheck':
+    dmg = dmg.replace('share == (full and 1 or 0)', 'share <= 0')
 if m == 'nominrestore':
     dmg = dmg.replace('getCombatConfig():set(CombatConfigKey.MINIMUM_TO_HIT_CHANCE, shot.minimum)', '')
 
@@ -126,6 +129,9 @@ end
 SandboxVars = { GunsOfTien = {}, FirearmUseDamageChance = 2, FirearmWeatherMultiplier = 1, FirearmMoodleMultiplier = 1,
     FirearmHeadGearEffect = true }
 
+local buildInt = 42022002
+function getCore() return { getGameVersion = function() return { getInt = function() return buildInt end } end } end
+
 local square = { outside = false, light = 1 }
 function square.isOutside() return square.outside end
 function square.getLightLevel() return square.light end
@@ -163,6 +169,9 @@ local function newGun(base, mn, mx)
     function w.getActiveSight() return nil end
     function w.getLowLightBonus() return 0 end
     function w.getCriticalDamageMultiplier() return 5 end
+    w.critChance = 20
+    function w.getCriticalChance() return w.critChance end
+    function w.setCriticalChance(_, v) w.critChance = v end
     function w.hasTag() return false end
     return w
 end
@@ -220,7 +229,7 @@ square.outside, climate.fog = false, 0
 -- minimum damage during a shot ----------------------------------------------------------------------------
 local function shoot(share, targets, opts)
     opts = opts or {}
-    SandboxVars.GunsOfTien.FirearmMinimumDamage = share
+    SandboxVars.GunsOfTien.FirearmMinimumDamage2 = share
     local shooter, gun = opts.shooter or newPlayer(), opts.gun or newGun(50, 15, 22)
     shooter.crit = opts.crit or false
     fire("OnWeaponSwingHitPoint", shooter, gun)
@@ -261,16 +270,17 @@ for i = 1, 300 do
 end
 check("nextHitUnscaled", twoOk)
 
--- a crit divides its multiplier out
+-- a crit keeps its multiplier: the share is of the whole hit
 local critOk, critSeen = true, 0
 for i = 1, 500 do
     local s = shoot(50, { far }, { crit = true })[1]
     if math.abs(s.base - 0.3) > 1e-9 then
         critSeen = critSeen + 1
-        if math.abs(s.base - 0.3 * 0.5 / 5) > 1e-9 then critOk = false end
+        if math.abs(s.base - 0.3 * 0.5) > 1e-9 then critOk = false end
     end
 end
-check("critMultiplierDividedOut", critOk and critSeen > 0)
+check("critScaledByShareOnly", critOk and critSeen > 0)
+check("buildReadOnce", Fire.fullDamageBuild() == false)
 
 local all = true
 for i = 1, 300 do
@@ -280,7 +290,45 @@ end
 check("hundredLandsEverything", all)
 
 local off = shoot(0, { far })[1]
-check("zeroDoesNothing", off.min == 5 and off.base == 0.3)
+check("zeroDoesNothing42_22", off.min == 5 and off.base == 0.3)
+SandboxVars.GunsOfTien.FirearmMinimumDamage2 = nil
+check("defaultIsHundred", Fire.share() == 1)
+
+-- 42.23: a failed roll does full damage by itself
+Fire.fullDamage = nil
+buildInt = 42023000
+check("build42_23Seen", Fire.fullDamageBuild() == true)
+local same = shoot(100, { far })[1]
+check("hundredDoesNothing42_23", same.min == 5 and same.base == 0.3)
+local zeroFails, zeroOk = 0, true
+for i = 1, 2000 do
+    local s = shoot(0, { far })[1]
+    if s.min ~= 100 then zeroOk = false end
+    if s.base ~= 0.3 then
+        zeroFails = zeroFails + 1
+        if s.base ~= 0 or s.inc ~= 0 then zeroOk = false end
+    end
+end
+check("zeroScalesFailsToNothing42_23", zeroOk and math.abs(zeroFails / 2000 - 0.94) < 0.03)
+local deer23 = newZombie(30)
+deer23.classes = { IsoPlayer = true, IsoAnimal = true, IsoGameCharacter = true }
+function deer23.getVehicle() return nil end
+function deer23.isSprinting() return false end
+function deer23.isRunning() return false end
+function deer23.isPlayerMoving() return false end
+SandboxVars.FirearmUseDamageChance = 3
+local fullHits = true
+for i = 1, 300 do
+    local s = shoot(50, { deer23 })[1]
+    if s.avoid or s.base ~= 0.3 then fullHits = false end
+end
+check("spAnimalAllTypesFullHit42_23", fullHits)
+SandboxVars.FirearmUseDamageChance = 2
+local missed23 = 0
+for i = 1, 500 do if shoot(50, { deer23 })[1].avoid then missed23 = missed23 + 1 end end
+check("spAnimalFailMisses42_23", missed23 > 400)
+Fire.fullDamage = nil
+buildInt = 42022002
 SandboxVars.FirearmUseDamageChance = 1
 local dis = shoot(50, { far })[1]
 check("disabledDoesNothing", dis.min == 5 and dis.base == 0.3)
@@ -325,7 +373,7 @@ check("serverDoesNothing", shoot(50, { far })[1].min == 5)
 server = false
 
 -- crits: Default / Old / Enhanced on 9-pellet shots
-SandboxVars.GunsOfTien.FirearmMinimumDamage = 0
+SandboxVars.GunsOfTien.FirearmMinimumDamage2 = 0
 local function critRates(rule, lead)
     SandboxVars.GunsOfTien.FirearmCritRule, SandboxVars.GunsOfTien.FirearmCritLead = rule, lead
     local p, w, z = newPlayer(), newGun(50, 15, 22), newZombie(5)
@@ -348,11 +396,44 @@ local function critRates(rule, lead)
     return 100 * later / (8 * N), 100 * laterPull / nPull, 100 * laterNo / nNo
 end
 local a, b, c = critRates(1, 50)
-check("critDefaultAllOrNone", b == 100 and c == 0)
+check("critPerShotAllOrNone", b == 100 and c == 0)
 a, b, c = critRates(2, 50)
-check("critOldIndependent", math.abs(b - 30) < 1.5 and math.abs(c - 30) < 1.5)
+check("critPerTargetIndependent", math.abs(b - 30) < 1.5 and math.abs(c - 30) < 1.5)
 a, b, c = critRates(3, 50)
 check("critEnhancedLed", math.abs(b - 65) < 1.5 and math.abs(c - 15) < 1.5 and math.abs(a - 30) < 1.5)
+
+local Crits = GunsOfTien_FirearmCrits
+SandboxVars.GunsOfTien.FirearmCritRule = nil
+check("critDefaultIsPerTarget", Crits.rule() == Crits.RULE_PER_TARGET)
+
+-- 42.23: the game rolls each target in processHit; ours forces or leaves that roll
+Crits.perTargetBuild = nil
+buildInt = 42023000
+local function shot23(rule, pull)
+    SandboxVars.GunsOfTien.FirearmCritRule, SandboxVars.GunsOfTien.FirearmCritLead = rule, 50
+    local p, w, z = newPlayer(), newGun(50, 15, 22), newZombie(5)
+    p.crit = pull
+    fire("OnWeaponSwingHitPoint", p, w)
+    local during = w.critChance
+    p.crit = not pull                      -- the game's own reroll for the first target
+    fire("OnWeaponHitCharacter", p, z, w, 1)
+    local firstCrit = p.crit
+    fire("OnTick")
+    return during, firstCrit, w.critChance
+end
+local d1, f1, a1 = shot23(1, true)
+local d1n, f1n, a1n = shot23(1, false)
+check("perShotForced42_23", d1 == 10000 and d1n == -10000 and a1 == 20 and a1n == 20 and f1 == false and f1n == true)
+local d2, f2, a2 = shot23(2, true)
+check("perTargetLeftToGame42_23", d2 == 20 and f2 == false and a2 == 20)
+local d3, f3, a3 = shot23(3, true)
+check("ledForcedFirstKeepsPull42_23", d3 == 10000 and f3 == true and a3 == 20)
+server = true
+local d1s = shot23(1, true)
+check("serverNotForced42_23", d1s == 20)
+server = false
+Crits.perTargetBuild = nil
+buildInt = 42022002
 
 return table.concat(out, "\n")
 ''')

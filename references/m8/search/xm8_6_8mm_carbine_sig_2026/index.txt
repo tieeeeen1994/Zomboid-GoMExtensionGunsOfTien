@@ -1,0 +1,20 @@
+# bing: XM8 6.8mm carbine SIG 2026
+01.png	1200x675	https://cdn.sanity.io/images/1sxbvyx9/production/db05289a65184aa9424bbbbb11d20dabd0cb8119-2048x1152.png?w=1200&q=85&fit=crop&auto=format
+02.jpg	1920x1280	https://www.armyrecognition.com/images/stories/news/2026/april/U.S._Army_Takes_Delivery_of_First_XM8_Carbine_6.8mm_for_Close-Combat_Speed_and_Lethality_1920_002.jpg
+03.jpg	1523x1080	https://taskandpurpose.com/wp-content/uploads/2026/03/NGSW-Weapons.jpg?strip=all&quality=85&w=1523
+04.jpg	1536x899	https://admin.spartanat.com/storage/Jfm02dUcUVY4ZdMmnDdZbKIIx3SqIyv46NCjt3M4.jpg
+05.jpg	1920x1080	https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1Z4QCb.img?w=1920&h=1080&m=4&q=86
+06.jpg	1019x573	https://img.scoop.it/c7lBrqA5ptUS27htiXcOAYXXXL4j3HpexhjNOf_P3YmryPKwJ94QGRtDb3Sbc6KY
+07.jpg	800x533	https://bna.1cdn.vn/2026/03/20/img_e341817e.jpg
+08.jpg	720x398	https://cdn-fastly.thefirearmblog.com/media/2026/03/20/15011/army-testing-shorter-lighter-xm8-carbine.jpg?size=720x845&nocrop=1
+09.jpg	1200x685	https://defence-blog.com/wp-content/uploads/2026/04/DB_image_141.jpg
+10.jpg	1920x1080	https://media.sketchfab.com/models/84e33e4bedc14f56998cac4401a37d2d/thumbnails/134800f72953483ba7bcc9452e862a64/62dcdd55c1b94b7c97901b6aba42f508.jpeg
+11.jpg	500x332	https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/XM8Compact.jpg/500px-XM8Compact.jpg
+12.jpg	1200x768	https://clarksvillenow.sagacom.com/wp-content/blogs.dir/43/files/2023/10/230925-A-VK873-1031-1200x768.jpg
+13.jpg	338x358	https://itea-cdn.qq.com/file/tgl/20170501/tmp.9b625d51e1894956b40964ac855c60fb.003.1493643723.08afb02f0644518f294dec9ed3cf3dd2.jpeg
+14.webp	1315x740	https://ugcmods.bethesda.net/image/eyJidWNrZXQiOiJ1Z2Ntb2RzLmJldGhlc2RhLm5ldCIsImtleSI6InB1YmxpYy9jb250ZW50L0ZBTExPVVQ0LzcxNDg2NC9DTEFTU0lGSUNBVElPTl9DT1ZFUl9JTUFHRS9HYnBfTFJXLVlqazZGN1FQS3J6V1pRPT0vMTY1ODE5OTUzNzYzMS5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnt9fSwib3V0cHV0Rm9ybWF0Ijoid2VicCJ9
+15.jpg	1920x1080	https://img2.cgtrader.com/items/4520714/85a1eb4d3f/xm8-rifle-3d-model-85a1eb4d3f.jpg
+16.jpg	750x470	https://www.timesofdefence.com.tr/wp-content/uploads/2026/10/defence-160.jpg
+17.jpg	2000x1415	https://www.sigsauer.com/media/wysiwyg/NGSW_XM5-XM250-V1.jpg
+18.webp	1000x567	https://fotografias.larazon.es/clipping/cmsimages01/2023/10/06/82A9F122-1430-4E2A-9585-8529789FC922/mcx-spear_58.jpg?crop=656,372,x3,y0&width=1000&height=567&optimize=high&format=webply
+19.jpg	1000x558	https://www.ammoland.com/wp-content/uploads/2022/04/SIG-Sauer-MCX-SPEAR-Rifle.jpg

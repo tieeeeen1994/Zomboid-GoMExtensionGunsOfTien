@@ -23,11 +23,29 @@
       So this file runs on both: a client for its local players' zombie hits, the server for player and animal
       targets, single player for everything.
 
-    Rules (FirearmCritRule, labelled Default / Old / Enhanced): 1 = Build 42.22 (nothing done), 2 = one roll per
-    target at `calculateCritChance(target)` as 42.21, 3 = per target but led by the trigger-pull roll: with lead k
-    (FirearmCritLead / 100) and the target's
+    What changed again in Build 42.23 (traced in 42.23.0-RC4, 2026-12-14): `processHit` (~2928) rolls per target
+    again, `setCriticalHit(Rand.Next(100) < calculateCritChance(target))` for a SHOT hit reaction when the wielder
+    `isLocal()` (a client's own player, single player), before `resolveHitReaction`, the first target included, and
+    without the NoCriticals test `isCriticalHit` makes. So a client's zombie hits and every single player hit roll
+    per target as in 42.21; the server still sets one crit for a batch (it never calls `processHit`: `Hit.process`
+    ~158 only off the server), so MP hits on players and animals stay per shot.
+
+    Rules (FirearmCritRule; values keep their meaning, labels and default moved 2026-12-14 so that the default is the
+    42.23 rule, user: "the new defaults would be the same default as B42.23 behaviour"): 1 "Old" = one roll per
+    shot (42.22's rule), 2 "Default" = one roll per target at `calculateCritChance(target)` (42.21's and 42.23's), 3
+    "Enhanced" = per target but led by the trigger-pull roll: with lead k (FirearmCritLead / 100) and the target's
     chance p, a crit pull gives p + (1 - p) k, no crit p (1 - k). The average stays p for any k; k = 0 is rule 2,
     k = 1 is rule 1. Weapons tagged NoCriticals never crit (as `isCriticalHit`).
+    The same result on both builds:
+    - Where the build itself rolls per target (42.23's `processHit`: not on a server), rules 1 and 3 and NoCriticals
+      weapons make its roll give the trigger pull's answer: the gun's crit chance is +/- 10000 from this shot's
+      `OnWeaponSwingHitPoint` to the next tick (`calculateCritChance` adds the weapon's `getCriticalChance` and
+      clamps nothing), so every target's head reaction follows the pull, as 42.22's did for the first target. Rule 2
+      leaves that roll alone there. The weapon's own value is put back unconditionally on the next tick: Tien's
+      Skill Mastery (client file, its handler runs after this shared one) adds its Firearms.Crit on top and puts
+      back only a value still its own, so the two never leave a change behind.
+    - Rule 3's per-target roll in step 2 (and rule 2's where the build rolls per shot: 42.22, a 42.23 server) works
+      as described above; the first target takes the pull back from 42.23's reroll.
     Read live: both options are read at every hit.
 --]]
 
@@ -42,12 +60,20 @@ local function vars()
     return SandboxVars and SandboxVars.GunsOfTien
 end
 
---- The rule chosen in the sandbox (1 when unknown).
+--- The rule chosen in the sandbox (2, the default, when unknown).
 function Crits.rule()
     local v = vars()
     local rule = v and tonumber(v.FirearmCritRule)
-    if rule == Crits.RULE_PER_TARGET or rule == Crits.RULE_LED then return rule end
-    return Crits.RULE_PER_SHOT
+    if rule == Crits.RULE_PER_SHOT or rule == Crits.RULE_LED then return rule end
+    return Crits.RULE_PER_TARGET
+end
+
+--- True where the game rolls a gun's crit per target by itself: Build 42.23 on, off a server.
+function Crits.gameRollsPerTarget()
+    if Crits.perTargetBuild == nil then
+        Crits.perTargetBuild = getCore():getGameVersion():getInt() >= 42023000
+    end
+    return Crits.perTargetBuild and not isServer()
 end
 
 --- How far later targets follow the trigger-pull roll under rule 3, 0..1.
@@ -83,12 +109,35 @@ local function rollsHere(wielder, target)
     return true
 end
 
+-- weapons whose crit chance this shot forced: { { weapon, before } }; put back on the next tick
+local forced = {}
+
+local function unforce()
+    for i = #forced, 1, -1 do
+        forced[i].weapon:setCriticalChance(forced[i].before)
+        forced[i] = nil
+    end
+end
+
 local function onSwingHitPoint(owner, weapon)
     if not (owner and weapon and instanceof(owner, "IsoPlayer") and instanceof(weapon, "HandWeapon")) then return end
     if not weapon:isAimedFirearm() then return end
     if isClient() and not owner:isLocalPlayer() then return end
-    attacks[owner] = { weapon = weapon, pull = owner:isCriticalHit(), hits = 0 }
+    local pull = owner:isCriticalHit()
+    attacks[owner] = { weapon = weapon, pull = pull, hits = 0 }
     pending = true
+
+    -- 42.23's own per-target roll made to give the pull's answer (see the header)
+    if Crits.gameRollsPerTarget() then
+        local noCrit = weapon:hasTag(ItemTag.NO_CRITICALS)
+        if noCrit or Crits.rule() ~= Crits.RULE_PER_TARGET then
+            for _, f in ipairs(forced) do
+                if f.weapon == weapon then return end
+            end
+            forced[#forced + 1] = { weapon = weapon, before = weapon:getCriticalChance() }
+            weapon:setCriticalChance((pull and not noCrit) and 10000 or -10000)
+        end
+    end
 end
 
 local function onWeaponHitCharacter(wielder, target, weapon, damage)
@@ -97,6 +146,7 @@ local function onWeaponHitCharacter(wielder, target, weapon, damage)
     local rule = Crits.rule()
     if rule == Crits.RULE_PER_SHOT then return end
     if not rollsHere(wielder, target) then return end
+    if rule == Crits.RULE_PER_TARGET and Crits.gameRollsPerTarget() then return end   -- 42.23 rolled it
 
     attack.hits = attack.hits + 1
     if attack.hits == 1 then
@@ -113,6 +163,7 @@ end
 
 local function onTick()
     if not pending then return end
+    unforce()
     attacks = {}
     pending = false
 end

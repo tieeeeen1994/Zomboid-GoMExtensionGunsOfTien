@@ -1,0 +1,24 @@
+# bing: XM1184 special purpose 6.8
+01.jpg	1200x772	https://pbs.twimg.com/media/G5HcWeubIAAnXOs.jpg
+02.jpg	1200x606	https://www.twz.com/wp-content/uploads/content-b/message-editor/1553618687690-ct.jpg?strip=all&quality=95
+03.jpg	1500x1000	https://stat.ameba.jp/user_images/20190323/13/meganesalon/9b/c1/j/o1500100014377319059.jpg
+04.jpg	1080x1080	https://static.mercdn.net/item/detail/orig/photos/m95925157880_3.jpg?1738803860
+05.jpg	1080x1080	https://static.mercdn.net/item/detail/orig/photos/m95925157880_1.jpg?1738803860
+06.jpg	1500x1000	https://stat.ameba.jp/user_images/20190323/13/meganesalon/50/e3/j/o1500100014377319081.jpg
+07.jpg	320x320	https://y.zdmimg.com/202110/09/616156bc081712036.jpg_d320.jpg
+08.jpg	768x993	https://www.twz.com/wp-content/uploads/2026/03/xm8-fact-sheet.jpg?w=768&h=994
+09.jpg	1536x525	https://soldiersystems.net/wp-content/uploads/2023/09/img_6034-1536x525.jpg
+10.jpg	1200x800	https://content.osgnetworks.tv/gunsandammo/content/photos/68-tv-lonestar-true-velocity-08-1200x800.jpg
+11.png	370x328	https://cdn11.bigcommerce.com/s-oc22puts7/product_images/uploaded_images/6.8-spc-remington-special-purpose-cartridge-what-you-want-to-know.png
+12.jpg	1200x661	https://www.twz.com/wp-content/uploads/content-b/message-editor/1553618832514-rifle.jpg?strip=all&quality=85
+13.jpg	640x489	http://k.sinaimg.cn/n/sinacn20190729ac/329/w640h489/20190729/45cb-iakuryx7863018.jpg/w700d1q75cms.jpg?by=cms_fixed_width
+14.jpg	2000x700	https://www.sigsauer.com/media/sigsauer/gallery/SPEAR-AMMO-GALLERY-1.jpg
+15.jpg	1200x900	https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/d84caf0e412214fe713ef7b4be85792b5a1a7f3d9ae538bb52e13c24e76881df/i-img1200x900-17867685398405q7p46c28.jpg
+16.jpg	1280x720	https://i.ytimg.com/vi/KNzKBA5_QBE/maxresdefault.jpg
+17.jpg	1280x720	https://i.ytimg.com/vi/U61Hrn1JZWQ/maxresdefault.jpg
+18.png	1280x720	https://blogger.googleusercontent.com/img/a/AVvXsEjzkc1uZspQuMidf00CFLC2Ucbdbu5LVEJXlrZKAIbUS8iHCifmV74soTqteuiDOvbG55V7XUbD8Il0fQ3Sd5gMxfb95EINFG0xRuDUY-yWmvMJBAXspYIlrBnrps7ElMdNLgapEClhvc7HEJVBgjw6PP-zH1Id5iIOXIXc3OBzuGsnHlrsG5Wtza-5dFU
+19.jpg	1024x684	https://www.edrmagazine.eu/wp-content/uploads/2023/07/Rheinmetall-120-mm-munitions.jpg
+20.jpg	320x320	https://y.zdmimg.com/202110/09/616156bc095e57919.jpg_d320.jpg
+21.jpg	800x589	https://media.licdn.com/dms/image/v2/D4E22AQFHKVCXDAh16w/feedshare-shrink_800/B4EZYU6pXtHUAg-/0/1744107641776?e=2147483647&v=beta&t=o_CJ_hI74r1Z23VIs_Da3nP7zSa114ko0tu7hNv94ow
+22.jpg	1200x900	https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0208/user/d84caf0e412214fe713ef7b4be85792b5a1a7f3d9ae538bb52e13c24e76881df/i-img1200x900-17867685446451llvawu25.jpg
+23.jpg	640x480	http://pewpewpew.work/ammo/556nato/dsc84.jpg

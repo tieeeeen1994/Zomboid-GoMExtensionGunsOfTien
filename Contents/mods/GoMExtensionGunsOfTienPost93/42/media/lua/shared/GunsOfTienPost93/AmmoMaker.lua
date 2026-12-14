@@ -36,7 +36,21 @@ local NEW_TYPES = {
     ["127x55PS12A"] = { "127x55", { bulletType = "ammomaker.ammomaker_BulletRifleS" } },
     ["127x55PS12B"] = { "127x55", { bulletType = "ammomaker.ammomaker_BulletRifleLAP" } },
     ["127x55PD12"] = { "127x55", { bulletType = "ammomaker.ammomaker_BulletRifleM", bulletCount = 2 } },
+    -- 6.8x51mm (2026-12-14): Ammo Maker has none, so the plain round is a type of ours too. All four are copies of
+    -- its 762x51NATO (medium rifle bullet, medium bottleneck casing, medium primer: the same case; Ammo Maker has
+    -- no size between its small and medium rifle parts). Powder 76 grains: under the 7.62x51's 86, over the small
+    -- rifle rounds' 50-56 (user, 2026-12-14: smaller than its 7.62 counterpart, bigger than the smaller rounds);
+    -- the hybrid x1.2 as the +P loads (91, under the 7.62x51 +P's 103), the AP on its medium AP bullet, the hunting
+    -- load on the main mod's filed soft point
+    ["68x51"] = { "762x51NATO", { grainsAmount = 76 } },
+    ["68x51Hybrid"] = { "762x51NATO", { grainsAmount = 91 } },
+    ["68x51AP"] = { "762x51NATO", { grainsAmount = 76, bulletType = "ammomaker.ammomaker_BulletRifleMAP" } },
+    ["68x51Hunting"] = { "762x51NATO", { grainsAmount = 76, bulletType = "GunsOfTien.BulletRifleMSP" } },
 }
+
+-- the M250's belt link recipe (scripts/GunsOfTienPost93/recipes_links.txt) sits in Ammo Maker's parts category;
+-- without Ammo Maker it moves to vanilla's Welding, as the main mod's link recipes do
+local LINK_RECIPE = "GunsOfTienPost93_Make68x51_Links"
 
 if type(ammoMakerAmmoData) ~= "table" then
     Events.OnInitGlobalModData.Add(function()
@@ -46,6 +60,8 @@ if type(ammoMakerAmmoData) ~= "table" then
                 GunsOfTien_HideAmmoMakerRecipe(name)
             end
         end
+        local recipe = ScriptManager.instance:getCraftRecipe(LINK_RECIPE)
+        if recipe then recipe:Load(LINK_RECIPE, "{ category = Welding, }") end
     end)
     return
 end
@@ -84,6 +100,10 @@ local MAP = {
     { modId = MOD, itemType = "GunsOfTienPost93.127x55_Bullet_PS12A", ammoType = "127x55PS12A" },
     { modId = MOD, itemType = "GunsOfTienPost93.127x55_Bullet_PS12B", ammoType = "127x55PS12B" },
     { modId = MOD, itemType = "GunsOfTienPost93.127x55_Bullet_PD12", ammoType = "127x55PD12" },
+    { modId = MOD, itemType = "GunsOfTienPost93.68x51_Bullet", ammoType = "68x51" },
+    { modId = MOD, itemType = "GunsOfTienPost93.68x51_Bullet_Hybrid", ammoType = "68x51Hybrid" },
+    { modId = MOD, itemType = "GunsOfTienPost93.68x51_Bullet_AP", ammoType = "68x51AP" },
+    { modId = MOD, itemType = "GunsOfTienPost93.68x51_Bullet_Hunting", ammoType = "68x51Hunting" },
 }
 MAP.gunsOfTienPost93 = true
 

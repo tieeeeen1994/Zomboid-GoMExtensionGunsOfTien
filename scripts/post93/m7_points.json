@@ -1,0 +1,540 @@
+{
+  "M7": {
+    "muzzle": {
+      "offset": [
+        0.0,
+        0.3455,
+        0.0301
+      ],
+      "rotate": [
+        -90.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.3148,
+        0.0301
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "magazine": {
+      "offset": [
+        0.0,
+        0.1176,
+        0.0072
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bolt_fired": {
+      "offset": [
+        0.0,
+        -0.0482,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "charging_handle_open": {
+      "offset": [
+        0.0,
+        -0.0452,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rail_up": {
+      "offset": [
+        0.0,
+        0.0633,
+        0.0578
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "scope": {
+      "offset": [
+        0.0,
+        0.0663,
+        0.0578
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "foregrip": {
+      "offset": [
+        0.0,
+        0.2111,
+        0.0168
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bipod": {
+      "offset": [
+        0.0,
+        0.2774,
+        0.0144
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "light_left": {
+      "offset": [
+        0.0164,
+        0.2653,
+        0.0301
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "laser_right": {
+      "offset": [
+        -0.0161,
+        0.2653,
+        0.0293
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "world": {
+      "offset": [
+        0.0186,
+        0.1206,
+        0.0
+      ],
+      "rotate": [
+        180.0,
+        0.0,
+        180.0
+      ]
+    },
+    "stock": {
+      "offset": [
+        0.0124,
+        -0.0356,
+        0.0301
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "stock_folded": {
+      "offset": [
+        0.0124,
+        -0.0356,
+        0.0301
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        180.0
+      ]
+    }
+  },
+  "M8": {
+    "muzzle": {
+      "offset": [
+        0.0,
+        0.306,
+        0.0301
+      ],
+      "rotate": [
+        -90.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.2753,
+        0.0301
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "magazine": {
+      "offset": [
+        0.0,
+        0.1176,
+        0.0072
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bolt_fired": {
+      "offset": [
+        0.0,
+        -0.0482,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "charging_handle_open": {
+      "offset": [
+        0.0,
+        -0.0452,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rail_up": {
+      "offset": [
+        0.0,
+        0.0633,
+        0.0578
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "scope": {
+      "offset": [
+        0.0,
+        0.0663,
+        0.0578
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "foregrip": {
+      "offset": [
+        0.0,
+        0.1836,
+        0.0169
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "bipod": {
+      "offset": [
+        0.0,
+        0.2499,
+        0.0145
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "light_left": {
+      "offset": [
+        0.0164,
+        0.2379,
+        0.0301
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "laser_right": {
+      "offset": [
+        -0.0161,
+        0.2379,
+        0.0293
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "world": {
+      "offset": [
+        0.0186,
+        0.1206,
+        0.0
+      ],
+      "rotate": [
+        180.0,
+        0.0,
+        180.0
+      ]
+    }
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the pistol grip (photo L 500, H 50)",
+    "magazine": "our 68x51Magazine20_M7 / 68x51Magazine25_M7, origin at the front of the lips",
+    "canon": "the suppressor's rear shoulder on the bore: muzzle parts are drawn over the flash hider from here",
+    "stock": "M7_STOCK, origin at its hinge pin; stock_folded turns it a half turn onto the left side. The M8's stock does not fold: it is part of M8_BODY",
+    "bolt_fired": "<GUN>_BOLT (the carrier in the port) back 80 mm"
+  },
+  "_extras": {
+    "photo_origin_mm": [
+      500.0,
+      50.0
+    ],
+    "bore_mm": 100.0,
+    "k": 0.000603,
+    "stock_pivot_mm": [
+      559.0,
+      100.0
+    ],
+    "hinge_x_mm": 20.5,
+    "mag_origin_mm": [
+      305.0,
+      62.0
+    ],
+    "m8": {
+      "front": 45.5,
+      "canon": 43.5
+    },
+    "photo": {
+      "file": "references/m7/m1_army_left.png",
+      "x0": 411.0,
+      "y0": 113.25,
+      "s": 2.0126,
+      "size": [
+        1867,
+        467
+      ]
+    }
+  },
+  "_bounds": {
+    "M7_BODY": {
+      "min": [
+        -0.0184,
+        -0.0437,
+        -0.0649
+      ],
+      "max": [
+        0.0153,
+        0.3455,
+        0.0745
+      ],
+      "tris": 5504
+    },
+    "M7_BOLT": {
+      "min": [
+        -0.0072,
+        0.0615,
+        0.0266
+      ],
+      "max": [
+        0.0054,
+        0.117,
+        0.0391
+      ],
+      "tris": 64
+    },
+    "M7_STOCK": {
+      "min": [
+        -0.0242,
+        -0.0962,
+        -0.049
+      ],
+      "max": [
+        -0.0005,
+        -0.006,
+        0.0177
+      ],
+      "tris": 1252
+    },
+    "M7_CHARGING_HANDLE": {
+      "min": [
+        -0.0139,
+        -0.0148,
+        0.0488
+      ],
+      "max": [
+        0.0139,
+        0.0362,
+        0.054
+      ],
+      "tris": 156
+    },
+    "M8_BODY": {
+      "min": [
+        -0.0184,
+        -0.1366,
+        -0.0649
+      ],
+      "max": [
+        0.0153,
+        0.306,
+        0.0654
+      ],
+      "tris": 6708
+    },
+    "M8_BOLT": {
+      "min": [
+        -0.0072,
+        0.0615,
+        0.0266
+      ],
+      "max": [
+        0.0054,
+        0.117,
+        0.0391
+      ],
+      "tris": 64
+    },
+    "M8_CHARGING_HANDLE": {
+      "min": [
+        -0.0139,
+        -0.0148,
+        0.0488
+      ],
+      "max": [
+        0.0139,
+        0.0362,
+        0.054
+      ],
+      "tris": 156
+    },
+    "68x51Magazine20_M7": {
+      "min": [
+        -0.0093,
+        -0.0503,
+        -0.0801
+      ],
+      "max": [
+        0.0093,
+        0.0005,
+        0.0043
+      ],
+      "tris": 160
+    },
+    "68x51Magazine25_M7": {
+      "min": [
+        -0.0093,
+        -0.0503,
+        -0.0958
+      ],
+      "max": [
+        0.0093,
+        0.0005,
+        0.0043
+      ],
+      "tris": 160
+    },
+    "68x51_Muzzle_Mount_Device": {
+      "min": [
+        -0.008,
+        -0.0012,
+        -0.0081
+      ],
+      "max": [
+        0.008,
+        0.0042,
+        0.0081
+      ],
+      "tris": 72
+    },
+    "SLX68_Suppressor": {
+      "min": [
+        -0.0129,
+        -0.003,
+        -0.0129
+      ],
+      "max": [
+        0.0129,
+        0.1055,
+        0.0129
+      ],
+      "tris": 398
+    },
+    "SLX68_Suppressor_Short": {
+      "min": [
+        -0.0157,
+        -0.0018,
+        -0.0157
+      ],
+      "max": [
+        0.0157,
+        0.0947,
+        0.0157
+      ],
+      "tris": 398
+    }
+  },
+  "_mag_prop2": {
+    "68x51Magazine20_M7": {
+      "offset": [
+        0.0375,
+        0.0271,
+        -0.0121
+      ],
+      "rotate": [
+        -94.96,
+        23.43,
+        -89.82
+      ]
+    },
+    "68x51Magazine25_M7": {
+      "offset": [
+        0.0401,
+        0.0331,
+        -0.0126
+      ],
+      "rotate": [
+        -94.96,
+        23.43,
+        -89.82
+      ]
+    }
+  }
+}

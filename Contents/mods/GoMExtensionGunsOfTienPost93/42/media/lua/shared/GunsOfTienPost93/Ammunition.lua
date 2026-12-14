@@ -107,6 +107,14 @@ Ammo.RegisterMultipleAmmoFamilies({
         { type = M .. "127x55_Bullet_PS12B", enum = T.BULLET_127x55_PS12B, profile = "GunsOfTienPost93_127x55PS12B" },
         { type = M .. "127x55_Bullet_PD12", enum = T.BULLET_127x55_PD12, profile = "GunsOfTienPost93_127x55PD12" },
     },
+    -- 6.8x51mm, the M7's, M8's and M250s' (2026-12-14): the brass-cased FMJ first (the reload default), then its
+    -- loads; the magazines and belt pouches join where the guns are defined
+    ["6.8x51mm"] = {
+        { type = M .. "68x51_Bullet", enum = T.BULLET_68x51, profile = "GunsOfTienPost93_68x51FMJ" },
+        { type = M .. "68x51_Bullet_Hybrid", enum = T.BULLET_68x51_Hybrid, profile = "GunsOfTienPost93_68x51Hybrid" },
+        { type = M .. "68x51_Bullet_AP", enum = T.BULLET_68x51_AP, profile = "GunsOfTien_RifleAP" },
+        { type = M .. "68x51_Bullet_Hunting", enum = T.BULLET_68x51_Hunting, profile = "GunsOfTien_RifleSoftPoint" },
+    },
 })
 
 local function pierce(targets)
@@ -290,6 +298,26 @@ Ammo.RegisterMultipleAmmoStats({
             function(weapon)
                 weapon:setProjectileSpread(math.max(weapon:getProjectileSpread(), 0.15))
             end,
+            a, b,
+        }
+    end)(),
+    -- 6.8x51mm (2026-12-14). The guns' scripts carry the plain round, SIG's brass-cased 135 gr FMJ (2,750 ft/s):
+    -- two targets as the plain 7.62x51 under Realistic Piercing. The armour piercing load is the main mod's
+    -- GunsOfTien_RifleAP (the M61's: x0.85, 5 targets) and the 150 gr bonded hunting load its
+    -- GunsOfTien_RifleSoftPoint (the .308 soft point's: x1.2, stops in its first target).
+    ["GunsOfTienPost93_68x51FMJ"] = standard(),
+    -- Hybrid: the steel-based case holds 80,000 psi, a 113 gr bullet at 3,200 ft/s against the FMJ's 2,750: the
+    -- main mod's +P numbers (half way to GoM's overpressure: x1.25, wear x0.75), with the flatter flight's reach
+    -- (the .30-30 FTX's x1.15) and a louder shot (x1.15, a guess)
+    ["GunsOfTienPost93_68x51Hybrid"] = (function()
+        local a, b = pierce(2)
+        return {
+            SF.Multiply("MaxDamage", 1.25), SF.Multiply("MinDamage", 1.25),
+            SF.Multiply("CritDmgMultiplier", 1.25),
+            SF.Multiply("CriticalChance", 1.05),
+            SF.Multiply("ConditionLowerChanceOneIn", 0.75),
+            SF.Multiply("MaxRange", 1.15),
+            SF.Multiply("SoundRadius", 1.15), SF.Multiply("SoundVolume", 1.15),
             a, b,
         }
     end)(),

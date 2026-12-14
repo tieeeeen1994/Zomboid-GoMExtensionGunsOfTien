@@ -37,5 +37,16 @@
   "Tooltip_Recipe_Make127x55PS12B": "Assemble 12.7x55mm PS-12B armour piercing round - 2011.",
   "Tooltip_Recipe_Produce127x55PS12B": "Assemble 12.7x55mm PS-12B rounds with reloading press.",
   "Tooltip_Recipe_Make127x55PD12": "Assemble 12.7x55mm PD-12 two-bullet round - 2011.",
-  "Tooltip_Recipe_Produce127x55PD12": "Assemble 12.7x55mm PD-12 rounds with reloading press."
+  "Tooltip_Recipe_Produce127x55PD12": "Assemble 12.7x55mm PD-12 rounds with reloading press.",
+  "Tooltip_Recipe_Make68x51": "Assemble 6.8x51mm full metal jacket round - 2019.",
+  "Tooltip_Recipe_Produce68x51": "Assemble 6.8x51mm rounds with reloading press.",
+  "Tooltip_Recipe_Make68x51Hybrid": "Assemble 6.8x51mm hybrid case high pressure round - 2019.",
+  "Tooltip_Recipe_Produce68x51Hybrid": "Assemble 6.8x51mm Hybrid rounds with reloading press.",
+  "Tooltip_Recipe_Make68x51AP": "Assemble 6.8x51mm armour piercing round.",
+  "Tooltip_Recipe_Produce68x51AP": "Assemble 6.8x51mm AP rounds with reloading press.",
+  "Tooltip_Recipe_Make68x51Hunting": "Assemble 6.8x51mm bonded hunting round - 2020s.",
+  "Tooltip_Recipe_Produce68x51Hunting": "Assemble 6.8x51mm Hunting rounds with reloading press.",
+  "Tooltip_Item_GunsOfTienPost93_68x51_Link": "Holds one round in the M250's belt. Filling its belt pouch takes one link per round. Comes out of the gun with its round's casing when fired.",
+  "Tooltip_Item_GunsOfTienPost93_LinkBox_68x51": "100 links, one M250 belt.",
+  "Tooltip_Recipe_GunsOfTienPost93_Make68x51_Links": "Stamp 44 links out of a small sheet of metal."
 }

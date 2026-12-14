@@ -1,0 +1,10 @@
+module Base {
+    fixing Fix M250 {
+        Require = GunsOfTienPost93.M250,
+        Fixer   = MarzGuns.RepairPack; Aiming=6,
+    }
+    fixing Fix M250A1 {
+        Require = GunsOfTienPost93.M250A1,
+        Fixer   = MarzGuns.RepairPack; Aiming=6,
+    }
+}

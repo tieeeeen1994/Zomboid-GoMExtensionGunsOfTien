@@ -93,6 +93,12 @@
       is closed here.
     - A rack that ended with the gun no longer in the hands kept the flag (the redraw needs the gun held): its
       parts and flag are now set without the redraw.
+
+    Build 42.23 renamed a vanilla sound that guns point at (traced in 42.23.0-RC4, 2026-12-14): DesertEagleUnequip is
+    DesertEagleUnEquip there (generated/items/weapon.txt, sound scripts), and GoM's Desert Eagle and our Desert Eagle
+    Auto name the old one, so on 42.23 holstering them is silent. InventoryItem.getUnequipSound reads the item script
+    live, so on 42.23 every item script that names an old sound gets the new name at each world load (OnLoadMapZones,
+    after the scripts are rebuilt). 42.22 keeps the old names, which are the only ones it has.
 --]]
 
 local ok, Bayonet = pcall(require, "WeaponSystems/Utils/Bayonet")
@@ -129,6 +135,20 @@ local function tagWalkableRecipes()
 end
 
 Events.OnLoadMapZones.Add(tagWalkableRecipes)
+
+local RENAMED_UNEQUIP_SOUNDS_42_23 = { DesertEagleUnequip = "DesertEagleUnEquip" }
+
+local function renameSounds()
+    if getCore():getGameVersion():getInt() < 42023000 then return end
+    local items = getScriptManager():getAllItems()
+    for i = 0, items:size() - 1 do
+        local script = items:get(i)
+        local renamed = RENAMED_UNEQUIP_SOUNDS_42_23[script:getUnequipSound() or ""]
+        if renamed then script:DoParam("UnequipSound = " .. renamed) end
+    end
+end
+
+Events.OnLoadMapZones.Add(renameSounds)
 
 -- Gunworks' lua/shared loads before ours (loadModAfter=SWMG), so its rack wrapper is the one replaced here.
 local okHooks = pcall(require, "WeaponSystems/Hooks/ReloadAnimHooks")

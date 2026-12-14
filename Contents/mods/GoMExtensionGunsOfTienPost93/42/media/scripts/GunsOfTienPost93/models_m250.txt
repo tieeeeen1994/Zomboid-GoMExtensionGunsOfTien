@@ -1,0 +1,267 @@
+module GunsOfTienPost93 {
+
+    model M250 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250|M250_BODY,
+        texture  = weapons/GunsOfTienPost93/M250,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.4637 0.0362, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment box { offset = 0.0000 0.1589 -0.0121, rotate = 0.0000 0.0000 0.0000, }
+        attachment belt { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.4317 0.0362, rotate = 0.0000 0.0000 0.0000, }
+        attachment cover { offset = -0.0176 0.1363 0.0443, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_folded { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_deployed { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.1333 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.1363 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2418 0.0033, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0202 0.2925 0.0365, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0205 0.2925 0.0357, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0000 -0.0465 0.0482, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 -0.0103 0.0482, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model M250_RD {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250|M250_BODY_RD,
+        texture  = weapons/GunsOfTienPost93/M250,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.4637 0.0362, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment box { offset = 0.0000 0.1589 -0.0121, rotate = 0.0000 0.0000 0.0000, }
+        attachment belt { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.4317 0.0362, rotate = 0.0000 0.0000 0.0000, }
+        attachment cover { offset = -0.0176 0.1363 0.0443, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_folded { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_deployed { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.1333 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.1363 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2418 0.0033, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0202 0.2925 0.0365, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0205 0.2925 0.0357, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0000 -0.0465 0.0482, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 -0.0103 0.0482, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model M250_FD {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250|M250_BODY_FD,
+        texture  = weapons/GunsOfTienPost93/M250,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.4637 0.0362, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment box { offset = 0.0000 0.1589 -0.0121, rotate = 0.0000 0.0000 0.0000, }
+        attachment belt { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.4317 0.0362, rotate = 0.0000 0.0000 0.0000, }
+        attachment cover { offset = -0.0176 0.1363 0.0443, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_folded { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_deployed { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.1333 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.1363 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2418 0.0033, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0202 0.2925 0.0365, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0205 0.2925 0.0357, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0000 -0.0465 0.0482, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 -0.0103 0.0482, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model M250_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250|M250_BOLT,
+        texture  = weapons/GunsOfTienPost93/M250,
+        cullFace = None,
+    }
+
+    model M250_COVER {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250|M250_COVER,
+        texture  = weapons/GunsOfTienPost93/M250,
+        cullFace = None,
+    }
+
+    model M250_BIPOD_FOLDED {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250|M250_BIPOD_FOLDED,
+        texture  = weapons/GunsOfTienPost93/M250,
+        cullFace = None,
+    }
+
+    model M250_BIPOD_DEPLOYED {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250|M250_BIPOD_DEPLOYED,
+        texture  = weapons/GunsOfTienPost93/M250,
+        cullFace = None,
+    }
+
+    model M250_STOCK {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250|M250_STOCK,
+        texture  = weapons/GunsOfTienPost93/M250,
+        cullFace = None,
+    }
+
+    model M250A1 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250A1|M250A1_BODY,
+        texture  = weapons/GunsOfTienPost93/M250A1,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.4269 0.0362, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment box { offset = 0.0000 0.1589 -0.0121, rotate = 0.0000 0.0000 0.0000, }
+        attachment belt { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.3950 0.0362, rotate = 0.0000 0.0000 0.0000, }
+        attachment cover { offset = -0.0176 0.1363 0.0443, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_folded { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_deployed { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.1333 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.1363 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2297 0.0033, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0202 0.2925 0.0365, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0205 0.2925 0.0357, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0000 -0.0103 0.0482, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 0.0367 0.0482, rotate = 0.0000 0.0000 0.0000, }
+        attachment carry_handle { offset = -0.0139 0.2659 0.0585, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model M250A1_RD {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250A1|M250A1_BODY_RD,
+        texture  = weapons/GunsOfTienPost93/M250A1,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.4269 0.0362, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment box { offset = 0.0000 0.1589 -0.0121, rotate = 0.0000 0.0000 0.0000, }
+        attachment belt { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.3950 0.0362, rotate = 0.0000 0.0000 0.0000, }
+        attachment cover { offset = -0.0176 0.1363 0.0443, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_folded { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_deployed { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.1333 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.1363 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2297 0.0033, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0202 0.2925 0.0365, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0205 0.2925 0.0357, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0000 -0.0103 0.0482, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 0.0367 0.0482, rotate = 0.0000 0.0000 0.0000, }
+        attachment carry_handle { offset = -0.0139 0.2659 0.0585, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model M250A1_FD {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250A1|M250A1_BODY_FD,
+        texture  = weapons/GunsOfTienPost93/M250A1,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.4269 0.0362, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment box { offset = 0.0000 0.1589 -0.0121, rotate = 0.0000 0.0000 0.0000, }
+        attachment belt { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.3950 0.0362, rotate = 0.0000 0.0000 0.0000, }
+        attachment cover { offset = -0.0176 0.1363 0.0443, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_folded { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod_deployed { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.1333 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.1363 0.0690, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2297 0.0033, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0202 0.2925 0.0365, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0205 0.2925 0.0357, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0000 -0.0103 0.0482, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 0.0367 0.0482, rotate = 0.0000 0.0000 0.0000, }
+        attachment carry_handle { offset = -0.0139 0.2659 0.0585, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model M250A1_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250A1|M250A1_BOLT,
+        texture  = weapons/GunsOfTienPost93/M250A1,
+        cullFace = None,
+    }
+
+    model M250A1_COVER {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250A1|M250A1_COVER,
+        texture  = weapons/GunsOfTienPost93/M250A1,
+        cullFace = None,
+    }
+
+    model M250A1_BIPOD_FOLDED {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250A1|M250A1_BIPOD_FOLDED,
+        texture  = weapons/GunsOfTienPost93/M250A1,
+        cullFace = None,
+    }
+
+    model M250A1_BIPOD_DEPLOYED {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250A1|M250A1_BIPOD_DEPLOYED,
+        texture  = weapons/GunsOfTienPost93/M250A1,
+        cullFace = None,
+    }
+
+    model M250A1_STOCK {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250A1|M250A1_STOCK,
+        texture  = weapons/GunsOfTienPost93/M250A1,
+        cullFace = None,
+    }
+
+    model 68x51Box100_M250 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51Box100_M250,
+        texture  = weapons/GunsOfTienPost93/68x51Box_M250,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0150 0.0568 0.0031, rotate = -64.1581 20.8578 -90.9064, }
+    }
+
+    model 68x51Box50_M250 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51Box50_M250,
+        texture  = weapons/GunsOfTienPost93/68x51Box_M250,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0074 0.0388 -0.0056, rotate = -64.1581 20.8578 -90.9064, }
+    }
+
+    model 68x51_M250_1 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51_M250_1,
+        texture  = weapons/GunsOfTienPost93/68x51Box_M250,
+        cullFace = None,
+    }
+
+    model 68x51_M250_2 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51_M250_2,
+        texture  = weapons/GunsOfTienPost93/68x51Box_M250,
+        cullFace = None,
+    }
+
+    model 68x51_M250_3 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51_M250_3,
+        texture  = weapons/GunsOfTienPost93/68x51Box_M250,
+        cullFace = None,
+    }
+
+    model 68x51_M250_4 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51_M250_4,
+        texture  = weapons/GunsOfTienPost93/68x51Box_M250,
+        cullFace = None,
+    }
+
+    model 68x51_M250_5 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51_M250_5,
+        texture  = weapons/GunsOfTienPost93/68x51Box_M250,
+        cullFace = None,
+    }
+
+    model 68x51_M250_6 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51_M250_6,
+        texture  = weapons/GunsOfTienPost93/68x51Box_M250,
+        cullFace = None,
+    }
+
+    model 68x51_M250_7 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51_M250_7,
+        texture  = weapons/GunsOfTienPost93/68x51Box_M250,
+        cullFace = None,
+    }
+
+    model 68x51_M250_8 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51_M250_8,
+        texture  = weapons/GunsOfTienPost93/68x51Box_M250,
+        cullFace = None,
+    }
+
+    model 68x51_M250_9 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M250_box|68x51_M250_9,
+        texture  = weapons/GunsOfTienPost93/68x51Box_M250,
+        cullFace = None,
+    }
+}

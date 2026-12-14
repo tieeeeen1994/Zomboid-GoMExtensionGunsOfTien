@@ -50,6 +50,13 @@ CALIBRES = {
     '127x55': dict(name='12.7x55mm', weight='0.037', mesh='4570_Round', scale='0.0169', per_box=10,
                    box_mesh='weapons/parts/GunsOfTienPost93_127x55_Box|GunsOfTienPost93_127x55_Box',
                    box_bounds='127x55_box_bounds.json'),
+    # the M7's / M250's calibre (2026-12-14): 6.8x51mm (.277 Fury), the 7.62x51's case length and diameter (51.2 mm
+    # case, 71.8 mm long), so GoM's 7.62x51 mesh and its rifle box of 20. Weight (user, 2026-12-14: "for crafting and
+    # weight and other properties, make it smaller than 7.62 counterpart, but bigger/heavier than the smaller
+    # rounds"): 0.015, under the 7.62x51's 0.0165 and over the 7.62x39's 0.012 (no published cartridge weight found;
+    # a 135 gr bullet in the .308's case comes to about 23.7 g against 24.5). Art: make_68x51_art.py.
+    '68x51': dict(name='6.8x51mm', weight='0.015', mesh='762x51_Round', per_box=20,
+                  box_mesh='WorldItems/RifleAmmoBox', box_scale='0.6'),
 }
 ROUNDS_PER_BOX, BOXES_PER_CARTON, CARTONS_PER_CRATE = 50, 12, 4
 
@@ -96,6 +103,12 @@ ROUNDS = [
     ('127x55', '_PS12A', 'PS12A', 'bullet_127x55_ps12a', 'PS-12A'),
     ('127x55', '_PS12B', 'PS12B', 'bullet_127x55_ps12b', 'PS-12B'),
     ('127x55', '_PD12', 'PD12', 'bullet_127x55_pd12', 'PD-12'),
+    # 6.8x51mm for the M7 / M8 / M250s (2026-12-14): SIG's brass-cased 135 gr ball the plain round, the steel-based
+    # hybrid case load, an armour piercing load (no real designation claimed) and SIG's 150 gr bonded hunting load
+    ('68x51', '', 'FMJ', 'bullet_68x51', 'FMJ'),
+    ('68x51', '_Hybrid', 'Hybrid', 'bullet_68x51_hybrid', 'Hybrid'),
+    ('68x51', '_AP', 'AP', 'bullet_68x51_ap', 'Armor Piercing'),
+    ('68x51', '_Hunting', 'Hunting', 'bullet_68x51_hunting', 'Hunting'),
 ]
 
 # GoM's naming, a real load name followed by its use in parentheses (as GoM's 'MKI Suppressor (5.56mm Rifles)').
@@ -353,6 +366,11 @@ AMMOMAKER_TYPES = [
     ('127x55PS12A', '12.7x55mm PS-12A', '12.7x55mm PS-12A light supersonic round - 2011'),
     ('127x55PS12B', '12.7x55mm PS-12B', '12.7x55mm PS-12B armour piercing round - 2011'),
     ('127x55PD12', '12.7x55mm PD-12', '12.7x55mm PD-12 two-bullet round - 2011'),
+    # Ammo Maker has no 6.8x51mm at all: the plain round is a type of ours too (copies of its 762x51NATO)
+    ('68x51', '6.8x51mm', '6.8x51mm full metal jacket round - 2019'),
+    ('68x51Hybrid', '6.8x51mm Hybrid', '6.8x51mm hybrid case high pressure round - 2019'),
+    ('68x51AP', '6.8x51mm AP', '6.8x51mm armour piercing round'),
+    ('68x51Hunting', '6.8x51mm Hunting', '6.8x51mm bonded hunting round - 2020s'),
 ]
 
 
@@ -404,6 +422,131 @@ def ammomaker():
     write('lua/shared/Translate/EN/Tooltip.json', json.dumps(tooltips, indent=2) + '\n')
 
 
+# The M250's belt link (2026-12-14; the main mod's belt links, shared/GunsOfTien/BeltLinks.lua, take it through
+# shared/GunsOfTienPost93/BeltLinks.lua). The real link's designation was not found (two searches), so it carries
+# none. The 6.8x51 has the 7.62x51's case, so the model is the main mod's M13 link and its box (its mesh nodes and
+# floor points, read from its generated models_links.txt), in a tan phosphate of its own (make_68x51_art.py);
+# box of 100 (one M250 belt). Weight and the links stamped from a small sheet between the main mod's M27 (5.56mm:
+# 0.0014, 50) and M13 (7.62mm: 0.003, 40), nearer the M13 (the user's rule for the round, see CALIBRES).
+LINK, LINK_BOX, LINK_PER, LINK_W, LINK_MADE = '68x51_Link', 'LinkBox_68x51', 100, 0.0025, 44
+MAIN_LINK_MODELS = os.path.join(ROOT, '..', '..', '..', 'GoMExtensionGunsOfTien', '42', 'media', 'scripts',
+                                'GunsOfTien', 'models_links.txt')
+
+
+def belt_link():
+    import re
+    main = open(MAIN_LINK_MODELS).read()
+    world = {node: re.search(r'model %s \{.*?(attachment world \{[^\n]*\})' % node, main, re.S).group(1)
+             for node in ('M13_Link', 'LinkBox_M13')}
+    write('scripts/GunsOfTienPost93/models_links.txt', f"""module {MODULE} {{
+
+    model {LINK} {{
+        mesh     = weapons/parts/GunsOfTien_Links|M13_Link,
+        texture  = weapons/GunsOfTienPost93/{LINK},
+        {world['M13_Link']}
+    }}
+
+    model {LINK_BOX} {{
+        mesh     = weapons/parts/GunsOfTien_Links|LinkBox_M13,
+        texture  = weapons/GunsOfTienPost93/{LINK_BOX},
+        {world['LinkBox_M13']}
+    }}
+}}
+""")
+    write('scripts/GunsOfTienPost93/items_links.txt', f"""module {MODULE} {{
+
+    item {LINK} {{
+        DisplayCategory  = AmmoParts,
+        ItemType         = base:normal,
+        Icon             = {ART}{LINK},
+        WorldStaticModel = {MODULE}.{LINK},
+        Weight           = {LINK_W},
+        Tags             = base:hasmetal,
+        ToolTip          = Tooltip_Item_{ART}{LINK},
+    }}
+
+    item {LINK_BOX} {{
+        DisplayCategory  = AmmoParts,
+        ItemType         = base:normal,
+        Icon             = {ART}{LINK_BOX},
+        WorldStaticModel = {MODULE}.{LINK_BOX},
+        Weight           = {round(LINK_PER * LINK_W * 0.9, 3)},
+        ToolTip          = Tooltip_Item_{ART}{LINK_BOX},
+    }}
+}}
+""")
+    write('scripts/GunsOfTienPost93/recipes_links.txt', f"""/* The M250's belt link: open / pack a box, and stamp links from a small sheet of metal (the main mod's link
+   recipes; shared/GunsOfTienPost93/BeltLinks.lua hides them with its sandbox option BeltLinks). */
+
+module Base {{
+
+    craftRecipe {ART}Open{LINK_BOX} {{
+        timedAction = OpenAmmoBox,
+        time        = 15,
+        category    = Packing,
+        recipeGroup = OpenBox,
+        canWalk     = true,
+        Tags        = InHandCraft;CanBeDoneInDark;CanBeDoneWhileWalking,
+        inputs {{
+            item 1 [{MODULE}.{LINK_BOX}] flags[Prop2;AllowFavorite;InheritFavorite],
+        }}
+        outputs {{
+            item {LINK_PER} {MODULE}.{LINK},
+        }}
+    }}
+
+    craftRecipe {ART}Pack{LINK_BOX} {{
+        timedAction = PlaceAmmoInBox,
+        time        = 15,
+        category    = Packing,
+        canWalk     = true,
+        Tags        = InHandCraft;CanBeDoneWhileWalking,
+        inputs {{
+            item {LINK_PER} [{MODULE}.{LINK}] flags[AllowFavorite;InheritFavorite],
+        }}
+        outputs {{
+            item 1 {MODULE}.{LINK_BOX},
+        }}
+    }}
+
+    craftRecipe {ART}Make{LINK}s {{
+        timedAction   = MakingHammer_Surface,
+        time          = 300,
+        Tags          = AnySurfaceCraft,
+        SkillRequired = MetalWelding:2,
+        xpAward       = MetalWelding:5,
+        category      = AmmoMakerParts,
+        NeedToBeLearn = False,
+        ToolTip       = Tooltip_Recipe_{ART}Make{LINK}s,
+        inputs {{
+            item 1 [Base.SmallSheetMetal],
+            item 1 tags[base:sheetmetalsnips] mode:keep flags[MayDegradeLight],
+            item 1 tags[base:hammer] mode:keep flags[MayDegradeVeryLight],
+            item 1 tags[base:metalworkingpunch] mode:keep flags[MayDegradeLight],
+        }}
+        outputs {{
+            item {LINK_MADE} {MODULE}.{LINK},
+        }}
+    }}
+}}
+""")
+    link_name, box_name = '6.8mm Belt Link', 'Box of 6.8mm Belt Links'
+    for file, entries in (
+            ('ItemName.json', {q_full(LINK): link_name, q_full(LINK_BOX): box_name}),
+            ('Recipes.json', {f'{ART}Open{LINK_BOX}': f'Open {box_name}', f'{ART}Pack{LINK_BOX}': f'Pack {link_name}s',
+                              f'{ART}Make{LINK}s': f'Make {link_name}s'}),
+            ('Tooltip.json', {
+                f'Tooltip_Item_{ART}{LINK}': "Holds one round in the M250's belt. Filling its belt pouch takes one link "
+                                             "per round. Comes out of the gun with its round's casing when fired.",
+                f'Tooltip_Item_{ART}{LINK_BOX}': f"{LINK_PER} links, one M250 belt.",
+                f'Tooltip_Recipe_{ART}Make{LINK}s': f"Stamp {LINK_MADE} links out of a small sheet of metal."})):
+        path = os.path.join(ROOT, 'lua/shared/Translate/EN', file)
+        data = json.load(open(path))
+        data.update(entries)
+        write('lua/shared/Translate/EN/' + file,
+              json.dumps(data, indent=2, ensure_ascii=file != 'ItemName.json') + '\n')
+
+
 def q_full(name):
     return f"{MODULE}.{name}"
 
@@ -414,4 +557,5 @@ if __name__ == '__main__':
     recipes()
     translations()
     ammomaker()
+    belt_link()
     print('written under', os.path.normpath(ROOT))

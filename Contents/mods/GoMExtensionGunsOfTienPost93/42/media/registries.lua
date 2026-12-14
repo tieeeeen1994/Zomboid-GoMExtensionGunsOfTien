@@ -33,6 +33,11 @@ GunsOfTienPost93_AmmoTypes.BULLET_127x55 = AmmoType.register("gunsoftienpost93:b
 GunsOfTienPost93_AmmoTypes.BULLET_127x55_PS12A = AmmoType.register("gunsoftienpost93:bullet_127x55_ps12a", "GunsOfTienPost93.127x55_Bullet_PS12A")
 GunsOfTienPost93_AmmoTypes.BULLET_127x55_PS12B = AmmoType.register("gunsoftienpost93:bullet_127x55_ps12b", "GunsOfTienPost93.127x55_Bullet_PS12B")
 GunsOfTienPost93_AmmoTypes.BULLET_127x55_PD12 = AmmoType.register("gunsoftienpost93:bullet_127x55_pd12", "GunsOfTienPost93.127x55_Bullet_PD12")
+-- 6.8x51mm, the M7's, M8's and M250s' calibre (2026-12-14): the plain FMJ and its three loads
+GunsOfTienPost93_AmmoTypes.BULLET_68x51 = AmmoType.register("gunsoftienpost93:bullet_68x51", "GunsOfTienPost93.68x51_Bullet")
+GunsOfTienPost93_AmmoTypes.BULLET_68x51_Hybrid = AmmoType.register("gunsoftienpost93:bullet_68x51_hybrid", "GunsOfTienPost93.68x51_Bullet_Hybrid")
+GunsOfTienPost93_AmmoTypes.BULLET_68x51_AP = AmmoType.register("gunsoftienpost93:bullet_68x51_ap", "GunsOfTienPost93.68x51_Bullet_AP")
+GunsOfTienPost93_AmmoTypes.BULLET_68x51_Hunting = AmmoType.register("gunsoftienpost93:bullet_68x51_hunting", "GunsOfTienPost93.68x51_Bullet_Hunting")
 
 GunsOfTienPost93_Tags = {}
 GunsOfTienPost93_Tags.AmmoBox50 = ItemTag.register("gunsoftienpost93:ammobox50")

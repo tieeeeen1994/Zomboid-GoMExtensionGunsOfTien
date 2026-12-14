@@ -1,0 +1,14 @@
+module GunsOfTienPost93 {
+
+    model 68x51_Link {
+        mesh     = weapons/parts/GunsOfTien_Links|M13_Link,
+        texture  = weapons/GunsOfTienPost93/68x51_Link,
+        attachment world { offset = -0.0047 0.0000 -0.0015, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model LinkBox_68x51 {
+        mesh     = weapons/parts/GunsOfTien_Links|LinkBox_M13,
+        texture  = weapons/GunsOfTienPost93/LinkBox_68x51,
+        attachment world { offset = -0.0231 0.0000 0.0262, rotate = 90.0000 0.0000 -90.0000, }
+    }
+}

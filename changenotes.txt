@@ -1,0 +1,11 @@
+3.34.0
+
+Post-93 add-on:
+- New guns: the US Army's M7 rifle and M8 carbine (SIG's MCX-SPEAR, 6.8x51mm) with their own 20 and 25-round magazines, and the belt-fed M250 and M250A1 automatic rifles with 100 and 50-round pouches. Their flip-up iron sights fold down under an optic. Found with the modern military rifles; the M250s where the M60 is.
+- New round: 6.8x51mm (.277 Fury) in four loads: full metal jacket, Hybrid, Armor Piercing and Hunting. Boxes of 20, cartons, crates, and a belt link for the M250s. Found only with its guns; made with Ammo Maker when you have it.
+- New parts: the 6.8x51mm muzzle mount with SIG's SLX suppressor and a shorter one, for all four guns.
+
+Main mod:
+- Gun Critical Hits gives the same result on Build 42.22 and 42.23 (42.23 rolls each target again by itself). Default is now each target rolling at its own chance, 42.23's rule; Build 42.22's one roll per shot is now called Old. Servers keep the rule they had, under its new name.
+- Minimum Firearm Damage reworked for Build 42.23, where a gun's failed hit roll on a zombie does full damage again: the setting now gives the same result on Build 42.22 and 42.23 (100 = 42.23's rule, 0 = 42.22's), counts critical hits in, and defaults to 100. It is a new option for the game, so every server starts at 100 again: admins who had set another value set it again.
+- Build 42.23: the Desert Eagle's holster sound plays again (42.23 renamed it), for Guns of Marz's Desert Eagle and the Post-93 Desert Eagle Auto.

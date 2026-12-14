@@ -50,5 +50,16 @@
   "Make127x55PD12": "Make 12.7x55mm PD-12",
   "Produce127x55PD12": "Produce 12.7x55mm PD-12",
   "GunsOfTienPost93_OpenBoxOf10Bullets": "Open Box (10 Bullets)",
-  "GunsOfTienPost93_Place10BulletsInBox": "Pack Ammo in Box (10 Bullets)"
+  "GunsOfTienPost93_Place10BulletsInBox": "Pack Ammo in Box (10 Bullets)",
+  "Make68x51": "Make 6.8x51mm",
+  "Produce68x51": "Produce 6.8x51mm",
+  "Make68x51Hybrid": "Make 6.8x51mm Hybrid",
+  "Produce68x51Hybrid": "Produce 6.8x51mm Hybrid",
+  "Make68x51AP": "Make 6.8x51mm AP",
+  "Produce68x51AP": "Produce 6.8x51mm AP",
+  "Make68x51Hunting": "Make 6.8x51mm Hunting",
+  "Produce68x51Hunting": "Produce 6.8x51mm Hunting",
+  "GunsOfTienPost93_OpenLinkBox_68x51": "Open Box of 6.8mm Belt Links",
+  "GunsOfTienPost93_PackLinkBox_68x51": "Pack 6.8mm Belt Links",
+  "GunsOfTienPost93_Make68x51_Links": "Make 6.8mm Belt Links"
 }
