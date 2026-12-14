@@ -54,6 +54,8 @@ FAMILIES = [
      "of the class", "SOCOM762-RC on the 7.62x51mm guns, the TGP-V on the SV-98"),
     ("5.56MM", ["MarzGuns.MKI_Suppressor", "MarzGuns.NDR_Suppressor"],
      "MKI or NDR on the AR muzzle mount", "the SCAR-L, HK416, AUG A3 and MDRx .223"),
+    ("6.8X51MM", [P + "SLX68_Suppressor", P + "SLX68_Suppressor_Short"], "",
+     "SIG's SLX and its shorter one on the 6.8x51mm muzzle mount"),
     ("SMALL BORES", [T + "PBS4_Suppressor", T + "TS6_Suppressor", P + "Sparrow22_Suppressor",
                                              P + "MP7_Suppressor", P + "P90_Suppressor",
                                              P + "FIVESEVEN_Suppressor"],

@@ -15,6 +15,11 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
   against the gun's axis and the bipod's spread, never re-read it to agree with another reference; when other
   photos seem to disagree, say so and ask before building either.
 
+- **Flip-up iron sights fold down under ANY optic, on every gun** (user, 2026-12-15, on the M7 / M250 Workshop page
+  showing a front sight standing behind a red dot: "for M7 and M250 AND ALL GUNS. iron sights need to be flipped
+  down if there's a sight or a scope"): red dot, holographic or scope, both sights go down (`_FD`); a new gun
+  with flip-ups registers with `IronSights.Register` and gets that. Pictures too: any render with an optic
+  draws the `_FD` body. Fixed sights (AK, Uzi, UMP...) cannot fold and stay. See "Iron sights under optics".
 - **Assume only as last resort** (user, 2026-12-04, on the AN-94: "Be sure to collect a lot of angles for accuracy! Assume only as last resort."): every shape and number comes from a photo, a measurement or a source; when none can be found after looking, the guess is named as one in the gun's section and to the user.
 - **A clear photo per angle before building a part** (user, 2026-12-04, after the AN-94's charging handle and stock:
   "No reference on an angle, then you're terrible at the modeling"): before modelling, make a coverage table (each
@@ -3202,6 +3207,19 @@ crossbars at 3.2; optic undersides over each sight's footprint gave the fold hei
   rear block would not line up, so no states (the PSO-1's side bracket touches the receiver at 7.2, as on GoM's guns).
 - fit_audit.py and scale_audit.py read each gun's own model (sights up), so fit_audit still flags the Elcan on the
   HK416's sights-up body; that body is never drawn with an optic.
+- **Two states since 2026-12-15** (user: both sights down under any optic, all guns; the rule above in "Working
+  rules"). `IronSights.Register` now writes: the `removed` optics -> `_FDX` (the HK416's Kobra was `_RDX`), an
+  empty Scope slot -> the gun's own model (`parts = { Scope = { false } }`: Gunworks' `slotMatches` compares the
+  slot's full type, `false` when empty, with each list entry), default `_FD`. So another mod's optic folds them
+  too (before: sights up). `_RD` / `_RDX` models stay in the scripts and FBX files, unused: a gun saves its
+  sprite, and removing the models would leave old saves' guns without one until their next part change. `_FD`
+  is `_RD` with the front folded as well, so every red dot clears it. `tests/iron_sights_test.py <lupa dir>`
+  runs IronSights.lua on Gunworks' real ConditionalModel (16 guns x 15 optics, each model named must exist).
+  Pictures redone the same day with `_FD` bodies: render_ad_guns.py's specs (HK416, HK416 .22, HK417, SCAR-L,
+  the four Vectors from their own FBX, both MP7s, the 6.8 guns) and pages preview2, 4, 6, 15, 21, 27, 28 (fonts
+  and layout came out the same on this PC; the SCAR-H's bipod is GoM's current dark texture: the `gom` loop now
+  falls back to `bipods/Bipod.png`). Not redone: docs/post93_m7_preview.png's red dot pictures (no assembler
+  for that sheet on this PC) and the other guns' docs sheets.
 
 ## Trigger audit (both mods, 2026-11-13 / 14; played 2026-11-14)
 
@@ -5076,7 +5094,7 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   7.62x51 +P's 103), the link 0.0025 and 44 from a sheet (M13 0.003 / 40, M27 0.0014 / 50). Left at the 7.62x51's:
   bullet, casing and primer size (Ammo Maker has only small and medium rifle parts, and the case is the .308's),
   Hot Brass's casing, 2 targets. **Gun damage x 10/11** (asked; user: "Yes, by the same percentage you used on
-  weight and stuff" = 0.015 / 0.0165): M7 1.18-1.64, M8 1.18-1.55, M250 1.36-1.73, M250A1 1.36-1.64 (the barrel
+  weight and stuff" = 0.015 / 0.0165): M7 1.18-1.64, M8 1.18-1.55, M250 1.36-1.73, M250A1 1.36-1.64 (the M250s then raised to 1.4-1.9 / 1.4-1.85, user, 2026-12-15: "make M250 stronger than m249", whose 1.0-1.8 topped the M250's) (the barrel
   reasoning's 1.3-1.8 / 1.3-1.7 / 1.5-1.9 / 1.5-1.8 scaled; 5.56mm for comparison: HK416 1.0-1.4, M249 1.0-1.8).
   Range, hit chance, crit and sound unchanged.
 - **Art** (`scripts/post93/make_68x51_art.py`, on make_art.py's helpers but run alone: a full make_art.py run on
@@ -5085,7 +5103,20 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   steel (the rear 15 % of the round, read off SIG's photos), AP a black point (the M61's paint; **no real tip colour
   found**), Hunting a white polymer tip. Boxes: GoM's 7.62x51 rifle box with its prints blanked and redrawn as
   6.8x51mm, the FAL drawing replaced by **the M7** (`box_art/box_m7.png`: `render_m7.py ... m7 fd`, cropped, in
-  the FAL drawing's greys) and "NATO" by "20 RDS". Two wrong turns first: the 5.7x28's IRON WASP maker (user: "why
+  the FAL drawing's greys) and "NATO" by "20 RDS". **The box's texels are not square** (traced 2026-12-14 after the
+  user's "I want the gun to span its length by 3/4 at least", "why does it have two guns???", "it looks like it's
+  squeezed"): RifleAmmoBox's top face is texture x 0.5-28.7 (calibre, rule, gun), its long side 29-47 (panel, red
+  frame), its ends 48-63; the top is 7.88 x 3.83 on 126.8 x 28.2 texels, so a texel is 2.19 times as wide as long
+  and a gun drawn in square texels (GoM's FAL, our first M7) comes out that much too deep on the box and the icon.
+  The M7 and the calibre are drawn 1 / 2.19 as deep (`TOP_STRETCH`): 100 texels long (GoM's FAL: 99 of 128), 13
+  deep, true on the box, stretched only in the flat sheet. Rule: a box's gun spans 3/4 of the box at least, in true
+  proportion on the model. Wrong turns: the gun at 28 square texels (filled the top, a blob in the icon), with the
+  calibre moved to the red frame.
+  **Icons**: `transfer_icon` only adds the texture's change to GoM's icon, and GoM's icon draws its FAL darker than
+  its texture does, so another gun over the FAL's place leaves the FAL in the icon. `top_face()` draws the icon's
+  top face straight from the new texture, shaded per pixel as GoM's icon is over its own texture (taken from the
+  clean pixels around where GoM's icon shows print), the print darkened; the other faces still go through
+  `transfer_icon`. Any box whose gun differs from GoM's needs the same. Two wrong turns first: the 5.7x28's IRON WASP maker (user: "why
   are we reusing the wasp logo too?"), then a maker of its own, BLACK RAM with a ram's head (user: "I don't like
   the box art. can we just remove the animal text and use the GUN like the other rifle boxes?"). Rule: a rifle
   calibre's box shows its rifle, as GoM's; makers with mascots are for the handgun-style boxes, one per calibre,
@@ -5252,7 +5283,7 @@ round: "6.8x51mm for the M7 and M250"; the machine guns: "M250 and M250A1".
   M7.lua`; Loot.lua (army storage and army zombies, with the plain ball box), HotBrass.lua (the Mk 11's values),
   Tooltips.lua; icons): as our HK417 where the guns are alike (GoM's "ar15_rifle" reload with its bolt catch rule
   and HoldOpen, bolt swap, four hidden integrated rails for GoM's optics, foregrips, bipods, lights and lasers, the
-  HK417's sounds), their own magazine profile "6.8x51mm M7" (20 and 25), Auto / Single at 700 rpm, the M7's stock
+  HK417's sounds), their own magazine profile "6.8x51mm M7" (20 and 25), Auto / Single at 650 rpm (the user's figure, 2026-12-15), the M7's stock
   on Gunworks' FoldingStock (folded onto the left side; +8 Hit / -3 Aiming out, the HK417's), the M8 with no stock
   toggle. Stats and their derivation: the comment over `M7_GUNS`. **Muzzle**: `68x51_Muzzle_Mount_Device` ("6.8x51mm
   Family Muzzle Mounting Device") and the two real cans, `SLX68_Suppressor` (sound x0.3, GoM's rifle cans) and
@@ -5337,7 +5368,7 @@ yet). Models, textures, points and sheets only; the wiring is the parent session
   "6.8x51mm M250", the 6.8 link through Post-93's BeltLinks.lua), GoM's Bullet_1..9 drawn with `68x51_M250_1..9` at
   `belt`, GoM's "m60_lmg" reload with the pouch in the off hand (GoM's M60 box's hand point moved onto it,
   `prop2_moved`), `<GUN>_BOLT` on GoM's bolt swap, FoldingBipod, the stock on FoldingStock (found pushed in; out:
-  the HK417's +8 Hit / -3 Aiming), Auto / Single at 800 rpm. **The feed cover is one hidden part, `M250_Feed_Cover`,
+  the HK417's +8 Hit / -3 Aiming), Auto / Single at 550 rpm (the user's figure, 2026-12-15). **The feed cover is one hidden part, `M250_Feed_Cover`,
   drawn shut**: `cover_open` is not used (GoM's M60 reload has no cover step for it; the M249's clips are that gun's).
   Hidden rails for GoM's optics (top), foregrips (the flat M-LOK underside), lights and lasers; none of GoM's bipods.
   The 6.8x51mm mount and both cans (M7.lua). Stats and their derivation: the comment over `M250_GUNS` (GoM's M60
@@ -5346,6 +5377,44 @@ yet). Models, textures, points and sheets only; the wiring is the parent session
 - **fit_audit.py after wiring**: the pouch hung 4.6 mm clear (BOX_O raised 5 mm), lights sank 5 mm and lasers 3-5
   (moved out); it flags every optic as floating 12 mm because the top rail is on the cover, which is a part and
   not the body: a false alarm (the scope point is 0.7 mm over the teeth).
+- **Trigger redone** (2026-12-14, user: "redo the trigger of M250s"; both guns share it): `TRIGGER` is now both
+  edges read off A1 in 1 mm rows (black against the white through the guard's window): a root 5.8 mm deep flared
+  forward under the housing, the blade 2.6 then 2.3 mm, upright to H 13 with its back at L 460.2, then swept
+  forward to a tip at L 452, 1 mm over the guard's floor. The first was one arc with an even taper (`ribbon`):
+  within 1 mm of the photo's middle line, but its root on the wrong side and its tip 3 mm short, so it read as a
+  bent wire. Checked by the render's outline over A1 (on it) and over T1 (inside the show photo's blade, which is
+  seen from an angle). The sheet's two guard pictures were replaced; its whole-gun pictures still show the old one.
+- **Trigger, second redo** (2026-12-15, user: "M250 needs trigger redo indeed"): two faults found beside A1 at
+  10 px a mm. (1) The housing's level underside (H 21) hid the top 3 mm of the guard's window, where the
+  trigger's flared root shows: `arch(lower, window)` now lifts `LOWER` / `LOWER_A1` along the window's own top
+  (A1: light to H 23.0 at L 446, 23.6 at 449-452, 23.9 at 461; the M250A1's from its own oval, not measured).
+  (2) The blade was read at the darkest pixels (2.3-2.6 mm); at the half-way level it is 2.8-3.1, retraced.
+  Overlay `references/m250/passes/p7_trigger.png` (photo, model, model over photo, M250A1). The whole sheet was
+  rendered again with `scripts/post93/m250_sheet.py RENDER_DIR` (new: it had no assembler here; mirrors every
+  picture, its docstring lists the runs), so no picture shows an old trigger. Gap scan at the guard: two spots,
+  both real openings in the photo (the light behind the tip, the window's top behind the root). Body 5316 /
+  6564 triangles.
+- **Release work for 3.34.0** (2026-12-15, user: "we can prepare this for release"): rates 650 (M7, M8) and 550
+  (M250s), the user's figures; no 200-round pouch; M250s 1.4-1.9 / 1.4-1.85 ("make M250 stronger than m249").
+  **Muzzle parts** (user: "how about muzzle devices?"): muzzle_devices.py families `6851` (M7, M8 on the -30
+  line) and `L68` (M250s on the LMG line), both on `M68_MOUNT` and both `like=` another family (`751`, `LA`):
+  no meshes of their own, drawn with that family's (same 0.000603 a mm). The item names still say ".30 Calibre
+  and 7.62mm Weapons". muzzle_fit_audit.py reports TIP 20-34% on the M7, M8 and M250A1 (their own modelled
+  flash hider, r 0.0076, is as wide as the -30 parts; the A1's bipod collar counts as its muzzle), but its
+  `--render` pictures show each part whole ahead of the mount; M250 ok. Not seen in game. `py
+  scripts/muzzle_devices.py`'s own TURNED check fails on GunsOfTien.APS, PM63, SA24, SA26 (the unfinished
+  Tokarev / Makarov guns), not on these. **Pages**: preview68 (new: `render_ad_guns.py m7 m8 m250 m250a1`,
+  make_workshop_art.py `four_guns`, which preview49 now calls too), loot preview34 and attachments preview54
+  changed, suppressor preview41 (new family line "6.8X51MM" in make_suppressor_preview.py); preview52's "-30"
+  row does not name 6.8x51mm. Tests 10 of 10 with lupa (`py tests/X.py <site-packages>` on this PC:
+  `C:/Users/Chen/AppData/Local/Programs/Python/Python312/Lib/site-packages`), check_refs clean. The server's
+  `~/Zomboid/Workshop` held no staged copy.
+- **The preview sheets were the game's mirror** (2026-12-14, user: "wait the M250 belt should be from the left
+  not right"): the belt IS on the gun's left (`BELT` x > 0 = game +X = left), but render_m250.py / render_m7.py
+  views are mirror images (see "Handedness of the review renders"), so the "left" picture had its muzzle to the
+  right and read as a right side. docs/post93_m250_preview.png and post93_m7_preview.png now have every picture
+  flipped (`scripts/post93/unmirror_sheet.py SHEET OUT CAPTION_Y:COLUMNS ...`); the passes and pouch sheets are
+  still mirrored. Rule: flip a render before showing it to the user.
 - **Pouches rebuilt** (2026-12-14, user: "i don't agree with the models of the M250 mags. You'll need to get several
   angles of it"; `build_pouch`, docs/m250_coverage.md "The pouch", sheet docs/post93_m250_pouch.png): hung ACROSS the
   gun, 96 along x 105 deep x 172 across (the 50: 80 x 72 x 158), the belt leaving at the left end between two black

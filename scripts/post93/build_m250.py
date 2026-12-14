@@ -275,8 +275,36 @@ def oval(cL, cH, a, b, n=2.5, k=28):
 
 GUARD_WINDOW = oval(455.4, 8.2, 21.0, 15.7)
 GUARD_A1_WINDOW = oval(448.5, 7.8, 28.0, 15.2, 3.0)
-# the trigger: an even curved blade, its tip forward (g_rec at 7.5 px a mm)
-TRIGGER = ribbon(arc3((459.5, 26.0), (457.5, 10.0), (453.2, -4.6)), 3.4, 1.8)
+
+
+def arch(lower, window):
+    """The housing's underside over the guard's window follows the window's top (A1 by column: the light reaches H 23.0
+    at L 446, 23.6 at 449-452, 23.9 at 461, 23.0 at 467; the level underside H 21 hid the trigger's root)."""
+    i = next(n for n, q in enumerate(lower) if q[1] == 21.0) + 1
+    top = []
+    for j, (L, H) in enumerate(window):
+        if H > 21.0:
+            top.append((L, H))
+            for qL, qH in (window[j - 1], window[(j + 1) % len(window)]):     # where the window crosses H 21
+                if qH <= 21.0:
+                    top.append((L + (qL - L) * (H - 21.0) / (H - qH), 21.0))
+    return lower[:i] + sorted(top) + lower[i:]
+
+
+LOWER = arch(LOWER, GUARD_WINDOW)
+LOWER_A1 = arch(LOWER_A1, GUARD_A1_WINDOW)
+# the trigger, both edges read off A1 row by row (1 mm rows, its black against the white through the window, the
+# edge at half way between the two: 2.8-3.1 mm thick; user, 2026-12-14: "redo the trigger of M250s", 2026-12-15:
+# "M250 needs trigger redo indeed", the first redo read at the darkest pixels came out 2.3-2.6): a root flared
+# FORWARD under the housing, standing to H 13 with its back at L 460.3, then sweeping forward to a tip at L 452 on
+# the guard's floor. The first one was one arc with an even taper: its root on the wrong side and its tip 3 mm
+# short. Rear edge down, the tip, front edge up
+TRIGGER = [(460.0, 27.0), (460.0, 24.0), (460.3, 20.0), (460.3, 13.0), (460.0, 11.0), (459.7, 9.0), (459.2, 7.0),
+           (458.9, 5.0), (458.3, 3.0), (457.4, 1.0), (456.5, -1.0), (455.7, -3.0), (454.5, -5.0), (454.0, -6.5),
+           (453.0, -7.3), (452.0, -6.8),
+           (452.0, -5.0), (452.8, -3.0), (453.4, -1.0), (454.3, 1.0), (455.5, 3.0), (456.0, 5.0), (456.3, 7.0),
+           (456.9, 9.0), (457.2, 11.0), (457.2, 15.0), (456.9, 17.0), (456.3, 19.0), (456.0, 20.0), (455.2, 22.0),
+           (454.4, 23.5), (453.6, 25.0), (453.0, 27.0)]
 # SIG's grip (rows H -80..30): finger hook under the guard, swept back, the bottom rising to the rear
 GRIP = [(487.0, 25.0), (487.0, -11.0), (490.0, -12.4), (498.2, -20.0), (500.3, -30.0),
         (502.3, -40.0), (504.7, -50.0), (506.7, -60.0), (508.5, -70.0), (507.3, -80.0), (510.0, -81.4),

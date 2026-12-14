@@ -1,8 +1,8 @@
 module GunsOfTienPost93 {
 
     item M250 {
-        MinDamage                    = 1.36,
-        MaxDamage                    = 1.73,
+        MinDamage                    = 1.4,
+        MaxDamage                    = 1.9,
         CriticalChance               = 25.0,
         AimingPerkCritModifier       = 5,
         CritDmgMultiplier            = 5.0,
@@ -126,12 +126,19 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = GunsOfTien.LaserBeam_LRX7_Laser GunsOfTien.LaserBeam_LRX7_Laser laser_right laser_right,
         ModelWeaponPart              = MarzGuns.BrightPoint-5_Light MarzGuns.BrightPoint-5_Light light_left light_left,
         ModelWeaponPart              = MarzGuns.SR7_Light MarzGuns.SR7_Light light_left light_left,
+        ModelWeaponPart              = GunsOfTien.TSLMG_Suppressor GunsOfTien.TSLMG_Suppressor canon canon,
+        ModelWeaponPart              = GunsOfTien.TBLMG_Muzzle_Brake GunsOfTien.TBLMG_Muzzle_Brake canon canon,
+        ModelWeaponPart              = GunsOfTien.TCLMG_Compensator GunsOfTien.TCLMG_Compensator canon canon,
+        ModelWeaponPart              = GunsOfTien.TFLMG_Flash_Hider GunsOfTien.TFLMG_Flash_Hider canon canon,
+        ModelWeaponPart              = MarzGuns.AK_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.SCARH_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = MarzGuns.AR_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
         KnockBackOnNoDeath           = true,
     }
 
     item M250A1 {
-        MinDamage                    = 1.36,
-        MaxDamage                    = 1.64,
+        MinDamage                    = 1.4,
+        MaxDamage                    = 1.85,
         CriticalChance               = 25.0,
         AimingPerkCritModifier       = 5,
         CritDmgMultiplier            = 5.0,
@@ -255,6 +262,13 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = GunsOfTien.LaserBeam_LRX7_Laser GunsOfTien.LaserBeam_LRX7_Laser laser_right laser_right,
         ModelWeaponPart              = MarzGuns.BrightPoint-5_Light MarzGuns.BrightPoint-5_Light light_left light_left,
         ModelWeaponPart              = MarzGuns.SR7_Light MarzGuns.SR7_Light light_left light_left,
+        ModelWeaponPart              = GunsOfTien.TSLMG_Suppressor GunsOfTien.TSLMG_Suppressor canon canon,
+        ModelWeaponPart              = GunsOfTien.TBLMG_Muzzle_Brake GunsOfTien.TBLMG_Muzzle_Brake canon canon,
+        ModelWeaponPart              = GunsOfTien.TCLMG_Compensator GunsOfTien.TCLMG_Compensator canon canon,
+        ModelWeaponPart              = GunsOfTien.TFLMG_Flash_Hider GunsOfTien.TFLMG_Flash_Hider canon canon,
+        ModelWeaponPart              = MarzGuns.AK_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = GunsOfTienPost93.SCARH_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
+        ModelWeaponPart              = MarzGuns.AR_Muzzle_Mount_Device GunsOfTien.Muzzle_Mount_Device_Slim canon canon,
         KnockBackOnNoDeath           = true,
     }
 

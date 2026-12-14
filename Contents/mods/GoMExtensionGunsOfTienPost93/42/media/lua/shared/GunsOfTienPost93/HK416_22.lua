@@ -18,7 +18,7 @@
       modelled in the body) as parents of GoM's optics (top), foregrips (bottom; user, 2026-11-13: "let it take a
       foregrip", as the pistol-held MP7A2 and Vector SDP), lights (left) and lasers (right);
     - the iron sights follow the optic (IronSights.lua): Walther's H&K-style sights are clamped on the rail and come
-      off for an optic, the rear under a red dot (HK416QR22_RD), both under a magnified scope (HK416QR22_FD);
+      off for an optic, both under any optic (HK416QR22_FD; IronSights.lua);
     - GoM's AR bolt and charging handle as on its AR15 (HK416.lua's table); a plain MP5K reload (GoM's AR bolt catch
       rule plays a close clip the MP5K's reload does not have).
 --]]

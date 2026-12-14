@@ -12,8 +12,8 @@
       stock stats when out (as the HK416's);
     - four hidden integrated rails (modelled in the body) as parents of GoM's optics (top), foregrips and bipods
       (bottom), lights (left) and lasers (right);
-    - the iron sights follow the optic (IronSights.lua): H&K's flip-ups as on the HK416, the rear folded under a red
-      dot, both under a magnified scope; the rear sight sits at the very rear of the flat top, clear of every optic's
+    - the iron sights follow the optic (IronSights.lua): H&K's flip-ups as on the HK416, both folded under any
+      optic; the rear sight sits at the very rear of the flat top, clear of every optic's
       mount, so no state takes it off;
     - at canon the SCAR-H's 7.62x51mm mount device and SOCOM762-RC (their scripts list both guns; GoM's rule makes the
       can need the mount, Guns.lua).

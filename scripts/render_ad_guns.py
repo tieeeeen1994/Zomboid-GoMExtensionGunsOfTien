@@ -399,6 +399,37 @@ def bizon(body, mag, at, scope, stock=None, ak_mount=True, extra=()):
     return parts + list(extra)
 
 
+# 3.34.0 (2026-12-15): Post-93's 6.8x51mm guns (preview68), one view and scale. The M7 and M8 as their item scripts
+# draw them under an optic (`_FD`: both sights folded, the rule for any optic since 2026-12-15), their magazine, the 6.8 mount and one of SIG's cans; the
+# M250s with the bipod down, the stock out, the 100-round pouch and the belt's nine rounds (drawn at the origin, as
+# render_m250.py does), the M250 under a red dot, the M250A1 under a scope
+M7_PARTS_FBX = os.path.join(MEDIA, "models_X/weapons/parts/GunsOfTienPost93_M7_parts.fbx")
+M7_PARTS_TEX = os.path.join(TEX, "M7_parts.png")
+M250_BOX_FBX = os.path.join(POST_FIRE, "GunsOfTienPost93_M250_box.fbx")
+M250_BOX_TEX = os.path.join(TEX, "68x51Box_M250.png")
+
+
+def m68_can(short=False):
+    return [(M7_PARTS_FBX, n, M7_PARTS_TEX, "canon")
+            for n in ("68x51_Muzzle_Mount_Device", "SLX68_Suppressor" + ("_Short" if short else ""))]
+
+
+def m7(gun, mag, short, stock, extra):
+    fbx, tex = os.path.join(POST_FIRE, "GunsOfTienPost93_%s.fbx" % gun), os.path.join(TEX, gun + ".png")
+    nodes = [("BODY_FD", None), ("BOLT", None), ("CHARGING_HANDLE", None)] + ([("STOCK", "stock")] if stock else [])
+    return [(fbx, "%s_%s" % (gun, n), tex, at) for n, at in nodes] + [
+        (os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_M7_magazines.fbx"), mag, M7_PARTS_TEX,
+         "magazine")] + m68_can(short) + list(extra)
+
+
+def m250(gun, sights, extra):
+    fbx, tex = os.path.join(POST_FIRE, "GunsOfTienPost93_%s.fbx" % gun), os.path.join(TEX, gun + ".png")
+    nodes = (("BODY_" + sights, None), ("BOLT", None), ("COVER", "cover"), ("BIPOD_DEPLOYED", None), ("STOCK", "stock"))
+    return [(fbx, "%s_%s" % (gun, n), tex, at) for n, at in nodes] + [
+        (M250_BOX_FBX, "68x51Box100_M250", M250_BOX_TEX, "box")] + [
+        (M250_BOX_FBX, "68x51_M250_%d" % i, M250_BOX_TEX, None) for i in range(1, 10)] + list(extra)
+
+
 GUNS = {
     "bizon": {"points": "post93/bizon_model_points.json", "points_key": "BIZON",
               "assembled": bizon("BIZON_BODY", "9x18Magazine64_BIZON", "magazine", "Kobra_Sight"),
@@ -468,6 +499,19 @@ GUNS = {
               "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
     # 2026-12-10: Post-93's Mk 14 EBR fitted out as preview25's Mk 11: the stock pulled out, GoM's M14 20 at the
     # model script's 0.945, the SOCOM762-RC on `canon`, GoM's LR10X, bipod and laser on its integrated rails
+    "m7": {"points": "post93/m7_points.json", "points_key": "M7",
+           "assembled": m7("M7", "68x51Magazine20_M7", False, True, [
+               gom_part("scopes", "Aimpoint_Sight", "scope"), gom_part("foregrips", "MKC_Foregrip", "foregrip")]),
+           "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    "m8": {"points": "post93/m7_points.json", "points_key": "M8",
+           "assembled": m7("M8", "68x51Magazine25_M7", True, False, [gom_part("scopes", "EXPS3_Sight", "scope")]),
+           "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    "m250": {"points": "post93/m250_points.json", "points_key": "M250",
+             "assembled": m250("M250", "FD", [gom_part("scopes", "Aimpoint_Sight", "scope")]),
+             "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": (2400, 1300)},
+    "m250a1": {"points": "post93/m250_points.json", "points_key": "M250A1",
+               "assembled": m250("M250A1", "FD", m68_can() + [gom_part("scopes", "TA28_Scope", "scope")]),
+               "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": (2400, 1300)},
     "mk14": {"points": "post93/mk14_points.json", "points_key": "MK14",
              "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_MK14.fbx"), n, os.path.join(TEX, "MK14.png"), p)
                            for n, p in (("MK14_BODY", None), ("MK14_BOLT", None), ("MK14_STOCK", "stock"))]
@@ -510,7 +554,7 @@ GUNS = {
     # STANAG 30; the HK417 Battle Rifle with an Aimpoint, MKC and AimRight; the Sniper with an LR10X (both sights
     # folded), bipod and the SCAR-H's mount + SOCOM762-RC; both HK417s with H&K's 20; lasers on the right rail, the side this view shows (game space: -x)
     "hk416": {"points": "post93/hk416_points.json",
-              "assembled": hk(HK416_FBX, "HK416", "_RD") + [
+              "assembled": hk(HK416_FBX, "HK416", "_FD") + [
                   (os.path.join(GOM, "models_X/weapons/magazines/assault_rifles.fbx"), "556x45Magazine30_STANAG",
                    os.path.join(GOM, "textures/weapons/magazines/assault_rifles/556x45Magazine30_STANAG.png"),
                    "magazine"),
@@ -519,7 +563,7 @@ GUNS = {
                   gom_part("pointers", "AimRight_Laser", "laser_right")],
               "view": RIFLE_VIEW, "scale": HK_SCALE, "size": HK_SIZE},
     "hk417": {"points": "post93/hk417_points.json", "points_key": "HK417",
-              "assembled": hk(HK417_FBX, "HK417", "_RD") + [HK417_MAG20] + [
+              "assembled": hk(HK417_FBX, "HK417", "_FD") + [HK417_MAG20] + [
                   gom_part("scopes", "Aimpoint_Sight", "scope"), gom_part("foregrips", "MKC_Foregrip", "foregrip"),
                   gom_part("pointers", "AimRight_Laser", "laser_right")],
               "view": RIFLE_VIEW, "scale": HK_SCALE, "size": HK_SIZE},
@@ -532,7 +576,7 @@ GUNS = {
     # preview28: the .22 pistol with an Aimpoint (the clamped-on rear sight off: `_RD`), MKC foregrip, AimRight and
     # H&K's 20-round magazine
     "hk416qr22": {"points": "post93/hk416_22_points.json", "points_key": "HK416QR22", "upright": True,
-                  "assembled": hk(HK22_FBX, "HK416QR22", "_RD", stock=False) + [
+                  "assembled": hk(HK22_FBX, "HK416QR22", "_FD", stock=False) + [
                       (os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_HK416_22_magazines.fbx"),
                        "22LRMagazine20_HK416", os.path.join(TEX, "HK416_22_MAG.png"), "magazine"),
                       gom_part("scopes", "Aimpoint_Sight", "scope"), gom_part("foregrips", "MKC_Foregrip", "foregrip"),
@@ -741,12 +785,12 @@ GUNS = {
     "m249": {"m249": True, "view": M249_VIEW, "scale": M249_SCALE, "size": M249_SIZE},
     # fitted out: the SCAR-L with GoM's EXPS3, MKC foregrip, AR mount + MKI; the SCAR-H with GoM's Elcan and bipod,
     # its own mount device and SOCOM762-RC suppressor; stocks deployed
-    # the bodies below are the ones the fitted optic picks in game (IronSights.lua: `_RD` under a red dot, the rear
-    # sight folded; `_FD` under a scope, both folded), from each gun's `_Sights` file (2026-12-01)
+    # the bodies below are the ones the fitted optic picks in game (IronSights.lua: `_FD`, both sights folded under
+    # any optic since 2026-12-15; before, `_RD` kept the front up under a red dot), the Vectors' from their own file
     "scarl": {
         "rifle": True, "points": "post93/scarl_points.json",
         "fbx": "GunsOfTienPost93_SCARL", "tex": "SCARL",
-        "nodes": [("SCARL_BODY_RD", None, "GunsOfTienPost93_SCARL_Sights", "SCARL"), ("SCARL_BOLT", None),
+        "nodes": [("SCARL_BODY_FD", None, "GunsOfTienPost93_SCARL_Sights", "SCARL"), ("SCARL_BOLT", None),
                   ("SCAR_STOCK", "stock", "parts/GunsOfTienPost93_SCAR_parts", "SCAR_STOCK")],
         "gom_mag": ("magazines/assault_rifles", "556x45Magazine30_STANAG", "magazine"),
         "parts": [],
@@ -824,7 +868,7 @@ GUNS = {
     "vector45": {
         "rifle": True, "points": "post93/vector_points.json",
         "fbx": "GunsOfTienPost93_VECTOR", "tex": "VECTOR45",
-        "nodes": [("VECTOR_BODY_RD", None, "GunsOfTienPost93_VECTOR_Sights", "VECTOR45"), ("VECTOR_BOLT", None), ("VECTOR_HANDLE", None),
+        "nodes": [("VECTOR_BODY", None), ("VECTOR_BOLT", None), ("VECTOR_HANDLE", None),
                   ("VECTOR_RAIL_RIGHT", "rail_right"),
                   ("VECTOR_STOCK", "stock", "parts/GunsOfTienPost93_VECTOR_parts", "VECTOR45_STOCK")],
         "mag": ("GunsOfTienPost93_VECTOR_magazines", "45Magazine30_VECTOR", "magazine"),
@@ -835,7 +879,7 @@ GUNS = {
     "vector9": {
         "rifle": True, "points": "post93/vector_points.json",
         "fbx": "GunsOfTienPost93_VECTOR", "tex": "VECTOR9",
-        "nodes": [("VECTOR_BODY_RD", None, "GunsOfTienPost93_VECTOR_Sights", "VECTOR9"), ("VECTOR_BOLT", None), ("VECTOR_HANDLE", None),
+        "nodes": [("VECTOR_BODY", None), ("VECTOR_BOLT", None), ("VECTOR_HANDLE", None),
                   ("VECTOR_STOCK", "stock", "parts/GunsOfTienPost93_VECTOR_parts", "VECTOR9_STOCK")],
         "mag": ("GunsOfTienPost93_VECTOR_magazines", "9x19Magazine33_VECTOR", "magazine"),
         "parts": [],
@@ -848,7 +892,7 @@ GUNS = {
     "vectorcrb": {
         "rifle": True, "points": "post93/vectorcrb_points.json",
         "fbx": "GunsOfTienPost93_VECTORCRB", "tex": "VECTORCRB",
-        "nodes": [("VECTORCRB_BODY_RD", None, "GunsOfTienPost93_VECTORCRB_Sights", "VECTORCRB"), ("VECTOR_BOLT", None, "GunsOfTienPost93_VECTOR", "VECTOR45"),
+        "nodes": [("VECTORCRB_BODY", None), ("VECTOR_BOLT", None, "GunsOfTienPost93_VECTOR", "VECTOR45"),
                   ("VECTOR_HANDLE", None, "GunsOfTienPost93_VECTOR", "VECTOR45"),
                   ("VECTOR_RAIL_RIGHT", "rail_right", "GunsOfTienPost93_VECTOR", "VECTOR45"),
                   ("VECTORCRB_STOCK", "stock", "GunsOfTienPost93_VECTORCRB", "VECTORCRB_STOCK")],
@@ -861,7 +905,7 @@ GUNS = {
     "vectorsdp": {
         "points": "post93/vectorsdp_points.json",
         "fbx": "GunsOfTienPost93_VECTORSDP", "tex": "VECTORSDP",
-        "nodes": [("VECTORSDP_BODY_RD", None, "GunsOfTienPost93_VECTORSDP_Sights", "VECTORSDP"), ("VECTOR9_BOLT", None, "GunsOfTienPost93_VECTOR", "VECTOR9"),
+        "nodes": [("VECTORSDP_BODY", None), ("VECTOR9_BOLT", None, "GunsOfTienPost93_VECTOR", "VECTOR9"),
                   ("VECTOR9_HANDLE", None, "GunsOfTienPost93_VECTOR", "VECTOR9"),
                   ("VECTOR9_RAIL_RIGHT", "rail_right", "GunsOfTienPost93_VECTOR", "VECTOR9")],
         "mag": ("GunsOfTienPost93_VECTOR_magazines", "9x19Magazine33_VECTOR", "magazine"),
@@ -966,7 +1010,7 @@ GUNS = {
     "mp7": {
         "points": "post93/mp7_points.json",
         "fbx": "GunsOfTienPost93_MP7A1", "tex": "MP7A1",
-        "nodes": [("MP7A1_BODY_RD", None, "GunsOfTienPost93_MP7A1_Sights", "MP7A1"), ("MP7A1_BOLT", None), ("MP7A1_HANDLE", None), ("MP7A1_STOCK", "stock_folded"),
+        "nodes": [("MP7A1_BODY_FD", None, "GunsOfTienPost93_MP7A1_Sights", "MP7A1"), ("MP7A1_BOLT", None), ("MP7A1_HANDLE", None), ("MP7A1_STOCK", "stock_folded"),
                   ("MP7A1_FOREGRIP", None)],
         "mag": ("GunsOfTienPost93_MP7_magazines", "46x30Magazine30_MP7", "magazine"),
         "parts": [("GunsOfTienPost93_MP7_parts", "MP7_Muzzle_Mount_Device"),
@@ -978,7 +1022,7 @@ GUNS = {
     "mp7a2": {
         "points": "post93/mp7a2_points.json",
         "fbx": "GunsOfTienPost93_MP7A2", "tex": "MP7A2",
-        "nodes": [("MP7A2_BODY_RD", None, "GunsOfTienPost93_MP7A2_Sights", "MP7A2"), ("MP7A1_BOLT", None, "GunsOfTienPost93_MP7A1", "MP7A1"),
+        "nodes": [("MP7A2_BODY_FD", None, "GunsOfTienPost93_MP7A2_Sights", "MP7A2"), ("MP7A1_BOLT", None, "GunsOfTienPost93_MP7A1", "MP7A1"),
                   ("MP7A1_HANDLE", None, "GunsOfTienPost93_MP7A1", "MP7A1"),
                   ("MP7A1_STOCK", None, "GunsOfTienPost93_MP7A1", "MP7A1")],
         "mag": ("GunsOfTienPost93_MP7_magazines", "46x30Magazine40_MP7", "magazine"),
@@ -1227,8 +1271,10 @@ def build(spec):
         place(o, points["canon"], up)
         objs.append(o)
     for cat, node, point in spec["gom"]:
-        o = load(os.path.join(GOM, "models_X/weapons/parts/%s.fbx" % cat),
-                 os.path.join(GOM, "textures/weapons/parts/%s/%s.png" % (cat, node)), node)
+        tex = os.path.join(GOM, "textures/weapons/parts/%s/%s.png" % (cat, node))
+        if not os.path.exists(tex):                      # GoM 42.16: both bipod nodes share bipods/Bipod.png
+            tex = os.path.join(GOM, "textures/weapons/parts/%s/%s.png" % (cat, node.split("_")[0]))
+        o = load(os.path.join(GOM, "models_X/weapons/parts/%s.fbx" % cat), tex, node)
         place(o, points[point], up)
         objs.append(o)
     for node in spec.get("main_parts", []):              # the main mod's Mk9 and its mount on a Post-93 gun

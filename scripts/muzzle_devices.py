@@ -50,6 +50,7 @@ ACP45_MOUNT = 'MarzGuns.45_Muzzle_Mount_Device'
 NATO762_MOUNT = 'GunsOfTienPost93.SCARH_Muzzle_Mount_Device'
 AR_MOUNT = 'MarzGuns.AR_Muzzle_Mount_Device'          # slim only where our parts need it: the M249, the AUG HBAR
 MP7_MOUNT = 'GunsOfTienPost93.MP7_Muzzle_Mount_Device'
+M68_MOUNT = 'GunsOfTienPost93.68x51_Muzzle_Mount_Device'    # Post-93's own item (gen_post93_guns.py M68_MUZZLE)
 
 # Family mounts for the calibres that had none (2026-12-01, TODO.md "Muzzle devices for every calibre"), one per
 # calibre as GoM's, all in the main mod so that either mod's parts can name them (a gun of the other mod in `guns`
@@ -313,6 +314,14 @@ FAMILIES = {f['tag']: f for f in [
          size=(30, 76, 70, 80), can=(50, 250)),
     dict(tag='LB', mounts=[M3006_MOUNT], family='.30-06', guns=['MarzGuns.BAR'], bore=7.9, scale=0.00062,
          size=(30, 76, 70, 80), can=(50, 250)),
+    # 6.8x51mm (user, 2026-12-15, on the four guns having SIG's two cans only: "how about muzzle devices?"): the M7
+    # and M8 take the -30 line, the M250s the LMG line, on their own 6.8 mount. No meshes of their own (`like`): they
+    # are drawn with the 7.62x51mm family's and the M249's, built at the same 0.000603 a mm; the bore drawn is
+    # 0.9-1.0 mm wider than a 6.8's.
+    dict(tag='6851', like='751', mounts=[M68_MOUNT], family='6.8x51mm', guns=[P93 + 'M7', P93 + 'M8'], bore=8.0,
+         scale=0.000603, size=(25, 66, 64, 68), can=(40, 200)),
+    dict(tag='L68', like='LA', mounts=[M68_MOUNT], family='6.8x51mm', guns=[P93 + 'M250', P93 + 'M250A1'], bore=7.9,
+         scale=0.000603, size=(30, 76, 70, 80), can=(50, 250)),
 ]}
 # class: its families (the first is the item's own size: floor model, icon), kinds, label, and for the suppressor
 # GoM's wear class, the tooltip's cut (GoM's way, from the class's usual gun: the HK416 .22, GoM's own 9mm and .45
@@ -322,13 +331,14 @@ CLASSES = [
          can=('pistol', (50, 14, 0.05, 0.05), 0.6)),
     dict(tag='9', families=['919', '918', '939', '357'], kinds='SBCH', label='9mm, .38 and .357 Weapons',
          can=('pistol', (70, 20, 0.05, 0.1), 0.8)),
-    dict(tag='30', families=['739', '725', '54R', '54S', '54P', '3006', '3030', '751'], kinds='SBCH',
+    dict(tag='30', families=['739', '725', '54R', '54S', '54P', '3006', '3030', '751', '6851'],
+         kinds='SBCH',
          label='.30 Calibre and 7.62mm Weapons', can=('rifle', (105, 126, 0.1, 0.15), 1.0)),
     dict(tag='45', families=['45A', '44M', '4570', '50AE'], kinds='SBCH', label='.44, .45 and .50 Weapons',
          can=('pistol', (80, 25, 0.1, 0.1), 1.0)),
     dict(tag='12', families=['12G'], kinds='BCH', label='12 Gauge Shotguns', can=None),
     # the tooltip's cut from the M249 (180 / 51, 1.0-1.8)
-    dict(tag='LMG', families=['LA', 'LK', 'LR', 'LM', 'LB'], kinds='SBCH', label='Light Machine Guns',
+    dict(tag='LMG', families=['LA', 'LK', 'LR', 'LM', 'LB', 'L68'], kinds='SBCH', label='Light Machine Guns',
          can=('lmg', (125, 36, 0.1, 0.2), 1.4)),
 ]
 MOUNTS += [
@@ -413,9 +423,10 @@ for _c in CLASSES:
         for _i, _f in enumerate(_fams):
             _mounts += [m for m in _f['mounts'] if m not in _mounts]
             _guns += [g for g in _f['guns'] if not (_k == 'S' and g in REVOLVERS)]
-            _mesh = _node if _i == 0 else f"{_node}_{_f['tag']}"
+            _base = _f.get('like', _f['tag'])       # `like`: drawn with that family's mesh (same size)
+            _mesh = _node if _base == _c['families'][0] else f"{_node}_{_base}"
             _tex = 256 if _k == 'S' else 128
-            if _i:                                  # another family's size: a mesh of its own
+            if _i and 'like' not in _f:             # another family's size: a mesh of its own
                 MESH_SPECS[_mesh] = _shape(_f, _k) + (_f['scale'], _tex)
                 INVENTED_MODELS[_mesh] = ('main', _mesh, 1.0)
             _up = _k == 'C' and any(g in TURNED for g in _f['guns'])     # the ports face up: a turned twin

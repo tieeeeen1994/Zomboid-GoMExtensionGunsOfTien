@@ -8,9 +8,9 @@
       (HK416_Integrated_Rail_Up / _Down / _Left / _Right, modelled in the body) as parents of GoM's optics (top),
       foregrips and bipods (bottom), lights (left) and lasers (right), as the SCARs' and the Mk 11's;
     - the iron sights follow the optic (user, 2026-11-13): Gunworks' ConditionalModel swaps the gun's model by what is
-      in its Scope slot: no optic = both flip-up sights up (HK416), a red dot or holographic sight = the rear folded and
-      the front seen through it (HK416_RD), a magnified scope = both folded (HK416_FD), and the rear taken off where
-      the Kobra's, the Elcan's or the TR06X's mount sits on its spot (HK416_RDX / HK416_FDX). The bodies share every
+      in its Scope slot: no optic = both flip-up sights up (HK416), any optic = both folded (HK416_FD; until 2026-12-15 a red
+      dot kept the front up, HK416_RD / _RDX, still in the scripts), and the rear taken off where
+      the Kobra's, the Elcan's or the TR06X's mount sits on its spot (HK416_FDX). The bodies share every
       attachment point. Registered with the other guns' in IronSights.lua; optics from other mods leave the sights up;
     - H&K's six-position stock (HK416_Integrated_Stock_Folded / _Deployed, Gunworks' FoldingStock as GoM's M4A1), with
       GoM's CAR-15 stock stats when out;

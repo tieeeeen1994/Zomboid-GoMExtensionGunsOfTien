@@ -6,7 +6,7 @@
 
     - feed: its 100-round pouch (and the 50), one profile "6.8x51mm M250", the 6.8x51mm family (Ammunition.lua); a
       belt of its own links (Post-93's BeltLinks.lua, the main mod's Belt-Fed Guns Need Links);
-    - Auto / Single (the M250 has a semi-automatic setting), 800 rpm (the Army's fact sheet), GoM's M60 spread;
+    - Auto / Single (the M250 has a semi-automatic setting), 550 rpm (the user's figure, 2026-12-15; published ones say 700-950), GoM's M60 spread;
     - GoM's M60 reload ("m60_lmg") with the pouch in the off hand (GoM's M60 box's hand point moved onto it); the
       feed cover is a hidden integrated part and stays shut (no cover clips: the M249's are the 5.56 gun's);
     - the belt: nine rounds from the pouch up into the tray, GoM's Bullet_1..9 parts drawn with our round models
@@ -16,7 +16,7 @@
     - the telescoping stock on Gunworks' FoldingStock (M250_Integrated_Stock_Folded = pushed in, _Deployed = out;
       one mesh at `stock_folded` / `stock`), the HK417's stock stats when out;
     - flip-up iron sights that follow the optic (IronSights.lua; user, 2026-12-14: "M250 should have an iron sight
-      too"): up with no optic, the rear folded under a red dot, both under a magnified scope;
+      too"): up with no optic, both folded under any optic (IronSights.lua);
     - hidden integrated rails: GoM's optics on the top rail, foregrips under the handguard, lights (left) and lasers
       (right) on its sides; none of GoM's bipods (it has its own);
     - at canon the 6.8x51mm mount and SIG's two cans (their scripts list the guns; registered in M7.lua);
@@ -67,7 +67,7 @@ end
 
 for _, gun in ipairs(GUNS) do
     Magazine.RegisterWeaponWithProfile("6.8x51mm M250", gun)
-    RateOfFire.RegisterWeapon(gun, { rpm = 800, enableSpread = true, sustainedSpread = 0.2, maxSpread = 3.5 })
+    RateOfFire.RegisterWeapon(gun, { rpm = 550, enableSpread = true, sustainedSpread = 0.2, maxSpread = 3.5 })
     Animations.RegisterWeaponWithAnimatedParts(gun, {
         SingleAttachment = { open = "MarzGuns.Bolt_Fired", locked = "MarzGuns.Bolt_Lock" },
         cycleTicks = 3,

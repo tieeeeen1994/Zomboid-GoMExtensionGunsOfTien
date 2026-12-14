@@ -1660,22 +1660,15 @@ def preview42(path, W=1024):
              gap=14)
 
 
-def preview49(path, W=1024):
-    """Post-93's PP-19 Bizon family: four guns two by two at one scale (render_ad_guns.py "bizon": a Kobra on GoM's AK
-    mount; "bizon201": stock open, an EXPS3; "bizon207": an Elcan on its rail and a laser; "vityaz": stock open, an
-    Aimpoint and a foregrip on GoM's bottom rail), each under its name and figures (gun_pair's look; four stacked
-    were too small to read); then the guns and their magazines in a slot row and what plays."""
+def four_guns(path, guns, slots, slot_label, lines, W=1024):
+    """Four guns two by two at one scale, each under its name and figures (gun_pair's look), then a slot row of
+    Post-93 icons and what plays. guns: (render name, label, figures); slots: icon names; lines: (y, text)."""
     size = (W, W)
     k = W / 512
 
     def u(v):
         return round(v * k)
 
-    post = lambda n: os.path.join(POST, "item_GunsOfTienPost93_%s.png" % n)
-    guns = (("bizon", "PP-19 BIZON", "9X18MM  ·  650 RPM  ·  64-ROUND HELICAL"),
-            ("bizon201", "BIZON-2-01", "9X19MM  ·  680 RPM  ·  FOLDING STOCK"),
-            ("bizon207", "BIZON-2-07", "7.62X25MM  ·  700 RPM  ·  RAILED HANDGUARD"),
-            ("vityaz", "VITYAZ", "9X19MM  ·  750 RPM  ·  DUAL MAGAZINES"))
     page = background(size).convert("RGBA")
     page.alpha_composite(text_layer(size, (W // 2, u(34)), "OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION",
                                     font(BOLD, u(14), b"Bold"), (60, 64, 70, 255), anchor="mm", spacing=u(2)))
@@ -1696,12 +1689,40 @@ def preview49(path, W=1024):
         im = ims[name].resize((round(ims[name].width * s), round(ims[name].height * s)), Image.LANCZOS)
         y_im = y + label_h + (rows_h - label_h - u(8) - im.height) // 2
         paste_with_shadow(page, placed(size, im, (cx - im.width // 2, y_im)), (0, u(6)), u(6), 160)
-    slot_row(page, [post(n) for n in ("BIZON", "BIZON201", "BIZON207", "VITYAZ", "9x18Magazine64_BIZON",
-                                      "9x19Magazine53_BIZON", "762x25Magazine35_BIZON", "762x25Magazine45_BIZON",
-                                      "9x19Magazine30_VITYAZ", "9x19Magazine30_VITYAZ_PAIR")],
-             256, 404, "ONE MAGAZINE FAMILY PER CALIBRE")
-    caption(page, 462, "OPTICS ON THE AK SIDE MOUNT  ·  TWO-HANDED, NEVER HOLSTERED")
+    slot_row(page, [os.path.join(POST, "item_GunsOfTienPost93_%s.png" % n) for n in slots], 256, 404, slot_label)
+    for y, text in lines:
+        caption(page, y, text)
     save_under(page.convert("RGB"), path)
+
+
+def preview49(path, W=1024):
+    """Post-93's PP-19 Bizon family: four guns two by two at one scale (render_ad_guns.py "bizon": a Kobra on GoM's AK
+    mount; "bizon201": stock open, an EXPS3; "bizon207": an Elcan on its rail and a laser; "vityaz": stock open, an
+    Aimpoint and a foregrip on GoM's bottom rail), each under its name and figures (gun_pair's look; four stacked
+    were too small to read); then the guns and their magazines in a slot row and what plays."""
+    four_guns(path, (("bizon", "PP-19 BIZON", "9X18MM  ·  650 RPM  ·  64-ROUND HELICAL"),
+                     ("bizon201", "BIZON-2-01", "9X19MM  ·  680 RPM  ·  FOLDING STOCK"),
+                     ("bizon207", "BIZON-2-07", "7.62X25MM  ·  700 RPM  ·  RAILED HANDGUARD"),
+                     ("vityaz", "VITYAZ", "9X19MM  ·  750 RPM  ·  DUAL MAGAZINES")),
+              ("BIZON", "BIZON201", "BIZON207", "VITYAZ", "9x18Magazine64_BIZON", "9x19Magazine53_BIZON",
+               "762x25Magazine35_BIZON", "762x25Magazine45_BIZON", "9x19Magazine30_VITYAZ",
+               "9x19Magazine30_VITYAZ_PAIR"),
+              "ONE MAGAZINE FAMILY PER CALIBRE",
+              ((462, "OPTICS ON THE AK SIDE MOUNT  ·  TWO-HANDED, NEVER HOLSTERED"),), W)
+
+
+def preview68(path, W=1024):
+    """Post-93's 6.8x51mm guns (3.34.0, 2026-12-15), preview49's page (render_ad_guns.py "m7": stock out, the 20,
+    an Aimpoint, a foregrip, the SLX; "m8": the 25, an EXPS3, the short can; "m250": bipod down, the 100-round
+    pouch, an Aimpoint; "m250a1": a TA28 and the SLX)."""
+    four_guns(path, (("m7", "M7", "6.8X51MM  ·  650 RPM  ·  FOLDING STOCK"),
+                     ("m8", "M8", "6.8X51MM  ·  650 RPM  ·  SHORTER AND LIGHTER"),
+                     ("m250", "M250", "6.8X51MM  ·  550 RPM  ·  100-ROUND BELT"),
+                     ("m250a1", "M250A1", "6.8X51MM  ·  550 RPM  ·  LIGHTER AND HANDIER")),
+              ("M7", "M8", "M250", "M250A1", "68x51Magazine20_M7", "68x51Magazine25_M7", "68x51Box100_M250",
+               "68x51Box50_M250", "SLX68_Suppressor", "SLX68_Suppressor_Short"),
+              "THEIR OWN MAGAZINES, POUCHES AND SUPPRESSORS",
+              ((462, "AUTO OR SINGLE  ·  FOUR LOADS  ·  IRON SIGHTS FOLD UNDER AN OPTIC"),), W)
 
 
 def preview43(path, W=1024):
@@ -2480,6 +2501,8 @@ if __name__ == "__main__":
         preview63(os.path.join(ROOT, "preview63.png"))   # Post-93's Mk 14 EBR (2026-12-10)
     if want("preview64"):
         preview64(os.path.join(ROOT, "preview64.png"))   # Post-93's Saiga-12K (2026-12-10)
+    if want("preview68"):
+        preview68(os.path.join(ROOT, "preview68.png"))   # Post-93's M7, M8, M250 and M250A1 (2026-12-15)
     if want("preview67"):
         preview67(os.path.join(ROOT, "preview67.png"))   # the cartridge holder and the nylon rest (2026-12-13)
     if want("preview66"):

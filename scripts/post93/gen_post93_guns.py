@@ -5056,7 +5056,7 @@ def saiga12():
 # Aimingtime 44, 3.3 kg (7.33 lb). The round goes through two targets (the family's rule, Ammunition.lua).
 # Sound by sound_model.py's formula with the 7.62x51's 46 grains and 22 in reference (the case is the .308's; the
 # 80,000 psi loads are louder still: not modelled): 13 in 246 / 70, 11 in 259 / 74; the HK417's shot and GoM's M16
-# handling sounds. 700 rpm is an estimate (no published cyclic rate found).
+# handling sounds. 650 rpm (the user's figure, 2026-12-15; M7.lua).
 # Damage x 10/11 (user, 2026-12-14: the round "smaller than 7.62 counterpart, but bigger/heavier than the smaller
 # rounds", and for the guns' damage "by the same percentage you used on weight": 0.015 / 0.0165), 2 decimals: the M7
 # 1.18-1.64 (the 1.3-1.8 above; our 5.56mm HK416 does 1.0-1.4), the M8 1.18-1.55. Nothing else scaled.
@@ -5328,14 +5328,15 @@ def m7():
 # rule: the 6.8 from 16 in against the 7.62 from 22 (our M7's 1.3-1.8 against GoM's battle rifles' 1.2-2.2: an LMG
 # keeps the higher floor) 1.5-1.9, the A1's 13 in 1.5-1.8; 5.9 kg against 10.5, so far handier (Aimingtime 62, the A1
 # 58) and, from a closed feed tray on a light gun with a recoil buffer, steadier in the hand (Hit 24); 4.2 on GoM's
-# scale (5.9 kg x 7.5 / 10.5), the A1 3.9 (its weight is not published: a guess of 5.5 kg). 800 rpm (the Army's fact
-# sheet). Sound by sound_model.py's formula (see M7_GUNS): 16 in 231 / 66, 13 in 246 / 70; the M7's shot.
-# Damage x 10/11 as the M7's (see M7_GUNS): 1.36-1.73 and 1.36-1.64 for the 1.5-1.9 / 1.5-1.8 above (GoM's M60
-# 1.6-2.0, the main mod's 5.56mm M249 1.0-1.8).
+# scale (5.9 kg x 7.5 / 10.5), the A1 3.9 (its weight is not published: a guess of 5.5 kg). 550 rpm (the user's
+# figure, 2026-12-15; M250.lua). Sound by sound_model.py's formula (see M7_GUNS): 16 in 231 / 66, 13 in 246 / 70; the M7's shot.
+# Damage: x 10/11 as the M7's (see M7_GUNS) gave 1.36-1.73 and 1.36-1.64, the M250's top under the main mod's
+# 5.56mm M249 (1.0-1.8). User, 2026-12-15: "make M250 stronger than m249": 1.4-1.9 and 1.4-1.85, floor and top
+# both over the M249's and under GoM's M60's (1.6-2.0).
 M250_GUNS = {
-    'M250': dict(name='M250 Light Machine Gun', min=1.36, max=1.73, crit=25.0, hit=24, aim=62, range=60.0,
+    'M250': dict(name='M250 Light Machine Gun', min=1.4, max=1.9, crit=25.0, hit=24, aim=62, range=60.0,
                  weight=4.2, radius=231, volume=66),
-    'M250A1': dict(name='M250A1 Light Machine Gun', min=1.36, max=1.64, crit=25.0, hit=24, aim=58, range=57.0,
+    'M250A1': dict(name='M250A1 Light Machine Gun', min=1.4, max=1.85, crit=25.0, hit=24, aim=58, range=57.0,
                    weight=3.9, radius=246, volume=70),
 }
 # (item, rounds, weight, name): GoM's "M60 100Rds 7.62x51mm Box" weighs 0.9; a soft pouch is lighter than a steel box

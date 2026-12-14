@@ -10,14 +10,14 @@
     - the M8 (XM8, 2026): 11 in barrel, a shorter handguard, no hinge: its stock is part of the body, no toggle.
     Both:
     - their own 20 and 25-round magazines (SR-25 pattern, profile "6.8x51mm M7"), the 6.8x51mm family (Ammunition.lua);
-    - Auto / Single, 700 rpm (an estimate: no published cyclic rate found), spreading as the HK417 (0.2 / 3.2), the
+    - Auto / Single, 650 rpm (the user's figure, 2026-12-15; no published cyclic rate found), spreading as the HK417 (0.2 / 3.2), the
       short M8 a little more;
     - GoM's AR-15 bolt swap and reload ("ar15_rifle": the rear T-handle, <GUN>_CHARGING_HANDLE; the carrier in the
       port, <GUN>_BOLT) with its bolt catch rule and hold-open;
     - four hidden integrated rails (the top rail and the handguard's M-LOK faces, modelled in the body) as parents of
       GoM's optics (top), foregrips and bipods (bottom), lights (left) and lasers (right);
     - flip-up iron sights that follow the optic (IronSights.lua; user, 2026-12-14: "even the M7 doesn't have iron
-      sights"): up with no optic, the rear folded under a red dot, both under a magnified scope;
+      sights"): up with no optic, both folded under any optic (IronSights.lua);
     - at canon the 6.8x51mm Family Muzzle Mounting Device, and on it SIG's SLX suppressor (the M7's issue can) or the
       XM8's shorter one, drawn over the flash hider. Both fit every 6.8x51mm gun (the M250s too: M250.lua). GoM's
       rifle can stats (sound x0.3, damage x0.9); the short one cuts a little less (x0.35);
@@ -66,8 +66,8 @@ local MOUNT = M .. "68x51_Muzzle_Mount_Device"
 Magazine.RegisterMagazineProfile("6.8x51mm M7", MAGS)
 Ammo.RegisterMultipleItemsWithFamilies({ ["6.8x51mm"] = MAGS })
 for _, gun in ipairs(GUNS) do Magazine.RegisterWeaponWithProfile("6.8x51mm M7", gun) end
-RateOfFire.RegisterWeapon(M7, { rpm = 700, enableSpread = true, sustainedSpread = 0.2, maxSpread = 3.2 })
-RateOfFire.RegisterWeapon(M8, { rpm = 700, enableSpread = true, sustainedSpread = 0.22, maxSpread = 3.5 })
+RateOfFire.RegisterWeapon(M7, { rpm = 650, enableSpread = true, sustainedSpread = 0.2, maxSpread = 3.2 })
+RateOfFire.RegisterWeapon(M8, { rpm = 650, enableSpread = true, sustainedSpread = 0.22, maxSpread = 3.5 })
 RateOfFire.RegisterSpreadPartModifier(STOCK_DEPLOYED, { sustainedSpreadMult = 0.75, maxSpreadMult = 0.85 })
 
 -------------------------------------------------

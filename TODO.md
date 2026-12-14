@@ -135,9 +135,12 @@ measured references: settle them in the reference sweep.
 **Waiting on the user's review** (2026-12-14, user: "note these in TODO... I need to review these that are not
 confirmed yet"; committed by the user unreviewed). Approved so far: the four gun models, with their pouches and
 iron sights ("so far the gun models are approved").
-- [ ] **Box art** (docs/post93_68x51_art_sheet.png): the M7 drawn where GoM's 7.62x51 box has the FAL, no maker and
-      no animal (the user's ask); "20 RDS" in the red frame where GoM has "NATO" (my pick); band colours FMJ olive,
-      Hybrid steel, AP red, Hunting amber.
+- [ ] **Box art** (docs/post93_68x51_art_sheet.png): redrawn 2026-12-14 on the user's "I want the gun to span its
+      length by 3/4 at least" and "it looks like it's squeezed": the M7 100 of the box's 128 texels (was 61) and
+      drawn thin on the texture, since the box's texels are 2.19 times as wide as long (true on the box and icon,
+      stretched in the flat sheet); icons' top face drawn from our texture (GoM's FAL was showing through). Layout
+      back to GoM's: calibre up the left, "20 RDS" in the red frame (my pick). **Approved by the user 2026-12-14
+      ("i like the box art now")**; not yet seen in game. Band colours FMJ olive, Hybrid steel, AP red, Hunting amber (my picks).
 - [ ] **The rounds' look**: GoM's 7.62x51 round mesh as a stand-in (the real bullet is narrower); Hybrid a steel
       case base (read off SIG's photos); AP a black point (**a guess**, no real tip colour found); Hunting a white
       polymer tip. The AP carries no designation in its name.
@@ -147,15 +150,16 @@ iron sights ("so far the gun models are approved").
       0.0014 / 50). Left at the 7.62x51's: Ammo Maker's bullet, casing and primer size (it has nothing between small
       and medium), Hot Brass's casing, FMJ through 2 targets.
 - [ ] **Gun damage x 10/11** (the user's "same percentage you used on weight"): M7 1.18-1.64, M8 1.18-1.55, M250
-      1.36-1.73, M250A1 1.36-1.64. Only damage; range, hit chance, crit and sound unchanged. Oddity: the M250's top
-      (1.73) is under the main mod's 5.56mm M249 (1.0-1.8), its average over it (1.55 against 1.4).
-- [ ] **Other stats never shown to the user**: 700 rpm for the M7 / M8 (an estimate, no published rate), 800 for the
+      1.36-1.73, M250A1 1.36-1.64. Only damage; range, hit chance, crit and sound unchanged. The M250s raised
+      2026-12-15 (user: "make M250 stronger than m249", 1.0-1.8): **1.4-1.9 and 1.4-1.85** (my numbers, under
+      GoM's M60's 1.6-2.0).
+- [ ] **Other stats never shown to the user**: rpm set by the user 2026-12-15: 650 for the M7 / M8, 550 for the
       M250s; weights 3.8 / 3.3 / 4.2 / 3.9 (the M250A1's real weight is not published); the cans' 0.7 / 0.6; names
       ("M7 Battle Rifle", "M8 Carbine", "M250 Light Machine Gun", "6.8mm Belt Link"); loot (with the modern military
       rifles; the M250s where GoM's M60 is).
 - [ ] **Iron sights standing**: no photo shows any of the four with its sights up; shapes and heights follow SIG's
       flip-ups. The M250s' places come from the 2022 photo only.
-- [ ] **200-round M250 pouch**: asked twice, not answered.
+- [x] **200-round M250 pouch**: no (user, 2026-12-15: "no 200 round mag").
 - [ ] **Release text** (README, forum.txt, both mod.info, changenotes.txt for 3.34.0): the M7 "hits between a
       5.56mm rifle and a 7.62x51mm battle rifle", the sights' line.
 - [ ] Found on the way, not ours: `tests/one_gun_pool_test.py` fails here on a path to the other computer
@@ -179,18 +183,27 @@ iron sights ("so far the gun models are approved").
       and docs/post93_m7_passes.png). **Not played. Models approved by the user 2026-12-14 ("so far the gun models are approved").**
 - [x] M250 and M250A1 modelled (five and three passes) and wired 2026-12-14 (CLAUDE.md "M250 and M250A1"; sheets
       docs/post93_m250_preview.png and docs/post93_m250_passes.png). **Not played. Models approved by the user 2026-12-14, pouches and sights with them.**
+- [ ] **M250 trigger redone again** 2026-12-15 (user: "M250 needs trigger redo indeed"): blade retraced thicker,
+      the housing arched over the window so the root shows, the whole sheet rendered again; awaiting the user's
+      look (docs/post93_m250_preview.png, references/m250/passes/p7_trigger.png). First redo, 2026-12-14
+      (user: "redo the trigger of M250s"): traced off the Army photo, both guns
+      rebuilt; awaiting the user's look (guard pictures in docs/post93_m250_preview.png).
 - [ ] **Play the M250 / M250A1**: GoM's M60 reload with the pouch in the off hand, the
       belt's nine rounds shortening as it empties, links taken and thrown (Belt-Fed Guns Need Links), the bipod and
       stock keys, Auto / Single, optics on the cover's rail, the cans, the kit where the M60 is. Known: the feed cover
       stays shut in the reload; every width is a guess; the A1's weight is a guess.
-- [ ] 3.34.0 is written up (README, forum.txt, both mod.info, changenotes.txt) but has no Workshop previews yet:
-      a guns page for the four (`render_ad_guns.py` needs entries), loot pages 34 / 36, suppressor page 41.
+- [x] 3.34.0 release work done 2026-12-15 (CLAUDE.md "Release work for 3.34.0"): text, preview68 (add it on the
+      Steam page by hand), loot 34, attachments 54, suppressors 41, tests, check_refs. Approved for release by the user the same day ("ok approved. prepare this for release"). Left: play the guns, the
+      commit, the upload; preview52's "-30" row does not name 6.8x51mm.
+- [x] Iron sights fold under any optic on every gun with flip-ups (user, 2026-12-15); pages 2, 4, 6, 15, 21, 27,
+      28 redone. Not played. docs/post93_m7_preview.png's red dot pictures still show the front sight up.
 - [ ] **Play the M7 / M8**: GoM's AR reload with our magazines in the off hand, the bolt
       held open on the last round, the M7's stock key (folded onto the left side), optics / foregrip / bipod / light /
       laser on the hidden rails, the mount and both cans, cases out to the right, the kit in army storage.
-- [ ] Open on the 6.8x51mm guns: brakes / compensators / flash hiders through the 6.8 mount (only the two real cans
-      so far: muzzle_devices.py's invented -30 line could take them); a cheek pad decision (none on these stocks);
-      release work (previews, loot pages 34 / 36, suppressor page 41, changenotes, mod.info).
+- [x] Muzzle parts on the 6.8 mount (user, 2026-12-15: "how about muzzle devices?"): the M7 and M8 take the -30
+      line, the M250s the LMG line, with those families' meshes. Not seen in game; the fit audit's TIP verdicts
+      are in CLAUDE.md.
+- [ ] Open on the 6.8x51mm guns: a cheek pad decision (none on these stocks).
 - (was) Round first: 6.8x51mm (.277 Fury), box / carton / crate, Ammo Maker, Hot Brass, muzzle mount. Case 51.2 mm,
       whole round 71.8 mm, the .308's length and diameter (Wikipedia ".277 Fury").
 - [ ] Loads (researched 2026-12-13; FMJ / Hybrid / AP from the user's picture of an ammo list, Hunting proposed;
@@ -212,6 +225,10 @@ iron sights ("so far the gun models are approved").
 - [ ] M7: 20-round magazine, select fire, SLX suppressor. Barrel length conflicts between sources (13 / 15.3 in).
 - [ ] M250: open bolt, belt from a 100-round pouch (50 and 200 exist), auto and single, about 800 rpm, bipod, about
       13 lb. Barrel length conflicts between sources (16 / 17.5 in).
+- No pistol in 6.8x51mm (searched 2026-12-14): it is a .308-length rifle round, too long for a grip magazine. Nearest:
+  a "pistol" version of the MCX Spear (a short-barrel M7 with no stock) that SIG planned in 2024; no proof it
+  shipped. The only other gun found is the SIG Cross bolt-action rifle (16 / 20 in). Sidearm instead: the M17 / M18,
+  see "Gun ideas not picked yet".
 
 ## Muzzle devices for every calibre (user, 2026-12-01)
 
@@ -336,6 +353,9 @@ Asked "what can we make more with GoT?". Check each against GoM's own list befor
   OSV-96, Post-93), 7.62x41 SP-4 (PSS), 9.3x64 (SVDK, Post-93), the underwater 4.5x40R / 5.66x39. Dates and
   figures here are from memory: check them before deciding the mod.
 - Post-93 ideas: PP-2000, Saiga-12 / Vepr-12, AK-12, CZ Scorpion Evo 3, Tavor / X95.
+- **M17 / M18** (SIG P320, 9x19mm; Post-93; 2026-12-14): the Army sidearm that goes with the M7 / M250, no new round
+  needed. Neither GoM nor our mods have it (GoM has the P226). GoM's `MarzGuns.M18` is the smoke grenade: avoid a
+  plain "M18" name for the pistol.
 
 ## Smaller open items
 

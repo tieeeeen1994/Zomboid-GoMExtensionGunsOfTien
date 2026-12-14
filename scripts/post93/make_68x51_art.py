@@ -90,6 +90,13 @@ def make_round(art):
 # GoM's 762x51_Box (64 x 128), read at 10x with a texel grid: what is blanked and redrawn (x0, y0, x1, y1 inclusive)
 CAL_LEFT = (0, 3, 9, 106)           # "7.62x51mm" up the main face (the grey rule at x 10-11 stays)
 GUN = (12, 2, 30, 106)              # the FAL drawing
+# RifleAmmoBox's faces on the texture: the top is x 0.5-28.7 (calibre, rule, gun), the long side 29-47 (panel and red
+# frame), the ends 48-63. The top is 7.88 long by 3.83 wide and takes 126.8 by 28.2 texels, so a texel is 2.19 times
+# as wide as it is long there: a gun drawn in square texels comes out that much too deep on the box and in the icon
+# (GoM's FAL does; user, 2026-12-14, of ours: "it looks like it's squeezed"). Ours is drawn that much thinner on the
+# texture, so it is right on the box and looks stretched only in the flat sheet.
+TOP_STRETCH = (126.8 / 7.88) / (28.2 / 3.83)
+GUN_LENGTH = 100                    # of the texture's 128 (user: "span its length by 3/4 at least"; GoM's FAL: 99)
 NATO = (33, 83, 43, 121)            # "NATO" inside its red frame
 CAL_SIDE = (52, 43, 59, 122)        # "7.62x51mm" up the side strip's panel
 
@@ -117,18 +124,72 @@ def box_template():
     """GoM's 7.62x51 box as a 6.8x51mm box with the M7 where GoM's has the FAL, before the load's colours."""
     img = Image.open(os.path.join(A.GOM_BOXES, BOX_TEX + ".png")).convert("RGBA")
     ink = blank(img, CAL_LEFT)
-    words(img, (1, 6, 9, 104), "6.8x51mm", ink)
+    # the calibre drawn 1 / TOP_STRETCH as long and pulled out, so it reads true on the box, as the gun
+    cal = A.render_text("6.8x51mm", 9, round(99 / TOP_STRETCH), ink, True).resize((9, 99), Image.LANCZOS)
+    img.alpha_composite(cal, (1, 6))
     blank(img, GUN)
     # the print reads up the texture, so the viewer's up is the texture's left: the gun turned with it, muzzle up
     # the texture as GoM's FAL. box_art/box_m7.png: render_m7.py `m7 fd` (sights folded, stock out), cropped, in
     # GoM's drawing's greys
     gun = Image.open(os.path.join(HERE, "box_art", "box_m7.png")).convert("RGBA").rotate(90, expand=True)
+    gun = gun.resize((round(GUN_LENGTH * gun.width / gun.height / TOP_STRETCH), GUN_LENGTH), Image.LANCZOS)
     x0, y0, x1, y1 = GUN
-    gun.thumbnail((x1 - x0 - 1, y1 - y0 - 3), Image.LANCZOS)
     img.alpha_composite(gun, (x0 + (x1 - x0 + 1 - gun.width) // 2, y0 + (y1 - y0 + 1 - gun.height) // 2))
     words(img, NATO, "20 RDS", blank(img, NATO))
     words(img, CAL_SIDE, "6.8x51mm", blank(img, CAL_SIDE))
     return img
+
+
+INK_LUM, INK_GAIN, INK_DARK = 0.72, 1.6, 0.6
+TOP_U = 28.7 / 64               # RifleAmmoBox's top face is the texture's x 0.5-28.7, its long side 29-47, its ends 48-63
+
+
+def top_face(icon, gom_icon, tris, old_tex, new_tex, ss=4):
+    """The icon's top face drawn from the new texture outright, in GoM's icon's own shading.
+
+    transfer_icon adds the texture's change to GoM's icon, and GoM's icon draws its FAL darker and crisper than its
+    texture does: with another gun over the FAL's place the change there is next to nothing, so the FAL stayed in
+    the icon (user, 2026-12-14: "why does it have two guns???"). Here each pixel is the new texture's texels times
+    the shade GoM's icon has there over its own texture; where GoM's icon shows its print (or its shade is off the
+    face's median, the print drawn a pixel aside), the shade comes from the clean pixels around. GoM's icon also
+    draws its print darker than 16-texel averages come out, so the print's share of a pixel counts INK_GAIN times
+    and its colour is darkened by INK_DARK (both read against GoM's FAL at 10x; a flat shade and a paper-or-print
+    threshold were tried and looked worse)."""
+    grid = A.icon_uv_grid(tris, A.CAMERAS[BOX_ICON], icon.width, ss)
+    old_px, new_px, src = old_tex.convert("RGB").load(), new_tex.convert("RGB").load(), gom_icon.load()
+    tw, th = new_tex.size
+    face = new_px[GUN[0] + 1, 1]
+    paper_lum = A.lum(face)
+    mean = lambda px, cs: [sum(px[c][k] for c in cs) / len(cs) for k in range(3)]
+    cells = {}
+    for y in range(icon.height):
+        for x in range(icon.width):
+            uvs = [grid[y * ss + j][x * ss + i] for j in range(ss) for i in range(ss)]
+            if src[x, y][3] < 255 or any(uv is None or not 0.0 <= uv[0] < TOP_U for uv in uvs):
+                continue
+            at = [(min(tw - 1, int(uv[0] * tw)), min(th - 1, max(0, int((1 - uv[1]) * th)))) for uv in uvs]
+            ink = [c for c in at if A.lum(new_px[c]) < INK_LUM * paper_lum]
+            new = mean(new_px, at)
+            if ink:
+                paper = mean(new_px, [c for c in at if c not in ink]) if len(ink) < len(at) else face
+                share = min(1.0, len(ink) / len(at) * INK_GAIN)
+                dark = [v * INK_DARK for v in mean(new_px, ink)]
+                new = [paper[k] * (1 - share) + dark[k] * share for k in range(3)]
+            printed = any(A.lum(old_px[c]) < 0.8 * paper_lum for c in at)
+            cells[x, y] = (mean(old_px, at), new, printed)
+    ratios = {p: [src[p][k] / max(1.0, c[0][k]) for k in range(3)] for p, c in cells.items()}
+    med = [sorted(r[k] for r in ratios.values())[len(ratios) // 2] for k in range(3)]
+    clean = {p: r for p, r in ratios.items()
+             if not cells[p][2] and all(0.85 < r[k] / med[k] < 1.2 for k in range(3))}
+    out = icon.copy()
+    dst = out.load()
+    for (x, y), (_, new, _) in cells.items():
+        shade = clean.get((x, y))
+        if shade is None:
+            near = [clean[x + i, y + j] for i in range(-2, 3) for j in range(-2, 3) if (x + i, y + j) in clean]
+            shade = [sum(n[k] for n in near) / len(near) for k in range(3)] if near else med
+        dst[x, y] = tuple(max(0, min(255, round(new[k] * shade[k]))) for k in range(3)) + (255,)
+    return out
 
 
 def make_box(art, template, sch):
@@ -142,8 +203,9 @@ def make_box(art, template, sch):
     A.recolour_band(tex, band, cfg.get("band_tolerance", 70))
     A.draw_label(tex, A.LABEL_RECT, label, band, ink)
     icon = Image.open(os.path.join(A.GOM_TEX, BOX_ICON)).convert("RGBA")
-    icon = A.transfer_icon(icon, A.load_mesh(A.BOX_FBX % "RifleAmmoBox"), A.CAMERAS[BOX_ICON], base, tex)
-    return icon, tex
+    tris = A.load_mesh(A.BOX_FBX % "RifleAmmoBox")
+    icon = A.transfer_icon(icon, tris, A.CAMERAS[BOX_ICON], base, tex)
+    return top_face(icon, Image.open(os.path.join(A.GOM_TEX, BOX_ICON)).convert("RGBA"), tris, base, tex), tex
 
 
 TAN = 36.0                     # hue of the link's and its box's coat
