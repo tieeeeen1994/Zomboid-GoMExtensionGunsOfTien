@@ -125,8 +125,14 @@ function GunsOfTien_HideAmmoMakerRecipe(name)
     recipe:Load(name, string.format(HIDDEN, parkedCategory(recipe)))
 end
 
+-- The flechette pouch (nails, pliers, file: vanilla inputs) is also what Hot Brass - Ammo Crafting's flechette shell
+-- takes (HotBrassAmmoCrafting.lua), so with that mod it stays, in its category.
+local HOT_BRASS_AMMO_CRAFTING = getActivatedMods():contains("HBAmmoCraft")
+local FLECHETTES_RECIPE = "GunsOfTien_MakeFlechettes"
+
 local function hiddenRecipes()
-    local names = { SOFT_POINT_RECIPE, "GunsOfTien_MakeBirdshot", "GunsOfTien_ProduceBirdshot", "GunsOfTien_MakeFlechettes" }
+    local names = { SOFT_POINT_RECIPE, "GunsOfTien_MakeBirdshot", "GunsOfTien_ProduceBirdshot" }
+    if not HOT_BRASS_AMMO_CRAFTING then names[#names + 1] = FLECHETTES_RECIPE end
     for newType in pairs(NEW_TYPES) do
         names[#names + 1] = "Make" .. newType
         names[#names + 1] = "Produce" .. newType
@@ -147,6 +153,10 @@ local function onInitGlobalModData()
     end
     for _, name in ipairs(hiddenRecipes()) do
         GunsOfTien_HideAmmoMakerRecipe(name)
+    end
+    if HOT_BRASS_AMMO_CRAFTING then
+        local recipe = scripts:getCraftRecipe(FLECHETTES_RECIPE)
+        if recipe then recipe:Load(FLECHETTES_RECIPE, "{ category = AmmoCrafting, }") end
     end
     for _, name in ipairs(LINK_RECIPES) do
         local recipe = scripts:getCraftRecipe(name)

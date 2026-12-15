@@ -299,4 +299,52 @@ module GunsOfTienPost93 {
         texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_68x51_Box_Hunting,
         scale   = 0.6,
     }
+
+    model GunsOfTienPost93_127x55STs_Round_STs130 {
+        mesh    = Worlditems/Ammunition/Rounds|762x51_Round,
+        texture = worlditems/GunsOfTienPost93/Rounds/GunsOfTienPost93_127x55STs_Round_STs130,
+        scale   = 0.0205,
+    }
+
+    model GunsOfTienPost93_127x55STs_Box_STs130 {
+        mesh    = weapons/parts/GunsOfTienPost93_STs130_Box|GunsOfTienPost93_STs130_Box,
+        texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_127x55STs_Box_STs130,
+        attachment world { offset = 0.0000 0.0000 0.0274, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model GunsOfTienPost93_127x55STs_Round_PT {
+        mesh    = Worlditems/Ammunition/Rounds|762x51_Round,
+        texture = worlditems/GunsOfTienPost93/Rounds/GunsOfTienPost93_127x55STs_Round_PT,
+        scale   = 0.0205,
+    }
+
+    model GunsOfTienPost93_127x55STs_Box_PT {
+        mesh    = weapons/parts/GunsOfTienPost93_STs130_Box|GunsOfTienPost93_STs130_Box,
+        texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_127x55STs_Box_PT,
+        attachment world { offset = 0.0000 0.0000 0.0274, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model GunsOfTienPost93_127x55STs_Round_PT2 {
+        mesh    = Worlditems/Ammunition/Rounds|762x51_Round,
+        texture = worlditems/GunsOfTienPost93/Rounds/GunsOfTienPost93_127x55STs_Round_PT2,
+        scale   = 0.0205,
+    }
+
+    model GunsOfTienPost93_127x55STs_Box_PT2 {
+        mesh    = weapons/parts/GunsOfTienPost93_STs130_Box|GunsOfTienPost93_STs130_Box,
+        texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_127x55STs_Box_PT2,
+        attachment world { offset = 0.0000 0.0000 0.0274, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model GunsOfTienPost93_127x55STs_Round_VPS {
+        mesh    = Worlditems/Ammunition/Rounds|762x51_Round,
+        texture = worlditems/GunsOfTienPost93/Rounds/GunsOfTienPost93_127x55STs_Round_VPS,
+        scale   = 0.0205,
+    }
+
+    model GunsOfTienPost93_127x55STs_Box_VPS {
+        mesh    = weapons/parts/GunsOfTienPost93_STs130_Box|GunsOfTienPost93_STs130_Box,
+        texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_127x55STs_Box_VPS,
+        attachment world { offset = 0.0000 0.0000 0.0274, rotate = 90.0000 0.0000 -90.0000, }
+    }
 }

@@ -1,0 +1,109 @@
+module GunsOfTienPost93 {
+
+    model RSH12 {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12|RSH12_BODY,
+        texture  = weapons/GunsOfTienPost93/RSh12,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1830 0.0048, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.1830 0.0048, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.1107 -0.0138, rotate = -180.0000 0.0000 -180.0000, }
+        attachment scope { offset = 0.0000 0.1107 -0.0161, rotate = -180.0000 0.0000 -180.0000, }
+        attachment scope_large { offset = 0.0000 0.1107 -0.0083, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_down { offset = 0.0000 0.1468 0.0105, rotate = -180.0000 0.0000 -180.0000, }
+        attachment foregrip { offset = 0.0000 0.1468 0.0130, rotate = -180.0000 0.0000 -180.0000, }
+        attachment underbarrel { offset = 0.0000 0.1468 0.0160, rotate = 0.0000 0.0000 0.0000, }
+        attachment cylinder { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment hammer { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = -0.0075 0.0519 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope_pistol { offset = 0.0000 0.1107 -0.0083, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model RSH12_CYLINDER_READY {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12|RSH12_CYLINDER_READY,
+        texture  = weapons/GunsOfTienPost93/RSh12,
+        cullFace = None,
+    }
+
+    model RSH12_CYLINDER_FIRED {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12|RSH12_CYLINDER_FIRED,
+        texture  = weapons/GunsOfTienPost93/RSh12,
+        cullFace = None,
+    }
+
+    model RSH12_CYLINDER_OPEN {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12|RSH12_CYLINDER_OPEN,
+        texture  = weapons/GunsOfTienPost93/RSh12,
+        cullFace = None,
+    }
+
+    model RSH12_HAMMER_READY {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12|RSH12_HAMMER_READY,
+        texture  = weapons/GunsOfTienPost93/RSh12,
+        cullFace = None,
+    }
+
+    model RSH12_HAMMER_FIRED {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12|RSH12_HAMMER_FIRED,
+        texture  = weapons/GunsOfTienPost93/RSh12,
+        cullFace = None,
+    }
+
+    model RSH12M {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12M|RSH12M_BODY,
+        texture  = weapons/GunsOfTienPost93/RSh12M,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1592 -0.0030, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.1592 -0.0030, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0898 -0.0273, rotate = -180.0000 0.0000 -180.0000, }
+        attachment scope { offset = 0.0000 0.0898 -0.0296, rotate = -180.0000 0.0000 -180.0000, }
+        attachment scope_large { offset = 0.0000 0.0898 -0.0218, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_down { offset = 0.0000 0.1170 0.0002, rotate = -180.0000 0.0000 -180.0000, }
+        attachment foregrip { offset = 0.0000 0.1170 0.0027, rotate = -180.0000 0.0000 -180.0000, }
+        attachment underbarrel { offset = 0.0000 0.1170 0.0057, rotate = 0.0000 0.0000 0.0000, }
+        attachment cylinder { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment hammer { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_left { offset = -0.0098 0.1173 -0.0181, rotate = -180.0000 0.0000 -180.0000, }
+        attachment rail_right { offset = 0.0098 0.1173 -0.0181, rotate = -180.0000 0.0000 -180.0000, }
+        attachment light_left { offset = -0.0160 0.1173 -0.0181, rotate = -180.0000 0.0000 -180.0000, }
+        attachment laser_right { offset = 0.0171 0.1173 -0.0173, rotate = -180.0000 0.0000 -180.0000, }
+        attachment world { offset = -0.0075 0.0519 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope_pistol { offset = 0.0000 0.0898 -0.0218, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model RSH12M_CYLINDER_READY {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12M|RSH12M_CYLINDER_READY,
+        texture  = weapons/GunsOfTienPost93/RSh12M,
+        cullFace = None,
+    }
+
+    model RSH12M_CYLINDER_FIRED {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12M|RSH12M_CYLINDER_FIRED,
+        texture  = weapons/GunsOfTienPost93/RSh12M,
+        cullFace = None,
+    }
+
+    model RSH12M_CYLINDER_OPEN {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12M|RSH12M_CYLINDER_OPEN,
+        texture  = weapons/GunsOfTienPost93/RSh12M,
+        cullFace = None,
+    }
+
+    model RSH12M_HAMMER_READY {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12M|RSH12M_HAMMER_READY,
+        texture  = weapons/GunsOfTienPost93/RSh12M,
+        cullFace = None,
+    }
+
+    model RSH12M_HAMMER_FIRED {
+        mesh     = weapons/firearms/GunsOfTienPost93_RSh12M|RSH12M_HAMMER_FIRED,
+        texture  = weapons/GunsOfTienPost93/RSh12M,
+        cullFace = None,
+    }
+
+    model 127x55MoonClip5_RSH12 {
+        mesh     = weapons/magazines/GunsOfTienPost93_RSh12_clip|127x55MoonClip5_RSH12,
+        texture  = weapons/GunsOfTienPost93/127x55MoonClip5_RSH12,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+}

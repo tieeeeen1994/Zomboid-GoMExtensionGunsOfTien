@@ -3,7 +3,7 @@
 Project Zomboid Build 42 mod.
 
 **Requires:** Gunworks Gang Framework, Guns of Marz
-**Optional:** Ammo Maker (making the new rounds), Hot Brass (spent casings)
+**Optional:** Ammo Maker (making the new rounds), Hot Brass (spent casings), Hot Brass - Ammo Crafting (reloading them from their brass)
 
 Every gun this mod and Post-93 add is drawn true to the character's size, in the proportion of Guns of Marz's M16A2,
 and is held and reloaded with Guns of Marz's own animations (the closest Guns of Marz gun's); their charging
@@ -454,6 +454,19 @@ Used when it is enabled, as in Guns of Marz. Without it the new rounds cannot be
 
 Removing Ammo Maker from an existing save deletes Ammo Maker's own items (gunpowder, casings, bullets, tools) as
 players log in and areas load, as for any removed mod. Guns of Tien's rounds stay.
+
+## Hot Brass - Ammo Crafting (optional)
+
+Used when it is enabled. It has recipes of its own for some of this mod's and Post-93's rounds; every other round
+gets one here, written like its own:
+
+- Assemble at its Reloading Bench from the brass the gun throws (Hot Brass's casing for that round), a projectile,
+  primers and gunpowder; Disassemble on any surface with pliers or vise grips gives them back
+- Each round on its calibre's projectile, primers and powder (a subsonic load a powder less, a +P load one more).
+  Where it has no projectile of the calibre, the nearest one: the 7.62x39mm's for the 7.62x25mm Tokarev, the 9x19mm's
+  for the 9x18mm Makarov, the .308's for the 6.8x51mm and the .45-70's for the 12.7x55mm (two for the PD-12)
+- Flechette shells take 10 uses of a flechette pouch (Make Flechettes: 20 nails, pliers and a file), Dragon's
+  Breath shells 9 magnesium shavings
 
 ## Optional add-on: Post-93
 

@@ -1,0 +1,535 @@
+{
+  "RSH12": {
+    "muzzle": {
+      "offset": [
+        0.0,
+        0.183,
+        0.0048
+      ],
+      "rotate": [
+        -90.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.183,
+        0.0048
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rail_up": {
+      "offset": [
+        0.0,
+        0.1107,
+        -0.0138
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "scope": {
+      "offset": [
+        0.0,
+        0.1107,
+        -0.0161
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "scope_large": {
+      "offset": [
+        0.0,
+        0.1107,
+        -0.0149
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "rail_down": {
+      "offset": [
+        0.0,
+        0.1468,
+        0.0105
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "foregrip": {
+      "offset": [
+        0.0,
+        0.1468,
+        0.013
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "underbarrel": {
+      "offset": [
+        0.0,
+        0.1468,
+        0.016
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "cylinder": {
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hammer": {
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "world": {
+      "offset": [
+        -0.0075,
+        0.0519,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "RSH12M": {
+    "muzzle": {
+      "offset": [
+        0.0,
+        0.1592,
+        -0.003
+      ],
+      "rotate": [
+        -90.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.1592,
+        -0.003
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rail_up": {
+      "offset": [
+        0.0,
+        0.0898,
+        -0.0273
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "scope": {
+      "offset": [
+        0.0,
+        0.0898,
+        -0.0296
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "scope_large": {
+      "offset": [
+        0.0,
+        0.0898,
+        -0.0284
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "rail_down": {
+      "offset": [
+        0.0,
+        0.117,
+        0.0002
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "foregrip": {
+      "offset": [
+        0.0,
+        0.117,
+        0.0027
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "underbarrel": {
+      "offset": [
+        0.0,
+        0.117,
+        0.0057
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "cylinder": {
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hammer": {
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rail_left": {
+      "offset": [
+        -0.0098,
+        0.1173,
+        -0.0181
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "rail_right": {
+      "offset": [
+        0.0098,
+        0.1173,
+        -0.0181
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "light_left": {
+      "offset": [
+        -0.016,
+        0.1173,
+        -0.0181
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "laser_right": {
+      "offset": [
+        0.0171,
+        0.1173,
+        -0.0173
+      ],
+      "rotate": [
+        -180.0,
+        0.0,
+        -180.0
+      ]
+    },
+    "world": {
+      "offset": [
+        -0.0075,
+        0.0519,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle; modelled upside down as GoM's pistols are: +Z the gun's BOTTOM, +X its RIGHT; origin = the web of the grip under the hammer (photo (L, H) mm in _extras)",
+    "parts": "<GUN>_CYLINDER_READY / _FIRED / _OPEN and _HAMMER_READY / _FIRED are drawn at the gun's origin (GoM's revolver parts: ModelWeaponPart ... cylinder cylinder, MarzGuns.Cylinder_Close / _Open / _Reload, Hammer_Close / _Open); `cylinder` and `hammer` are zero points for that",
+    "canon": "the muzzle: the early gun's crown, the late gun's brake front (its brake is part of the body)",
+    "rails": "rail_up / scope / scope_large on the top rail; rail_down / foregrip / underbarrel on the bottom rail; the late gun also rail_left / rail_right / light_left / laser_right on its side rails"
+  },
+  "_extras": {
+    "k": 0.000603,
+    "origins_mm": {
+      "RSH12": [
+        303.5,
+        108.0
+      ],
+      "RSH12M": [
+        264.0,
+        95.0
+      ]
+    },
+    "bore_mm": 100.0,
+    "cylinders": {
+      "RSH12": {
+        "axis_H": 114.5,
+        "L": [
+          191.5,
+          262.0
+        ],
+        "r": 25.0,
+        "crane_x_H": [
+          16.0,
+          88.0
+        ]
+      },
+      "RSH12M": {
+        "axis_H": 115.0,
+        "L": [
+          142.5,
+          216.0
+        ],
+        "r": 27.0,
+        "crane_x_H": [
+          16.0,
+          92.0
+        ]
+      }
+    }
+  },
+  "_bounds": {
+    "RSH12_BODY": {
+      "min": [
+        -0.014,
+        -0.0292,
+        -0.0236
+      ],
+      "max": [
+        0.014,
+        0.1832,
+        0.0739
+      ],
+      "tris": 8852
+    },
+    "RSH12_CYLINDER_READY": {
+      "min": [
+        -0.0157,
+        0.025,
+        -0.0168
+      ],
+      "max": [
+        0.0157,
+        0.0796,
+        0.0154
+      ],
+      "tris": 2344
+    },
+    "RSH12_CYLINDER_FIRED": {
+      "min": [
+        -0.0157,
+        0.025,
+        -0.0168
+      ],
+      "max": [
+        0.0157,
+        0.0796,
+        0.0154
+      ],
+      "tris": 2344
+    },
+    "RSH12_CYLINDER_OPEN": {
+      "min": [
+        -0.0366,
+        0.025,
+        -0.0151
+      ],
+      "max": [
+        -0.0063,
+        0.0796,
+        0.017
+      ],
+      "tris": 2344
+    },
+    "RSH12_HAMMER_READY": {
+      "min": [
+        -0.003,
+        -0.0058,
+        -0.0054
+      ],
+      "max": [
+        0.003,
+        0.016,
+        0.0041
+      ],
+      "tris": 168
+    },
+    "RSH12_HAMMER_FIRED": {
+      "min": [
+        -0.003,
+        -0.0032,
+        -0.0099
+      ],
+      "max": [
+        0.003,
+        0.0148,
+        0.003
+      ],
+      "tris": 168
+    },
+    "RSH12M_BODY": {
+      "min": [
+        -0.0153,
+        -0.0262,
+        -0.0347
+      ],
+      "max": [
+        0.0153,
+        0.1592,
+        0.0772
+      ],
+      "tris": 7912
+    },
+    "RSH12M_CYLINDER_READY": {
+      "min": [
+        -0.0162,
+        0.0289,
+        -0.0283
+      ],
+      "max": [
+        0.0162,
+        0.0781,
+        0.0045
+      ],
+      "tris": 764
+    },
+    "RSH12M_CYLINDER_FIRED": {
+      "min": [
+        -0.0162,
+        0.0289,
+        -0.0283
+      ],
+      "max": [
+        0.0162,
+        0.0781,
+        0.0045
+      ],
+      "tris": 764
+    },
+    "RSH12M_CYLINDER_OPEN": {
+      "min": [
+        -0.0379,
+        0.0289,
+        -0.0264
+      ],
+      "max": [
+        -0.0054,
+        0.0781,
+        0.0081
+      ],
+      "tris": 764
+    },
+    "RSH12M_HAMMER_READY": {
+      "min": [
+        -0.0021,
+        -0.0012,
+        -0.0111
+      ],
+      "max": [
+        0.0021,
+        0.0192,
+        -0.0018
+      ],
+      "tris": 128
+    },
+    "RSH12M_HAMMER_FIRED": {
+      "min": [
+        -0.0021,
+        0.0015,
+        -0.0156
+      ],
+      "max": [
+        0.0021,
+        0.0181,
+        -0.003
+      ],
+      "tris": 128
+    },
+    "127x55MoonClip5_RSH12": {
+      "min": [
+        -0.0125,
+        -0.0007,
+        -0.0139
+      ],
+      "max": [
+        0.0142,
+        0.044,
+        0.0139
+      ],
+      "tris": 1076
+    }
+  }
+}

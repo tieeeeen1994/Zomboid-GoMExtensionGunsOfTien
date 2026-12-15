@@ -1,0 +1,23 @@
+# bing: ВССК Выхлоп винтовка
+01.jpg	720x405	https://media.sketchfab.com/models/66d5a08512ac4ba4b901903f8f3aa3c4/thumbnails/aec38ba5cda1432883c56ab2e41e05a5/8e9e175b28844143bd43d3aa9e3dd884.jpeg
+02.jpg	564x318	https://avatars.mds.yandex.net/get-vthumb/3423062/fcca15563a2b711d98bd2c6fbff60f26/564x318_1
+03.jpg	800x450	http://avatars.mds.yandex.net/get-vthumb/4528844/a6f01b964920a28a6b442f3f619a9e59/800x450
+04.jpg	768x1024	https://imgv2-1-f.scribdassets.com/img/document/460299772/original/4eeb28c31f/1?v=1
+05.jpg	1024x1024	https://www.kalashnikov.ru/wp-content/uploads/2018/12/Vyhlop-127-vintovka_26-1.jpg
+06.jpg	1024x716	https://www.kalashnikov.ru/wp-content/uploads/2018/12/Vyhlop-127-vintovka_8.jpg
+07.png	1000x533	https://guns.club/upload/medialibrary/84e/2kn1cr9hfsb6nvj91q28cb16ivpbhsr6/Vykhlop_4.png
+08.png	1000x390	https://guns.club/upload/medialibrary/a74/sbgqj76q6j6duwiw0bnqmav1sgvowiut/Vykhlop_2.png
+09.jpg	992x1240	https://cs13.pikabu.ru/post_img/big/2023/04/11/8/168121842718395723.jpg
+10.jpg	1024x1024	https://gunsfriend.ru/wp-content/uploads/1/6/1/1614ceecac4acb3864007b3245a4ee50.jpg
+11.jpg	864x366	https://zonwar.ru/images/vintovki/rossia/vssk_4.jpg
+12.jpg	1024x768	https://zonwar.ru/images/vintovki/rossia/snaiper_vssk_vihlops2.jpg
+13.jpg	1024x1024	https://gunsfriend.ru/wp-content/uploads/5/0/b/50bc6cd4251e5388cc4e111d6a1a8c39.jpg
+14.jpg	1024x1024	https://gunsfriend.ru/wp-content/uploads/c/5/5/c55244b9cb955d79190d6b96116f7eec.jpg
+15.png	1000x651	https://guns.club/upload/medialibrary/feb/6wlgqe22jqx7fxpr0h6ctxw4tmvwah8i/Vykhlop_5.png
+16.jpg	1024x1024	https://gunsfriend.ru/wp-content/uploads/9/f/5/9f561ab7b6d56598121bd67787719c40.jpg
+17.jpg	1024x1024	https://gunsfriend.ru/wp-content/uploads/f/2/e/f2e2875f3f6c23de55b41d668559f780.jpg
+18.jpg	1200x628	https://cs8.pikabu.ru/video/2016/06/11/9/og_og_146565638333077262.jpg
+19.jpg	1024x1024	https://gunsfriend.ru/wp-content/uploads/5/7/5/57526a75259b18f47eb255c225251428.jpg
+20.jpg	760x421	https://i.playground.ru/p/UjF8-ZhJDEpswoJfVR9Gjg.jpeg?760xauto
+21.jpg	864x530	https://zonwar.ru/images/vintovki/rossia/vssk_3.jpg
+22.png	1200x630	https://avatars.dzeninfra.ru/get-zen-pub-og/10141918/pub_643ed6596409bc4e1c98ba20_64c1083ac8dabb4bacdc95d0/fb

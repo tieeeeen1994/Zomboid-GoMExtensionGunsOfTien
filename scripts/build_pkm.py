@@ -14,7 +14,9 @@ ARM and Galil SAR?"), main mod: 7.62x54mmR from a non-disintegrating belt in the
 receiver, the barrel with its folding wooden carrying handle and the flash hider, the front sight tower, the gas
 cylinder under the barrel and the folding bipod on its gas block, the stamped receiver with the feed cover and its
 rear sight, the charging handle in its slot on the right (it does not move with the bolt), the orange grip and the
-skeleton stock of laminated birch with the recoil spring tube showing through it.
+skeleton stock of laminated birch, its opening empty (user, 2026-12-15: "it has a bar on the middle which shouldn't
+be there"): the tube through it on the measuring photo is the Wise Lite semi-automatic build's, the military PKMs
+(references/pkm/raw/c_000, c_003, c_017) show the opening clear.
 
 Measured on Rock Island Auction's photo of a Wise Lite Arms PKM (lot 4098/1513, references/pkm/raw/ria_000.jpg, the
 right side, 4800 px): level within a pixel (the barrel's middle at row 254.5 from x 3800 to 4780), 3.98 px a mm from
@@ -238,9 +240,8 @@ def build_body():
         for a, c in (((660.0, 50.0), (656.5, 33.0)), ((656.5, 33.0), (653.0, 31.0)),
                      ((581.5, 50.0), (584.0, 33.0)), ((584.0, 33.0), (587.0, 31.0))):
             rod(b, G(a[0], a[1], x), G(c[0], c[1], x), 0.9, seg=6, over=0.4)
-    # the skeleton stock, the recoil spring tube through its opening, the butt plate
+    # the skeleton stock (its opening clear, as on the military guns) and the butt plate
     slab(b, STOCK, [STOCK_HOLE], half=19.0, bevel=6.0, res=3, mat="wood")
-    lathe_y(b, 66.5, [(985.0, 0.0), (985.0, 5.5), (1150.0, 5.5), (1150.0, 0.0)], seg=12)
     slab(b, BUTT_PLATE, half=19.5, bevel=1.5, res=1)
     # the optic rail on the receiver's left (+x), behind the feed: a dovetail plate (the real gun's, always there)
     slab(b, SIDE_RAIL, half=1.5, bevel=0.4, res=1, mat="metal", x0=23.5)

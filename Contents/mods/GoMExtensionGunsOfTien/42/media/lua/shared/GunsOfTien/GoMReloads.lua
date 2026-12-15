@@ -73,6 +73,9 @@ local DURATIONS = {
     -- GoM's unused magazine bolt-action nodes (vanilla's hunting rifle clips, lengths from GoM's CLIP_SECONDS):
     -- Post-93's SV-98 and SV-99
     boltaction = { unload = 1.733333, load = 1.733333, rack = 1.766667, rackAim = 1.666667 },
+    -- GoM's revolvers (Ithaca_Reload_Revolver_Load, Bob_Reload_Revolver_Rack, Marz_Reload_Revolver_RackOpening /
+    -- _RackClosing; its non-magazine profile, archetype "revolver", rules "revolver"): Post-93's RSh-12s
+    revolver_reload = { unload = 1.166667, load = 1.166667, rack = 1.2, rackOpen = 1.8, rackClose = 1.725 },
 }
 
 --- A Gunworks reload profile playing GoM's animation `animId`.

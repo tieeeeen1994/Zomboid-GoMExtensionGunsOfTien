@@ -46,6 +46,12 @@ local NEW_TYPES = {
     ["68x51Hybrid"] = { "762x51NATO", { grainsAmount = 91 } },
     ["68x51AP"] = { "762x51NATO", { grainsAmount = 76, bulletType = "ammomaker.ammomaker_BulletRifleMAP" } },
     ["68x51Hunting"] = { "762x51NATO", { grainsAmount = 76, bulletType = "GunsOfTien.BulletRifleMSP" } },
+    -- 12.7x55mm STs-130 (2026-12-15): Ammo Maker's 127x55 is the short PS-12, so every STs-130 load is a type of ours,
+    -- a copy of it (the same case and powder: both subsonic); the VPS on its large AP bullet
+    ["127x55STs130"] = { "127x55", {} },
+    ["127x55STs130PT"] = { "127x55", {} },
+    ["127x55STs130PT2"] = { "127x55", {} },
+    ["127x55STs130VPS"] = { "127x55", { bulletType = "ammomaker.ammomaker_BulletRifleLAP" } },
 }
 
 -- the M250's belt link recipe (scripts/GunsOfTienPost93/recipes_links.txt) sits in Ammo Maker's parts category;
@@ -104,6 +110,10 @@ local MAP = {
     { modId = MOD, itemType = "GunsOfTienPost93.68x51_Bullet_Hybrid", ammoType = "68x51Hybrid" },
     { modId = MOD, itemType = "GunsOfTienPost93.68x51_Bullet_AP", ammoType = "68x51AP" },
     { modId = MOD, itemType = "GunsOfTienPost93.68x51_Bullet_Hunting", ammoType = "68x51Hunting" },
+    { modId = MOD, itemType = "GunsOfTienPost93.127x55STs_Bullet", ammoType = "127x55STs130" },
+    { modId = MOD, itemType = "GunsOfTienPost93.127x55STs_Bullet_PT", ammoType = "127x55STs130PT" },
+    { modId = MOD, itemType = "GunsOfTienPost93.127x55STs_Bullet_PT2", ammoType = "127x55STs130PT2" },
+    { modId = MOD, itemType = "GunsOfTienPost93.127x55STs_Bullet_VPS", ammoType = "127x55STs130VPS" },
 }
 MAP.gunsOfTienPost93 = true
 

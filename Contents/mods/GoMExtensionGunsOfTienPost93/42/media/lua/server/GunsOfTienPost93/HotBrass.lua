@@ -37,6 +37,11 @@ SpentCasingPhysics.RegisterCasingToAmmo({
     ["GunsOfTienPost93.127x55_Bullet_PS12A"] = "HBVCEF.4570_Casing",
     ["GunsOfTienPost93.127x55_Bullet_PS12B"] = "HBVCEF.4570_Casing",
     ["GunsOfTienPost93.127x55_Bullet_PD12"] = "HBVCEF.4570_Casing",
+    -- 12.7x55mm STs-130: the PS-12's case
+    ["GunsOfTienPost93.127x55STs_Bullet"] = "HBVCEF.4570_Casing",
+    ["GunsOfTienPost93.127x55STs_Bullet_PT"] = "HBVCEF.4570_Casing",
+    ["GunsOfTienPost93.127x55STs_Bullet_PT2"] = "HBVCEF.4570_Casing",
+    ["GunsOfTienPost93.127x55STs_Bullet_VPS"] = "HBVCEF.4570_Casing",
     -- 6.8x51mm (Hot Brass has none): the 7.62x51's, the same case but for the neck
     ["GunsOfTienPost93.68x51_Bullet"] = "HBVCEF.762x51_Casing",
     ["GunsOfTienPost93.68x51_Bullet_Hybrid"] = "HBVCEF.762x51_Casing",
@@ -340,6 +345,12 @@ SpentCasingPhysics.RegisterWeaponParams({
     ["GunsOfTienPost93.ASH12"] = {
         forwardOffset = 0.10, sideOffset = 0.10, heightOffset = 0.47, shellForce = 1.0,
         sideSpread = 60, heightSpread = 75, ejectAngle = 45, spinForce = { 64, 128 },
+    },
+    -- The VKS pulls its long cases out by hand behind the grip (a bullpup's port, on the right): the ASh-12's place,
+    -- the SV-98's bolt-action throw
+    ["GunsOfTienPost93.VKS"] = {
+        forwardOffset = 0.10, sideOffset = 0.10, heightOffset = 0.47, shellForce = 0.45,
+        sideSpread = 60, heightSpread = 60, spinForce = { 8, 12 },
     },
     ["GunsOfTienPost93.VSK94"] = {
         forwardOffset = 0.35,

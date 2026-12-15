@@ -48,5 +48,13 @@
   "Tooltip_Recipe_Produce68x51Hunting": "Assemble 6.8x51mm Hunting rounds with reloading press.",
   "Tooltip_Item_GunsOfTienPost93_68x51_Link": "Holds one round in the M250's belt. Filling its belt pouch takes one link per round. Comes out of the gun with its round's casing when fired.",
   "Tooltip_Item_GunsOfTienPost93_LinkBox_68x51": "100 links, one M250 belt.",
-  "Tooltip_Recipe_GunsOfTienPost93_Make68x51_Links": "Stamp 44 links out of a small sheet of metal."
+  "Tooltip_Recipe_GunsOfTienPost93_Make68x51_Links": "Stamp 44 links out of a small sheet of metal.",
+  "Tooltip_Recipe_Make127x55STs130": "Assemble 12.7x55mm STs-130 heavy subsonic sniper round - 2002.",
+  "Tooltip_Recipe_Produce127x55STs130": "Assemble 12.7x55mm STs-130 rounds with reloading press.",
+  "Tooltip_Recipe_Make127x55STs130PT": "Assemble 12.7x55mm STs-130PT sniper round - 2002.",
+  "Tooltip_Recipe_Produce127x55STs130PT": "Assemble 12.7x55mm STs-130PT rounds with reloading press.",
+  "Tooltip_Recipe_Make127x55STs130PT2": "Assemble 12.7x55mm STs-130PT2 solid bronze sniper round.",
+  "Tooltip_Recipe_Produce127x55STs130PT2": "Assemble 12.7x55mm STs-130PT2 rounds with reloading press.",
+  "Tooltip_Recipe_Make127x55STs130VPS": "Assemble 12.7x55mm STs-130VPS armour piercing round - 2002.",
+  "Tooltip_Recipe_Produce127x55STs130VPS": "Assemble 12.7x55mm STs-130VPS rounds with reloading press."
 }

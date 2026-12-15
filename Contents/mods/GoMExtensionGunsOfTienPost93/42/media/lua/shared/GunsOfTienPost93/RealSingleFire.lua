@@ -22,6 +22,7 @@ RateOfFire.RegisterMultipleWeapons({
     -- bolt-action rifles (GoM's M24, Mosin)
     [M .. "SV98"] = { rpm = 600, enableSpread = true },
     [M .. "SV99"] = { rpm = 600, enableSpread = true },
+    [M .. "VKS"] = { rpm = 600, enableSpread = true },
     -- the Groza's GP-25 (GoM's M203)
     [M .. "GROZAGL_GP25"] = { rpm = 600, enableSpread = false },
     -- the A-91M's launcher (GoM's M203)

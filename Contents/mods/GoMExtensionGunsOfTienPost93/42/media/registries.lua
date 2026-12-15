@@ -38,11 +38,17 @@ GunsOfTienPost93_AmmoTypes.BULLET_68x51 = AmmoType.register("gunsoftienpost93:bu
 GunsOfTienPost93_AmmoTypes.BULLET_68x51_Hybrid = AmmoType.register("gunsoftienpost93:bullet_68x51_hybrid", "GunsOfTienPost93.68x51_Bullet_Hybrid")
 GunsOfTienPost93_AmmoTypes.BULLET_68x51_AP = AmmoType.register("gunsoftienpost93:bullet_68x51_ap", "GunsOfTienPost93.68x51_Bullet_AP")
 GunsOfTienPost93_AmmoTypes.BULLET_68x51_Hunting = AmmoType.register("gunsoftienpost93:bullet_68x51_hunting", "GunsOfTienPost93.68x51_Bullet_Hunting")
+-- 12.7x55mm STs-130, the VKS's calibre (2026-12-15): the standard round and its three loads
+GunsOfTienPost93_AmmoTypes.BULLET_127x55STs = AmmoType.register("gunsoftienpost93:bullet_127x55sts", "GunsOfTienPost93.127x55STs_Bullet")
+GunsOfTienPost93_AmmoTypes.BULLET_127x55STs_PT = AmmoType.register("gunsoftienpost93:bullet_127x55sts_pt", "GunsOfTienPost93.127x55STs_Bullet_PT")
+GunsOfTienPost93_AmmoTypes.BULLET_127x55STs_PT2 = AmmoType.register("gunsoftienpost93:bullet_127x55sts_pt2", "GunsOfTienPost93.127x55STs_Bullet_PT2")
+GunsOfTienPost93_AmmoTypes.BULLET_127x55STs_VPS = AmmoType.register("gunsoftienpost93:bullet_127x55sts_vps", "GunsOfTienPost93.127x55STs_Bullet_VPS")
 
 GunsOfTienPost93_Tags = {}
 GunsOfTienPost93_Tags.AmmoBox50 = ItemTag.register("gunsoftienpost93:ammobox50")
 -- the 20- and 25-round boxes (GoM's calibres since the special rounds audit) and the 12.7x55mm's 10 carry these too;
 -- unregistered until 2026-12-05
+GunsOfTienPost93_Tags.AmmoBox5 = ItemTag.register("gunsoftienpost93:ammobox5")        -- the STs-130's case of five
 GunsOfTienPost93_Tags.AmmoBox10 = ItemTag.register("gunsoftienpost93:ammobox10")
 GunsOfTienPost93_Tags.AmmoBox20 = ItemTag.register("gunsoftienpost93:ammobox20")
 GunsOfTienPost93_Tags.AmmoBox25 = ItemTag.register("gunsoftienpost93:ammobox25")

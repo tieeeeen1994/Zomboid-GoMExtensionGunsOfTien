@@ -1,0 +1,18 @@
+# bing: РШ-12 калашников журнал
+01.jpg	781x1024	https://www.kalashnikov.ru/wp-content/uploads/2025/04/Kalash_Cover_237_2025-781x1024.jpg
+02.jpg	1024x1346	https://www.kalashnikov.ru/wp-content/uploads/2023/01/Cover-2022-06-1024.jpg
+03.jpg	782x1024	https://www.kalashnikov.ru/wp-content/uploads/2021/01/Wl33YGG1_U-782x1024.jpg
+04.jpg	458x600	http://soldierweapons.ru/uploads/posts/2013-01/5qzjyo10wov.jpg
+05.jpg	1200x630	https://avatars.dzeninfra.ru/get-zen-pub-og/271828/pub_69f79dc70060d97e8186a647_69f79e399692f07c612d370f/optimize
+06.jpg	455x600	https://soldierweapons.ru/uploads/posts/2013-01/a10e6ogpn4n.jpg
+07.jpg	1946x2560	https://www.kalashnikov.ru/wp-content/uploads/2023/07/231-cover-scaled.jpg
+08.jpg	457x600	https://i.ibb.co/3Cp4TG1/Kalash.jpg
+09.jpg	600x600	https://www.kalashnikov.ru/wp-content/uploads/2025/06/1024-600x600.jpg
+10.jpg	780x1024	https://www.kalashnikov.ru/wp-content/uploads/2023/03/Cover2022_230_Stranitsa_1-780x1024.jpg
+11.jpg	700x500	https://ipsc-club.com/wp-content/uploads/2012/12/1001481.jpg
+12.jpg	457x600	https://i.ibb.co/L8zsNyV/Kalash.jpg
+13.jpg	457x600	https://i.ibb.co/QFm0sbVq/Kalash.jpg
+14.jpg	930x1280	https://gunszip.org/images/g/18/orig/529989.jpg
+15.webp	1125x1500	https://djvu.online/jpg1/H/K/l/HKlhvdzTjstJe/001.webp
+16.jpg	700x665	https://warfiles.ru/uploads/posts/2015-05/org_mahh658.jpg
+17.jpg	1343x602	https://www.kalashnikov.ru/wp-content/uploads/2019/05/1343-3.jpg

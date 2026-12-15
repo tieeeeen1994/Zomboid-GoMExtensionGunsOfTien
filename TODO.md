@@ -9,6 +9,62 @@ the Mk 14, Saiga-12K with its drum and the Salvo 12, the AN-94's optic place, th
 Holder, the sawn-off pace, and the stats and loot places picked alone for the Tokarev / Makarov guns): "they're
 good".** Ticked below; my reading is that all of it is done and accepted (say so if an upload is still owed).
 
+## 3.34.1: Hot Brass - Ammo Crafting support (built 2026-12-15, not played)
+
+From a player's report on 3.34.0 ("all new ammunition is turning into 308 Winchester (m7-8 and m250-a1)"); CLAUDE.md
+"Hot Brass - Ammo Crafting". Release prepared 2026-12-15 (user: "prepare that for release"): both mod.info 3.34.1,
+changenotes.txt, README / forum / workshop.txt Optional line and section, tests 10 of 11 (one_gun_pool_test's known
+path failure below), check_refs clean. No gun added or moved, so no loot pages. Also in it: the PKM's stock opening
+emptied (user: "it has a bar on the middle which shouldn't be there"), its icon and preview58 redone; replace
+preview58 on the Steam page.
+
+- [ ] Commit and upload 3.34.1. The server's staged copies were not checked (no ZF_SERVER on this PC): look at
+      `~/Zomboid/Workshop` there before the upload.
+- [ ] **Play it** with Hot Brass and Hot Brass - Ammo Crafting: at the Reloading Bench, M7 brass (Hot Brass's
+      7.62x51 casing) offers Assemble 6.8x51mm FMJ beside its own .308 / 7.62x51; a Disassemble on the floor; the
+      flechette shell from a pouch (Make Flechettes offered without Ammo Maker); without the mod, no empty
+      "Ammunition Crafting" category and no stray recipes.
+
+## RSh-12, RSh-12 (2018), VKS and the STs-130 (Post-93; built and wired 2026-12-15, branch `rsh12-vks`, not played)
+
+CLAUDE.md "RSh-12, RSh-12 (2018), VKS and the STs-130" has everything learned. **Model review in progress with the
+user** (user, 2026-12-15: "we keep reviewing"): continue it next session. Nothing committed; the branch also carries
+the other session's uncommitted 3.34.1 work (PKM, Hot Brass ammo crafting): keep the two apart when committing.
+
+Review so far (2026-12-15):
+- Round 1 (user: "show me the comparison from real and our model"): photo-vs-model sheets made. User: "fix the
+  trigger guards and the cylinder housing. VKS has some weird bipod going on". Done: early RSh-12 cylinder housing
+  rebuilt as the faceted block, VKS bipod rebuilt from the bipod-alone photo (clamp, short column, long holed legs).
+- Round 2 (user: "trigger and trigger guard of rsh 12 is terrible"): both guns' triggers and guards redone from
+  traced, smoothed centre lines as even bands; sheet `docs/post93_rsh12_triggers.png`. **Waiting on the user's
+  verdict.**
+
+Sheets to review: `docs/post93_rsh12_triggers.png`, `docs/post93_rsh12_vs_real.png`, `docs/post93_rsh12_preview.png`,
+`docs/post93_vks_vs_real.png`, `docs/post93_vks_preview.png`, `docs/post93_sts130_art_sheet.png`. Regenerate the
+photo-vs-model sheet after any change (the modelling scripts write them: `build_rsh12.py` / `render_rsh12.py`,
+`build_vks.py` / `vks_vs_real.py`), then `python -I scripts/post93/gen_post93_guns.py`, `check_refs.py` and
+`fit_audit.py` (Blender) before showing.
+
+- [ ] **Open question for the user**: the early RSh-12's cylinder housing swings out WITH the cylinder (a sleeve on
+      the crane; built that way as a guess: seams at both ends, closed left face, no photo of the early gun open), or
+      should it stay on the frame (then the cylinder passes through its left wall when opened)?
+- [ ] Continue the review. Weak spots not yet raised by the user (CLAUDE.md lists them): VKS receiver / cover sides
+      flat slabs with painted panels, VKS magazine very dark, VKS icon thin (SCAR camera on a 1125 mm gun); RSh-12
+      textures plain, the 2018 frame's right side bare, the early rear sight a block, the grips' grooves faint; the
+      moon clip icon's brass reads olive; the 2018 gun's side-rail laser beams start 22-24 x 0.001 off the frame.
+- [ ] Not built (say so if asked): KBP's stock and suppressor for the RSh-12; the STs-130 U / PU training rounds.
+- [ ] Guesses to confirm or replace if a source turns up: VKS widths (but the published 45), bipod lean, bolt travel;
+      RSh-12 widths, pins, moon clip size, the 2018 gun's barrel (~100 mm) and weight (2.0 kg); STs-130 round weight
+      (0.06 = ~85 g); the "(2018)" name (no published designation for the later RSh-12).
+- [ ] **Play**: VKS (FAMAS reload with the 5, rack after each shot, bipod, sights fold under an optic, quiet shot,
+      STs-130 loads switch); both RSh-12s (GoM's revolver reload, cylinder swinging out left, moon clip, hammer,
+      PS-12 loads, rails: pistol sights / red dots / PRL-1, foregrips, lasers and lights, the 2018's side rails); the
+      STs-130 case of five opens and packs.
+- [ ] Release work once played and approved: both mod.info, changenotes, README / forum / workshop lines, Workshop
+      previews and loot pages (make_loot_previews.py, render_ad_guns.py).
+- [ ] `tests/one_gun_pool_test.py` cannot run on this PC: `scripts/loot/audit.lua` opens a hard-coded
+      `C:/Users/Chen/...` path; make it relative.
+
 ## Parked
 
 - [ ] **Build 42.23 manual chambering vs Gunworks** (parked by the user 2026-12-11; CLAUDE.md "Build 42.23 manual

@@ -1,0 +1,23 @@
+# bing: РШ-12 револьвер
+01.jpg	700x665	https://warfiles.ru/uploads/posts/2015-05/org_mahh658.jpg
+02.jpg	640x427	https://s00.yaplakal.com/pics/pics_preview/6/0/6/20836606.jpg
+03.jpg	735x366	https://i.pinimg.com/736x/4f/a4/2f/4fa42f5b3b98fc2199b9f4668db550a4.jpg
+04.jpg	513x350	https://news.store.rambler.ru/img/b780c16af063ed855406176e0c608adb?img-format=auto&img-1-resize=height:350,fit:max&img-2-filter=sharpen
+05.jpg	864x534	https://infoglaz.ru/uploads/posts/2017-02/1486044726_1-26.jpg
+06.jpg	1600x900	https://cdnb.artstation.com/p/assets/images/images/008/453/493/medium/bogdan-kishchak-cover.jpg?1512898421
+07.png	1200x630	https://avatars.dzeninfra.ru/get-zen-pub-og/2426093/pub_5de5ca5decfb8000b14bda8d_5de5d507c341bdae5dab1661/optimize
+08.jpg	700x400	https://cs9.pikabu.ru/post_img/2019/07/22/9/156380927715935196.jpg
+09.webp	800x600	http://topwar.ru/uploads/posts/2014-06/1402138233_os.jpg
+10.jpg	4000x3000	https://fbi.cults3d.com/uploaders/27044905/photo-file/b07a27e3-b3f2-4cf9-bc98-b838a9605fce/20260322_192212.jpg
+11.png	1005x754	https://public-files.gumroad.com/9yi77hug2y7pxhtxymt24nbd573h
+12.jpg	1200x401	https://modernfirearms.net/wp-content/uploads/2021/09/mc2.jpg
+13.jpg	1920x1080	https://media.sketchfab.com/models/656e0e80baca420bb61c33a82c6a13e1/thumbnails/12dfdf20b9cc45ae809f599b012a8bfd/04f3cc0aa1e24ffc9a1d16ddd698beb1.jpeg
+14.jpg	800x450	http://avatars.mds.yandex.net/get-vthumb/908197/6f658f62842d854f27c60310bc73ecfa/800x450
+15.jpg	427x320	https://avatars.mds.yandex.net/i?id=4c16469c943241485cbb74a57b2aa673426ceffb-5306827-images-thumbs&n=13
+16.jpg	700x475	https://cs17.pikabu.ru/s/2026/05/03/22/impuxmet.jpg
+17.jpg	1280x720	https://i.ytimg.com/vi/zxmzf4BCsIo/maxresdefault.jpg
+18.jpg	720x405	https://cdnb.artstation.com/p/assets/model3ds/images/015/400/701/large/eugene-amelin-23d17e7f20c74fb0b0cefdb2bb66611c.jpg?1548186761
+19.png	1200x630	https://avatars.dzeninfra.ru/get-zen-pub-og/2994782/pub_5ebc59b69b7fb82b16022b61_5ebc5aa5c8fba462190122c8/fb
+20.jpg	700x525	https://cdn.meshy.ai/uploads/prod/9a234558f35287def7e0cbfc704d881ce570da35b784cd5fa9f821fa0bfdcf7f/publish/cover-landscape/0196b704-96a2-781f-9c92-87918c897aaf.jpg
+21.jpg	1920x1080	https://cdna.artstation.com/p/assets/images/images/018/289/306/large/alexandr-anisimov-screenshot003.jpg?1558840252
+22.jpg	1280x720	https://i.ytimg.com/vi/htT6P9J8lvU/maxresdefault.jpg

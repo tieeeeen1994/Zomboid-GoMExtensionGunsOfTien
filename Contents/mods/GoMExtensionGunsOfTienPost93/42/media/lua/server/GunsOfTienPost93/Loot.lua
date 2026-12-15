@@ -185,6 +185,10 @@ local saiga12 = kit({ M .. "SAIGA12" }, { M .. "12GMagazine5_SAIGA12", M .. "12G
     { "MarzGuns.12Gauge_Box_Buckshot" })
 -- the ASh-12 with its 20 and the PS-12 box (its rounds loot only with the gun: CLAUDE.md "12.7x55mm for the ASh-12.7")
 local ash12 = kit({ M .. "ASH12" }, { M .. "127x55Magazine20_ASH12" }, { M .. "127x55_Box" })
+-- the VKS with its 5 and the STs-130 case of five (its rounds loot only with the gun, as the ASh-12's)
+local vks = kit({ M .. "VKS" }, { M .. "127x55Magazine5_VKS" }, { M .. "127x55STs_Box" })
+-- the RSh-12s (either version) with a moon clip and the PS-12 box: the ASh-12's rounds
+local rsh12 = kit({ M .. "RSH12", M .. "RSH12M" }, { M .. "127x55MoonClip5_RSH12" }, { M .. "127x55_Box" })
 -- the Kedr with its magazines and the main mod's 9x18mm box (the round has no loot of its own)
 local kedr = kit({ M .. "KEDR" }, { M .. "9x18Magazine20_KEDR", M .. "9x18Magazine30_KEDR" }, { "GunsOfTien.9x18_Box" })
 -- the PP-19 Bizon family with their standard magazines and their rounds' boxes (the main mod's 9x18 and 7.62x25, GoM's 9x19)
@@ -257,6 +261,10 @@ local GUNS = {
     { RUSSIAN_RIFLE, saiga12, 6, 6 }, { MERC_RIFLE, saiga12, { 2, 4 }, { 4, 8 } },
     -- the ASh-12's boxes hold 10: twice the boxes, the same rounds as the others
     { RUSSIAN_RIFLE, ash12, 6, 12 }, { MERC_RIFLE, ash12, { 2, 4 }, { 8, 16 } },
+    -- the VKS with the SV-98's chances; its cases hold 5: four times the boxes, the same rounds
+    { RUSSIAN_RIFLE, vks, 6, 24 }, { MERC_SNIPER, vks, { 3, 6 }, { 24, 40 } },
+    -- the RSh-12s with the Russian guns, as the APS (a special forces sidearm); boxes of 10
+    { RUSSIAN_RIFLE, rsh12, 6, 6 },
     -- the Bizon family, rifle-held and two-handed (user, 2026-11-27): with the Russian guns, as the 9A-91 (never with
     -- the holstered short SMGs, where the one-handed Kedr goes with Extend Loot Areas)
     { RUSSIAN_RIFLE, bizon, 6, 6 }, { RUSSIAN_RIFLE, bizon201, 6, 6 }, { RUSSIAN_RIFLE, bizon207, 6, 6 },
@@ -325,6 +333,8 @@ local LORE_GUNS = {
 -- Sandbox GunsOfTien.ExtendLootAreas: places that bend reality but still make sense in game.
 local EXTENDED_GUNS = {
     { IMPORT_PISTOL, deagleAuto, RANGE, RANGE },
+    -- the RSh-12s with the imported pistols too (the APS's way)
+    { IMPORT_PISTOL, rsh12, RANGE, RANGE },
     -- the Kedr with GoM's holstered machine pistols (MP5K, TEC-9, MAC-10; the main mod's Uzis, TMP and Skorpion):
     -- gun stores, pawn shops, glove boxes, bandit bags, homes, shoulder holsters, drug labs, shacks and stashes
     { G .. "World_Short_SMG_Spawner", kedr, 6, 6 },

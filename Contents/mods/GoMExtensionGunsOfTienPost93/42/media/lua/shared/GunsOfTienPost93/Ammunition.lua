@@ -115,6 +115,15 @@ Ammo.RegisterMultipleAmmoFamilies({
         { type = M .. "68x51_Bullet_AP", enum = T.BULLET_68x51_AP, profile = "GunsOfTien_RifleAP" },
         { type = M .. "68x51_Bullet_Hunting", enum = T.BULLET_68x51_Hunting, profile = "GunsOfTien_RifleSoftPoint" },
     },
+    -- 12.7x55mm STs-130, the VKS's (2026-12-15): 97 mm long, so a family of its own beside the ASh-12's short
+    -- PS-12 family (same case); the standard round first (the reload default), then its loads; the magazine joins
+    -- where the gun is defined
+    ["12.7x55mm STs-130"] = {
+        { type = M .. "127x55STs_Bullet", enum = T.BULLET_127x55STs, profile = "GunsOfTienPost93_127x55STs130" },
+        { type = M .. "127x55STs_Bullet_PT", enum = T.BULLET_127x55STs_PT, profile = "GunsOfTienPost93_127x55STs130PT" },
+        { type = M .. "127x55STs_Bullet_PT2", enum = T.BULLET_127x55STs_PT2, profile = "GunsOfTienPost93_127x55STs130PT2" },
+        { type = M .. "127x55STs_Bullet_VPS", enum = T.BULLET_127x55STs_VPS, profile = "GunsOfTienPost93_127x55STs130VPS" },
+    },
 })
 
 local function pierce(targets)
@@ -306,6 +315,39 @@ Ammo.RegisterMultipleAmmoStats({
     -- GunsOfTien_RifleAP (the M61's: x0.85, 5 targets) and the 150 gr bonded hunting load its
     -- GunsOfTien_RifleSoftPoint (the .308 soft point's: x1.2, stops in its first target).
     ["GunsOfTienPost93_68x51FMJ"] = standard(),
+    -- 12.7x55mm STs-130 (2026-12-15). The VKS's script carries the standard round (a heavy subsonic sniper bullet, two
+    -- targets as the PS-12); the loads in GoM's terms after ru.wikipedia's and Wikipedia's descriptions.
+    ["GunsOfTienPost93_127x55STs130"] = standard(),
+    -- PT: the sniper load, about 1 MOA: hits more often and crits a little more (a guess of the size: x1.15 / x1.1)
+    ["GunsOfTienPost93_127x55STs130PT"] = (function()
+        local a, b = pierce(2)
+        return {
+            SF.Multiply("HitChance", 1.15),
+            SF.Multiply("CriticalChance", 1.1),
+            a, b,
+        }
+    end)(),
+    -- PT2: a solid bronze sniper bullet: nearly the PT's accuracy and a better penetrator than the lead core, so a
+    -- target more and a little less damage (the calibre rule below)
+    ["GunsOfTienPost93_127x55STs130PT2"] = (function()
+        local a, b = pierce(3)
+        return {
+            SF.Multiply("HitChance", 1.1),
+            SF.Multiply("MaxDamage", 0.95), SF.Multiply("MinDamage", 0.95),
+            a, b,
+        }
+    end)(),
+    -- VPS: the 76 g higher-penetration bullet (16 mm of steel at 200 m): the calibre's best penetrator, so the AP
+    -- numbers (the PS-12B's)
+    ["GunsOfTienPost93_127x55STs130VPS"] = (function()
+        local a, b = pierce(5)
+        return {
+            SF.Multiply("MaxDamage", 0.85), SF.Multiply("MinDamage", 0.85),
+            SF.Multiply("CritDmgMultiplier", 0.95),
+            SF.Multiply("CriticalChance", 0.9),
+            a, b,
+        }
+    end)(),
     -- Hybrid: the steel-based case holds 80,000 psi, a 113 gr bullet at 3,200 ft/s against the FMJ's 2,750: the
     -- main mod's +P numbers (half way to GoM's overpressure: x1.25, wear x0.75), with the flatter flight's reach
     -- (the .30-30 FTX's x1.15) and a louder shot (x1.15, a guess)

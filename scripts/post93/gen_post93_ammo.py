@@ -57,6 +57,15 @@ CALIBRES = {
     # a 135 gr bullet in the .308's case comes to about 23.7 g against 24.5). Art: make_68x51_art.py.
     '68x51': dict(name='6.8x51mm', weight='0.015', mesh='762x51_Round', per_box=20,
                   box_mesh='WorldItems/RifleAmmoBox', box_scale='0.6'),
+    # the VKS's calibre (2026-12-15): the long 12.7x55mm STs-130 (97 mm; the ASh-12's PS-12 family shares its case
+    # but is 73 mm long, so a family of its own: neither gun takes the other's rounds). Weight a guess: about 85 g
+    # (a 59-76 g bullet in the PS-12's case; no published cartridge weight found). GoM's 7.62x51 mesh drawn to 97 mm
+    # (71.1 mm at 0.015: 16 mm across, the real case about 15.6; its neck is a stand-in, the real case is straight).
+    # Boxes of 5 as the real hinged plastic case (вкс_выхлоп_вид_сверху/18, /26: five rounds lying in ribbed slots),
+    # our own model (build_sts130_box.py) resting on the floor by its bounds; art make_sts130_art.py.
+    '127x55STs': dict(name='12.7x55mm', weight='0.06', mesh='762x51_Round', scale='0.0205', per_box=5,
+                      box_mesh='weapons/parts/GunsOfTienPost93_STs130_Box|GunsOfTienPost93_STs130_Box',
+                      box_bounds='sts130_box_bounds.json'),
 }
 ROUNDS_PER_BOX, BOXES_PER_CARTON, CARTONS_PER_CRATE = 50, 12, 4
 
@@ -109,10 +118,18 @@ ROUNDS = [
     ('68x51', '_Hybrid', 'Hybrid', 'bullet_68x51_hybrid', 'Hybrid'),
     ('68x51', '_AP', 'AP', 'bullet_68x51_ap', 'Armor Piercing'),
     ('68x51', '_Hunting', 'Hunting', 'bullet_68x51_hunting', 'Hunting'),
+    # 12.7x55mm STs-130 for the VKS (2026-12-15): the standard round and the sniper (PT), solid bronze sniper (PT2)
+    # and higher-penetration (VPS) loads (ru.wikipedia "ВССК «Выхлоп»", Wikipedia "12.7x55mm STs-130"; labelled
+    # photo всск_выхлоп_магазин/19); the U / PU training rounds are left out (nothing to do in game)
+    ('127x55STs', '', 'STs130', 'bullet_127x55sts', 'STs-130'),
+    ('127x55STs', '_PT', 'PT', 'bullet_127x55sts_pt', 'STs-130PT'),
+    ('127x55STs', '_PT2', 'PT2', 'bullet_127x55sts_pt2', 'STs-130PT2'),
+    ('127x55STs', '_VPS', 'VPS', 'bullet_127x55sts_vps', 'STs-130VPS'),
 ]
 
 # GoM's naming, a real load name followed by its use in parentheses (as GoM's 'MKI Suppressor (5.56mm Rifles)').
 USAGE = {'_PS12A': 'Light Bullet', '_PS12B': 'Armor Piercing', '_PD12': 'Duplex',
+         '_PT': 'Sniper', '_PT2': 'Solid Bronze', '_VPS': 'Armor Piercing',
 '_SB193': 'Subsonic', '_SS197SR': 'Hollow Point', '_RG028': 'Armor Piercing', '_7N13': 'Armor Piercing',
          '_7N22': 'Armor Piercing', '_7N21': 'Armor Piercing', '_FTX': 'Polymer Tip', '_DragonsBreath': 'Incendiary', '_PAB9': 'Armor Piercing'}
 
@@ -155,7 +172,7 @@ def items():
         ItemType           = base:normal,
         Weight             = {c['box_w']},
         Icon               = {n['box_art']},
-        MetalValue         = {dict({10: '20.0', 20: '40.0', 25: '24.0'}).get(per, '30.0')},
+        MetalValue         = {dict({5: '10.0', 10: '20.0', 20: '40.0', 25: '24.0'}).get(per, '30.0')},
         PlaceMultipleSound = {sounds[0]},
         PlaceOneSound      = {sounds[1]},
         StaticModel        = {MODULE}.{n['box_art']},
@@ -228,7 +245,7 @@ def models():
     write('scripts/GunsOfTienPost93/models_ammo.txt', ''.join(out))
 
 
-BOX_SIZES = (10, 20, 25, 50)
+BOX_SIZES = (5, 10, 20, 25, 50)
 
 
 def box_recipes(per, action, rows, q, mapper):
@@ -277,7 +294,7 @@ def recipes():
     q = lambda name: f"{MODULE}.{name}"
     out = ["module Base {\n"]
     # one open / pack pair per box size (GoM's boxes: 20 rifle rounds, 25 shells or .50 AE, 50 pistol rounds; 10 the
-    # 12.7x55's)
+    # 12.7x55's, 5 the STs-130's)
     for per in BOX_SIZES:
         sized = [names(cal, suffix, art) for cal, suffix, art, _, _ in ROUNDS
                  if CALIBRES[cal].get('per_box', ROUNDS_PER_BOX) == per]
@@ -371,6 +388,11 @@ AMMOMAKER_TYPES = [
     ('68x51Hybrid', '6.8x51mm Hybrid', '6.8x51mm hybrid case high pressure round - 2019'),
     ('68x51AP', '6.8x51mm AP', '6.8x51mm armour piercing round'),
     ('68x51Hunting', '6.8x51mm Hunting', '6.8x51mm bonded hunting round - 2020s'),
+    # Ammo Maker has no STs-130 (its 127x55 is the short PS-12): every load a type of ours
+    ('127x55STs130', '12.7x55mm STs-130', '12.7x55mm STs-130 heavy subsonic sniper round - 2002'),
+    ('127x55STs130PT', '12.7x55mm STs-130PT', '12.7x55mm STs-130PT sniper round - 2002'),
+    ('127x55STs130PT2', '12.7x55mm STs-130PT2', '12.7x55mm STs-130PT2 solid bronze sniper round'),
+    ('127x55STs130VPS', '12.7x55mm STs-130VPS', '12.7x55mm STs-130VPS armour piercing round - 2002'),
 ]
 
 
@@ -547,6 +569,53 @@ module Base {{
               json.dumps(data, indent=2, ensure_ascii=file != 'ItemName.json') + '\n')
 
 
+# Hot Brass - Ammo Crafting (scripts/hbac.py has how it works; the main mod's gen_scripts.py HBAC_ROUNDS the
+# counts' rules). Its own recipes cover the 4.6x30 DM11 and subsonic, SB193 and SS197SR; every other round here.
+M = MODULE + '.'
+HBAC_ROUNDS = [
+    # (round, projectile, projectiles, primer, primers, powder, unless mod id)
+    (M + '762x25_Bullet_HollowPoint', '762x39', 1, 'Pistol', 2, 2, None),       # the main mod's Tokarev rounds
+    (M + '46x30_Bullet_DM21', '46x30', 1, 'Pistol', 2, 2, None),
+    (M + '9x18_Bullet_PMM', '9x19', 1, 'Pistol', 2, 2, None),                  # the 9x19 +P+'s (its PPP recipe)
+    (M + '9x18_Bullet_RG028', '9x19', 1, 'Pistol', 1, 1, None),
+    (M + '762x54_Bullet_SP', '762x54', 1, 'Rifle', 3, 3, None),
+    (M + '762x54_Bullet_7N13', '762x54', 1, 'Rifle', 3, 3, None),
+    (M + '545x39_Bullet_7N22', '545x39', 1, 'Rifle', 2, 2, None),
+    (M + '9x19_Bullet_7N21', '9x19', 1, 'Pistol', 2, 2, None),                 # a +P+ load
+    (M + '762x39_Bullet_HollowPoint', '762x39', 1, 'Rifle', 2, 2, None),
+    (M + '3030_Bullet_FTX', '3030', 1, 'Rifle', 3, 3, None),
+    (M + '50_Bullet_HollowPoint', '50', 1, 'Pistol', 3, 3, None),
+    # Dragon's Breath: vanilla's magnesium shavings (from its magnesium firestarter) where buckshot has nine pellets
+    (M + '12Gauge_Shell_DragonsBreath', 'Base.MagnesiumShavings', 9, 'Shotshell', 1, 3, None),
+    (M + '9x39_Bullet_PAB9', '9x39', 1, 'Rifle', 2, 1, None),                  # as its SP-6 (a subsonic calibre)
+    # 12.7x55mm: no projectile of its own; the .45-70's, the heavy rifle bullet of the case Hot Brass throws for it,
+    # .45-70 counts with the subsonic PS-12 and PS-12B a powder less, the duplex PD-12 two projectiles
+    (M + '127x55_Bullet', '4570', 1, 'Rifle', 3, 2, None),
+    (M + '127x55_Bullet_PS12A', '4570', 1, 'Rifle', 3, 3, None),
+    (M + '127x55_Bullet_PS12B', '4570', 1, 'Rifle', 3, 2, None),
+    (M + '127x55_Bullet_PD12', '4570', 2, 'Rifle', 3, 2, None),
+    # 6.8x51mm: no projectile of its own (.277); the .308's, as its 7.62x51 case; the 7.62x51's counts, the Hybrid's
+    # 80,000 psi one powder more (as GoM's overpressured 5.56)
+    (M + '68x51_Bullet', '308', 1, 'Rifle', 3, 3, None),
+    (M + '68x51_Bullet_Hybrid', '308', 1, 'Rifle', 3, 4, None),
+    (M + '68x51_Bullet_AP', '308', 1, 'Rifle', 3, 3, None),
+    (M + '68x51_Bullet_Hunting', '308', 1, 'Rifle', 3, 3, None),
+    # 12.7x55mm STs-130: the PS-12's counts (the same case, subsonic), the .45-70's bullet
+    (M + '127x55STs_Bullet', '4570', 1, 'Rifle', 3, 2, None),
+    (M + '127x55STs_Bullet_PT', '4570', 1, 'Rifle', 3, 2, None),
+    (M + '127x55STs_Bullet_PT2', '4570', 1, 'Rifle', 3, 2, None),
+    (M + '127x55STs_Bullet_VPS', '4570', 1, 'Rifle', 3, 2, None),
+]
+
+
+def hot_brass_ammo_crafting():
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+    import hbac
+    hbac.generate(ROOT, HBAC_ROUNDS, 'scripts/post93/gen_post93_ammo.py', 'scripts/GunsOfTienPost93/recipes_hbac.txt',
+                  'lua/shared/GunsOfTienPost93/HotBrassAmmoCrafting.lua', write)
+
+
 def q_full(name):
     return f"{MODULE}.{name}"
 
@@ -558,4 +627,5 @@ if __name__ == '__main__':
     translations()
     ammomaker()
     belt_link()
+    hot_brass_ammo_crafting()
     print('written under', os.path.normpath(ROOT))

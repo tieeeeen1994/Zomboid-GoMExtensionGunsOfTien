@@ -1,5 +1,46 @@
 module Base {
 
+    craftRecipe GunsOfTienPost93_OpenBoxOf5Bullets {
+        timedAction = OpenAmmoBox,
+        time        = 15,
+        category    = Packing,
+        recipeGroup = OpenBox,
+        canWalk     = true,
+        Tags        = InHandCraft;CanBeDoneInDark;CanBeDoneWhileWalking,
+        inputs {
+            item 1 tags[gunsoftienpost93:ammobox5] mappers[ammoType] flags[Prop2;AllowFavorite;InheritFavorite],
+        }
+        outputs {
+            item 5 mapper:ammoType,
+        }
+        itemMapper ammoType {
+            GunsOfTienPost93.127x55STs_Bullet     = GunsOfTienPost93.127x55STs_Box,
+            GunsOfTienPost93.127x55STs_Bullet_PT  = GunsOfTienPost93.127x55STs_Box_PT,
+            GunsOfTienPost93.127x55STs_Bullet_PT2 = GunsOfTienPost93.127x55STs_Box_PT2,
+            GunsOfTienPost93.127x55STs_Bullet_VPS = GunsOfTienPost93.127x55STs_Box_VPS,
+        }
+    }
+
+    craftRecipe GunsOfTienPost93_Place5BulletsInBox {
+        timedAction = PlaceAmmoInBox,
+        time        = 15,
+        category    = Packing,
+        canWalk     = true,
+        Tags        = InHandCraft;CanBeDoneWhileWalking,
+        inputs {
+            item 5 [GunsOfTienPost93.127x55STs_Bullet;GunsOfTienPost93.127x55STs_Bullet_PT;GunsOfTienPost93.127x55STs_Bullet_PT2;GunsOfTienPost93.127x55STs_Bullet_VPS] mappers[ammoType] flags[AllowFavorite;InheritFavorite;IsExclusive],
+        }
+        outputs {
+            item 1 mapper:ammoType,
+        }
+        itemMapper ammoType {
+            GunsOfTienPost93.127x55STs_Box     = GunsOfTienPost93.127x55STs_Bullet,
+            GunsOfTienPost93.127x55STs_Box_PT  = GunsOfTienPost93.127x55STs_Bullet_PT,
+            GunsOfTienPost93.127x55STs_Box_PT2 = GunsOfTienPost93.127x55STs_Bullet_PT2,
+            GunsOfTienPost93.127x55STs_Box_VPS = GunsOfTienPost93.127x55STs_Bullet_VPS,
+        }
+    }
+
     craftRecipe GunsOfTienPost93_OpenBoxOf10Bullets {
         timedAction = OpenAmmoBox,
         time        = 15,
@@ -220,6 +261,10 @@ module Base {
             GunsOfTienPost93.68x51_Box_Hybrid          = GunsOfTienPost93.68x51_Carton_Hybrid,
             GunsOfTienPost93.68x51_Box_AP              = GunsOfTienPost93.68x51_Carton_AP,
             GunsOfTienPost93.68x51_Box_Hunting         = GunsOfTienPost93.68x51_Carton_Hunting,
+            GunsOfTienPost93.127x55STs_Box             = GunsOfTienPost93.127x55STs_Carton,
+            GunsOfTienPost93.127x55STs_Box_PT          = GunsOfTienPost93.127x55STs_Carton_PT,
+            GunsOfTienPost93.127x55STs_Box_PT2         = GunsOfTienPost93.127x55STs_Carton_PT2,
+            GunsOfTienPost93.127x55STs_Box_VPS         = GunsOfTienPost93.127x55STs_Carton_VPS,
         }
     }
 
@@ -261,6 +306,10 @@ module Base {
             GunsOfTienPost93.68x51_Carton_Hybrid          = GunsOfTienPost93.68x51_Box_Hybrid,
             GunsOfTienPost93.68x51_Carton_AP              = GunsOfTienPost93.68x51_Box_AP,
             GunsOfTienPost93.68x51_Carton_Hunting         = GunsOfTienPost93.68x51_Box_Hunting,
+            GunsOfTienPost93.127x55STs_Carton             = GunsOfTienPost93.127x55STs_Box,
+            GunsOfTienPost93.127x55STs_Carton_PT          = GunsOfTienPost93.127x55STs_Box_PT,
+            GunsOfTienPost93.127x55STs_Carton_PT2         = GunsOfTienPost93.127x55STs_Box_PT2,
+            GunsOfTienPost93.127x55STs_Carton_VPS         = GunsOfTienPost93.127x55STs_Box_VPS,
         }
     }
 
@@ -302,6 +351,10 @@ module Base {
             GunsOfTienPost93.68x51_Carton_Hybrid          = GunsOfTienPost93.68x51_Crate_Hybrid,
             GunsOfTienPost93.68x51_Carton_AP              = GunsOfTienPost93.68x51_Crate_AP,
             GunsOfTienPost93.68x51_Carton_Hunting         = GunsOfTienPost93.68x51_Crate_Hunting,
+            GunsOfTienPost93.127x55STs_Carton             = GunsOfTienPost93.127x55STs_Crate,
+            GunsOfTienPost93.127x55STs_Carton_PT          = GunsOfTienPost93.127x55STs_Crate_PT,
+            GunsOfTienPost93.127x55STs_Carton_PT2         = GunsOfTienPost93.127x55STs_Crate_PT2,
+            GunsOfTienPost93.127x55STs_Carton_VPS         = GunsOfTienPost93.127x55STs_Crate_VPS,
         }
     }
 
@@ -343,6 +396,10 @@ module Base {
             GunsOfTienPost93.68x51_Crate_Hybrid          = GunsOfTienPost93.68x51_Carton_Hybrid,
             GunsOfTienPost93.68x51_Crate_AP              = GunsOfTienPost93.68x51_Carton_AP,
             GunsOfTienPost93.68x51_Crate_Hunting         = GunsOfTienPost93.68x51_Carton_Hunting,
+            GunsOfTienPost93.127x55STs_Crate             = GunsOfTienPost93.127x55STs_Carton,
+            GunsOfTienPost93.127x55STs_Crate_PT          = GunsOfTienPost93.127x55STs_Carton_PT,
+            GunsOfTienPost93.127x55STs_Crate_PT2         = GunsOfTienPost93.127x55STs_Carton_PT2,
+            GunsOfTienPost93.127x55STs_Crate_VPS         = GunsOfTienPost93.127x55STs_Carton_VPS,
         }
     }
 }

@@ -599,4 +599,108 @@ module Base {
 		inputs {}
 		outputs {}
 	}
+
+	craftRecipe Make127x55STs130
+	{
+		timedAction = GunsOfTien_MakeAmmo,
+		Time = 30,
+		Tags = InHandCraft,
+		NeedToBeLearn = False,
+		category = AmmoMakerAmmo,
+		xpAward = Reloading:3,
+		ToolTip = Tooltip_Recipe_Make127x55STs130,
+		inputs {}
+		outputs {}
+	}
+
+	craftRecipe Produce127x55STs130
+	{
+		timedAction = GunsOfTien_ProduceAmmo,
+		Time = 100,
+		Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+		NeedToBeLearn = False,
+		category = AmmoMakerAmmo,
+		xpAward = Reloading:10,
+		ToolTip = Tooltip_Recipe_Produce127x55STs130,
+		inputs {}
+		outputs {}
+	}
+
+	craftRecipe Make127x55STs130PT
+	{
+		timedAction = GunsOfTien_MakeAmmo,
+		Time = 30,
+		Tags = InHandCraft,
+		NeedToBeLearn = False,
+		category = AmmoMakerAmmo,
+		xpAward = Reloading:3,
+		ToolTip = Tooltip_Recipe_Make127x55STs130PT,
+		inputs {}
+		outputs {}
+	}
+
+	craftRecipe Produce127x55STs130PT
+	{
+		timedAction = GunsOfTien_ProduceAmmo,
+		Time = 100,
+		Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+		NeedToBeLearn = False,
+		category = AmmoMakerAmmo,
+		xpAward = Reloading:10,
+		ToolTip = Tooltip_Recipe_Produce127x55STs130PT,
+		inputs {}
+		outputs {}
+	}
+
+	craftRecipe Make127x55STs130PT2
+	{
+		timedAction = GunsOfTien_MakeAmmo,
+		Time = 30,
+		Tags = InHandCraft,
+		NeedToBeLearn = False,
+		category = AmmoMakerAmmo,
+		xpAward = Reloading:3,
+		ToolTip = Tooltip_Recipe_Make127x55STs130PT2,
+		inputs {}
+		outputs {}
+	}
+
+	craftRecipe Produce127x55STs130PT2
+	{
+		timedAction = GunsOfTien_ProduceAmmo,
+		Time = 100,
+		Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+		NeedToBeLearn = False,
+		category = AmmoMakerAmmo,
+		xpAward = Reloading:10,
+		ToolTip = Tooltip_Recipe_Produce127x55STs130PT2,
+		inputs {}
+		outputs {}
+	}
+
+	craftRecipe Make127x55STs130VPS
+	{
+		timedAction = GunsOfTien_MakeAmmo,
+		Time = 30,
+		Tags = InHandCraft,
+		NeedToBeLearn = False,
+		category = AmmoMakerAmmo,
+		xpAward = Reloading:3,
+		ToolTip = Tooltip_Recipe_Make127x55STs130VPS,
+		inputs {}
+		outputs {}
+	}
+
+	craftRecipe Produce127x55STs130VPS
+	{
+		timedAction = GunsOfTien_ProduceAmmo,
+		Time = 100,
+		Tags = AnySurfaceCraft;CanBeDoneFromFloor,
+		NeedToBeLearn = False,
+		category = AmmoMakerAmmo,
+		xpAward = Reloading:10,
+		ToolTip = Tooltip_Recipe_Produce127x55STs130VPS,
+		inputs {}
+		outputs {}
+	}
 }

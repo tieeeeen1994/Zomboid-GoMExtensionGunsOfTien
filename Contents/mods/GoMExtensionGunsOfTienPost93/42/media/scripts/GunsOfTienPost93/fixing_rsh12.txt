@@ -1,0 +1,10 @@
+module Base {
+    fixing Fix RSH12 {
+        Require = GunsOfTienPost93.RSH12,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+    fixing Fix RSH12M {
+        Require = GunsOfTienPost93.RSH12M,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

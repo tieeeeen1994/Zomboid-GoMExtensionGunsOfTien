@@ -45,8 +45,28 @@ PHOTOS = {
     # the M250A1 at AUSA 2026 (TWZ, Howard Altman): a show photo from the right and above, rectified into the M250's
     # frame by a homography through 14 receiver rivets (scripts/post93/m250_rectify.py -> references/m250/t1_rectified.png, 2.5 px a mm). Only
     # the right side's plane is true; the barrel and stock are 3-5 mm off by parallax. No mask (grey wall): grids only
+    # the VKS (Vykhlop): the Kalashnikov magazine's field strip photo with its parts put back together
+    # (scripts/post93/vks_composite.py): the RIGHT side, muzzle right, 1.569 px a mm (1125 mm with the can)
+    "vks": {"file": "references/vks/m1_assembled.png", "s": 1.569, "x0": 1105.0, "y0": 308.5, "dir": -1,
+            "mask": "alpha", "mirror": True},
     "m250a1": {"file": "references/m250/t1_rectified.png", "s": 2.5, "x0": 1800.0, "y0": 225.0, "dir": -1,
                "mask": "white", "mirror": True},
+    # the early RSh-12 (KBP's studio photo, warfiles.ru 2015, cut out on white): the LEFT side, muzzle left; 1.887 px a
+    # mm from the top rail's pitch (FFT over 13 teeth: 351 mm crown to grip against KBP's 357); L from the barrel's
+    # crown (x 16), bore H 100 on row 254. The photo's height is stretched: crown-to-grip reads 351 mm by the rail but
+    # the height 173 against KBP's 159, so e1_kbp_left_fix.png is the photo squeezed to 0.92 of its height (159.4)
+    "rsh12": {"file": "references/rsh12/e1_kbp_left_fix.png", "s": 1.887, "x0": 16.0, "y0": 254.0, "dir": 1,
+              "mask": "white", "white": 470, "mirror": True},
+    # the late RSh-12 (IMFDB's RSh12-2.jpg, serial 130014, Army-2018): the LEFT side, muzzle left, seen a little from
+    # above, on yellow cloth (dark gun: "white" 330). Its muzzle end is nearer the camera (3/4): only the rear half
+    # (cylinder, frame, guard, grip) is placed in rsh12m_r's frame, by the cylinder's faces (L 142 / 215 = x 412 /
+    # 640: 3.15 px a mm) and the frame's bottom over the guard (H 73 = row 263); brake and housing read long here
+    "rsh12m": {"file": "references/rsh12/RSh12-2.jpg", "s": 3.15, "x0": -35.3, "y0": 178.0, "dir": 1,
+               "mask": "white", "white": 330, "mirror": True},
+    # the late RSh-12's RIGHT side in a hand (pikabu 2026 / Kalashnikov magazine, 1200 px): muzzle right, 3.75 px a mm
+    # from the side rail block's pitch (37.5 px); no clean mask (grey-green wall, the hand): grids only
+    "rsh12m_r": {"file": "references/rsh12/l2_kalash_right.jpg", "s": 3.75, "x0": 1165.0, "y0": 324.5, "dir": -1,
+                 "mask": "white", "white": 330},
 }
 
 

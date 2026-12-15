@@ -51,6 +51,8 @@ GOM_EQUIVALENT = {
     'SAIGA12': 'BENELLI_M4',                                                           # semi-automatic shotguns 2-7
     'M7': 'FAL', 'M8': 'M4A1',                                                         # battle rifle 9-20, carbine 5-14
     'M250': 'M60', 'M250A1': 'M60',                                                    # LMGs 9-20
+    'RSH12': 'SW629',                                                                  # pistols (the .44 Magnum)
+    'VKS': 'M24',                                                                      # bolt-action sniper 14-28
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -6358,6 +6360,435 @@ def mini14_drum():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# TsKIB SOO's VKS / VSSK "Vykhlop" (user, 2026-12-15: "Let's make rsh-12 and VKS or Vykhlop"; model:
+# scripts/post93/build_vks.py, coverage docs/vks_coverage.md; registries: shared/GunsOfTienPost93/VKS.lua). The FSB's
+# 2002 bullpup bolt-action rifle in 12.7x55mm STs-130 (its own family, gen_post93_ammo.py), registered as our SV-98:
+# its 5-round magazine, the rail on the receiver (a hidden integrated part, the parent of GoM's optics), the bipod in
+# the handguard (two hidden parts drawn with their own models), GoM's bolt swap; the suppressor is part of the body
+# (never seen fired without it). Folding iron sights up with no optic, both folded under any (IronSights.lua: the
+# `_FD` body). Stats: the SV-98's with
+# - the heavy 59-76 g bullet a little harder (Min / Max 1.8 / 2.15, crits x4.5 as the ASh-12's family),
+# - subsonic at 290-295 m/s and 600 m against the SV-98's 1000: range 50 (SV-98 62, ASh-12 40),
+# - 6.5 kg with can and scope (ru.wikipedia; SV-98 5.8): Aiming Time 75 (SV-98 70), heavier recoil (RecoilDelay 20),
+# - the bullpup's 450 mm barrel inside a 1125 mm gun, steady on its bipod: Hit 55 (SV-98 57),
+# - quiet: sound_model.py's formula (the PS-12's 30 grains as the ASh-12's, its own barrel, no crack, -17 dB for the
+#   integral can) gives 40 / 11 (GoM's AS VAL 22 / 6, the ASh-12 bare 131 / 37), GoM's AS VAL's suppressed shot;
+# - reload: GoM's FAMAS reload (bullpup, magazine behind the grip, as the ASh-12 and A-91M), racked after each shot.
+VKS = dict(name='VKS Sniper Rifle', mag='127x55Magazine5_VKS', mag_name='VKS 5Rds 12.7x55mm Magazine')
+VKS_PARTS = [('VKS_Integrated_Rail_Up', 'RailUp', None, 'VKS Integrated Rail (Up)'),
+             ('VKS_Integrated_Bipod_Folded', 'BipodIntegrated', None, 'VKS Integrated Bipod (Folded)'),
+             ('VKS_Integrated_Bipod_Deployed', 'BipodIntegrated', 0.7, 'VKS Integrated Bipod (Deployed)')]
+
+
+def vks():
+    pts = dict(load_points('vks_points.json')['VKS'])
+    # GoM's optics floated 0.6-1.3 x 0.001 over the rail (fit_audit.py, 2026-12-15; on GoM's guns they sit 1-1.5 in):
+    # the point 1 lower
+    o = pts['scope']['offset']
+    pts['scope'] = dict(pts['scope'], offset=[o[0], o[1], round(o[2] - 0.001, 4)])
+    prop2 = load_points('vks_points.json')['_mag_prop2'][VKS['mag']]
+    out = [f"module {M} {{\n"]
+    for model, node in (('VKS', 'VKS_BODY'), ('VKS_FD', 'VKS_BODY_FD')):
+        out.append(gun_model(model, 'GunsOfTienPost93_VKS', node, pts, [], texture='VKS'))
+    for node in ('BOLT', 'BIPOD_FOLDED', 'BIPOD_DEPLOYED'):
+        out.append(f"""
+    model VKS_{node} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_VKS|VKS_{node},
+        texture  = {TEX}/VKS,
+        cullFace = None,
+    }}
+""")
+    out.append(f"""
+    model {VKS['mag']} {{
+        mesh     = weapons/magazines/GunsOfTienPost93_VKS_magazines|{VKS['mag']},
+        texture  = {TEX}/VKS,
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+{attachment('Bip01_Prop2', prop2)}    }}
+}}
+""")
+    write(f'scripts/{M}/models_vks.txt', ''.join(out))
+
+    w = "        ModelWeaponPart              = "
+    lines = [f"{w}MarzGuns.Bolt_Lock {M}.VKS_BOLT bolt_lock bolt_lock,",
+             f"{w}MarzGuns.Bolt_Fired {M}.VKS_BOLT bolt_fired bolt_fired,",
+             f"{w}{M}.VKS_Integrated_Bipod_Folded {M}.VKS_BIPOD_FOLDED integrated_bipod integrated_bipod,",
+             f"{w}{M}.VKS_Integrated_Bipod_Deployed {M}.VKS_BIPOD_DEPLOYED integrated_bipod integrated_bipod,",
+             f"{w}{M}.{VKS['mag']} {M}.{VKS['mag']} magazine magazine,"]
+    lines += [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
+    items = [f"module {M} {{\n", f"""
+    item VKS {{
+        MinDamage                    = 1.8,
+        MaxDamage                    = 2.15,
+        CriticalChance               = 35.0,
+        AimingPerkCritModifier       = 6,
+        CritDmgMultiplier            = 4.5,
+        HitChance                    = 55,
+        AimingPerkHitChanceModifier  = 4,
+        Aimingtime                   = 75,
+        RecoilDelay                  = 20,
+        MaxRange                     = 50.0,
+        AimingPerkRangeModifier      = 0,
+        MinSightRange                = {SIGHT['VKS'][0]},
+        MaxSightRange                = {SIGHT['VKS'][1]},
+        MinRange                     = 0.61,
+        MinAngle                     = 0.95,
+        AimingPerkMinAngleModifier   = 0.01,
+        JamGunChance                 = 1,
+        ConditionLowerChanceOneIn    = 200,
+        ConditionMax                 = 10,
+        PushBackMod                  = 0.4,
+        StopPower                    = 25.0,
+        DoorDamage                   = 6,
+        Projectilecount              = 1,
+        MaxHitCount                  = 2,
+        PiercingBullets              = true,
+        DisplayCategory              = Weapon,
+        ItemType                     = base:weapon,
+        SubCategory                  = Firearm,
+        AttachmentType               = Rifle,
+        Tags                         = base:hasmetal;base:firearm,
+        Weight                       = 6.5,
+        MetalValue                   = 50.0,
+        FireMode                     = Single,
+        FireModePossibilities        = Single,
+        IsAimedFirearm               = true,
+        Ranged                       = true,
+        AmmoType                     = gunsoftienpost93:bullet_127x55sts,
+        AmmoBox                      = {M}.127x55STs_Box,
+        MagazineType                 = {M}.{VKS['mag']},
+        MaxAmmo                      = 5,
+        Reloadtime                   = 25,
+        WeaponReloadType             = boltaction,
+        RackAfterShoot               = true,
+        TwoHandWeapon                = true,
+        RequiresEquippedBothHands    = true,
+        UseEndurance                 = false,
+        MinimumSwingtime             = 0.5,
+        Swingtime                    = 0.5,
+        SwingAmountBeforeImpact      = 0.0,
+        Icon                         = GunsOfTienPost93_VKS,
+        IdleAnim                     = Idle_Weapon2,
+        RunAnim                      = Run_Weapon2,
+        SwingAnim                    = Rifle,
+        WeaponSprite                 = {M}.VKS,
+        AimReleaseSound              = MSR788AimRelease,
+        BreakSound                   = MSR788Break,
+        BringToBearSound             = MSR788BringToBear,
+        ClickSound                   = MSR788Jam,
+        DropSound                    = MSR788Drop,
+        EjectAmmoStartSound          = MSR788EjectAmmoStart,
+        EjectAmmoSound               = MSR788EjectAmmo,
+        EjectAmmoStopSound           = MSR788EjectAmmoStop,
+        EquipSound                   = MSR788Equip,
+        HitSound                     = BulletImpact,
+        ImpactSound                  = null,
+        InsertAmmoStartSound         = MSR788InsertAmmoStart,
+        InsertAmmoSound              = MSR788InsertAmmo,
+        InsertAmmoStopSound          = MSR788InsertAmmoStop,
+        RackSound                    = MSR788Rack,
+        ShellFallSound               = MSR788CartridgeFall,
+        SwingSound                   = CapGunRevolverShoot,
+        UnequipSound                 = MSR788UnEquip,
+        SoundGain                    = 0.8,
+        SoundRadius                  = 40,
+        SoundVolume                  = 11,
+        NPCSoundBoost                = 1.5,
+        MuzzleFlashModelKey          = muzzle_flash_handgun,
+        SplatBloodOnNoDeath          = true,
+        SplatNumber                  = 3,
+        SplatSize                    = 3,
+        OnCreate                     = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(lines)}
+        KnockBackOnNoDeath           = true,
+    }}
+
+    item {VKS['mag']} {{
+        AmmoType         = gunsoftienpost93:bullet_127x55sts,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTienPost93_{VKS['mag']},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = 5,
+        MountOn          = {M}.VKS,
+        PartType         = Clip,
+        Tags             = base:riflemagazine,
+        Weight           = 0.2,
+        WeightModifier   = 0.2,
+        StaticModel      = {M}.{VKS['mag']},
+        WorldStaticModel = {M}.{VKS['mag']},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+"""]
+    for part, ptype, weight, _ in VKS_PARTS:
+        wl = f"        Weight          = {weight},\n        WeightModifier  = {weight},\n" if weight else ""
+        items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = {ptype},
+{wl}        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+    items.append("}\n")
+    write(f'scripts/{M}/items_vks.txt', ''.join(items))
+    # GoM repairs its M24 with Aiming=3, as the SV-98
+    write(f'scripts/{M}/fixing_vks.txt', f"""module Base {{
+    fixing Fix VKS {{
+        Require = {M}.VKS,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+}}
+""")
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    names[f'{M}.VKS'] = VKS['name']
+    names[f"{M}.{VKS['mag']}"] = VKS['mag_name']
+    for part, _, _, label in VKS_PARTS:
+        names[f'{M}.{part}'] = label
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
+# KBP's RSh-12 assault revolver (user, 2026-12-15: "Let's make rsh-12 and VKS"), both real versions (models:
+# scripts/post93/build_rsh12.py, coverage docs/rsh12_coverage.md; registries: shared/GunsOfTienPost93/RSh12.lua):
+# - RSH12, the early one (2000s, KBP's placard: 357 x 53 x 159 mm, 2.2 kg): long vented shroud, Picatinny top and bottom;
+# - RSH12M, the one shown from Army-2018 on ("RSh-12 (2018)": no published designation; serial 130014): short frame,
+#   open cylinder window, short rail housing with side rails, a slotted muzzle brake, grooved grip.
+# Both fire the ASh-12's short PS-12 family (ru.wikipedia: "под тот же патрон 12,7x55 мм, что и ... АШ-12"; the
+# cylinders measure 73-75 mm, too short for the 97 mm STs-130), five in the cylinder from the BOTTOM chamber, swung out
+# to the left, double action only. Registered as GoM registers its Rhino (the bottom-chamber revolver): GoM's revolver
+# parts (cylinder ready / fired / open, hammer ready / fired), its revolver reload, its speedloader pattern with our
+# own 5-round moon clip (the MTs-569 photo shows real ones), the gun in the calibre's family. The rails are hidden
+# integrated parts (the Desert Eagle Auto's way): the top one of GoM's pistol sights, its PRL-1 and the red dots, the
+# bottom one of the foregrips; GoM's pistol lasers and lights need no parent; the RSH12M's side rails take GoM's rifle
+# lights and lasers (the ASh-12's). Stats on GoM's S&W 629 (the .44 Magnum, the same muzzle energy class: about
+# 1.5 kJ for the 33 g PS-12 from a short barrel against the .44's 1.6):
+# - RSH12: 1.2-1.85, crits x5 (the heavy bullet, the ASh-12's family), Hit 46 (double action only, 2.2 kg),
+#   Aiming Time 55 (629: 50), RecoilDelay 22 (629: 17), range 20, 2.2 kg; sound_model.py's formula (the PS-12's
+#   30 grains, the ASh-12's 450 mm barrel as reference, 150 mm here, no crack): 182 / 52;
+# - RSH12M: the barrel shorter (about 100 mm, a guess from the 307 mm gun) and a muzzle brake: 1.15-1.8, Hit 44,
+#   RecoilDelay 19 (the brake), Aiming Time 48 (shorter, 2.0 kg: a guess), range 18, sound 204 / 58.
+# Sounds: GoM's S&W 629's (MagnumShoot...).
+RSH12_GUNS = {
+    'RSH12': dict(name='RSh-12 Revolver', tex='RSh12', min=1.2, max=1.85, hit=46, aim=55, recoil=22, range=20.0,
+                  weight=2.2, radius=182, volume=52,
+                  rails=[('RSH12_Integrated_Rail_Up', 'RailUp', 'RSh-12 Integrated Rail (Up)'),
+                         ('RSH12_Integrated_Rail_Down', 'RailDown', 'RSh-12 Integrated Rail (Down)')]),
+    'RSH12M': dict(name='RSh-12 (2018) Revolver', tex='RSh12M', min=1.15, max=1.8, hit=44, aim=48, recoil=19,
+                   range=18.0, weight=2.0, radius=204, volume=58,
+                   rails=[('RSH12M_Integrated_Rail_Up', 'RailUp', 'RSh-12 (2018) Integrated Rail (Up)'),
+                          ('RSH12M_Integrated_Rail_Down', 'RailDown', 'RSh-12 (2018) Integrated Rail (Down)'),
+                          ('RSH12M_Integrated_Rail_Left', 'RailLeft', 'RSh-12 (2018) Integrated Rail (Left)'),
+                          ('RSH12M_Integrated_Rail_Right', 'RailRight', 'RSh-12 (2018) Integrated Rail (Right)')]),
+}
+RSH12_CLIP = '127x55MoonClip5_RSH12'
+# GoM's pistol parts (its pistol sights, PRL-1, pistol lasers and lights) are modelled for its upside-down pistols and
+# hang on points with no turn (its S&W 629's `scope` / `scope_large` / `rail_up`: rotate 0); the rifle parts (red dots,
+# foregrips) need the half turn our points carry (-180 0 -180). With the turn the pistol parts stood upside down in
+# the frame (fit_audit.py, 2026-12-15: 4-9 x 0.001 deeper in than on GoM's guns). So they get points of their own with
+# no turn: `scope_pistol` and `scope_large` RSH12_SIGHT_OVER over the top rail's face (`rail_up`; -Z is up: the guns
+# are modelled upside down), `underbarrel` RSH12_UNDER under the bottom rail's (`rail_down`), each set so the parts'
+# feet sit 1-5 x 0.001 into the rail (GoM's own guns: 1-2; the parts differ in their feet); red dots keep `scope`.
+RSH12_SIGHT_OVER = 0.0055
+RSH12_UNDER = 0.0055
+RSH12_RED_DOTS = ['EXPS1_Sight', 'EXPS3_Sight', 'Aimpoint_Sight', 'OKP3_Sight', 'ReflexS2_Sight', 'JS14_Sight',
+                  'Kobra_Sight']                                   # IronSights.lua's RED_DOTS
+
+
+def rsh12():
+    allpts = load_points('rsh12_points.json')
+    out = [f"module {M} {{\n"]
+    for gun, g in RSH12_GUNS.items():
+        pts = dict(allpts[gun])
+        top, bottom = pts['rail_up']['offset'][2], pts['rail_down']['offset'][2]
+        for name, src, z in (('scope_pistol', 'scope', top + RSH12_SIGHT_OVER),
+                             ('scope_large', 'scope_large', top + RSH12_SIGHT_OVER),
+                             ('underbarrel', 'underbarrel', bottom + RSH12_UNDER)):
+            o = pts[src]['offset']
+            pts[name] = dict(offset=[o[0], o[1], round(z, 4)], rotate=[0.0, 0.0, 0.0])
+        out.append(f"""
+    model {gun} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_{g['tex']}|{gun}_BODY,
+        texture  = {TEX}/{g['tex']},
+        cullFace = None,
+""")
+        out += [attachment(name, pt) for name, pt in pts.items()]
+        out.append("    }\n")
+        for node in ('CYLINDER_READY', 'CYLINDER_FIRED', 'CYLINDER_OPEN', 'HAMMER_READY', 'HAMMER_FIRED'):
+            out.append(f"""
+    model {gun}_{node} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_{g['tex']}|{gun}_{node},
+        texture  = {TEX}/{g['tex']},
+        cullFace = None,
+    }}
+""")
+    out.append(f"""
+    model {RSH12_CLIP} {{
+        mesh     = weapons/magazines/GunsOfTienPost93_RSh12_clip|{RSH12_CLIP},
+        texture  = {TEX}/{RSH12_CLIP},
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+    }}
+}}
+""")
+    write(f'scripts/{M}/models_rsh12.txt', ''.join(out))
+
+    w = "        ModelWeaponPart             = "
+    items = [f"module {M} {{\n"]
+    for gun, g in RSH12_GUNS.items():
+        lines = [f"{w}MarzGuns.Hammer_Close {M}.{gun}_HAMMER_READY hammer hammer,",
+                 f"{w}MarzGuns.Hammer_Open {M}.{gun}_HAMMER_FIRED hammer hammer,",
+                 f"{w}MarzGuns.Cylinder_Close {M}.{gun}_CYLINDER_READY cylinder cylinder,",
+                 f"{w}MarzGuns.Cylinder_Open {M}.{gun}_CYLINDER_FIRED cylinder cylinder,",
+                 f"{w}MarzGuns.Cylinder_Reload {M}.{gun}_CYLINDER_OPEN cylinder cylinder,"]
+        lines += [f"{w}MarzGuns.{s} MarzGuns.{s} scope_pistol scope_pistol," for s in PISTOL_SIGHTS]
+        lines += [f"{w}MarzGuns.{s} MarzGuns.{s} scope scope," for s in RSH12_RED_DOTS]
+        lines.append(f"{w}MarzGuns.PRL1_Scope MarzGuns.PRL1_Scope scope_large scope_large,")
+        lines += pistol_laser_lines()
+        lines += [f"{w}MarzGuns.{s} MarzGuns.{s} underbarrel underbarrel," for s in PISTOL_POINTERS]
+        lines += [f"{w}MarzGuns.{f} MarzGuns.{f} foregrip foregrip," for f in FOREGRIPS]
+        if 'rail_left' in allpts[gun]:
+            lines += [f"{w}MarzGuns.{o} MarzGuns.{o} laser_right laser_right," for o in LASERS]
+            lines += [f"{w}GunsOfTien.LaserBeam_{o.replace('-', '')} GunsOfTien.LaserBeam_{o.replace('-', '')} "
+                      f"laser_right laser_right," for o in LASERS]
+            lines += [f"{w}MarzGuns.{o} MarzGuns.{o} light_left light_left," for o in LIGHTS]
+        items.append(f"""
+    item {gun} {{
+        MinDamage                   = {g['min']},
+        MaxDamage                   = {g['max']},
+        CriticalChance              = 20.0,
+        AimingPerkCritModifier      = 6,
+        CritDmgMultiplier           = 5.0,
+        HitChance                   = {g['hit']},
+        AimingPerkHitChanceModifier = 4,
+        Aimingtime                  = {g['aim']},
+        RecoilDelay                 = {g['recoil']},
+        MaxRange                    = {g['range']},
+        AimingPerkRangeModifier     = 0,
+        MinSightRange               = {SIGHT['RSH12'][0]},
+        MaxSightRange               = {SIGHT['RSH12'][1]},
+        MinRange                    = 0.61,
+        MinAngle                    = 0.95,
+        AimingPerkMinAngleModifier  = 0.05,
+        JamGunChance                = 0,
+        ConditionLowerChanceOneIn   = 200,
+        ConditionMax                = 10,
+        PushBackMod                 = 0.35,
+        StopPower                   = 14.0,
+        DoorDamage                  = 5,
+        Projectilecount             = 1,
+        MaxHitcount                 = 2,
+        PiercingBullets             = true,
+        DisplayCategory             = Weapon,
+        ItemType                    = base:weapon,
+        SubCategory                 = Firearm,
+        AttachmentType              = Holster,
+        Tags                        = base:hasmetal;base:firearm,
+        Weight                      = {g['weight']},
+        MetalValue                  = 35.0,
+        FireMode                    = Single,
+        FireModePossibilities       = Single,
+        IsAimedFirearm              = true,
+        Ranged                      = true,
+        AmmoType                    = gunsoftienpost93:bullet_127x55,
+        AmmoBox                     = {M}.127x55_Box,
+        ClipSize                    = 5,
+        MaxAmmo                     = 5,
+        Reloadtime                  = 30,
+        WeaponReloadType            = revolver,
+        HaveChamber                 = false,
+        ManuallyRemoveSpentRounds   = true,
+        UseEndurance                = false,
+        MinimumSwingtime            = 0.5,
+        Swingtime                   = 0.5,
+        SwingAmountBeforeImpact     = 0.0,
+        Icon                        = GunsOfTienPost93_{gun},
+        RunAnim                     = Run_Weapon2,
+        SwingAnim                   = Handgun,
+        WeaponSprite                = {M}.{gun},
+        AimReleaseSound             = MagnumAimRelease,
+        BreakSound                  = MagnumBreak,
+        BringToBearSound            = MagnumBringToBear,
+        ClickSound                  = MagnumJam,
+        DropSound                   = MagnumDrop,
+        EjectAmmoStartSound         = MagnumEjectAmmoStart,
+        EjectAmmoSound              = MagnumEjectAmmo,
+        EjectAmmoStopSound          = MagnumEjectAmmoStop,
+        EquipSound                  = MagnumEquip,
+        HitSound                    = BulletImpact,
+        ImpactSound                 = null,
+        InsertAmmoStartSound        = MagnumInsertAmmoStart,
+        InsertAmmoSound             = MagnumInsertAmmo,
+        InsertAmmoStopSound         = MagnumInsertAmmoStop,
+        ShellFallSound              = MagnumCartridgeFall,
+        SwingSound                  = MagnumShoot,
+        UnequipSound                = MagnumUnEquip,
+        SoundGain                   = 1.5,
+        SoundRadius                 = {g['radius']},
+        SoundVolume                 = {g['volume']},
+        NPCSoundBoost               = 1.5,
+        MuzzleFlashModelKey         = muzzle_flash_revolver,
+        SplatBloodOnNoDeath         = true,
+        SplatNumber                 = 3,
+        SplatSize                   = 3,
+        KnockBackOnNoDeath          = true,
+        OnCreate                    = MarzGuns_OnCreate.AttachParts,
+{chr(10).join(lines)}
+    }}
+""")
+        for part, ptype, _ in g['rails']:
+            items.append(f"""
+    item {part} {{
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = {ptype},
+        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }}
+""")
+    items.append(f"""
+    item {RSH12_CLIP} {{
+        AmmoType         = gunsoftienpost93:bullet_127x55,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTienPost93_{RSH12_CLIP},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = 5,
+        MountOn          = {';'.join(M + '.' + g for g in RSH12_GUNS)},
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:pistolmagazine,
+        Weight           = 0.03,
+        WeightModifier   = 0.03,
+        StaticModel      = {M}.{RSH12_CLIP},
+        WorldStaticModel = {M}.{RSH12_CLIP},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+}}
+""")
+    write(f'scripts/{M}/items_rsh12.txt', ''.join(items))
+    # GoM repairs its revolvers with Aiming=3 (its RHINO's fixing)
+    write(f'scripts/{M}/fixing_rsh12.txt', "module Base {\n" + ''.join(f"""    fixing Fix {gun} {{
+        Require = {M}.{gun},
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+""" for gun in RSH12_GUNS) + "}\n")
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    for gun, g in RSH12_GUNS.items():
+        names[f'{M}.{gun}'] = g['name']
+        for part, _, label in g['rails']:
+            names[f'{M}.{part}'] = label
+    names[f'{M}.{RSH12_CLIP}'] = '5Rds 12.7x55mm Moon Clip'          # GoM's "6Rds .38 Special/.357 Magnum Speedloader"
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 # Desert Eagle Auto Prototype (user, 2026-12-13: "Let's add an extra then. Dessert Eagle Auto Prototype."; model:
 # scripts/post93/build_deagle_auto.py; registries: shared/GunsOfTienPost93/DeagleAuto.lua). Invented: the real gun was only
 # ever semi-automatic. GoM's DEAGLE item copied at every run (its round, damage, range, magazines, sounds), with
@@ -6508,6 +6939,8 @@ if __name__ == '__main__':
     saiga12()
     m7()
     m250()
+    vks()
+    rsh12()
     deagle_auto()
     kedr()
     bizon()

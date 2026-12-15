@@ -1,0 +1,26 @@
+# bing: VKS Vykhlop sniper rifle
+01.jpg	720x464	https://cdn-fastly.thefirearmblog.com/media/2024/05/19/14547958/the-vssk-vychlop-sniper-rifle.jpg?size=720x845&nocrop=1
+02.jpg	1536x864	https://combatoperators.com/wp-content/uploads/2022/10/VKS-Vykhlop-sniper-rifle-1536x864.jpeg
+03.webp	1000x645	https://combatoperators.com/wp-content/uploads/2022/10/Russian-FSB-operator-with-VKS-Vykhlop-sniper-rifle.webp
+04.webp	2560x1440	https://img-new.cgtrader.com/items/7271529/f5224ef43a/vssk-vks-vykhlop-silinced-sniper-rifle-3d-model-f5224ef43a.webp
+05.jpg	1920x1080	https://cdnb.artstation.com/p/assets/images/images/051/044/299/large/oleg-anufriev-vsk-ps-render1.jpg?1656336876
+06.jpg	1280x720	https://i.ytimg.com/vi/Vvef-8sgyek/maxresdefault.jpg
+07.jpg	1920x1080	https://media.sketchfab.com/models/92629466aac54f0bb6716ea7699e31ad/thumbnails/57aec0232d5945ce87f63f952d6ec1f0/569837d48d724b31b113b20a93543c39.jpeg
+08.jpg	1200x411	https://combatoperators.com/wp-content/uploads/2020/08/VSS-Vintorez-silenced-rifle-SSSR-1200x411.jpg
+09.jpg	1920x1080	https://img-new.cgtrader.com/items/5162987/3e97237675/vssk-vykhlop-3d-model-3e97237675.jpg
+10.jpg	1920x1080	https://img-new.cgtrader.com/items/5162987/b82f96c8a9/vssk-vykhlop-3d-model-b82f96c8a9.jpg
+11.jpg	1920x1080	https://img-new.cgtrader.com/items/5162987/5b47c73ab0/vssk-vykhlop-3d-model-5b47c73ab0.jpg
+12.jpg	1920x1080	https://img1.cgtrader.com/items/3711161/37782bcf79/vks-vykhlop-pbr-3d-model-37782bcf79.jpg
+13.jpg	1000x645	https://bkimg.cdn.bcebos.com/pic/8435e5dde71190ef1549b9c9c71b9d16fdfa6071
+14.jpg	720x405	https://media.sketchfab.com/models/f7aa093e327d4097996ae88fa5a7afbd/thumbnails/c519e0fcf257463ea96a1c0b8efb1606/4e798f6d06544062a2e78802edb2dcb1.jpeg
+15.jpg	603x500	https://img2.cgtrader.com/items/3711161/c8241b0632/large/vks-vykhlop-pbr-3d-model-c8241b0632.jpg
+16.jpg	1920x1080	https://img-new.cgtrader.com/items/5162987/28aa8a024e/vssk-vykhlop-3d-model-28aa8a024e.jpg
+17.png	640x769	https://preview.redd.it/captured-russian-vks-vykhlop-bullpup-sniper-rifle-v0-21dku5ycgjo91.png?width=640&crop=smart&auto=webp&s=f1573149f9347ac0d07213de133309b7ab03e685
+18.jpg	1920x1080	https://media.sketchfab.com/models/b400ff1d61784eadb5a109fb9316c24c/thumbnails/8ca872ad5179429aa796a78f9ef07358/56974b2256864711966d96f5eee478cf.jpeg
+19.jpg	1920x1080	https://img2.cgtrader.com/items/3711161/d14015560c/vks-vykhlop-pbr-3d-model-d14015560c.jpg
+20.jpg	1950x1300	https://assetstorev1-prd-cdn.unity3d.com/key-image/d8b6266e-bbae-48b9-ad64-d115daee01ec.jpg
+21.jpg	720x405	https://media.sketchfab.com/models/ca19388cec3d4d33abf5485b67f50460/thumbnails/8823308e90644b31aab69203f26dde8c/9a5fa75337504ed68b43631d19ed9e57.jpeg
+22.jpg	800x534	https://tvd.im/uploads/posts/2020/04/vks-vssk-bkc-vykhlop_5.jpg
+23.jpg	800x327	https://www.imfdb.org/images/thumb/b/bd/VKS_rails.jpg/800px-VKS_rails.jpg
+24.jpg	1200x650	https://en.defence-ua.com/media/illustration/articles/cb8632705a99d15b.jpg
+25.jpg	1920x1080	https://img1.cgtrader.com/items/3711161/bb10b64525/vks-vykhlop-pbr-3d-model-bb10b64525.jpg

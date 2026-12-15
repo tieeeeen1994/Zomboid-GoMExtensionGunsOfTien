@@ -181,6 +181,13 @@ lines[M .. "9x39Magazine20_9A91"] = { "Uses 9x39mm rounds." }
 lines[M .. "ASH12"] = { "Uses 12.7x55mm rounds" }
 lines[M .. "127x55Magazine20_ASH12"] = { "Uses 12.7x55mm rounds." }
 lines[M .. "127x55Magazine10_ASH12"] = { "Uses 12.7x55mm rounds." }
+-- The VKS (shared/GunsOfTienPost93/VKS.lua): the long STs-130 rounds only
+lines[M .. "VKS"] = { "Uses 12.7x55mm STs-130 rounds" }
+lines[M .. "127x55Magazine5_VKS"] = { "Uses 12.7x55mm STs-130 rounds." }
+-- The RSh-12s (shared/GunsOfTienPost93/RSh12.lua): the ASh-12's rounds
+lines[M .. "RSH12"] = { "Uses 12.7x55mm rounds" }
+lines[M .. "RSH12M"] = { "Uses 12.7x55mm rounds" }
+lines[M .. "127x55MoonClip5_RSH12"] = { "Uses 12.7x55mm rounds." }
 -- its brake: the main mod's brake lines (muzzle_devices.py KINDS / BONUS, GoM's wording)
 lines[M .. "ASH12_Muzzle_Brake"] = { "Requires 12.7x55mm Muzzle Mount", "Sound Radius reduced by 10 and Volume by 2",
     "Aiming Time reduced by 5", "Automatic fire spread reduced by 5%", "Removes Muzzle Flash", "Can be mounted on" }
@@ -419,6 +426,29 @@ lines[M .. "127x55_Bullet_PD12"] = {
     "Two bullets a shot",
     "Damage of each decreased by 40%",
     "Does not pierce",
+}
+-- 12.7x55mm STs-130, the VKS's (2026-12-15; Ammunition.lua)
+lines[M .. "127x55STs_Bullet"] = { "Heavy subsonic sniper bullet", "Piercing targets", "Able to hit up to 2 targets" }
+lines[M .. "127x55STs_Bullet_PT"] = {
+    "Sniper load",
+    "Hit Chance increased by 15%",
+    "Critical Chance increased by 10%",
+    "Piercing targets",
+    "Able to hit up to 2 targets",
+}
+lines[M .. "127x55STs_Bullet_PT2"] = {
+    "Solid bronze sniper bullet",
+    "Hit Chance increased by 10%",
+    "Damage to targets decreased by 5%",
+    "Piercing targets",
+    "Able to hit up to 3 targets",
+}
+lines[M .. "127x55STs_Bullet_VPS"] = {
+    "Damage to targets decreased by 15%",
+    "Critical Damage decreased by 5%",
+    "Critical Chance decreased by 10%",
+    "Piercing targets",
+    "Able to hit up to 5 targets",
 }
 -- 6.8x51mm, the M7's, M8's and M250s' (2026-12-14; Ammunition.lua)
 lines[M .. "68x51_Bullet"] = { "Brass-cased full metal jacket", "Piercing targets", "Able to hit up to 2 targets" }
