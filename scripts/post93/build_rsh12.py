@@ -11,7 +11,9 @@ Writes (M = Contents/mods/GoMExtensionGunsOfTienPost93/42/media):
     M/textures/weapons/GunsOfTienPost93/RSh12.png, RSh12M.png (512), 127x55MoonClip5_RSH12.png (128)
     scripts/post93/rsh12_points.json                         attachment points of both guns (game space)
 
-User, 2026-12-15: "Let's make rsh-12 and VKS". Two real versions, both built (CLAUDE.md "RSh-12 and VKS"):
+User, 2026-12-15: "Let's make rsh-12 and VKS". Two real versions were built (CLAUDE.md "RSh-12 and VKS"); the late one
+was then DROPPED (user: "let's keep the old rsh12. drop the new one."): its code stays, built only with --only late,
+its FBX and textures deleted from the mod.
 - RSH12, the early gun (KBP, early 2000s; serial "RSh-12 No 100001"): the long vented shroud with Picatinny rails on top
   and underneath, a fixed front post and rear notch, the cylinder in a faceted housing, a big smooth grip. KBP's
   placard: 357 x 53 x 159 mm, 2.2 kg.
@@ -243,7 +245,42 @@ E_GUARD = ribbon_corner(E_GUARD_LINE, 2.6, [(226.5, 80.5), (224.2, 75.8), (221.8
 E_TRIGGER_LINE = sg.smooth([(242.2, 80.0), (242.4, 78.4), (244.6, 74.8), (246.6, 71.6), (248.3, 68.2), (249.3, 65.0),
                             (249.4, 62.5), (248.2, 59.8), (246.2, 57.4), (243.6, 55.3), (240.6, 53.6), (238.4, 52.8),
                             (236.9, 52.5)], 3)
-E_TRIGGER = sg.ribbon(E_TRIGGER_LINE, 2.8, 1.9)
+# fourth pass (user, 2026-12-15: "thicker on the upper side and thinner on the lower", then a crop of the photo's
+# trigger top: "it's thicker..."): no even band any more but the photo's own two edges (photo_edges.py rsh12 --rows,
+# 1 mm rows; the bright front face is a gap in the mask, so the front edge is that highlight's front). The blade is
+# 4.3-4.8 mm across from H 59 to 67 and ~2.8 at the tip; above H 67 the dark runs back without a break to the frame's
+# web and the guard's rear (247.5..261 at H 67-78), so the back edge flares back to L 251 and goes up into the frame
+ET_FRONT = sg.smooth([(240.6, 80.5), (241.1, 77.5), (242.4, 75.5), (243.8, 74.0), (244.6, 72.0), (245.6, 70.0),
+                      (246.2, 68.0), (246.0, 66.0), (245.5, 63.5), (244.8, 61.5), (243.8, 59.5), (242.4, 57.8),
+                      (240.8, 56.4), (239.0, 55.2), (237.4, 54.3), (236.5, 53.4)], 3)
+ET_BACK = sg.smooth([(237.6, 52.6), (239.3, 53.1), (241.2, 54.0), (243.0, 55.0), (244.7, 56.0), (246.0, 57.0),
+                     (247.1, 58.3), (248.1, 59.6), (248.7, 61.0), (249.2, 62.5), (249.7, 64.0), (250.2, 65.5),
+                     (250.6, 67.0), (251.0, 69.0), (251.3, 71.0), (251.3, 74.0), (251.0, 80.5)], 3)
+E_TRIGGER = ET_FRONT + [(236.5, 52.8)] + ET_BACK
+def fillet(pts, r, n=3, only=None, skip=()):
+    """A closed outline with its corners rounded (smoothing pass, user 2026-12-16: "Rsh-12 looks blocky"): each
+    corner replaced by a quadratic curve from r / tan(half the angle) before it to as far after it (so about radius r),
+    never more than 0.45 of either edge; `only` / `skip` pick corners by index (parts meeting another part keep theirs,
+    so no gap opens at the joint). Nearly straight corners stay."""
+    out = []
+    m = len(pts)
+    for i in range(m):
+        p0, p1, p2 = pts[i - 1], pts[i], pts[(i + 1) % m]
+        ax, ay, bx, by = p0[0] - p1[0], p0[1] - p1[1], p2[0] - p1[0], p2[1] - p1[1]
+        la, lb = math.hypot(ax, ay), math.hypot(bx, by)
+        th = math.acos(max(-1.0, min(1.0, (ax * bx + ay * by) / (la * lb))))
+        if (only is not None and i not in only) or i in skip or th > math.radians(170.0):
+            out.append(p1)
+            continue
+        t = min(r / math.tan(th / 2.0), 0.45 * la, 0.45 * lb)
+        a = (p1[0] + ax / la * t, p1[1] + ay / la * t)
+        c = (p1[0] + bx / lb * t, p1[1] + by / lb * t)
+        for j in range(n + 1):
+            u = j / n
+            out.append(tuple((1 - u) ** 2 * a[k] + 2 * (1 - u) * u * p1[k] + u * u * c[k] for k in (0, 1)))
+    return out
+
+
 E_HAMMER = [(284.5, 112.0), (289.0, 107.5), (293.0, 108.0), (296.0, 110.5), (299.0, 116.2), (304.0, 119.8), (308.8, 122.8),
             (308.6, 124.4), (302.0, 122.4), (297.0, 120.2), (291.0, 118.2), (284.5, 117.0)]
 E_HAMMER_PIVOT = (282.0, 108.0)
@@ -254,26 +291,31 @@ def early_body():
     b = kit.Builder()
     # the barrel's crown standing out of the shroud's face, the bore in it
     lathe_y(b, BORE, [(-0.3, 0.0), (-0.3, 6.6), (0.3, 7.2), (2.2, 7.2), (2.6, 6.4), (3.4, 6.4), (3.8, 7.2),
-                      (10.0, 7.2), (10.0, 0.0)], seg=20, mat="steel")
-    slab(b, E_SHROUD_LOW, half=21.0, bevel=1.4, res=1, mat="frame")
-    slab(b, E_SHROUD_UP, half=19.0, bevel=1.6, res=1, mat="frame")
+                      (10.0, 7.2), (10.0, 0.0)], seg=32, mat="steel")
+    # smoothing pass (2026-12-16): every big part's edges rounded in 4 steps (a 1-step bevel is two 45 degree facets,
+    # both past build_mp7's 35 degree sharp angle, so they read as hard chamfers) and its exposed outline corners
+    # rounded (fillet); corners where it meets another part kept
+    slab(b, fillet(E_SHROUD_LOW, 5.0, only=(0,)), half=21.0, bevel=3.0, res=3, mat="frame")
+    slab(b, fillet(E_SHROUD_UP, 3.0, only=(1, 2)), half=19.0, bevel=2.6, res=3, mat="frame")
     rail(b, 36.0, 163.0, 136.6, mat="black", teeth=2.6, base=1.8)
-    rail(b, 6.0, 150.0, 84.0, mat="black", teeth=3.4, base=1.5, down=True)
-    slab(b, E_FRONT_SIGHT, half=6.0, bevel=0.8, res=1, mat="black")
+    rail(b, 10.5, 150.0, 84.0, mat="black", teeth=3.4, base=1.5, down=True)   # behind the rounded front corner
+    slab(b, fillet(E_FRONT_SIGHT, 1.2, only=(1, 2, 3, 4)), half=6.0, bevel=1.0, res=2, mat="black")
     # the ejector rod in the open stretch ahead of the frame's post, its knurled head
     lathe_y(b, 114.0, [(140.0, 0.0), (140.0, 5.4), (141.0, 6.2), (148.5, 6.2), (149.5, 4.6), (180.0, 4.6),
-                       (180.0, 0.0)], seg=16, mat="steel")
-    slab(b, E_FRAME, half=15.0, bevel=1.4, res=1, mat="frame")
+                       (180.0, 0.0)], seg=24, mat="steel")
+    slab(b, fillet(E_FRAME, 2.5, skip=(0, 1, 8, 17, 18, 34)), half=15.0, bevel=2.4, res=3, mat="frame")
     # the barrel shows between the frame's bar and the ejector rod ahead of the housing (E1 at 8 px a mm, L 150-190,
     # H 100-107), the shroud's dark inside behind both
     lathe_y(b, BORE, [(134.0, 0.0), (134.0, 7.0), (190.0, 7.0), (190.0, 0.0)], seg=18, mat="black")
     slab(b, [(140.0, 99.0), (140.0, 121.0), (178.0, 121.0), (178.0, 99.0)], half=9.0, bevel=0.5, res=0, mat="dark")
-    slab(b, E_STRAP, half=13.0, bevel=1.5, res=1, mat="frame")
-    slab(b, E_REAR_SIGHT, half=8.0, bevel=0.5, res=0, mat="black")
+    slab(b, fillet(E_STRAP, 2.0, only=(1,)), half=13.0, bevel=2.0, res=3, mat="frame")
+    slab(b, fillet(E_REAR_SIGHT, 1.2, only=(1,)), half=8.0, bevel=0.8, res=2, mat="black")
     # the frame's post ahead of the housing: its upper part (the crane's yoke stands under it, E1 L 179-190)
-    slab(b, [(176.0, 121.0), (176.0, 138.0), (188.6, 138.0), (188.6, 121.0)], half=22.0, bevel=2.0, res=1, mat="frame")
+    slab(b, fillet([(176.0, 121.0), (176.0, 138.0), (188.6, 138.0), (188.6, 121.0)], 3.0, only=(1, 2)), half=22.0,
+         bevel=3.0, res=3, mat="frame")
     # the recoil shield behind the housing (a thin gap line between them, E1 / expo)
-    slab(b, [(262.6, 88.0), (262.6, 136.0), (284.0, 136.0), (284.0, 88.0)], half=22.0, bevel=2.5, res=1, mat="frame")
+    slab(b, fillet([(262.6, 88.0), (262.6, 136.0), (284.0, 136.0), (284.0, 88.0)], 3.0), half=22.0, bevel=3.5, res=3,
+         mat="frame")
     slab(b, E_GRIP, half=19.0, bevel=8.5, res=5, mat="grip")
     # the guard 6 mm across the gun, the trigger 5 (guesses: no top or front photo), edges rounded
     slab(b, E_GUARD, half=3.0, bevel=0.9, res=2, mat="frame")
@@ -296,6 +338,7 @@ def early_body():
 # cylinder: the housing is taken for a sleeve on the crane (a guess), and the whole unit swings out to the left.
 E_SECTION = [(-12.0, 134.0), (12.0, 134.0), (25.0, 114.5), (25.0, 94.0), (22.0, 91.0), (-22.0, 91.0), (-25.0, 94.0),
              (-25.0, 114.5)]
+E_SECTION = fillet(E_SECTION, 3.0)            # smoothing pass (2026-12-16): its eight edges rounded
 E_CHAMBER_R, E_CHAMBER_C = 8.2, 14.5          # the chambers: case mouths 8.2 mm round, on a 14.5 mm circle (bottom at the bore)
 
 
@@ -335,7 +378,7 @@ def early_cylinder():
     for side in (1, -1):
         disc_x(e, 225.5, 106.5, 3.0, side * 24.2, side * 26.0, seg=16, mat="steel")         # the screw head
     cx, cH = v["crane"]
-    slab(e, [(179.5, cH - 3.0), (179.5, 121.0), (189.0, 121.0), (189.0, cH - 3.0)], half=6.0, bevel=1.2, res=1,
+    slab(e, [(179.5, cH - 3.0), (179.5, 121.0), (189.0, 121.0), (189.0, cH - 3.0)], half=6.0, bevel=1.2, res=2,
          mat="dark", x0=cx + 2.0)                                                            # the crane's yoke
     lathe_y(e, ax, [(178.0, 0.0), (178.0, 5.0), (189.0, 5.0), (189.0, 0.0)], seg=14, mat="steel")
     lathe_y(e, cH, [(171.5, 0.0), (171.5, 5.2), (172.5, 5.6), (180.0, 5.6), (180.5, 3.6), (192.0, 3.6),
@@ -345,8 +388,8 @@ def early_cylinder():
 
 def early_hammer():
     b = kit.Builder()
-    slab(b, E_HAMMER, half=3.4, bevel=0.6, res=1, mat="black")
-    slab(b, [(279.0, 103.0), (279.0, 116.5), (287.0, 116.5), (287.0, 103.0)], half=5.0, bevel=0.8, res=0,
+    slab(b, E_HAMMER, half=3.4, bevel=0.8, res=2, mat="black")
+    slab(b, [(279.0, 103.0), (279.0, 116.5), (287.0, 116.5), (287.0, 103.0)], half=5.0, bevel=1.0, res=2,
          mat="black")
     return b.to_object(E["name"] + "_HAMMER_FIRED")
 
@@ -395,7 +438,8 @@ M_GUARD = sg.ribbon(M_GUARD_LINE, 4.0, 4.0)
 # forward and down to the rounded tip at (186, 48) that rsh12m at 10 px a mm shows), 2.2 mm, its root into the frame
 M_TRIGGER_LINE = sg.smooth([(197.0, 71.0), (196.9, 68.0), (197.0, 64.0), (197.2, 60.0), (196.9, 58.0), (196.1, 56.0),
                             (195.2, 54.0), (193.4, 52.0), (191.4, 50.2), (188.8, 48.8), (186.2, 48.1)], 3)
-M_TRIGGER = sg.ribbon(M_TRIGGER_LINE, 2.2, 2.2)
+# third pass (user, 2026-12-15: "thicker on the upper side and thinner on the lower"): 3.6 at the root to 1.6 at the tip
+M_TRIGGER = sg.ribbon(M_TRIGGER_LINE, 3.6, 1.6)
 # pass 1 (rsh12m rows 110-119): the spur leaves the frame's rear at H 108 and reaches L 261 at H 119-120.5
 M_HAMMER = [(234.0, 100.0), (234.0, 114.0), (240.0, 118.5), (247.0, 120.3), (254.0, 120.8), (261.0, 120.6),
             (261.5, 118.3), (253.0, 116.0), (246.0, 113.2), (242.0, 110.0), (241.5, 100.0)]
@@ -726,7 +770,7 @@ def main():
     bounds = {}
     if only in ("", "early"):
         bounds.update(build_gun(E, early_body, early_cylinder, early_hammer, E_HAMMER_PIVOT, 28.0))
-    if only in ("", "late"):
+    if only == "late":      # dropped (user, 2026-12-15): built only when asked, never shipped
         bounds.update(build_gun(M, late_body, late_cylinder, late_hammer, M_HAMMER_PIVOT, 42.0))
     if only in ("", "clip"):
         set_origin(0.0, 0.0)

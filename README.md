@@ -45,7 +45,7 @@ vz. 82, the Kiparis, the PM-63 RAK, the APS Stechkin and Post-93's PP-91 Kedr th
 
 - 7.62x25mm Tokarev, the fast, hard-hitting round of the Tokarev pistols and Soviet submachine guns, in boxes of 50, cartons and crates; with its Steel Core load (armour piercing, up to 5 targets) and a heavy Subsonic load (quieter, a little weaker)
 - 9x18mm Makarov, the Soviet police and army pistol round, in boxes of 50, cartons and crates
-- Their own boxes: SAKER (a falcon) on the Tokarev's olive surplus boxes, TUSKER (a boar) on the Makarov's
+- Their own boxes: a falcon on the Tokarev's olive surplus boxes, a boar on the Makarov's
 - Boxes and cartons in gun stores beside the 9mm ones (with Extend Loot Areas on, wherever 9mm boxes are) and with their guns; also made with Ammo Maker
 - With Hot Brass their spent casings fly out like any other
 

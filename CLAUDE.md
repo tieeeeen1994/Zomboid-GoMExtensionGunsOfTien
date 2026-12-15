@@ -10,6 +10,11 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
 
 ## Working rules (the user's; kept here because Claude's memory stays on one computer)
 
+- **No animal names on box art, ever** (2026-12-16, user: "for box art, remove the animal name. never add animal
+  names ever again"; "Yes" to taking them off the older boxes too): no made-up maker named after an animal.
+  ROSOMAKHA (PS-12, STs-130), IRON WASP (5.7x28), SAKER (7.62x25) and TUSKER (9x18) came off the same day. An
+  animal emblem drawn on a box is not a name; the rule is about the words.
+
 - **A photo the user sends settles the question** (2026-12-03, after the PKM box was turned the wrong way twice:
   "Why do you keep messing this up?"): build what it shows. Read each face of a 3/4 photo by where its edges run
   against the gun's axis and the bipod's spread, never re-read it to agree with another reference; when other
@@ -2657,7 +2662,8 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   **5.7x28** (`layout_57x28`) GoM's rifle box way with a brand box's maker and mascot (user: "for 5.7, can we use an
   animal as well?", then, when vanilla's bird map symbol was tried: "Don't use zomboid stuff... use animals that are
   fierce like how an ammo would brand itself... like how gom does it"): light box, "5.7x28mm" up a strip of the load
-  colour, a made-up maker "IRON WASP" with an angry wasp drawn by `draw_wasp()` (PIL primitives, original art), no
+  colour, an angry wasp drawn by `draw_wasp()` (PIL primitives, original art; its maker's name "IRON WASP" was
+  dropped 2026-12-16 by the no-animal-names rule, the wasp now fills that space), no
   gun (user: "Remove the gun from 5.7 boxes"), the load on a label,
   side in the load colour; **.22 LR** (`layout_22lr` in
   make_22lr_art.py; user: "we can use an animal emblem like the 9mm box... use another emblem. And shuffle the
@@ -2837,7 +2843,7 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   family by Post-93's Ammunition.lua with the 9x19 / .45 hollow points' numbers and no piercing; written by
   gen_post93_ammo.py (calibre `762x25`, the main mod's weight and mesh scale); Ammo Maker `762x25TokHP` (its small
   handgun hollow point bullet); Hot Brass the 5.7x28 casing; art from make_762x25_9x18_art.py (`POST93_TOKAREV`,
-  GoM's hollow point green on the same round and SAKER box, written into Post-93's textures). Never loot, as the
+  GoM's hollow point green on the same round and falcon box, written into Post-93's textures). Never loot, as the
   add-on's other special loads. Not played. The rule for later: a load with no date found before 1993 goes to
   Post-93, it is not dropped.
 - **Loot by Extend Loot Areas** (user, 2026-11-26, asked where the Skorpion and Kedr had been put: "Extend Loot off
@@ -2860,9 +2866,10 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   Tokarev on 57x28_Round (scale 0.0129, its 34.9 mm against 40.5) with the case in tombac (the Soviet steel case
   clad in copper alloy) so it is no 5.7x28, the Makarov on 9x19_Round (0.0135) with the grey clad-steel case; tips
   in GoM's AP / SS paints. Boxes from GoM's 9x19 box (`make_ammo_art.make_box`, whose tray heads now take a
-  calibre's `tray` colour), each calibre its own layout and a made-up maker with a fierce animal, approved by the
-  user (2026-11-25: "let's go with your recommended"): **SAKER**, a falcon's head (`draw_falcon`; a stooping
-  falcon was tried and read as a quill at 25 texels) on an olive surplus face with a diagonal band; **TUSKER**, a
+  calibre's `tray` colour), each calibre its own layout and a fierce animal, approved by the user (2026-11-25:
+  "let's go with your recommended"; the made-up makers' names SAKER and TUSKER dropped 2026-12-16 by the
+  no-animal-names rule: "TOKAREV" on the band, "PISTOL" up the panel instead): 7.62x25, a falcon's head (`draw_falcon`; a stooping
+  falcon was tried and read as a quill at 25 texels) on an olive surplus face with a diagonal band; 9x18, a
   boar's head with tusks (`draw_boar`) on a cream face with a tall red panel. Brown Bear, Silver Bear, Golden Tiger
   and Wolf are real Russian ammo brands: no bear, tiger or named wolf.
 
@@ -4925,7 +4932,8 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   at Post-93's gun scale (no model scale), resting on the floor by its bounds (`attachment world`, as the main mod's
   link boxes). One FBX node, one 256 px texture per load (the printed outer faces get 3x the texel density). Print
   (`make_127x55_art.py`, canvases in box_art/, "make the boxes good looking though like what we have right now"):
-  kraft card, maker ROSOMAKHA (Russian for wolverine, user's pick) on a printed navy panel with `draw_wolverine`
+  kraft card, "12.7x55" (until 2026-12-16 the maker's name ROSOMAKHA, Russian for wolverine: dropped by the
+  no-animal-names rule) on a printed navy panel with `draw_wolverine`
   (original art; a first draft read as a bear: ears made small and low, the head flat, the pale side band wide;
   Brown Bear is a real brand), the load in a blue stamped frame with "x10", a broad stripe in the load's colour;
   the ends the calibre and load in blue. A single-ink stamped wolverine was tried and read as a blob. The print
@@ -5549,6 +5557,14 @@ with no item behind it: GoM may ship its own one day (ours is `GunsOfTienPost93.
 
 - **What** (user, 2026-12-15: "Let's make rsh-12 and VKS or Vykhlop"): the other two 12.7x55mm guns. No light
   machine gun fires the round (Kord / NSV are 12.7x108mm).
+- **RSh-12 (2018) dropped** (user, 2026-12-15: "let's keep the old rsh12. drop the new one."): only the early RSH12
+  ships. Its items, models, textures, icon, loot, names and tooltip lines are gone; `build_rsh12.py --only late` still
+  builds it (code and notes below kept for the record). Trigger rounds 3-4 (user: "thicker on the upper side and
+  thinner on the lower", then "it's thicker..." with a crop of the photo's trigger top): an even or tapered band
+  could not match; the trigger is now an outline of the photo's own edges (`photo_edges.py rsh12 50 82 1 225 262
+  --rows`; the bright front face is a gap in the mask): 4.3-4.8 mm across at H 59-67, ~2.8 at the tip, and above H 67
+  the back edge flares to L 251 into the frame, where the photo is dark without a break. **Approved** (user,
+  2026-12-15: "this rsh 12 trigger is approved"): an outline traced from the photo's edges is the way for such parts.
 - **RSh-12 round = the ASh-12's** (PS-12 family, our existing `127x55` loads): ru.wikipedia "РШ-12": "под тот же
   патрон 12,7×55 мм, что и штурмовой автомат АШ-12"; both came out of the "Выхлоп" programme, their rounds built on
   the STs-130 case. Two spec tables (armoury-online, a TTX table in `рш_12_барабан_патроны/18.jpg`) also list
@@ -5599,9 +5615,11 @@ with no item behind it: GoM may ship its own one day (ours is `GunsOfTienPost93.
   on every round, PT2 bronze, VPS a grey sleeve under a copper point). Weight 0.06 (about 85 g: a guess). **Box of 5**
   (new size: `OpenBoxOf5Bullets` / `Place5BulletsInBox`, tag `gunsoftienpost93:ammobox5` registered in registries.lua):
   our model of the real hinged plastic case, `build_sts130_box.py` (tray of five ribbed slots with the rounds lying,
-  the lid flat beside it on a hinge strip, open side up, ROSOMAKHA sticker inside: the 12.7x55 boxes' maker; sizes off
-  18.jpg against the 97 mm round, a guess within a few mm). The sticker reads upright only with u along -y and the
-  image top towards the tray (first try was mirrored and turned: check on make_mp7_art's renderer). Hot Brass casing
+  the lid raised 25 degrees on its hinge at the tray's rim (user, 2026-12-16: "make the ammo box open just slightly and
+  not nearly all the way"; it lay open flat beside the tray until then), its sticker on the lid's outside as the real
+  case's (26.jpg), so the icons, which see the lid's top, show the load's stripe; sizes off 18.jpg against the 97 mm
+  round, a guess within a few mm). The sticker is mapped in the closed lid's frame (`to_lid`): u along -y, its top
+  towards the hinge, checked upright on make_mp7_art's renderer (the icons). Hot Brass casing
   and ammo-crafting rows as the PS-12's; four Ammo Maker types of ours (copies of its 127x55; VPS on its large AP
   bullet).
 - **VKS** (`gen_post93_guns.py vks()`, `shared/GunsOfTienPost93/VKS.lua`, the SV-98's pattern): VKS_BODY (can part
@@ -5636,8 +5654,17 @@ with no item behind it: GoM may ship its own one day (ours is `GunsOfTienPost93.
   the guard; RSh-12s every width (no top, front or rear photo, no right side of the early one), the early housing's
   section, crane and hammer pins, the moon clip's size; the RSH12M's barrel (about 100 mm) and weight; both rounds'
   weights (STs-130 0.06).
-- **Weak still** (the modelling sessions' own lists): VKS receiver / cover sides are flat slabs with painted panels,
-  the magazine very dark, the handle's lip crude, the icon thin (SCAR camera on a 1125 mm gun); RSh-12 textures plain,
+- **Weak spots fixed** (2026-12-16, user: "fix weak spots"; `build_vks.py` pass 7, sheets redone): the top cover
+  is a plate a side 1 mm proud of the lower (its lower edge a real step at H 103.5; on the right only a strip over the
+  port, whose plate sits as proud), a raised band along the lower's top (H 99.5, was a painted line), the handle's
+  slot cut 3.5 mm (was paint), screw heads with slots (receiver L 272 / 352, cover L 420 left only / 585; M1, expo),
+  the pad's rear ribs as ridges (gap_scan.py reports the notches between them on the silhouette: intended), the
+  magazine lighter (84) with both side panels sunk 0.8 mm (cut in the body alone: a cut of the joined parts merged
+  the floor plate's overlap and failed sg.cut's volume check). The handle was always modelled (small, at the slot's
+  front). The VKS icon kept its camera: it is no thinner than GoM's SVD / AS Val icons. The moon clip icon's cases
+  rendered dark olive (hue 60-70, value 0.2-0.3): `make_rsh12_icon.py brass()` recolours them in the icon only (the
+  approved model's texture untouched).
+- **Weak still** (the modelling sessions' own lists): the VKS handle's lip crude; RSh-12 textures plain,
   the early housing shows no chambers, the late frame's right side bare, the early rear sight a block. Not built:
   KBP's stock, foregrip and suppressor for the RSh-12 (the foregrip is any GoM one on the bottom rail).
 - **Checked**: check_refs.py (11719 references), the tests (`one_gun_pool_test.py` cannot run on this PC:
@@ -5671,7 +5698,18 @@ with no item behind it: GoM may ship its own one day (ours is `GunsOfTienPost93.
     chambers cut in both end faces, the barrel showing between frame bar and ejector rod. **It swings out with the
     cylinder** (a sleeve on the crane, 80 degrees left about x 16, H 88): a guess with a reason (gap lines at both
     ends and a closed left face; no photo of the early gun open). If it should stay on the frame, it moves into
-    `_BODY` and the cylinder would pass through the left wall.
+    `_BODY` and the cylinder would pass through the left wall. Kept (user, 2026-12-15, shown
+    `docs/post93_rsh12_open.png` and asked "keep it swinging out, or move it onto the frame?": "yes"). That sheet was first shown unflipped (mirrored, cylinder seemingly out to the
+    right); the user: "Rsh-12 cyliner goes to the left. just double checked." The model already swings left (+X =
+    the gun's left); the sheet was redone flipped. **RSh-12 model approved** (user, 2026-12-16: "this rsh 12 is
+    approved", after the smoothing pass, on the flipped preview / vs_real / open sheets).
+  - **Smoothing pass** (user, 2026-12-16: "Rsh-12 looks blocky. ... smoothen it out"; sheet
+    `docs/post93_rsh12_smooth.png`): the hard look came from 1-step bevels (two 45 degree facets, both past
+    build_mp7's 35 degree sharp angle) and square outline corners. Shroud, frame, strap, front post and recoil shield
+    now bevel 2-3.5 mm in 4 steps; `fillet()` rounds their exposed outline corners and the housing section's eight
+    edges (3 mm); sights and hammer 3 steps. Corners where a part meets another stay sharp (rounding them opened
+    hairline notches at the muzzle face, the rear sight and the frame's step behind the bottom rail, which now starts
+    at L 10.5 behind the rounded front corner). gap_scan spots identical to before. Guard and trigger untouched.
   - **VKS bipod** (was a long thin column with stubby legs): measured on B1 (`вкс_выхлоп_выставка/30.jpg`, the bipod
     alone from the muzzle, 2.155 px a mm from the 45 mm handguard) and D1 (Lazarev's side photo): clamp wings 56 mm
     overall round the handguard's front with a knob on the gun's left, a 44 mm column of two flat bars (D1's, as

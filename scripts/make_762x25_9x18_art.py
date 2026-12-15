@@ -16,15 +16,16 @@ Rounds (GoM has neither: no mesh, texture or item).
     the Soviet 57-N-181S. Icon with GoM's 9x19 icon camera and colour model (make_22lr_art's use_9x19_reference).
 Boxes. 50-round HandGunAmmoBox boxes from GoM's 9x19_Box (make_ammo_art.make_box: lid flap, sticker, tray, now with
 the tray's heads in the calibre's case colour), the visible sleeve redrawn in a layout of each calibre's own, with a
-made-up maker and a fierce animal as GoM's own brand boxes (user, 2026-11-25, approving the proposal):
-  * 7.62x25 "SAKER" (a falcon of the steppes): an olive-drab surplus face, a falcon's head (draw_falcon, original
+fierce animal as GoM's own brand boxes (user, 2026-11-25, approving the proposal; the made-up makers' names SAKER and
+TUSKER dropped 2026-12-16, user: "never add animal names ever again"):
+  * 7.62x25: an olive-drab surplus face, a falcon's head (draw_falcon, original
     art) in a cream roundel ringed in the load's colour, "7.62x25" stencilled, a diagonal band in the load's
-    colour, the maker's name, the load on a label at the tray end; the long side olive.
-  * 9x18 "TUSKER": a cream face with a tall panel down the left in the load's colour holding a boar's head with its
-    tusks (draw_boar, original art) and the maker's name up it, a huge black "9x18", "MAKAROV", the load on a
+    colour, "TOKAREV", the load on a label at the tray end; the long side olive.
+  * 9x18: a cream face with a tall panel down the left in the load's colour holding a boar's head with its
+    tusks (draw_boar, original art) and "PISTOL" up it, a huge black "9x18", "MAKAROV", the load on a
     label; the long side in the panel's colour.
 Post-93 (user, 2026-11-25: "Then include them in post 1993"): the Tokarev hollow point, GunsOfTienPost93_762x25_*_HP
-in the add-on's textures, GoM's hollow point tip paint on the same round and SAKER box (POST93_TOKAREV).
+in the add-on's textures, GoM's hollow point tip paint on the same round and box (POST93_TOKAREV).
 No real makers' names or marks (Brown Bear, Golden Tiger, Wolf, Barnaul, Tula are real brands, so neither a bear nor
 a tiger nor a wolf is used, and no maker's name).
 
@@ -57,8 +58,8 @@ CREAM = (232, 222, 192)
 INK = (20, 20, 18)
 RED = (150, 40, 34)
 
-M.CALIBRES["762x25"] = dict(text="7.62x25", panel=OLIVE, ink=CREAM, maker="SAKER", tray=TOMBAC)
-M.CALIBRES["9x18"] = dict(text="9x18", panel=CREAM, ink=INK, maker="TUSKER", tray=CLAD_STEEL)
+M.CALIBRES["762x25"] = dict(text="7.62x25", panel=OLIVE, ink=CREAM, tray=TOMBAC)
+M.CALIBRES["9x18"] = dict(text="9x18", panel=CREAM, ink=INK, tray=CLAD_STEEL)
 
 
 def draw_falcon(size=400):
@@ -143,7 +144,7 @@ def draw_boar(size=400):
 
 def layout_762x25(img, spec, cal):
     """Olive-drab surplus face: the falcon in a cream roundel ringed in the load's colour at the top (the end away
-    from the tray), "7.62x25" stencilled in cream, a diagonal band in the load's colour, "SAKER", the load on a
+    from the tray), "7.62x25" stencilled in cream, a diagonal band in the load's colour, "TOKAREV", the load on a
     label at the tray end; the long side olive with the name in cream."""
     band = spec["outer"]
     M.fill(img, M.FACE, OLIVE)
@@ -152,7 +153,7 @@ def layout_762x25(img, spec, cal):
     M.picture(img, draw_falcon(), (11, 27, 36, 50))
     M.text(img, (2, 55, 45, 63), cal["text"], CREAM)
     d.polygon([(0, 70), (47, 64), (47, 69), (0, 75)], fill=band + (255,))
-    M.text(img, (4, 76, 43, 81), cal["maker"], CREAM)
+    M.text(img, (4, 76, 43, 81), "TOKAREV", CREAM)        # SAKER until 2026-12-16: no animal names
     A.draw_label(img, (6, 83, 41, 90), spec["load"], spec["band"], spec["text"], vertical=False)
     M.fill(img, M.SIDE, OLIVE)
     M.fill(img, (48, 22, 63, 24), band)
@@ -160,14 +161,14 @@ def layout_762x25(img, spec, cal):
 
 
 def layout_9x18(img, spec, cal):
-    """Cream face with a tall panel down its left in the load's colour: the boar at its top, "TUSKER" up it in
+    """Cream face with a tall panel down its left in the load's colour: the boar at its top, "PISTOL" up it in
     cream; a huge black "9x18", "MAKAROV", the load on a label at the tray end; the long side in the panel's
     colour."""
     panel = spec["outer"]
     M.fill(img, M.FACE, CREAM)
     M.fill(img, (0, 22, 17, 91), panel)
     M.picture(img, draw_boar(), (1, 23, 16, 40))
-    M.text(img, (3, 43, 14, 89), cal["maker"], CREAM, True)
+    M.text(img, (3, 43, 14, 89), "PISTOL", CREAM, True)   # TUSKER until 2026-12-16: no animal names
     M.text(img, (19, 26, 46, 48), cal["text"], INK)
     M.text(img, (19, 51, 46, 58), "MAKAROV", INK)
     M.fill(img, (19, 61, 46, 62), panel)
@@ -307,7 +308,7 @@ def contact_sheet(path, scale=6):
         sheet.alpha_composite(tex.convert("RGBA").resize((128, 256), Image.NEAREST), (x, y + label_h))
         sheet.alpha_composite(M.box_preview(tex, 5), (x + 128, y + label_h + 40))
     y += label_h + 256 + pad
-    d.text((pad, y), "emblems (original art): SAKER falcon (7.62x25 Tokarev), TUSKER boar (9x18 Makarov)", font=font,
+    d.text((pad, y), "emblems (original art): falcon (7.62x25 Tokarev), boar (9x18 Makarov), no names", font=font,
            fill=(255, 255, 255, 255))
     for i, em in enumerate((draw_falcon(200), draw_boar(200))):
         bg = Image.new("RGBA", (200, 200), (236, 226, 200, 255))

@@ -14,7 +14,9 @@ NAMES = [("p0", "pass 0: first build"), ("p1", "1: reference matching (sights, r
          ("p3", "3: handguard as arched sections, slots cut through, barrel inside"),
          ("p4", "4: stock and butt (pad taper, port cover, bosses, safety)"),
          ("p5", "5: bipod, sights, controls (handle's lip, sling loops, guard front)"),
-         ("p6", "6: slits (gap_scan.py)"), ("final", "final (48 samples)")]
+         ("p6", "6: slits (gap_scan.py)"),
+         ("p7", "7: cover plates, handle slot cut, screws, pad ribs, magazine panels sunk"),
+         ("final", "final (48 samples)")]
 GREY = (140, 140, 140, 255)
 
 

@@ -21,11 +21,27 @@ TEX = os.path.join(MEDIA, "textures/weapons/GunsOfTienPost93")
 CLIP = "127x55MoonClip5_RSH12"
 
 
+def brass(im):
+    """The pistol magazine light leaves the cases dark olive (hue 60-70, value 0.2-0.3; the texture's brass is hue 40,
+    value 0.7): turn those pixels back to brass and lift them (2026-12-16, the review's weak spot "the moon clip
+    icon's brass reads olive"). The copper tips (hue 10-20) and the steel clip (grey) are left alone."""
+    import colorsys
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            h, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+            if a and s > 0.1 and 0.1 < h < 0.34:
+                r, g, b = colorsys.hsv_to_rgb(0.11, 0.6, min(v * 2.1, 0.8))
+                px[x, y] = (int(r * 255), int(g * 255), int(b * 255), a)
+    return im
+
+
 def main():
     cams = json.load(open(os.path.join(HERE, "fiveseven_icon_cameras.json")))
     pistol = cams["pistol"]
     made = {}
-    for gun, f in (("RSH12", "RSh12"), ("RSH12M", "RSh12M")):
+    for gun, f in (("RSH12", "RSh12"),):     # the RSH12M was dropped
         fbx = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTienPost93_%s.fbx" % f)
         objs = [(A.load_game(fbx, gun + n), 0) for n in ("_BODY", "_CYLINDER_READY", "_HAMMER_FIRED")]
         made[gun] = A.shade(objs, [A.img(os.path.join(TEX, f + ".png"))], dict(pistol["camera"], bbox=[0, 5, 32, 29]),
@@ -33,6 +49,7 @@ def main():
     clip = [(A.load_game(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_RSh12_clip.fbx"), CLIP), 0)]
     made[CLIP] = A.shade(clip, [A.img(os.path.join(TEX, CLIP + ".png"))], dict(cams["pistol_suppressor"]["camera"]),
                          cams["pistol_suppressor"]["light"])
+    made[CLIP] = brass(made[CLIP])
     for n, im in made.items():
         im.save(os.path.join(MEDIA, "textures", "item_GunsOfTienPost93_%s.png" % n))
         print("item_GunsOfTienPost93_%s.png" % n, im.size, im.getbbox())

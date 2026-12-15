@@ -16,8 +16,9 @@ filled cases (вкс_выхлоп_вид_сверху/18.jpg: VPS, PT2, PT). Eve
             ogive is not stepped)
 Boxes. Our own model of the real case (build_sts130_box.py): a black hinged plastic case of five, rounds lying in
 ribbed slots (18.jpg), the lid open flat beside it. The real lid carries a plain white warning sticker (26.jpg); ours,
-inside the open lid, is our made-up maker's: ROSOMAKHA's wolverine (make_127x55_art.draw_wolverine, original art) on a
-navy band, the load's name, "12.7x55 STs-130 x5", a stripe in the load's colour. No real maker's name or mark.
+inside the open lid, is ours: the wolverine (make_127x55_art.draw_wolverine, original art) and "12.7x55" on a navy
+band, the load's name, "x5", a stripe in the load's colour (no maker's name: user, 2026-12-16, "never add animal
+names ever again"; ROSOMAKHA until then). No real maker's name or mark.
 
 Usage:  python -I scripts/post93/make_sts130_art.py              rounds and the stickers (box_art/sts130_*)
         blender -b --factory-startup -P scripts/post93/build_sts130_box.py   the box model and its textures
@@ -89,10 +90,12 @@ def sticker(art):
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, w - 1, 70), fill=R127.NAVY)
     M.picture(img, R127.draw_wolverine(), (6, 4, 72, 66))
-    M.text(img, (80, 10, w - 10, 60), "ROSOMAKHA", R127.CREAM)
+    # no maker's name (user, 2026-12-16: "for box art, remove the animal name. never add animal names ever again"):
+    # the calibre takes its place on the band
+    M.text(img, (80, 10, w - 10, 60), "12.7x55", R127.CREAM)
     d.rectangle((0, 78, w - 1, 98), fill=stripe)
     M.text(img, (14, 108, w - 14, 162), label, R127.NAVY)
-    M.text(img, (14, 172, w - 14, 212), "12.7x55  x5", R127.NAVY)
+    M.text(img, (14, 172, w - 14, 212), "x5", R127.NAVY)
     d.rectangle((1, 1, w - 2, h - 2), outline=(190, 188, 180))
     return img
 

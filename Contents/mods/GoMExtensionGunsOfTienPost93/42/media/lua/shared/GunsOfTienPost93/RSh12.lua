@@ -1,7 +1,7 @@
 --[[
-    Guns of Tien - Post-93 -- KBP's RSh-12 assault revolver (user, 2026-12-15), both real versions, in Gunworks' and
-    Guns of Marz's registries: the early RSh-12 (long vented shroud) and the one shown from Army-2018 on, "RSh-12 (2018)"
-    (short frame, muzzle brake, side rails; items_rsh12.txt, scripts/post93/build_rsh12.py). Registered as GoM registers
+    Guns of Tien - Post-93 -- KBP's RSh-12 assault revolver (user, 2026-12-15), the early version (long vented shroud;
+    items_rsh12.txt, scripts/post93/build_rsh12.py), in Gunworks' and Guns of Marz's registries. The later Army-2018
+    gun was built too and dropped (user: "let's keep the old rsh12. drop the new one."). Registered as GoM registers
     its Rhino, the other revolver firing from the bottom chamber:
     - the ASh-12's 12.7x55mm (the PS-12 family): the guns and their moon clip in the calibre's family, as GoM lists
       its revolvers and speedloader in ".38 .357";
@@ -10,8 +10,7 @@
     - our own 5-round moon clip on Gunworks' speedloader, as GoM's 6-round speedloader on its Python and Rhino;
     - the rails are hidden integrated parts (the Desert Eagle Auto's way), parents of GoM's parts: the top one of its
       pistol sights, the PRL-1 and the red dots, the bottom one of the foregrips; GoM's pistol lasers and lights need
-      no parent and keep a foregrip off; the 2018 gun's side rails take GoM's rifle lights (left) and lasers (right),
-      the ASh-12's;
+      no parent and keep a foregrip off;
     - a found gun with GoM's Rhino's chances, the rails built in.
 --]]
 
@@ -32,19 +31,17 @@ for _, file in ipairs({ "Ammunition", "Magazines", "RPM", "ReloadsAndAnims/Reloa
 end
 
 local M = "GunsOfTienPost93."
-local GUNS = { M .. "RSH12", M .. "RSH12M" }
+local GUNS = { M .. "RSH12" }
 local CLIP = M .. "127x55MoonClip5_RSH12"
 local SIGHTS = { "MarzGuns.PL4_Sight", "MarzGuns.PM2_Sight", "MarzGuns.PS1_Sight", "MarzGuns.PRL1_Scope" }
 local POINTERS = { "MarzGuns.PJ-3_Laser", "MarzGuns.PX1_Laser", "MarzGuns.TR-1_Laser", "MarzGuns.LP_Light",
     "MarzGuns.TL_Light" }
 local FOREGRIPS = { "MarzGuns.Stub_Foregrip", "MarzGuns.MKC_Foregrip", "MarzGuns.MK2_Foregrip" }
-local LIGHTS = { "MarzGuns.BrightPoint-5_Light", "MarzGuns.SR7_Light" }
-local LASERS = { "MarzGuns.AimRight_Laser", "MarzGuns.LRX-7_Laser" }
 
 -------------------------------------------------
 -- Rounds, moon clip, firing, reload
 -------------------------------------------------
-Ammo.RegisterMultipleItemsWithFamilies({ ["12.7x55mm"] = { GUNS[1], GUNS[2], CLIP } })
+Ammo.RegisterMultipleItemsWithFamilies({ ["12.7x55mm"] = { GUNS[1], CLIP } })
 local REVOLVER = GoMReloads.nonMagazineProfile("revolver_reload", "revolver", true)
 REVOLVER.rules = "revolver"
 local PARTS = {
@@ -65,7 +62,7 @@ for _, gun in ipairs(GUNS) do
     Animations.RegisterWeaponWithAnimatedParts(gun, PARTS)
     ReloadAnim.RegisterWeapon(gun, REVOLVER)
 end
-SpeedLoader.RegisterMultipleWeapons({ [GUNS[1]] = CLIP, [GUNS[2]] = CLIP })
+SpeedLoader.RegisterMultipleWeapons({ [GUNS[1]] = CLIP })
 
 -------------------------------------------------
 -- The integrated rails
@@ -76,14 +73,10 @@ local function rail(gun, side)
     railParts[#railParts + 1] = part
     return part
 end
-local ups, downs = { rail(GUNS[1], "Up"), rail(GUNS[2], "Up") }, { rail(GUNS[1], "Down"), rail(GUNS[2], "Down") }
-local left, right = rail(GUNS[2], "Left"), rail(GUNS[2], "Right")
--- any of the listed parents will do (Gunworks' RequiredAttachment), so one list serves both guns
+local ups, downs = { rail(GUNS[1], "Up") }, { rail(GUNS[1], "Down") }
 RequiredAttachment.RegisterRequired(SIGHTS, ups)
 RequiredAttachment.RegisterRequired(RED_DOTS, ups)
 RequiredAttachment.RegisterRequired(FOREGRIPS, downs)
-RequiredAttachment.RegisterRequired(LIGHTS, { left })
-RequiredAttachment.RegisterRequired(LASERS, { right })
 local csa = {}
 for _, part in ipairs(railParts) do csa[part] = {} end
 CSA.RegisterMultipleParts(csa)
@@ -118,9 +111,6 @@ local function appendAll()
     for _, parts in ipairs({ SIGHTS, RED_DOTS, POINTERS, FOREGRIPS }) do
         for _, part in ipairs(parts) do appendMountOn(part, GUNS) end
     end
-    for _, parts in ipairs({ LIGHTS, LASERS }) do
-        for _, part in ipairs(parts) do appendMountOn(part, { GUNS[2] }) end
-    end
 end
 Events.OnGameBoot.Add(appendAll)
 Events.OnInitGlobalModData.Add(appendAll)
@@ -139,10 +129,6 @@ if spawnTable then
         for _, part in ipairs(gom.required or {}) do required[#required + 1] = part end
         required[#required + 1] = ups[i]
         required[#required + 1] = downs[i]
-        if i == 2 then
-            required[#required + 1] = left
-            required[#required + 1] = right
-        end
         local optionals = {}
         for _, entry in ipairs(gom.optionals or {}) do
             local part = string.gsub(entry, ":HPR$", "")

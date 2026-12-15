@@ -184,9 +184,8 @@ lines[M .. "127x55Magazine10_ASH12"] = { "Uses 12.7x55mm rounds." }
 -- The VKS (shared/GunsOfTienPost93/VKS.lua): the long STs-130 rounds only
 lines[M .. "VKS"] = { "Uses 12.7x55mm STs-130 rounds" }
 lines[M .. "127x55Magazine5_VKS"] = { "Uses 12.7x55mm STs-130 rounds." }
--- The RSh-12s (shared/GunsOfTienPost93/RSh12.lua): the ASh-12's rounds
+-- The RSh-12 (shared/GunsOfTienPost93/RSh12.lua): the ASh-12's rounds
 lines[M .. "RSH12"] = { "Uses 12.7x55mm rounds" }
-lines[M .. "RSH12M"] = { "Uses 12.7x55mm rounds" }
 lines[M .. "127x55MoonClip5_RSH12"] = { "Uses 12.7x55mm rounds." }
 -- its brake: the main mod's brake lines (muzzle_devices.py KINDS / BONUS, GoM's wording)
 lines[M .. "ASH12_Muzzle_Brake"] = { "Requires 12.7x55mm Muzzle Mount", "Sound Radius reduced by 10 and Volume by 2",

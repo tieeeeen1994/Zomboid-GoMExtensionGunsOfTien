@@ -13,8 +13,9 @@ The real case (Kalashnikov magazine's VKS review, 2018: references/vks/search/в
 /26.jpg closed): a black hinged plastic case, five rounds lying side by side in ribbed slots, the lid as deep again
 (white on some cases, black on others), a latch tab on each end, a white warning sticker on the lid. Sizes read off
 18.jpg against the 97 mm round: a guess within a few mm (the tray about 92 x 104, 12 deep; slots 17 mm a round, the
-case 15.6 across: no published drawing). Ours lies open: the tray with its five rounds, the lid flat on the floor beside
-it on a plastic hinge strip, open side up, our maker's sticker inside (make_sts130_art.py). Built with height along
+case 15.6 across: no published drawing). Ours stands just open: the tray with its five rounds, the lid raised 25 degrees on its hinge at the
+tray's rim (user, 2026-12-16: "make the ammo box open just slightly and not nearly all the way"; it lay open flat
+beside the tray until then), our sticker on its outside, as the real one's (make_sts130_art.py). Built with height along
 +x, the rounds along y, the slots across z, at Post-93's gun scale (build_mp7.K), so it sits true to size beside the
 VKS and its magazines.
 """
@@ -53,7 +54,6 @@ W = N * SLOT + 2 * WALL              # 89, across the slots (z)
 L = 97.0 + 3.0 + 2 * WALL            # 104, along the rounds (y)
 HT, RIB = 12.0, 9.0                  # tray depth; the ribs between slots
 TL = 9.0                             # the lid's depth
-GAP = 2.0                            # the hinge strip between tray and lid
 CASE_R, CASE_LEN, ROUND_LEN = 7.8, 55.0, 97.0
 STICKER = (72.0, 56.0)               # make_sts130_art.STICKER_MM: its width along the rounds (y), height across (z)
 
@@ -63,8 +63,20 @@ BASE = {"plastic": (34, 34, 36), "inside": (40, 40, 43), "sticker": (238, 236, 2
 PAINT = {"STs130": [], "PT": [], "PT2": [((178, 150, 98), 0.05, 1.0)], "VPS": [((150, 124, 116), 0.05, 0.72)]}
 
 
-def lid_z0():
-    return W / 2 + GAP
+LID_OPEN = 25.0                      # degrees past closed
+
+
+def lid_xf():
+    """The lid's hinge frame (dx, y, dz from the hinge on the rim's +z edge, closed) -> the box's, opened LID_OPEN."""
+    from mathutils import Matrix
+    return Matrix.Translation((HT, 0.0, W / 2)) @ Matrix.Rotation(math.radians(-LID_OPEN), 4, 'Y')
+
+
+def to_lid(x, z):
+    """The box's (x, z) -> the closed lid's (dx, dz) (numpy arrays): lid_xf undone."""
+    c, s = math.cos(math.radians(LID_OPEN)), math.sin(math.radians(LID_OPEN))
+    dx, dz = x - HT, z - W / 2
+    return dx * c + dz * s, dz * c - dx * s
 
 
 def build():
@@ -81,18 +93,23 @@ def build():
         b.box(FLOOR - 0.5, RIB, y0 + WALL - 0.5, y1 - WALL + 0.5, zc - 0.6, zc + 0.6, mat="inside")
     for yy, s in ((y0, -1.0), (y1, 1.0)):
         b.box(HT - 6.0, HT - 1.0, min(yy, yy + s * 3.0), max(yy, yy + s * 3.0), -9.0, 9.0, mat="plastic")
-    # the lid, open side up on the floor beside the tray; its plate's top is where the sticker goes
-    l0 = lid_z0()
-    b.box(0.0, FLOOR, y0, y1, l0, l0 + W, mat="plastic")
-    b.box(0.0, TL, y0, y1, l0 + W - WALL, l0 + W, mat="plastic")
-    b.box(0.0, TL, y0, y1, l0, l0 + WALL, mat="plastic")
-    b.box(0.0, TL, y0, y0 + WALL, l0 + WALL, l0 + W - WALL, mat="plastic")
-    b.box(0.0, TL, y1 - WALL, y1, l0 + WALL, l0 + W - WALL, mat="plastic")
-    b.box(FLOOR - 0.3, FLOOR + 0.2, -STICKER[0] / 2, STICKER[0] / 2, l0 + W / 2 - STICKER[1] / 2,
-          l0 + W / 2 + STICKER[1] / 2, mat="sticker")
-    # the hinge strip, running from the tray's rim down to the lid's (2 mm into each, no daylight)
+    # the lid, opened LID_OPEN degrees on its hinge at the tray's rim (user, 2026-12-16: "make the ammo box open just
+    # slightly and not nearly all the way"; it lay open flat beside the tray until then). Drawn closed in the hinge's
+    # frame (dx up from the rim, dz from the hinge edge across the tray, both <= 0 ... -W), then turned by lid_xf();
+    # the sticker on the lid's outside, as the real case's (26.jpg; it was inside while the lid lay flat): the
+    # icons, which see the lid's top, tell the loads apart by it
+    xf = lid_xf()
+    b.box(TL - FLOOR, TL, y0, y1, -W, 0.0, mat="plastic", xf=xf)
+    b.box(0.0, TL, y0, y1, -WALL, 0.0, mat="plastic", xf=xf)
+    b.box(0.0, TL, y0, y1, -W, -W + WALL, mat="plastic", xf=xf)
+    b.box(0.0, TL, y0, y0 + WALL, -W + WALL, -WALL, mat="plastic", xf=xf)
+    b.box(0.0, TL, y1 - WALL, y1, -W + WALL, -WALL, mat="plastic", xf=xf)
+    b.box(TL - 0.3, TL + 0.2, -STICKER[0] / 2, STICKER[0] / 2, -W / 2 - STICKER[1] / 2,
+          -W / 2 + STICKER[1] / 2, mat="sticker", xf=xf)
+    # the hinge knuckles on the rim's edge, through the tray's wall and the lid's
     for yh in (-30.0, 30.0):
-        b.box(TL - 2.0, HT, yh - 12.0, yh + 12.0, z1 - 1.0, l0 + 1.0, mat="plastic")
+        b.lathe("y", (HT, 0.0, z1), [(yh - 12.0, 0.0), (yh - 12.0, 2.4), (yh + 12.0, 2.4), (yh + 12.0, 0.0)],
+                seg=10, mat="plastic")
     # five rounds lying in their slots, bullets to +y: the case, the sealant ring at the mouth, a long ogive
     ya = -97.0 / 2
     case = [(ya, 0.0), (ya, CASE_R), (ya + CASE_LEN, CASE_R), (ya + CASE_LEN, 0.0)]
@@ -121,8 +138,9 @@ def unwrap(ob):
                              correct_aspect=True, scale_to_bounds=False)
     bm = bmesh.from_edit_mesh(ob.data)
     uv = bm.loops.layers.uv.active
-    for f in bm.faces:
-        if f.material_index == MATS.index("sticker") and f.normal.x > 0.7:
+    c, s = math.cos(math.radians(LID_OPEN)), math.sin(math.radians(LID_OPEN))
+    for f in bm.faces:            # the sticker's face: +dx in the lid's frame (object z is the box's -z)
+        if f.material_index == MATS.index("sticker") and f.normal.x * c - f.normal.z * s > 0.7:
             for lp in f.loops:
                 lp[uv].uv *= 6.0
     bmesh.update_edit_mesh(ob.data)
@@ -138,10 +156,12 @@ def paint(maps, load):
     x, y, z = p[..., 0], p[..., 1], p[..., 2]
     # the sticker, read from above with the tray behind it: u along the rounds towards their cases (-y), the
     # image's top towards the tray (-z); checked on make_mp7_art.py's renderer, which draws as the game does
-    st = (mat == MATS.index("sticker")) & (n[..., 0] > 0.7)
-    zc = lid_z0() + W / 2
+    # (read in the closed lid's frame: the same image as when the lid lay open flat)
+    c, s = math.cos(math.radians(LID_OPEN)), math.sin(math.radians(LID_OPEN))
+    st = (mat == MATS.index("sticker")) & (n[..., 0] * c + n[..., 2] * s > 0.7)
+    _, dz = to_lid(x, z)
     u = (STICKER[0] / 2 - y) / STICKER[0]
-    v = (zc + STICKER[1] / 2 - z) / STICKER[1]
+    v = (W / 2 + STICKER[1] / 2 - dz - W) / STICKER[1]          # its top towards the hinge (the icon reads it upright)
     img = B.canvas(os.path.join(BOX_ART, "sts130_%s_sticker.png" % load))
     col[st] = B.sample(img, u[st], v[st])
     # the bullets' paints along their own length

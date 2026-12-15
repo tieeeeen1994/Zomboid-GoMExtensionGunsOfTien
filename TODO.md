@@ -25,40 +25,47 @@ preview58 on the Steam page.
       flechette shell from a pouch (Make Flechettes offered without Ammo Maker); without the mod, no empty
       "Ammunition Crafting" category and no stray recipes.
 
-## RSh-12, RSh-12 (2018), VKS and the STs-130 (Post-93; built and wired 2026-12-15, branch `rsh12-vks`, not played)
+## RSh-12, VKS and the STs-130 (Post-93; built and wired 2026-12-15, branch `rsh12-vks`, not played)
 
-CLAUDE.md "RSh-12, RSh-12 (2018), VKS and the STs-130" has everything learned. **Model review in progress with the
-user** (user, 2026-12-15: "we keep reviewing"): continue it next session. Nothing committed; the branch also carries
-the other session's uncommitted 3.34.1 work (PKM, Hot Brass ammo crafting): keep the two apart when committing.
+CLAUDE.md "RSh-12, RSh-12 (2018), VKS and the STs-130" has everything learned. **Models and art approved**
+(2026-12-16, see the review below); what is left is parked here (user, 2026-12-16: "remaining items will be parked
+again in TODO as i need to move computers"). Committed and pushed on branch `rsh12-vks` (3.34.1's PKM and Hot Brass
+work went into the branch's first commit).
 
 Review so far (2026-12-15):
 - Round 1 (user: "show me the comparison from real and our model"): photo-vs-model sheets made. User: "fix the
   trigger guards and the cylinder housing. VKS has some weird bipod going on". Done: early RSh-12 cylinder housing
   rebuilt as the faceted block, VKS bipod rebuilt from the bipod-alone photo (clamp, short column, long holed legs).
 - Round 2 (user: "trigger and trigger guard of rsh 12 is terrible"): both guns' triggers and guards redone from
-  traced, smoothed centre lines as even bands; sheet `docs/post93_rsh12_triggers.png`. **Waiting on the user's
-  verdict.**
+  traced, smoothed centre lines as even bands.
+- Round 3: the RSh-12 (2018) DROPPED (user: "let's keep the old rsh12. drop the new one."): items, models, textures,
+  icon, loot, names and tooltip lines removed; `build_rsh12.py --only late` still builds it. Trigger (user: "thicker
+  on the upper side and thinner on the lower", "it's thicker..."): now the photo's own front and back edges, 4.3-4.8 mm
+  mid-blade, flaring back into the frame at the top, ~2.8 at the tip; sheet
+  `docs/post93_rsh12_triggers.png` (photo | round 2 | round 4). **Approved** (user, 2026-12-15: "this rsh 12 trigger
+  is approved").
+- Round 5: smoothing pass (other session), sheets redone flipped. **RSh-12 model approved** (user, 2026-12-16: "this
+  rsh 12 is approved", shown preview / vs_real / open sheets). Left on it: nothing to review.
+- Round 6 (2026-12-16, user: "fix weak spots"): VKS pass 7 (cover plates, handle slot cut, screws, pad ribs, magazine
+  lighter with sunk panels), moon clip icon brass; iron sights stay automatic (user: "no, keep it automatic"). Box
+  art: every animal maker's name removed (ROSOMAKHA, IRON WASP, SAKER, TUSKER; rule in CLAUDE.md), the STs-130
+  case's lid only ajar (25 degrees) with its sticker outside. **VKS, STs-130 art and the box changes approved**
+  (user, 2026-12-16: "Alright approved").
 
 Sheets to review: `docs/post93_rsh12_triggers.png`, `docs/post93_rsh12_vs_real.png`, `docs/post93_rsh12_preview.png`,
-`docs/post93_vks_vs_real.png`, `docs/post93_vks_preview.png`, `docs/post93_sts130_art_sheet.png`. Regenerate the
+`docs/post93_vks_vs_real.png`, `docs/post93_vks_preview.png`, `docs/post93_sts130_art_sheet.png` (the RSh-12
+preview / vs_real / open sheets redone 2026-12-16 after the smoothing pass, early gun only, every render flipped to
+the game's view; the old preview was mirrored). Regenerate the
 photo-vs-model sheet after any change (the modelling scripts write them: `build_rsh12.py` / `render_rsh12.py`,
 `build_vks.py` / `vks_vs_real.py`), then `python -I scripts/post93/gen_post93_guns.py`, `check_refs.py` and
 `fit_audit.py` (Blender) before showing.
 
-- [ ] **Open question for the user**: the early RSh-12's cylinder housing swings out WITH the cylinder (a sleeve on
-      the crane; built that way as a guess: seams at both ends, closed left face, no photo of the early gun open), or
-      should it stay on the frame (then the cylinder passes through its left wall when opened)?
-- [ ] Continue the review. Weak spots not yet raised by the user (CLAUDE.md lists them): VKS receiver / cover sides
-      flat slabs with painted panels, VKS magazine very dark, VKS icon thin (SCAR camera on a 1125 mm gun); RSh-12
-      textures plain, the 2018 frame's right side bare, the early rear sight a block, the grips' grooves faint; the
-      moon clip icon's brass reads olive; the 2018 gun's side-rail laser beams start 22-24 x 0.001 off the frame.
 - [ ] Not built (say so if asked): KBP's stock and suppressor for the RSh-12; the STs-130 U / PU training rounds.
 - [ ] Guesses to confirm or replace if a source turns up: VKS widths (but the published 45), bipod lean, bolt travel;
-      RSh-12 widths, pins, moon clip size, the 2018 gun's barrel (~100 mm) and weight (2.0 kg); STs-130 round weight
-      (0.06 = ~85 g); the "(2018)" name (no published designation for the later RSh-12).
+      RSh-12 widths, pins, moon clip size; STs-130 round weight (0.06 = ~85 g).
 - [ ] **Play**: VKS (FAMAS reload with the 5, rack after each shot, bipod, sights fold under an optic, quiet shot,
-      STs-130 loads switch); both RSh-12s (GoM's revolver reload, cylinder swinging out left, moon clip, hammer,
-      PS-12 loads, rails: pistol sights / red dots / PRL-1, foregrips, lasers and lights, the 2018's side rails); the
+      STs-130 loads switch); the RSh-12 (GoM's revolver reload, cylinder swinging out left, moon clip, hammer,
+      PS-12 loads, rails: pistol sights / red dots / PRL-1, foregrips, pistol lasers and lights); the
       STs-130 case of five opens and packs.
 - [ ] Release work once played and approved: both mod.info, changenotes, README / forum / workshop lines, Workshop
       previews and loot pages (make_loot_previews.py, render_ad_guns.py).

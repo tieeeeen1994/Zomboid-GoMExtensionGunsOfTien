@@ -19,7 +19,7 @@ Boxes. 50-round HandGunAmmoBox boxes built from GoM's 9x19_Box (red box, slate p
 sticker, tray of cartridge heads): the red takes the load's colour, the tray heads the calibre's case colour, the lid
 sticker names the load in the load's light colour (make_art's label), and since 2026-11-13 the visible sleeve (FACE,
 SIDE) is redrawn in a layout of each calibre's own (layout_46x30, layout_57x28; make_22lr_art.py's layout_22lr), instead
-of GoM's eagle: the 4.6x30 boxes show their gun (MP7A1 / UCP, box_art/), the 5.7x28 ones the IRON WASP maker. Icons are GoM's item_9x19_Box.png with the
+of GoM's eagle: the 4.6x30 boxes show their gun (MP7A1 / UCP, box_art/), the 5.7x28 ones a wasp (its maker's name IRON WASP dropped 2026-12-16). Icons are GoM's item_9x19_Box.png with the
 same recolours (by colour class, tray by position), the print changes carried over through GoM's fitted box camera
 (transfer_print: new texels x the icon's own shading).
 
@@ -361,7 +361,7 @@ CALIBRES = {
     # panel colour and its ink (the 4.6x30 tray heads also take the H&K case colour, see make_box)
     "46x30": dict(text="4.6x30mm", panel=(214, 210, 196), ink=(18, 18, 20), picture="box_mp7.png",
                   layout="layout_46x30"),
-    "57x28": dict(text="5.7x28mm", panel=(220, 222, 224), ink=(18, 18, 20), maker="IRON WASP",
+    "57x28": dict(text="5.7x28mm", panel=(220, 222, 224), ink=(18, 18, 20),
                   layout="layout_57x28"),
 }
 
@@ -498,14 +498,13 @@ def draw_wasp(size=512):
 def layout_57x28(img, spec, cal):
     """GoM's rifle box way crossed with its brand boxes (a made-up maker with a mascot beside the gun, as its "White
     Cat Precision" .45, "Viper Strike Munitions" .44): a light box, the calibre in large letters up a strip of the
-    load's colour along one edge, the maker's wasp and name ("IRON WASP"), the load on a label at the tray end; the
+    load's colour along one edge, the wasp (no name: IRON WASP until 2026-12-16), the load on a label at the tray end; the
     long side in the load's colour. No gun (user, 2026-11-13: "Remove the gun from 5.7 boxes")."""
     light, band = cal["panel"], spec["outer"]
     fill(img, FACE, light)
     fill(img, (0, 22, 12, 91), band)
     text(img, (2, 25, 11, 88), cal["text"], _ink_for(band), True)
-    picture(img, draw_wasp(), (14, 23, 47, 62))
-    text(img, (15, 63, 46, 71), cal["maker"], shade(band, 0.8) if A.lum(band) > 60 else band)
+    picture(img, draw_wasp(), (14, 23, 47, 72))           # no maker's name (user, 2026-12-16: "never add animal names ever again"): the wasp takes its place
     A.draw_label(img, (15, 74, 45, 89), spec["load"], spec["band"], spec["text"], vertical=False)
     fill(img, SIDE, band)
     fill(img, (48, 22, 63, 24), shade(band, 0.6))

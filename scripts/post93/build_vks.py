@@ -212,13 +212,51 @@ def build_handguard():
     return sg.join(ob, [p.to_object("panels")])
 
 
+def rrect(La, Lb, Ha, Hb, r, n=3):
+    """A rectangle with rounded corners (n steps a corner)."""
+    pts = []
+    for cL, cH, a0 in ((Lb - r, Hb - r, 0.0), (La + r, Hb - r, 90.0), (La + r, Ha + r, 180.0), (Lb - r, Ha + r, 270.0)):
+        for i in range(n + 1):
+            a = math.radians(a0 + 90.0 * i / n)
+            pts.append((cL + r * math.cos(a), cH + r * math.sin(a)))
+    return pts
+
+
+# pass 7 (weak spots: "flat slabs with painted panels"): the top cover as its own plate a side, 1 mm proud of the
+# lower (Lazarev's side photo and the expo's left: the cover's lower edge a real step at H 103.5 from the port back to
+# the pad; on the right only a strip over the port, whose plate now sits as proud), a raised band along the lower's
+# top over the grip and the well (the photo's step at H 99.5, F1's line), the charging handle's slot cut 3.5 mm deep
+# (was paint), screw heads (M1: two on the receiver's side over the grip and the well; expo: the cover's front and rear)
+COVER_R = [(407.5, 131.0), (407.5, 135.6), (409.5, 137.4), (600.0, 138.4), (601.8, 136.4), (601.8, 105.5),
+           (599.8, 103.5), (474.0, 103.5), (472.0, 105.5), (472.0, 131.0)]
+COVER_L = [(407.5, 105.5), (407.5, 135.6), (409.5, 137.4), (600.0, 138.4), (601.8, 136.4), (601.8, 105.5),
+           (599.8, 103.5), (409.5, 103.5)]
+BAND = [(300.0, 99.5), (300.0, 113.0), (302.0, 115.0), (407.0, 115.0), (407.0, 104.5), (598.0, 104.5),
+        (600.0, 102.5), (600.0, 101.5), (598.0, 99.5)]
+SCREWS = [(272.0, 95.5, 0), (352.0, 96.0, 0), (420.0, 113.0, 1), (585.0, 121.0, 0)]   # (L, H, left side only)
+
+
 def build_receiver():
     b = kit.Builder()
     slab(b, RECEIVER, half=WR - 0.5, bevel=2.5, res=2, mat="black")
     slab(b, [(PORT[0], PORT[2] + 2.0), (PORT[0], PORT[3] - 2.0), (PORT[0] + 2.0, PORT[3]), (PORT[1] - 2.0, PORT[3]),
              (PORT[1], PORT[3] - 2.0), (PORT[1], PORT[2] + 2.0), (PORT[1] - 2.0, PORT[2]), (PORT[0] + 2.0, PORT[2])],
-         half=1.0, bevel=0.5, res=0, mat="black", x0=-(WR - 0.3))
-    return b.to_object("receiver")
+         half=1.0, bevel=0.5, res=0, mat="black", x0=-WL)
+    ob = b.to_object("receiver")
+    c = kit.Builder()
+    slab(c, [(198.0, 128.0), (198.0, 132.0), (345.0, 132.0), (345.0, 128.0)], half=4.0, bevel=0.0, res=0, mat="dark",
+         x0=-WR)
+    sg.cut(ob, [c.to_object("slot")])
+    p = kit.Builder()
+    for side, outline in ((-1, COVER_R), (1, COVER_L)):
+        slab(p, outline, half=1.2, bevel=0.8, res=1, mat="black", x0=side * (WL - 0.2))
+        slab(p, BAND, half=0.6, bevel=0.4, res=0, mat="black", x0=side * (WL - 0.1))
+        for L, H, left in SCREWS:
+            if left and side < 0:
+                continue
+            face = WL + (1.0 if L > 400.0 else 0.0)
+            disc_x(p, L, H, 3.0, side * (face - 1.0), side * (face + 0.8), seg=14, mat="cover")
+    return sg.join(ob, [p.to_object("plates")])
 
 
 def build_body():
@@ -234,8 +272,19 @@ def build_body():
     slab(b, LOWER, half=WL, bevel=2.5, res=2, mat="black")
     slab(b, GRIP, half=WG, bevel=4.0, res=2, mat="grip")
     # the pad narrows to its toe (the rear photo, armiya_2018/07: a teardrop, about 40 mm at the top, 26 at the toe)
+    def pad_w(H):
+        return 0.65 + 0.35 * min(max(H / 110.0, 0.0), 1.0)
+
     for v in slab(b, PAD, half=20.0, bevel=4.0, res=2, mat="rubber"):
-        v.co.x *= 0.65 + 0.35 * min(max((v.co.z + H0) / 110.0, 0.0), 1.0)
+        v.co.x *= pad_w(v.co.z + H0)
+    # pass 7: the ribs across the pad's rear face as ridges (the expo's left and Lazarev: horizontal ribs from the
+    # heel down to the toe; were paint), 1.8 mm proud, rooted 1.2 mm into the pad
+    rear = [q for q in PAD if q[0] >= 632.0 and 20.0 <= q[1] <= 137.9]
+    rear.sort(key=lambda q: q[1])
+    for H in np.arange(30.0, 131.0, 5.0):
+        Lr = float(np.interp(H, [q[1] for q in rear], [q[0] for q in rear]))
+        slab(b, [(Lr - 1.2, H - 1.4), (Lr + 1.6, H - 1.0), (Lr + 1.8, H), (Lr + 1.6, H + 1.0), (Lr - 1.2, H + 1.4)],
+             half=20.0 * pad_w(H) - 3.5, bevel=0.5, res=0, mat="rubber")
     outer, inner = sg.band(sg.smooth(GUARD_LINE), 2.8)
     b.strip(outer, inner, -6.5, 6.5, mat="black")
     slab(b, GUARD_FOOT, half=6.0, bevel=1.0, res=0, mat="black")
@@ -416,13 +465,28 @@ def build_bipod(deployed):
     return b.to_object("VKS_BIPOD_DEPLOYED")
 
 
+MAG_PANELS = ((49.0, 79.0), (-3.5, 45.0))
+
+
 def build_magazine():
+    m = kit.Builder()
+    slab(m, MAG, half=WM, bevel=2.0, res=1, mat="mag")
+    ob = m.to_object("127x55Magazine5_VKS")
+    # pass 7: the two side panels sunk 0.8 mm (F1, Lazarev: a raised rim round each; were paint); cut in the body
+    # alone (a cut of the joined parts merged the floor plate's overlap and failed the volume check), the lower one
+    # stopping above the floor plate (H -6)
+    cutters = []
+    for side in (1, -1):
+        for a_, c_ in MAG_PANELS:
+            c = kit.Builder()
+            slab(c, rrect(362.0, 456.0, a_, c_, 3.0), half=1.0, bevel=0.0, res=0, mat="mag", x0=side * (WM + 0.2))
+            cutters.append(c.to_object("panel"))
+    sg.cut(ob, cutters)
     b = kit.Builder()
-    slab(b, MAG, half=WM, bevel=2.0, res=1, mat="mag")
     slab(b, [(354.0, -6.0), (354.0, -13.1), (461.0, -13.1), (461.0, -6.0)], half=WM + 0.8, bevel=1.5, res=1,
          mat="mag")                                                      # the floor plate
     lathe_y(b, 94.0, [(367.0, 0.0), (369.0, 7.0), (395.0, 10.3), (458.0, 10.6), (458.0, 0.0)], seg=12, mat="brass")
-    ob = b.to_object("127x55Magazine5_VKS")
+    ob = sg.join(ob, [b.to_object("mag_rest")])
     oy, oz = P(*MAG_O)
     for v in ob.data.vertices:
         v.co.y -= oy * K
@@ -432,7 +496,7 @@ def build_magazine():
 
 # ---------------------------------------------------------------------------------------------- painting
 BASE = {"black": (56, 57, 60), "dark": (16, 16, 18), "steel": (92, 93, 96), "grip": (48, 48, 50),
-        "can": (60, 61, 63), "rubber": (40, 40, 41), "mag": (66, 66, 68), "brass": (176, 140, 70),
+        "can": (60, 61, 63), "rubber": (40, 40, 41), "mag": (84, 84, 87), "brass": (176, 140, 70),
         "cover": (80, 80, 82)}
 
 
@@ -449,14 +513,15 @@ def paint(maps, kind):
     left = side & (n[..., 0] > 0)
     blk = mat == MATS.index("black")
     if kind == "body":
-        col[blk & side & (L > 407.0) & (L < 601.0) & (np.abs(H - 106.0) < 0.7)] *= 0.45   # cover over the lower (S1)
         col[blk & right & (L > 205.0) & (L < 345.0) & (H > 128.2) & (H < 132.8)] = 14     # the handle's slot
         col[blk & right & (L > 205.0) & (L < 245.0) & (H > 97.0) & (H < 110.0)] = 22      # the guide's window (F1)
         col[blk & right & (L > 590.0) & (L < 595.5) & (H > 62.0) & (H < 77.0)] = 16       # the sling slot
         col[blk & left & (np.hypot(L - 529.0, H - 74.5) < 1.6)] = (170, 30, 30)              # the safety's red dot
         col[blk & left & (np.hypot(L - 529.0, H - 58.5) < 1.2)] = (205, 205, 205)          # and its white one
-        # the lower's recessed side panel from the grip back to the pad (F1, R1: an edge line)
-        col[blk & side & (L > 300.0) & (L < 598.0) & (np.abs(H - 98.0) < 0.5)] *= 0.6
+        # pass 7: the screw heads' slots (the heads are geometry now)
+        cv = mat == MATS.index("cover")
+        for sL, sH, _ in SCREWS:
+            col[cv & side & (np.abs(L - sL) < 2.4) & (np.abs(H - sH) < 0.45)] = 20
         # the bore of the can, its skin
         cn = mat == MATS.index("can")
         col[cn & (n[..., 1] > 0.6) & (np.hypot(x, H - BORE) < 8.0)] = 8
@@ -468,15 +533,15 @@ def paint(maps, kind):
         rub = mat == MATS.index("rubber")
         # the pad: a plate in front (L 600-618), the ribbed rubber behind (F1: ridges down its rear face)
         col[rub & side & (L < 618.0)] *= 1.25
-        col[rub & (n[..., 1] < -0.3) & (np.mod(H, 5.0) < 1.6)] *= 0.62
     if kind == "mag":
         mg = mat == MATS.index("mag")
         # F1: two shallow panels a side split by a ledge at H 47, a lighter floor plate
-        for a_, c_ in ((49.0, 79.0), (-7.0, 45.0)):
-            pan = kit.rounded_rect(L, H, 362.0, 456.0, a_, c_, 3.0)
-            col[mg & side & pan] *= 0.88
-            col[mg & side & pan & ~kit.rounded_rect(L, H, 363.0, 455.0, a_ + 1.0, c_ - 1.0, 2.5)] *= 0.55
-        col[mg & (H < -9.0)] *= 1.35
+        # pass 7: the panels are sunk now; their floors a shade darker and matte, the rims worn lighter
+        for a_, c_ in MAG_PANELS:
+            pan = kit.rounded_rect(L, H, 362.5, 455.5, a_ + 0.5, c_ - 0.5, 2.6)
+            col[mg & side & pan] *= 0.85
+            col[mg & side & ~pan & kit.rounded_rect(L, H, 359.0, 459.0, a_ - 3.0, c_ + 3.0, 4.0)] *= 1.12
+        col[mg & (H < -9.0)] *= 1.3
     return np.clip(common(maps, col), 0, 255)
 
 

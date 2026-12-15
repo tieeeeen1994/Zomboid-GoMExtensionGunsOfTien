@@ -187,8 +187,8 @@ local saiga12 = kit({ M .. "SAIGA12" }, { M .. "12GMagazine5_SAIGA12", M .. "12G
 local ash12 = kit({ M .. "ASH12" }, { M .. "127x55Magazine20_ASH12" }, { M .. "127x55_Box" })
 -- the VKS with its 5 and the STs-130 case of five (its rounds loot only with the gun, as the ASh-12's)
 local vks = kit({ M .. "VKS" }, { M .. "127x55Magazine5_VKS" }, { M .. "127x55STs_Box" })
--- the RSh-12s (either version) with a moon clip and the PS-12 box: the ASh-12's rounds
-local rsh12 = kit({ M .. "RSH12", M .. "RSH12M" }, { M .. "127x55MoonClip5_RSH12" }, { M .. "127x55_Box" })
+-- the RSh-12 with a moon clip and the PS-12 box: the ASh-12's rounds
+local rsh12 = kit({ M .. "RSH12" }, { M .. "127x55MoonClip5_RSH12" }, { M .. "127x55_Box" })
 -- the Kedr with its magazines and the main mod's 9x18mm box (the round has no loot of its own)
 local kedr = kit({ M .. "KEDR" }, { M .. "9x18Magazine20_KEDR", M .. "9x18Magazine30_KEDR" }, { "GunsOfTien.9x18_Box" })
 -- the PP-19 Bizon family with their standard magazines and their rounds' boxes (the main mod's 9x18 and 7.62x25, GoM's 9x19)

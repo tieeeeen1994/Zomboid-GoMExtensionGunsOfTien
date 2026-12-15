@@ -6572,18 +6572,13 @@ def vks():
 #   30 grains, the ASh-12's 450 mm barrel as reference, 150 mm here, no crack): 182 / 52;
 # - RSH12M: the barrel shorter (about 100 mm, a guess from the 307 mm gun) and a muzzle brake: 1.15-1.8, Hit 44,
 #   RecoilDelay 19 (the brake), Aiming Time 48 (shorter, 2.0 kg: a guess), range 18, sound 204 / 58.
+#   DROPPED (user, 2026-12-15: "let's keep the old rsh12. drop the new one."): only RSH12 is built and generated.
 # Sounds: GoM's S&W 629's (MagnumShoot...).
 RSH12_GUNS = {
     'RSH12': dict(name='RSh-12 Revolver', tex='RSh12', min=1.2, max=1.85, hit=46, aim=55, recoil=22, range=20.0,
                   weight=2.2, radius=182, volume=52,
                   rails=[('RSH12_Integrated_Rail_Up', 'RailUp', 'RSh-12 Integrated Rail (Up)'),
                          ('RSH12_Integrated_Rail_Down', 'RailDown', 'RSh-12 Integrated Rail (Down)')]),
-    'RSH12M': dict(name='RSh-12 (2018) Revolver', tex='RSh12M', min=1.15, max=1.8, hit=44, aim=48, recoil=19,
-                   range=18.0, weight=2.0, radius=204, volume=58,
-                   rails=[('RSH12M_Integrated_Rail_Up', 'RailUp', 'RSh-12 (2018) Integrated Rail (Up)'),
-                          ('RSH12M_Integrated_Rail_Down', 'RailDown', 'RSh-12 (2018) Integrated Rail (Down)'),
-                          ('RSH12M_Integrated_Rail_Left', 'RailLeft', 'RSh-12 (2018) Integrated Rail (Left)'),
-                          ('RSH12M_Integrated_Rail_Right', 'RailRight', 'RSh-12 (2018) Integrated Rail (Right)')]),
 }
 RSH12_CLIP = '127x55MoonClip5_RSH12'
 # GoM's pistol parts (its pistol sights, PRL-1, pistol lasers and lights) are modelled for its upside-down pistols and

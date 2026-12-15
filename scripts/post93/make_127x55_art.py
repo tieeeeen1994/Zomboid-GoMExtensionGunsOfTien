@@ -18,8 +18,8 @@ texture's own bullet is brass-yellow), then
 Boxes. Our own model of the real box (build_127x55_box.py; user, 2026-12-06: "boxes only contain 10 rounds", "let's
 make our own model"): аш_12_магазин_10_патронов/24.jpg, a narrow kraft carton opening at the top, ten rounds bullet
 up in a 2 x 5 divider, stamped in blue. Its print ("make the boxes good looking though like what we have right
-now"): kraft card, the made-up maker ROSOMAKHA (Russian for wolverine) with its snarling wolverine's head
-(draw_wolverine, original art) on a printed navy panel, the load in a blue stamped frame with "x10", a broad stripe
+now"): kraft card, a snarling wolverine's head (draw_wolverine, original art) beside "12.7x55" on a printed navy
+panel (no maker's name: user, 2026-12-16, "never add animal names ever again"; ROSOMAKHA until then), the load in a blue stamped frame with "x10", a broad stripe
 in the load's colour; the ends the calibre and load in blue. Drawn here as canvases (box_art/127x55_<load>_side /
 _end.png) that the Blender script paints onto the model; the icons are rendered from that model (box_icons, after
 the Blender run). Earlier: GoM's 9x19 handgun box repainted (2026-12-05, dark brown and khaki; then kraft).
@@ -118,15 +118,15 @@ BOX_ART = os.path.join(HERE, "box_art")
 
 
 def side_canvas(spec):
-    """The long side: the maker's navy panel (the wolverine, "ROSOMAKHA" and "12.7x55" in cream), the load's name in
+    """The long side: the navy panel (the wolverine and "12.7x55" in cream), the load's name in
     a stamped frame in blue ink with the count, a broad stripe in the load's colour."""
     w, h = SIDE_MM[0] * PX, SIDE_MM[1] * PX
     img = Image.new("RGBA", (w, h), KRAFT + (255,))
     d = ImageDraw.Draw(img)
     d.rectangle((10, 14, w - 11, 150), fill=NAVY)
     M.picture(img, draw_wolverine(), (16, 18, 140, 146))
-    M.text(img, (148, 26, w - 20, 62), "ROSOMAKHA", CREAM)
-    M.text(img, (148, 76, w - 20, 138), "12.7x55", CREAM)
+    # no maker's name (user, 2026-12-16: "for box art, remove the animal name. never add animal names ever again")
+    M.text(img, (148, 40, w - 20, 124), "12.7x55", CREAM)
     d.rectangle((0, 170, w - 1, 196), fill=spec["stripe"])
     for k in range(3):                                   # the stamp's frame, a little heavy as a hand stamp
         d.rectangle((24 + k, 216 + k, 250 - k, 300 - k), outline=STAMP)
@@ -258,7 +258,7 @@ def contact_sheet(path, scale=6):
         tex = Image.open(os.path.join(OUT, "worlditems", "GunsOfTienPost93", "Boxes", "%s127x55_Box_%s.png" % (PREFIX, a)))
         sheet.alpha_composite(tex.convert("RGBA").resize((128, 128), Image.LANCZOS), (x + 180, y + label_h))
     y += label_h + 256 + pad
-    d.text((pad, y), "emblem (original art): ROSOMAKHA wolverine", font=font, fill=(255, 255, 255, 255))
+    d.text((pad, y), "emblem (original art): a wolverine, no name", font=font, fill=(255, 255, 255, 255))
     bg = Image.new("RGBA", (220, 220), NAVY + (255,))
     em = draw_wolverine(200)
     bg.alpha_composite(em, ((220 - em.width) // 2, (220 - em.height) // 2))

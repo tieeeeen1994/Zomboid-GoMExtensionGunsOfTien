@@ -309,7 +309,7 @@ module GunsOfTienPost93 {
     model GunsOfTienPost93_127x55STs_Box_STs130 {
         mesh    = weapons/parts/GunsOfTienPost93_STs130_Box|GunsOfTienPost93_STs130_Box,
         texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_127x55STs_Box_STs130,
-        attachment world { offset = 0.0000 0.0000 0.0274, rotate = 90.0000 0.0000 -90.0000, }
+        attachment world { offset = 0.0000 0.0000 0.0011, rotate = 90.0000 0.0000 -90.0000, }
     }
 
     model GunsOfTienPost93_127x55STs_Round_PT {
@@ -321,7 +321,7 @@ module GunsOfTienPost93 {
     model GunsOfTienPost93_127x55STs_Box_PT {
         mesh    = weapons/parts/GunsOfTienPost93_STs130_Box|GunsOfTienPost93_STs130_Box,
         texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_127x55STs_Box_PT,
-        attachment world { offset = 0.0000 0.0000 0.0274, rotate = 90.0000 0.0000 -90.0000, }
+        attachment world { offset = 0.0000 0.0000 0.0011, rotate = 90.0000 0.0000 -90.0000, }
     }
 
     model GunsOfTienPost93_127x55STs_Round_PT2 {
@@ -333,7 +333,7 @@ module GunsOfTienPost93 {
     model GunsOfTienPost93_127x55STs_Box_PT2 {
         mesh    = weapons/parts/GunsOfTienPost93_STs130_Box|GunsOfTienPost93_STs130_Box,
         texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_127x55STs_Box_PT2,
-        attachment world { offset = 0.0000 0.0000 0.0274, rotate = 90.0000 0.0000 -90.0000, }
+        attachment world { offset = 0.0000 0.0000 0.0011, rotate = 90.0000 0.0000 -90.0000, }
     }
 
     model GunsOfTienPost93_127x55STs_Round_VPS {
@@ -345,6 +345,6 @@ module GunsOfTienPost93 {
     model GunsOfTienPost93_127x55STs_Box_VPS {
         mesh    = weapons/parts/GunsOfTienPost93_STs130_Box|GunsOfTienPost93_STs130_Box,
         texture = worlditems/GunsOfTienPost93/Boxes/GunsOfTienPost93_127x55STs_Box_VPS,
-        attachment world { offset = 0.0000 0.0000 0.0274, rotate = 90.0000 0.0000 -90.0000, }
+        attachment world { offset = 0.0000 0.0000 0.0011, rotate = 90.0000 0.0000 -90.0000, }
     }
 }
