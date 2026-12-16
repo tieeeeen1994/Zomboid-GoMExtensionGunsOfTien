@@ -18,8 +18,7 @@ path failure below), check_refs clean. No gun added or moved, so no loot pages. 
 emptied (user: "it has a bar on the middle which shouldn't be there"), its icon and preview58 redone; replace
 preview58 on the Steam page.
 
-- [ ] Commit and upload 3.34.1. The server's staged copies were not checked (no ZF_SERVER on this PC): look at
-      `~/Zomboid/Workshop` there before the upload.
+- [x] Commit and upload 3.34.1 (released with 3.35.0, user 2026-12-16).
 - [ ] **Play it** with Hot Brass and Hot Brass - Ammo Crafting: at the Reloading Bench, M7 brass (Hot Brass's
       7.62x51 casing) offers Assemble 6.8x51mm FMJ beside its own .308 / 7.62x51; a Disassemble on the floor; the
       flechette shell from a pouch (Make Flechettes offered without Ammo Maker); without the mod, no empty
@@ -80,7 +79,7 @@ photo-vs-model sheet after any change (the modelling scripts write them: `build_
       RSh-12 under the ASh-12's cans; "revolvers take none but the RSh-12"; 126 of 150). Tests 11 of 11, check_refs
       clean. Not done here: the server's staged copies (no SSH settings on this PC: delete any staged Guns of Tien
       before the upload), the Steam page (add preview69; replace 33-37, 41, 54).
-- [ ] Commit, then upload 3.35.0 (with 3.34.1 if it never went up).
+- [x] Commit, then upload 3.35.0 (released, user 2026-12-16).
 
 ## Parked
 
