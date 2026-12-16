@@ -5,9 +5,6 @@ Post-93 add-on, two new guns in 12.7x55mm:
 - TsKIB VKS "Vykhlop" sniper rifle: a bolt-action bullpup with its own 5-round magazine, a bipod that folds into the handguard, flip-up iron sights that fold down under an optic, and a rail for Guns of Marz optics. Its suppressor comes off: very quiet with it on, loud without. Most are found with it.
 - 12.7x55mm STs-130, the VKS's long round: STs-130, PT (sniper), PT2 (solid bronze, up to 3 targets) and VPS (Armor Piercing, up to 5 targets), in plastic cases of five. Found only with the VKS.
 - Both turn up with the Russian guns; the VKS also with Undead Survivors' mercenary snipers, the RSh-12 also with the imported pistols when Extend Loot Areas is on. The RSh-12's stock and the VKS's suppressor are also found with Guns of Marz's Russian attachments.
-
-3.34.1
-
 - Hot Brass - Ammo Crafting support: every round of Guns of Tien and Post-93 can now be assembled at its Reloading Bench from the brass the gun throws, and taken apart again. Before, it had recipes for only some of them, so the brass of the others went back together as another calibre's round: the M7's, M8's and M250s' 6.8x51mm brass came out as .308 Winchester or 7.62x51mm. Rounds it had no projectile for use the nearest one it has (the .308's for 6.8x51mm, the .45-70's for 12.7x55mm, the 7.62x39mm's for 7.62x25mm Tokarev, the 9x19mm's for 9x18mm Makarov). Flechette shells take a flechette pouch (Make Flechettes, also offered without Ammo Maker when Hot Brass - Ammo Crafting is on), Dragon's Breath shells magnesium shavings.
 - Ammo boxes: the made-up makers' names are gone from the 7.62x25mm Tokarev, 9x18mm Makarov and 5.7x28mm boxes (the falcon, boar and wasp stay); the Tokarev's now reads TOKAREV, the Makarov's PISTOL.
 - PKM: the tube through the stock's opening is gone. It belonged to the US semi-automatic rifle the model was measured on; the military PKM's stock is open.
