@@ -62,9 +62,10 @@ FAMILIES = [
      ".22 LR, 4.6x30mm, 5.45x39mm, 5.7x28mm: PBS-4 on the 5.45mm AKs, the TS-6 on every gun of the class",
      "Rotex-II, SP90, SFN-57 and Sparrow 22 on their own guns"),
     (".44  ·  .45  ·  .50", ["MarzGuns.P45_Suppressor", T + "TS45_Suppressor", P + "ASH12_Suppressor",
-                             P + "ASH12_Suppressor_Long"],
+                             P + "ASH12_Suppressor_Long", P + "VKS_Suppressor"],
      "P45 on the .45 muzzle mount, the TS-45 on every gun of the class",
-     "the UMP45 and Vector .45s; the ASh-12's compact and long cans on its 12.7x55mm mount"),
+     "the UMP45 and Vector .45s; the ASh-12's compact and long cans on the 12.7x55mm mount (the ASh-12, RSh-12); "
+     "the VKS's own can, no mount"),
     ("LIGHT MACHINE GUNS", [T + "TSLMG_Suppressor"], "TS-LMG, built for sustained fire, on each gun's usual mount",
      "the AUG HBAR"),
     ("12 GAUGE", [P + "Salvo12_Suppressor"], "", "SilencerCo's Salvo 12 on the 12 gauge muzzle mount"),
@@ -124,7 +125,7 @@ def main():
         anchor="mm", spacing=3))
     legend(d, 104, font(BOLD, 13, b"Bold"))
     y = one_line(d, 146, "Real suppressors where the real gun takes one, the TS line for the rest  ·  "
-                 "each needs its calibre's muzzle mount first  ·  revolvers take none") + 12
+                 "each needs its calibre's muzzle mount first  ·  revolvers take none but the RSh-12") + 12
 
     blocks = []
     for title, family, where, post in FAMILIES:

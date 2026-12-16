@@ -17,6 +17,10 @@ Tokyo Marui conversion-kit art, game screenshots: none of those is a reference.
 | L2 | `l2_kalash_right.jpg` (pikabu 2026 / Kalashnikov magazine, 1200 px) | late gun in a hand, hammer cocked, red dot ("Pilad P1x20") and foregrip fitted | right, flat; `rsh12m_r`, 3.75 px a mm from the side rail |
 | C1 | `search/мц_569_барабан/02.png`, `search/мц_569_карабин/02-05` | MTs-569 carbine (the late frame on a long barrel): frame and grip from above, cylinder swung out, 5-round moon clips | above / 3/4 |
 
+| S1 | `search/mts_569_carbine/02.jpg` (1200 px) | the MTs-569 carbine's skeleton stock (the RSh-12's, 2026-12-16: KBP's own was never photographed) | right, flat; 1.350 px a mm from the handguard's side rail |
+| S2 | `search/рш_12_с_прикладом/02.png` (joyreactor, 1200 px) | both MTs-569 / 570 carbines, stocks whole | left, a little from above |
+| S3 | `search/мц_569_сзади_приклад/03.jpg` (1200 px) | the arm leaving the grip, from above and behind | 3/4 rear top |
+
 ## Parts x angles
 
 | Part | Side | Other side | Top | Front / rear | 3/4 | Built from |
@@ -39,6 +43,9 @@ Tokyo Marui conversion-kit art, game screenshots: none of those is a reference.
 | Late trigger, guard | L1 | L2 (guard) | none | none | | L1 at 10 px a mm |
 | Late grip | L1 | none (the hand) | C1 | none | C1 | L1 rows; width a guess (34) |
 | Moon clip | none | | C1 | | C1 | C1, size a guess |
+| Stock frame, arm, slots | S1 | S2 | none | none | S3 (arm) | S1 at 6x (grids/stock_g_*); widths a guess |
+| Stock comb, posts, knob | S1 | S2 | none | none | | S1; the lug under the comb read loosely |
+| Butt plate | S1 | S2 | none | none | | S1; 40 mm wide a guess |
 
 Gaps: no straight top, front or rear photo of either gun, and no right side of the early gun: every width is a guess
 (the placard's 53 mm is the widest part, the cylinder), and the early gun's right side is its left mirrored.

@@ -1,6 +1,7 @@
 local EXTEND, POOL, GUNS, ITEMS, OUT = ...      -- sets of full types: every gun, every item of the game and the mods
 local GOM = [[C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722134990/mods/GunsOfMarz/42.16/media/lua/]]
-local ROOT = [[C:/Users/Chen/Zomboid/Workshop/GoMExtensionGunsOfTien/Contents/mods/]]
+-- this repo, from where the file was loaded (was a hard-coded C:/Users/Chen/... path)
+local ROOT = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/"):match("^(.*)/scripts/loot/") .. "/Contents/mods/"
 local GW = [[C:/Program Files (x86)/Steam/steamapps/workshop/content/108600/3722064198/mods/Gunworks_gang_framework/42.13/media/lua/shared/]]
 local PZ = [[C:/Program Files (x86)/Steam/steamapps/common/ProjectZomboid/media/lua/]]
 local cache = {}

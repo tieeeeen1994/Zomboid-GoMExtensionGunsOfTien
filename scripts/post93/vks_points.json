@@ -3,13 +3,25 @@
     "muzzle": {
       "offset": [
         0.0,
-        0.46,
+        0.174,
         0.0181
       ],
       "rotate": [
         -90.0,
         0.0,
         -180.0
+      ]
+    },
+    "canon": {
+      "offset": [
+        0.0,
+        0.1737,
+        0.0181
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "magazine": {
@@ -100,7 +112,8 @@
   "_notes": {
     "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the pistol grip (photo L 288, H 70)",
     "magazine": "127x55Magazine5_VKS, origin at the top of its front edge, inside the well",
-    "muzzle": "the integral can's front face (part of VKS_BODY); the gun takes no muzzle device",
+    "muzzle": "the handguard's front plate (the can off)",
+    "canon": "the handguard's face on the bore: VKS_SUPPRESSOR is drawn about it (its front 474.8 mm ahead)",
     "bolt_fired": "VKS_BOLT (the charging handle) back 120 mm (a guess)",
     "bipod": "VKS_BIPOD_FOLDED / VKS_BIPOD_DEPLOYED are modelled in place (zero offsets): show one of them",
     "sights": "VKS_BODY has both iron sights up; VKS_BODY_FD both folded (every optic: the sight line is the rail's)"
@@ -134,16 +147,16 @@
   "_bounds": {
     "VKS_BODY": {
       "min": [
-        -0.0228,
+        -0.0154,
         -0.2191,
         -0.051
       ],
       "max": [
-        0.0228,
-        0.46,
+        0.0154,
+        0.174,
         0.0613
       ],
-      "tris": 6888
+      "tris": 6504
     },
     "VKS_BOLT": {
       "min": [
@@ -183,6 +196,19 @@
         0.0193
       ],
       "tris": 2500
+    },
+    "VKS_SUPPRESSOR": {
+      "min": [
+        -0.0228,
+        -0.0374,
+        -0.0228
+      ],
+      "max": [
+        0.0228,
+        0.2863,
+        0.0228
+      ],
+      "tris": 880
     },
     "127x55Magazine5_VKS": {
       "min": [

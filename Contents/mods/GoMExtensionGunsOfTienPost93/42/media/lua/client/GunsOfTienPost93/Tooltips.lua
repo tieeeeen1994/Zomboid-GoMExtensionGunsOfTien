@@ -289,6 +289,20 @@ for part, can in pairs({
     t[#t + 1] = "Can be mounted on"
     lines[M .. part] = t
 end
+-- the VKS's own can (2026-12-16; VKS.lua): no mount device, it slides into the handguard. The gun bare 131 / 37 and
+-- 2.0-2.4, with it 40 / 11 and x0.9 (cuts 0.2 / 0.24, to 0.05 as every can's line)
+lines[M .. "VKS_Suppressor"] = {
+    "Sound Radius reduced by 90 and Volume by 26",
+    "Min Damage reduced by 0.2 and Max Damage by 0.25",
+    "Removes Muzzle Flash",
+    "Can be mounted on",
+}
+-- the RSh-12's stock (2026-12-16; RSh12.lua), worded as GoM's stocks and the main mod's APS holster-stock
+lines[M .. "RSH12_Stock"] = {
+    "Aiming Time reduced by 4",
+    "Hit Chance increased by 8%",
+    "Needs Screwdriver to install or remove.",
+}
 -- the mount devices keep the wrench (part type CanonMount); a can fitted on one needs no tool (GoM's November 2026
 -- update, its OnCreate/AttachAndDetach.lua)
 for part, calibre in pairs({ MP7_Muzzle_Mount_Device = "4.6x30mm", P90_Muzzle_Mount_Device = "5.7x28mm",

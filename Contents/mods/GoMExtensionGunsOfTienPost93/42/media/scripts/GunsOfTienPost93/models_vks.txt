@@ -4,11 +4,12 @@ module GunsOfTienPost93 {
         mesh     = weapons/firearms/GunsOfTienPost93_VKS|VKS_BODY,
         texture  = weapons/GunsOfTienPost93/VKS,
         cullFace = None,
-        attachment muzzle { offset = 0.0000 0.4600 0.0181, rotate = -90.0000 0.0000 -180.0000, }
+        attachment muzzle { offset = 0.0000 0.1740 0.0181, rotate = -90.0000 0.0000 -180.0000, }
         attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
         attachment magazine { offset = 0.0000 -0.0434 0.0205, rotate = 0.0000 0.0000 0.0000, }
         attachment scope { offset = 0.0000 0.0259 0.0407, rotate = 0.0000 0.0000 0.0000, }
         attachment rail_up { offset = 0.0000 0.0229 0.0417, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1737 0.0181, rotate = 0.0000 0.0000 0.0000, }
         attachment bolt_fired { offset = 0.0000 -0.0724 0.0000, rotate = 0.0000 0.0000 0.0000, }
     }
 
@@ -16,12 +17,20 @@ module GunsOfTienPost93 {
         mesh     = weapons/firearms/GunsOfTienPost93_VKS|VKS_BODY_FD,
         texture  = weapons/GunsOfTienPost93/VKS,
         cullFace = None,
-        attachment muzzle { offset = 0.0000 0.4600 0.0181, rotate = -90.0000 0.0000 -180.0000, }
+        attachment muzzle { offset = 0.0000 0.1740 0.0181, rotate = -90.0000 0.0000 -180.0000, }
         attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
         attachment magazine { offset = 0.0000 -0.0434 0.0205, rotate = 0.0000 0.0000 0.0000, }
         attachment scope { offset = 0.0000 0.0259 0.0407, rotate = 0.0000 0.0000 0.0000, }
         attachment rail_up { offset = 0.0000 0.0229 0.0417, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1737 0.0181, rotate = 0.0000 0.0000 0.0000, }
         attachment bolt_fired { offset = 0.0000 -0.0724 0.0000, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model VKS_Suppressor {
+        mesh     = weapons/firearms/GunsOfTienPost93_VKS|VKS_SUPPRESSOR,
+        texture  = weapons/GunsOfTienPost93/VKS,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 
     model VKS_BOLT {

@@ -5181,7 +5181,7 @@ as the "UCP Prototype Pistol". `GunsOfTienPost93.DEAGLEAUTO`.
 - **Loot**: GoM's `World_Anachronistic_Spawner`, with Extend Loot Areas also its imported pistols; One Gun Pool by itself.
 - **Release pages**: preview66 (`render_ad_guns.py deagleauto_fitted deagleauto_drum`: one gun each, top right and bottom left), loot pages 35 / 36, page 41.
 
-## Mk 14 Mod 0 EBR (Post-93, 2026-12-10; five remodel passes, wired the same day; not played, model not approved yet)
+## Mk 14 Mod 0 EBR (Post-93, 2026-12-10; five remodel passes, wired the same day; model approved 2026-12-11, played)
 
 User, 2026-12-10: "Let's add a gun today. MK 14 EBR ... the usual pipeline and do 5 remodel passes, each pass noting
 on your weaknesses, such as the trigger, stocks, trigger guards and reference matching ... by the end of it, it
@@ -5404,7 +5404,7 @@ yet). Models, textures, points and sheets only; the wiring is the parent session
   rendered again with `scripts/post93/m250_sheet.py RENDER_DIR` (new: it had no assembler here; mirrors every
   picture, its docstring lists the runs), so no picture shows an old trigger. Gap scan at the guard: two spots,
   both real openings in the photo (the light behind the tip, the window's top behind the root). Body 5316 /
-  6564 triangles.
+  6564 triangles. **Approved** (user, 2026-12-16: "m250 trigger good").
 - **Release work for 3.34.0** (2026-12-15, user: "we can prepare this for release"): rates 650 (M7, M8) and 550
   (M250s), the user's figures; no 200-round pouch; M250s 1.4-1.9 / 1.4-1.85 ("make M250 stronger than m249").
   **Muzzle parts** (user: "how about muzzle devices?"): muzzle_devices.py families `6851` (M7, M8 on the -30
@@ -5451,7 +5451,7 @@ yet). Models, textures, points and sheets only; the wiring is the parent session
 - **Not done**: a start in game (the belt against the pouch, the M60 reload's hands on this gun, the bipod on a
   wall); the cover opening in the reload; the invented muzzle line; release previews and loot pages.
 
-## Saiga-12K (Post-93, 2026-12-10; five remodel passes, wired the same day; not played, model not approved yet)
+## Saiga-12K (Post-93, 2026-12-10; five remodel passes, wired the same day; model approved 2026-12-11, played)
 
 User, 2026-12-10: "Let's add Saiga-12 in the same branch as mk14 as the companion gun. Also do it end to end with 5
 passes with strict rechecks on weaknesses, like how we did it on Mk 14 EBR." Branch `mk14`. Izhmash's 12 gauge
@@ -5553,7 +5553,7 @@ with no item behind it: GoM may ship its own one day (ours is `GunsOfTienPost93.
   `render_ad_guns.py`'s `gom_part` takes the texture's name when it is not the node's: GoM 42.16 ships one
   `bipods/Bipod.png` for both bipod nodes, so the Mk 11 / Mk 14 specs failed on `Bipod_Deployed.png`.
 
-## RSh-12, RSh-12 (2018), VKS and the STs-130 (Post-93, 2026-12-15; built and wired, branch `rsh12-vks`; not played, models not reviewed)
+## RSh-12, RSh-12 (2018), VKS and the STs-130 (Post-93, 2026-12-15; built and wired, branch `rsh12-vks`; models approved 2026-12-16, not played)
 
 - **What** (user, 2026-12-15: "Let's make rsh-12 and VKS or Vykhlop"): the other two 12.7x55mm guns. No light
   machine gun fires the round (Kord / NSV are 12.7x108mm).
@@ -5664,6 +5664,56 @@ with no item behind it: GoM may ship its own one day (ours is `GunsOfTienPost93.
   front). The VKS icon kept its camera: it is no thinner than GoM's SVD / AS Val icons. The moon clip icon's cases
   rendered dark olive (hue 60-70, value 0.2-0.3): `make_rsh12_icon.py brass()` recolours them in the icon only (the
   approved model's texture untouched).
+- **Stock and cans, decided** (user, 2026-12-16: "let's add it then. add the suppressor as well. DO the same for VKS
+  if there's any"; then picked from three questions): no photo of KBP's own RSh-12 stock or "tactical suppressor"
+  exists (sweeps `рш_12_с_прикладом`, `рш_12_глушитель`, `rsh_12_revolver_stock_suppressor`,
+  `рш_12_приклад_глушитель_кбп`: only CGI, Tarkov-style renders and airsoft; IMFDB: only the 2014 placard lists
+  them). **Stock = the MTs-569's real skeleton stock** on the grip's base (the carbine built on the same frame family,
+  same slotted plate under the grip), sized so the gun reaches the placard's 679 mm, fixed (the MTs stock does not
+  fold, so the placard's folded 462 is not modelled). **Cans = both of the ASh-12's** (compact and long, on the
+  12.7x55mm mount; my reading: the placard's 830 - 679 = 151 mm past the muzzle fits the compact one). **VKS can
+  detachable** ("Detachable, may spawn without"): the approved can model split off as its own part; the gun without
+  it ends at the handguard (622 mm), found guns lack it now and then. The VKS has no other accessory (bullpup stock).
+  VKS photo sweeps for the gun without its can (`вкс_выхлоп_без_глушителя`, `всск_выхлоп_глушитель_снят`,
+  `vks_vykhlop_suppressor_removed`): only field strips (F1, Kalashnikov's 07 / 19), a Silverback airsoft replica
+  taken apart at a show (`vks_vykhlop_suppressor_removed/01-03`, not a reference), CGI, car exhausts.
+- **Built 2026-12-16** (sheets `docs/post93_rsh12_stock.png`, `docs/post93_vks_can.png`; not reviewed, not played):
+  - **RSH12_Stock** (`build_rsh12.py --only stock`: `GunsOfTienPost93_RSh12_stock.fbx`, `RSh12_Stock.png` 512; icon by
+    `make_rsh12_icon.py`): measured on `search/mts_569_carbine/02.jpg` (right side, flat) at 1.350 px a mm from the
+    handguard's side rail (FFT 13.50 px a pitch), read on 6x grids (`references/rsh12/grids/stock_g_*.png`): arm 16 mm
+    tall out of the grip's base, its bend, the lower bar with four slots, the diagonal strut, top bar, inner and rear
+    posts, the two windows, butt plate, comb on two posts, the comb's knob and the stud on the right. Against the photo
+    at its own scale every bar lands within about 2 mm. Sized to the placard's 679 by lengthening only the arm's
+    straight run 28.5 mm (the real stock reaches 298.5 mm behind its grip, the RSh-12 needs 327). Drawn about a new
+    `stock` point (the arm's bottom where it leaves the grip's rear edge, L 352 / H -13), upside down as the gun.
+    Guesses: every width (arm 22, frame 18, comb 36, plate 40), the 22 mm inside the grip, the lug under the comb
+    (the photo's comb underside reads ambiguously), the floor pose (`world`). GoM's commonest shoulder stock numbers
+    (Hit +8, Aiming Time -4), 0.6 kg, screwdriver; found guns 5 %, GoM's Russian attachment spawner.
+  - **No magnified scopes, stock or not** (user, 2026-12-16: "No. no big scopes on a pistol"): the top rail keeps
+    GoM's pistol sights, its PRL-1 and the red dots only.
+  - **RSh-12 cans**: the ASh-12's mount and both cans list RSH12 in MountOn (`ash12()`); the gun's `canon` moved from
+    the crown to 4 mm ahead of it (9 ahead of the shroud's face) so the compact can's 9 mm shoulder cone stands clear
+    of the narrow shroud; the long can's flat rear then shows 8 mm of the mount's collar. The cans keep the ASh-12's
+    damage rule; their sound on the RSh-12 is a little louder than on the ASh-12 (user, 2026-12-16: "maybe a little
+    bit louder. just a little bit"): 38 / 10 compact, 28 / 8 long (ASh-12 30 / 8, 22 / 6), a per-gun modifier in
+    ASH12.lua's `can()`. Brake not offered. The long can's top (r 44) stands about level with the front sight's tip.
+  - **VKS_Suppressor** (`build_vks.py`, node in the gun's FBX and texture): the approved can split off, plus its real
+    neck (F1: 62 mm, 26 across, a step midway), drawn about the new `canon` (the handguard's face on the bore). The
+    body ends at a plate 0.6 mm proud with a 28 mm socket (the handguard's own front wall closes it 1.2 mm in: painted
+    dark with the crown's bore): a guess, no photo shows the gun without its can. Gun bare 2.0-2.4, 131 / 37, the
+    ASh-12's JS14Shoot at gain 2.0, hunting rifle flash, 5.0 kg; the can 40 / 11 (the integral can's; 34 / 9 tried
+    and dropped, user 2026-12-16: "keep the old one we had. it's more accurate"), x0.9, GoM's can shot, no flash,
+    1.0 kg (a guess), worn as the ASh-12's long can; found guns 75 %, GoM's Russian attachment spawner. The gun's
+    icon keeps the can (most found guns carry it). Tooltips: "Compatible with VKS Suppressor" on the gun (RULES), the
+    can's own lines in Post-93's Tooltips.lua.
+  - Checked: check_refs (11657), every test (one_gun_pool runs again: `scripts/loot/audit.lua` takes the repo root
+    from its own path), attachment_audit, fit_audit (cans 9.4 in on the RSh-12 as their necks, stock 7.0 in, VKS can
+    1.6), gap_scan on the stock and VKS side renders (no new spots: the stock's are its slots and the open space under
+    the comb).
+- **Release work for 3.35.0** (2026-12-16, user: "prepare this for release"; after the review, nothing played): see
+  TODO "Release work for 3.35.0". Workshop page preview69 (gun_pair: the VKS with can, PSO-1 and bipod down; the
+  RSh-12 with the stock, the compact can, an EXPS3 and a Stub foregrip). Release text: the RSh-12 dated "2000s" (KBP
+  shows no year; the 2014 placard is the earliest dated record found).
 - **Weak still** (the modelling sessions' own lists): the VKS handle's lip crude; RSh-12 textures plain,
   the early housing shows no chambers, the late frame's right side bare, the early rear sight a block. Not built:
   KBP's stock, foregrip and suppressor for the RSh-12 (the foregrip is any GoM one on the bottom rail).

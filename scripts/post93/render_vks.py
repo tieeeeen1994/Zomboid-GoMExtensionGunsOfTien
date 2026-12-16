@@ -94,8 +94,8 @@ def setup():
 def main():
     setup()
     argv = sys.argv[sys.argv.index("--") + 2:]
-    flags = ("fd", "deployed", "fired", "nomag", "quick")
-    fd, deployed, fired, nomag, quick = (f in argv for f in flags)
+    flags = ("fd", "deployed", "fired", "nomag", "quick", "can")
+    fd, deployed, fired, nomag, quick, can = (f in argv for f in flags)
     optic = next((a for a in argv if a not in flags), None)
     pts = json.load(open(os.path.join(HERE, "vks_points.json")))
     g, ex = pts["VKS"], pts["_extras"]
@@ -113,6 +113,10 @@ def main():
                    "127x55Magazine5_VKS")
         place(mag, g["magazine"])
         allp.append(mag)
+    if can:                              # the can comes off since 2026-12-16 (VKS_SUPPRESSOR at `canon`)
+        o = load(fbx, tex, "VKS_SUPPRESSOR")
+        place(o, g["canon"])
+        allp.append(o)
     if optic:
         o = load(GOM + "/models_X/weapons/parts/scopes.fbx", GOM + "/textures/weapons/parts/scopes/%s.png" % optic, optic)
         place(o, g["scope"])
@@ -123,7 +127,7 @@ def main():
         return Vector((0.0, (L0 - L) * k, (H - H0) * k))
 
     state = ("_fd" if fd else "") + ("_deployed" if deployed else "") + ("_fired" if fired else "") + \
-            ("_nomag" if nomag else "") + ("_" + optic if optic else "")
+            ("_nomag" if nomag else "") + ("_can" if can else "") + ("_" + optic if optic else "")
     tag = "vks" + state + "_"
     centre = C(85.0, 75.0)
     length = 1180.0 * k
@@ -140,8 +144,9 @@ def main():
         for name, d in (("st_left", (-1, 0, 0)), ("st_right", (1, 0, 0)), ("st_q_rear_left", (-0.6, 0.65, -0.45)),
                         ("st_top", (0, 0, -1))):
             render(tag + name, d, C(540.0, 75.0), 260.0 * k, 1100, 800)
-        for name, d in (("mz_left", (-1, 0, 0)), ("mz_q_left", (-0.62, -0.5, -0.45)), ("mz_q_right", (0.7, -0.45, -0.5))):
-            render(tag + name, d, C(-420.0, 100.0), 180.0 * k, 1000, 700)
+        for name, d in (("mz_left", (-1, 0, 0)), ("mz_q_left", (-0.62, -0.5, -0.45)), ("mz_q_right", (0.7, -0.45, -0.5)),
+                        ("mz_front", (0.25, -0.95, -0.2))):
+            render(tag + name, d, C(-420.0, 100.0) if can else C(15.0, 95.0), (180.0 if can else 130.0) * k, 1000, 700)
         for name, d in (("rc_left", (-1, 0, 0)), ("rc_right", (1, 0, 0)), ("rc_q_right", (0.6, -0.3, -0.6)),
                         ("rc_q_left", (-0.6, -0.3, -0.6))):
             render(tag + name, d, C(300.0, 115.0), 300.0 * k, 1100, 700)

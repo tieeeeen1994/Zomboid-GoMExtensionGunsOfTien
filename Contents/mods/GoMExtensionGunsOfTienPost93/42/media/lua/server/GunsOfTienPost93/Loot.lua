@@ -505,6 +505,10 @@ local function addSpawners()
     -- the main mod's P90 riser, which fits only the P90 TR, beside the main mod's other cheek pads
     addParts(map["MarzGuns.World_Optics_Magnified_Spawner"], "MarzGuns.World_Optics_Magnified_Spawner",
         { "GunsOfTien.P90_Cheek_Riser" })
+    -- the RSh-12's stock and the VKS's can (2026-12-16) with GoM's Russian attachments (PSO-1, PBS-1, AK mount), one
+    -- more choice there; the VKS's mostly come with their can (VKS.lua)
+    addParts(map["MarzGuns.World_Russian_Attachment_Spawner"], "MarzGuns.World_Russian_Attachment_Spawner",
+        { M .. "RSH12_Stock", M .. "VKS_Suppressor" })
     local okR, replacer = pcall(require, "MarzWeapons/OnCreate/VanillaReplacerTable")
     local attachments = okR and type(replacer) == "table" and replacer.VanillaAttachmentMap
     for _, entry in ipairs(VANILLA_ATTACHMENTS) do

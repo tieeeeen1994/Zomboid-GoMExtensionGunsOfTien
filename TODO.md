@@ -60,17 +60,27 @@ photo-vs-model sheet after any change (the modelling scripts write them: `build_
 `build_vks.py` / `vks_vs_real.py`), then `python -I scripts/post93/gen_post93_guns.py`, `check_refs.py` and
 `fit_audit.py` (Blender) before showing.
 
-- [ ] Not built (say so if asked): KBP's stock and suppressor for the RSh-12; the STs-130 U / PU training rounds.
+- [ ] **Review** (built 2026-12-16, user: "add it then. add the suppressor as well. DO the same for VKS"): the RSh-12's
+      MTs-569 stock and the ASh-12 cans on it (`docs/post93_rsh12_stock.png`), the VKS can made detachable
+      (`docs/post93_vks_can.png`). Open points: the stock's widths and comb lug, its floor pose; the cans' ASh-12
+      numbers on a revolver; the VKS front without its can (a guess); can weight 1.0.
+- [ ] Not built (say so if asked): the STs-130 U / PU training rounds.
 - [ ] Guesses to confirm or replace if a source turns up: VKS widths (but the published 45), bipod lean, bolt travel;
       RSh-12 widths, pins, moon clip size; STs-130 round weight (0.06 = ~85 g).
-- [ ] **Play**: VKS (FAMAS reload with the 5, rack after each shot, bipod, sights fold under an optic, quiet shot,
-      STs-130 loads switch); the RSh-12 (GoM's revolver reload, cylinder swinging out left, moon clip, hammer,
-      PS-12 loads, rails: pistol sights / red dots / PRL-1, foregrips, pistol lasers and lights); the
-      STs-130 case of five opens and packs.
-- [ ] Release work once played and approved: both mod.info, changenotes, README / forum / workshop lines, Workshop
-      previews and loot pages (make_loot_previews.py, render_ad_guns.py).
-- [ ] `tests/one_gun_pool_test.py` cannot run on this PC: `scripts/loot/audit.lua` opens a hard-coded
-      `C:/Users/Chen/...` path; make it relative.
+- [ ] **Play**: VKS (FAMAS reload with the 5, rack after each shot, bipod, sights fold under an optic, quiet shot with
+      the can and loud without, the can on / off with a wrench, STs-130 loads switch); the RSh-12 (GoM's revolver
+      reload, cylinder swinging out left, moon clip, hammer, PS-12 loads, rails: pistol sights / red dots / PRL-1,
+      foregrips, pistol lasers and lights, the stock on and off, the mount and both cans); the STs-130 case of five
+      opens and packs; the stock and the VKS can lying on the floor.
+- [x] Release work for **3.35.0** (2026-12-16, user: "prepare this for release"): both mod.info 3.35.0 (Post-93's
+      description: forty-nine guns, the RSh-12, VKS and STs-130), changenotes.txt 3.35.0 above 3.34.1 (paste both if
+      3.34.1 never went up: this PC's Steam copy is 3.34.0), README / forum lines (the two guns, STs-130, loot),
+      preview69 (new: render_ad_guns.py `vks` / `rsh12`, make_workshop_art.py `preview69`), loot pages 33-37 and
+      attachments preview54 regenerated, suppressor page preview41 (the VKS's can in the .44 / .45 / .50 block, the
+      RSh-12 under the ASh-12's cans; "revolvers take none but the RSh-12"; 126 of 150). Tests 11 of 11, check_refs
+      clean. Not done here: the server's staged copies (no SSH settings on this PC: delete any staged Guns of Tien
+      before the upload), the Steam page (add preview69; replace 33-37, 41, 54).
+- [ ] Commit, then upload 3.35.0 (with 3.34.1 if it never went up).
 
 ## Parked
 
@@ -105,7 +115,7 @@ itself". CLAUDE.md "12.7x55mm for the ASh-12.7"; preview60.
       changenotes.txt ready): add preview60 and replace preview34 / 36 (loot), preview41 (suppressors) and preview54
       (attachments) on the Steam page (it has preview2-59).
 
-### 6b. Mk 14 EBR (Post-93; modelled in five passes and wired 2026-12-10, not played, model awaiting review)
+### 6b. Mk 14 EBR (Post-93; modelled in five passes and wired 2026-12-10; model approved, played)
 
 CLAUDE.md "Mk 14 Mod 0 EBR"; sheets docs/post93_mk14_preview.png and docs/post93_mk14_passes.png.
 
@@ -119,7 +129,7 @@ CLAUDE.md "Mk 14 Mod 0 EBR"; sheets docs/post93_mk14_preview.png and docs/post93
 - [x] Release work (2026-12-10, 3.32.0 with the Saiga-12K): preview63, loot pages 34 / 36, suppressor page 41,
       changenotes, both mod.info. The Steam page: see 6c.
 
-### 6c. Saiga-12K (Post-93; the Mk 14's companion, modelled in five passes and wired 2026-12-10, not played, model awaiting review)
+### 6c. Saiga-12K (Post-93; the Mk 14's companion, modelled in five passes and wired 2026-12-10; model approved, played)
 
 CLAUDE.md "Saiga-12K"; sheets docs/post93_saiga12_preview.png and docs/post93_saiga12_passes.png.
 
@@ -165,7 +175,8 @@ Waiting on the user:
       Hot Brass. The Windows PC has them, so the wiring can be done there.
 
 Then, in this order:
-- [ ] **vz. 26 and vz. 24, after the user's answer**: fix what they name (pass 7 of 2026-12-07 did the hoop, the
+- [x] **vz. 26 and vz. 24 approved as they are** (user, 2026-12-16: "They're approved"): nothing to fix. Kept for
+      the record: fix what they name (pass 7 of 2026-12-07 did the hoop, the
       stock arm, the butt plate and the knurling; left: the arm's fork at the hinge, the plate's pressed rim; the
       vz. 24's stock width and its unseen sides are guesses).
       Rebuild (Windows: `"C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"`, `py -I`): `blender -b --factory-startup -P scripts/build_sa26.py` (add `-- --samples 8` while iterating),
@@ -225,8 +236,6 @@ iron sights ("so far the gun models are approved").
 - [x] **200-round M250 pouch**: no (user, 2026-12-15: "no 200 round mag").
 - [ ] **Release text** (README, forum.txt, both mod.info, changenotes.txt for 3.34.0): the M7 "hits between a
       5.56mm rifle and a 7.62x51mm battle rifle", the sights' line.
-- [ ] Found on the way, not ours: `tests/one_gun_pool_test.py` fails here on a path to the other computer
-      (`C:/Users/Chen/...`) hard-coded in `scripts/loot/audit.lua`.
 
 - [x] Decided (user, 2026-12-14: "For m7 and m250 variants, let's implement the four of them"): **four guns**.
       There is no "M7A1": the shortened M7 is the **XM8 / M8 carbine** (Army designation reported March 2026; 11 in
@@ -246,7 +255,7 @@ iron sights ("so far the gun models are approved").
       and docs/post93_m7_passes.png). **Not played. Models approved by the user 2026-12-14 ("so far the gun models are approved").**
 - [x] M250 and M250A1 modelled (five and three passes) and wired 2026-12-14 (CLAUDE.md "M250 and M250A1"; sheets
       docs/post93_m250_preview.png and docs/post93_m250_passes.png). **Not played. Models approved by the user 2026-12-14, pouches and sights with them.**
-- [ ] **M250 trigger redone again** 2026-12-15 (user: "M250 needs trigger redo indeed"): blade retraced thicker,
+- [x] **M250 trigger approved** (user, 2026-12-16: "m250 trigger good"). Redone again 2026-12-15 (user: "M250 needs trigger redo indeed"): blade retraced thicker,
       the housing arched over the window so the root shows, the whole sheet rendered again; awaiting the user's
       look (docs/post93_m250_preview.png, references/m250/passes/p7_trigger.png). First redo, 2026-12-14
       (user: "redo the trigger of M250s"): traced off the Army photo, both guns

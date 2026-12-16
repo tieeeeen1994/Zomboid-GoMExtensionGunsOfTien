@@ -15,7 +15,9 @@
     - muzzle: its own compact and long cans and brake, each needing the 12.7x55mm Family Muzzle Mounting Device (GoM's
       rule); the gun spawns bare (user: "suppressor is optional"). The cans: GoM's x0.9 damage, no flash, GoM's can
       shot; sound the AS VAL's 22 / 6 for the long can (subsonic heavy round, as the 9A-91's can), 30 / 8 for the
-      compact (a guess: a shorter can a step louder); worn and repaired as the 9A-91's. The brake: a brake's numbers
+      compact (a guess: a shorter can a step louder); worn and repaired as the 9A-91's. On the RSh-12 (2026-12-16,
+      its MountOn lists it too) a little louder, 38 / 10 and 28 / 8 (user: "maybe a little bit louder. just a little
+      bit": gas leaks at the revolver's cylinder gap); The brake: a brake's numbers
       in the main mod's muzzle device table (muzzle_devices.py KINDS / BONUS: Sound Radius -10, Volume -2, no flash,
       Aiming Time -5, automatic spread x0.95);
     - the rails are hidden integrated parts (ASH12_Integrated_Rail_Up / _Down / _Left / _Right), the parents GoM's
@@ -92,10 +94,18 @@ ConditionalModel.Register(ASH12, { rules = { { parts = { Scope = optics }, model
 -------------------------------------------------
 -- Muzzle parts (see the header)
 -------------------------------------------------
-local function can(radius, volume)
+-- the sound a can sets, by the gun it is on (`default` for the ASh-12)
+local function soundOn(stat, values)
+    local reg = SF.Registry[stat]
+    return function(weapon)
+        weapon[reg.set](weapon, values[weapon:getFullType()] or values.default)
+    end
+end
+local RSH12 = M .. "RSH12"
+local function can(radius, volume, rshRadius, rshVolume)
     return {
-        SF.Set("SoundRadius", radius),
-        SF.Set("SoundVolume", volume),
+        soundOn("SoundRadius", { default = radius, [RSH12] = rshRadius }),
+        soundOn("SoundVolume", { default = volume, [RSH12] = rshVolume }),
         SF.Multiply("MaxDamage", 0.9),
         SF.Multiply("MinDamage", 0.9),
         SF.Set("SwingSound", "CapGunRevolverShoot"),
@@ -103,8 +113,8 @@ local function can(radius, volume)
     }
 end
 CSA.RegisterMultipleParts({
-    [CAN] = can(30, 8),
-    [CAN_LONG] = can(22, 6),
+    [CAN] = can(30, 8, 38, 10),
+    [CAN_LONG] = can(22, 6, 28, 8),
     [BRAKE] = {
         SF.Adjust("SoundRadius", -10),
         SF.Adjust("SoundVolume", -2),

@@ -50,6 +50,12 @@ def main():
     made[CLIP] = A.shade(clip, [A.img(os.path.join(TEX, CLIP + ".png"))], dict(cams["pistol_suppressor"]["camera"]),
                          cams["pistol_suppressor"]["light"])
     made[CLIP] = brass(made[CLIP])
+    # the MTs-569 stock (2026-12-16): turned upright (it is exported upside down with the gun) and centred, on the MP7's
+    # gun camera as make_tokmak_art.py draws the APS's holster-stock
+    mp7 = json.load(open(os.path.join(HERE, "mp7_icon_cameras.json")))["gun"]
+    stock = A.load_game(os.path.join(MEDIA, "models_X/weapons/parts/GunsOfTienPost93_RSh12_stock.fbx"), "RSH12_STOCK")
+    made["RSH12_Stock"] = A.shade([(A.attach(stock, {"offset": [0.0, 0.092, -0.042], "rotate": [0.0, 180.0, 0.0]}), 0)],
+                                  [A.img(os.path.join(TEX, "RSh12_Stock.png"))], dict(mp7["camera"]), mp7["light"])
     for n, im in made.items():
         im.save(os.path.join(MEDIA, "textures", "item_GunsOfTienPost93_%s.png" % n))
         print("item_GunsOfTienPost93_%s.png" % n, im.size, im.getbbox())

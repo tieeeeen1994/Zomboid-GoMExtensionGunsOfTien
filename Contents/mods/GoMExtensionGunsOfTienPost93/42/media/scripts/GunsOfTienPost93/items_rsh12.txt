@@ -107,6 +107,10 @@ module GunsOfTienPost93 {
         ModelWeaponPart             = MarzGuns.Stub_Foregrip MarzGuns.Stub_Foregrip foregrip foregrip,
         ModelWeaponPart             = MarzGuns.MKC_Foregrip MarzGuns.MKC_Foregrip foregrip foregrip,
         ModelWeaponPart             = MarzGuns.MK2_Foregrip MarzGuns.MK2_Foregrip foregrip foregrip,
+        ModelWeaponPart             = GunsOfTienPost93.ASH12_Muzzle_Mount_Device GunsOfTienPost93.ASH12_Muzzle_Mount_Device canon canon,
+        ModelWeaponPart             = GunsOfTienPost93.ASH12_Suppressor GunsOfTienPost93.ASH12_Suppressor canon canon,
+        ModelWeaponPart             = GunsOfTienPost93.ASH12_Suppressor_Long GunsOfTienPost93.ASH12_Suppressor_Long canon canon,
+        ModelWeaponPart             = GunsOfTienPost93.RSH12_Stock GunsOfTienPost93.RSH12_Stock stock stock,
     }
 
     item RSH12_Integrated_Rail_Up {
@@ -125,6 +129,19 @@ module GunsOfTienPost93 {
         PartType        = RailDown,
         CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
         CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }
+
+    item RSH12_Stock {
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTienPost93_RSH12_Stock,
+        Weight           = 0.6,
+        WeightModifier   = 0.6,
+        MountOn          = GunsOfTienPost93.RSH12,
+        PartType         = Stock,
+        WorldStaticModel = GunsOfTienPost93.RSH12_Stock,
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }
 
     item 127x55MoonClip5_RSH12 {

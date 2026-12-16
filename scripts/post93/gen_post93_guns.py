@@ -816,7 +816,8 @@ CAN_DURABILITY = {'MP7_Suppressor': (100, 15), 'P90_Suppressor': (100, 15), 'FIV
                   'SCARH_Suppressor': (60, 15), '9A91_Suppressor': (75, 10),      # the 9x39mm can as GoM's PBS-1
                   'ASH12_Suppressor': (60, 10), 'ASH12_Suppressor_Long': (75, 10),  # the ASh-12's: as the 9A-91's,
                                                                                     # the compact one a little less
-                  'SLX68_Suppressor': (60, 15), 'SLX68_Suppressor_Short': (60, 15)}  # the 6.8x51mm cans: the SOCOM762-RC's
+                  'SLX68_Suppressor': (60, 15), 'SLX68_Suppressor_Short': (60, 15),  # the 6.8x51mm cans: the SOCOM762-RC's
+                  'VKS_Suppressor': (75, 10)}                                        # the VKS's: the ASh-12's long can's
 
 def can_durability(part):
     """The durability lines of a suppressor item ("" for any other part)."""
@@ -4587,6 +4588,7 @@ def ash12():
     }}
 """)
     for part, ptype, weight, _ in ASH12_MUZZLE:
+        guns = ';'.join([f'{M}.ASH12'] + [f'{M}.{gun}' for gun in RSH12_GUNS if part in RSH12_MUZZLE])
         items.append(f"""
     item {part} {{{can_durability(part)}
         DisplayCategory  = WeaponPart,
@@ -4594,7 +4596,7 @@ def ash12():
         Icon             = GunsOfTienPost93_{part},
         Weight           = {weight},
         WeightModifier   = {weight},
-        MountOn          = {M}.ASH12,
+        MountOn          = {guns},
         PartType         = {ptype},
         WorldStaticModel = {M}.{part},
         CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
@@ -6364,17 +6366,23 @@ def mini14_drum():
 # scripts/post93/build_vks.py, coverage docs/vks_coverage.md; registries: shared/GunsOfTienPost93/VKS.lua). The FSB's
 # 2002 bullpup bolt-action rifle in 12.7x55mm STs-130 (its own family, gen_post93_ammo.py), registered as our SV-98:
 # its 5-round magazine, the rail on the receiver (a hidden integrated part, the parent of GoM's optics), the bipod in
-# the handguard (two hidden parts drawn with their own models), GoM's bolt swap; the suppressor is part of the body
-# (never seen fired without it). Folding iron sights up with no optic, both folded under any (IronSights.lua: the
-# `_FD` body). Stats: the SV-98's with
-# - the heavy 59-76 g bullet a little harder (Min / Max 1.8 / 2.15, crits x4.5 as the ASh-12's family),
+# the handguard (two hidden parts drawn with their own models), GoM's bolt swap. Folding iron sights up with no optic,
+# both folded under any (IronSights.lua: the `_FD` body). The suppressor comes off since 2026-12-16 (user: "Detachable,
+# may spawn without"; the real can comes off for transport, F1): VKS_Suppressor, its own part at `canon` (no mount
+# device: it slides into the handguard's socket), GoM's can rule (x0.9 damage, no flash, its can shot) and the sound
+# the integral can had. Stats: the SV-98's with
+# - the heavy 59-76 g bullet a little harder: bare 2.0 / 2.4 (the 1.8 / 2.15 it had with the can, / 0.9), crits x4.5
+#   as the ASh-12's family,
 # - subsonic at 290-295 m/s and 600 m against the SV-98's 1000: range 50 (SV-98 62, ASh-12 40),
-# - 6.5 kg with can and scope (ru.wikipedia; SV-98 5.8): Aiming Time 75 (SV-98 70), heavier recoil (RecoilDelay 20),
+# - 6.5 kg with can and scope, 5 kg without either (ru.wikipedia; SV-98 5.8): the gun 5.0, the can 1.0 (a guess:
+#   the rest of the 1.5 is the scope's), Aiming Time 75 (SV-98 70), heavier recoil (RecoilDelay 20),
 # - the bullpup's 450 mm barrel inside a 1125 mm gun, steady on its bipod: Hit 55 (SV-98 57),
-# - quiet: sound_model.py's formula (the PS-12's 30 grains as the ASh-12's, its own barrel, no crack, -17 dB for the
-#   integral can) gives 40 / 11 (GoM's AS VAL 22 / 6, the ASh-12 bare 131 / 37), GoM's AS VAL's suppressed shot;
+# - sound by sound_model.py (the PS-12's 30 grains as the ASh-12's, its own barrel, no crack): bare 131 / 37 with the
+#   ASh-12's shot (JS14Shoot, gain 2.0: the same round's sound), with its can 40 / 11 (-17 dB, the integral can's
+#   number; 34 / 9 tried and dropped, user 2026-12-16: "keep the old one ... it's more accurate"), GoM's can shot;
 # - reload: GoM's FAMAS reload (bullpup, magazine behind the grip, as the ASh-12 and A-91M), racked after each shot.
-VKS = dict(name='VKS Sniper Rifle', mag='127x55Magazine5_VKS', mag_name='VKS 5Rds 12.7x55mm Magazine')
+VKS = dict(name='VKS Sniper Rifle', mag='127x55Magazine5_VKS', mag_name='VKS 5Rds 12.7x55mm Magazine',
+           can='VKS_Suppressor', can_name='VKS Suppressor (VKS)', can_weight=1.0)
 VKS_PARTS = [('VKS_Integrated_Rail_Up', 'RailUp', None, 'VKS Integrated Rail (Up)'),
              ('VKS_Integrated_Bipod_Folded', 'BipodIntegrated', None, 'VKS Integrated Bipod (Folded)'),
              ('VKS_Integrated_Bipod_Deployed', 'BipodIntegrated', 0.7, 'VKS Integrated Bipod (Deployed)')]
@@ -6390,6 +6398,14 @@ def vks():
     out = [f"module {M} {{\n"]
     for model, node in (('VKS', 'VKS_BODY'), ('VKS_FD', 'VKS_BODY_FD')):
         out.append(gun_model(model, 'GunsOfTienPost93_VKS', node, pts, [], texture='VKS'))
+    out.append(f"""
+    model {VKS['can']} {{
+        mesh     = weapons/firearms/GunsOfTienPost93_VKS|VKS_SUPPRESSOR,
+        texture  = {TEX}/VKS,
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+    }}
+""")
     for node in ('BOLT', 'BIPOD_FOLDED', 'BIPOD_DEPLOYED'):
         out.append(f"""
     model VKS_{node} {{
@@ -6414,12 +6430,13 @@ def vks():
              f"{w}MarzGuns.Bolt_Fired {M}.VKS_BOLT bolt_fired bolt_fired,",
              f"{w}{M}.VKS_Integrated_Bipod_Folded {M}.VKS_BIPOD_FOLDED integrated_bipod integrated_bipod,",
              f"{w}{M}.VKS_Integrated_Bipod_Deployed {M}.VKS_BIPOD_DEPLOYED integrated_bipod integrated_bipod,",
-             f"{w}{M}.{VKS['mag']} {M}.{VKS['mag']} magazine magazine,"]
+             f"{w}{M}.{VKS['mag']} {M}.{VKS['mag']} magazine magazine,",
+             f"{w}{M}.{VKS['can']} {M}.{VKS['can']} canon canon,"]
     lines += [f"{w}MarzGuns.{o} MarzGuns.{o} scope scope," for o in OPTICS]
     items = [f"module {M} {{\n", f"""
     item VKS {{
-        MinDamage                    = 1.8,
-        MaxDamage                    = 2.15,
+        MinDamage                    = 2.0,
+        MaxDamage                    = 2.4,
         CriticalChance               = 35.0,
         AimingPerkCritModifier       = 6,
         CritDmgMultiplier            = 4.5,
@@ -6448,7 +6465,7 @@ def vks():
         SubCategory                  = Firearm,
         AttachmentType               = Rifle,
         Tags                         = base:hasmetal;base:firearm,
-        Weight                       = 6.5,
+        Weight                       = 5.0,
         MetalValue                   = 50.0,
         FireMode                     = Single,
         FireModePossibilities        = Single,
@@ -6488,13 +6505,13 @@ def vks():
         InsertAmmoStopSound          = MSR788InsertAmmoStop,
         RackSound                    = MSR788Rack,
         ShellFallSound               = MSR788CartridgeFall,
-        SwingSound                   = CapGunRevolverShoot,
+        SwingSound                   = JS14Shoot,
         UnequipSound                 = MSR788UnEquip,
-        SoundGain                    = 0.8,
-        SoundRadius                  = 40,
-        SoundVolume                  = 11,
+        SoundGain                    = 2.0,
+        SoundRadius                  = 131,
+        SoundVolume                  = 37,
         NPCSoundBoost                = 1.5,
-        MuzzleFlashModelKey          = muzzle_flash_handgun,
+        MuzzleFlashModelKey          = muzzle_flash_hunting_rifle,
         SplatBloodOnNoDeath          = true,
         SplatNumber                  = 3,
         SplatSize                    = 3,
@@ -6520,6 +6537,19 @@ def vks():
         UseDelta         = 1,
         CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
         CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+
+    item {VKS['can']} {{{can_durability(VKS['can'])}
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTienPost93_{VKS['can']},
+        Weight           = {VKS['can_weight']},
+        WeightModifier   = {VKS['can_weight']},
+        MountOn          = {M}.VKS,
+        PartType         = Canon,
+        WorldStaticModel = {M}.{VKS['can']},
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
     }}
 """]
     for part, ptype, weight, _ in VKS_PARTS:
@@ -6548,6 +6578,7 @@ def vks():
     names = json.load(open(path))
     names[f'{M}.VKS'] = VKS['name']
     names[f"{M}.{VKS['mag']}"] = VKS['mag_name']
+    names[f"{M}.{VKS['can']}"] = VKS['can_name']
     for part, _, _, label in VKS_PARTS:
         names[f'{M}.{part}'] = label
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
@@ -6581,6 +6612,16 @@ RSH12_GUNS = {
                          ('RSH12_Integrated_Rail_Down', 'RailDown', 'RSh-12 Integrated Rail (Down)')]),
 }
 RSH12_CLIP = '127x55MoonClip5_RSH12'
+# KBP's placard (2014) lists a stock, a foregrip and a "tactical suppressor" for the early gun; none was ever
+# photographed (user, 2026-12-16: "let's add it then. add the suppressor as well", then picked):
+# - the stock is the MTs-569 carbine's real skeleton stock (the same frame family) in the grip's base, sized to the
+#   placard's 679 mm (build_rsh12.py `--only stock`, its own FBX and texture), fixed; GoM's commonest shoulder stock
+#   numbers (its AKS-74U / AS VAL / G36C deployed: Hit +8, Aiming Time -4), 0.6 kg (a guess: an aluminium skeleton);
+# - the cans are the ASh-12's two (KBP's gun of the same round; the placard's 830 - 679 = 151 mm past the muzzle fits
+#   the compact one: my reading), on its 12.7x55mm mount, at `canon` 4 mm ahead of the crown (build_rsh12.py); on it
+#   a little louder than on the ASh-12, 38 / 10 and 28 / 8 (ASH12.lua; user: "a little bit louder"); no brake.
+RSH12_MUZZLE = ('ASH12_Muzzle_Mount_Device', 'ASH12_Suppressor', 'ASH12_Suppressor_Long')
+RSH12_STOCK = 'RSH12_Stock'
 # GoM's pistol parts (its pistol sights, PRL-1, pistol lasers and lights) are modelled for its upside-down pistols and
 # hang on points with no turn (its S&W 629's `scope` / `scope_large` / `rail_up`: rotate 0); the rifle parts (red dots,
 # foregrips) need the half turn our points carry (-180 0 -180). With the turn the pistol parts stood upside down in
@@ -6621,6 +6662,16 @@ def rsh12():
         cullFace = None,
     }}
 """)
+    # the stock is drawn about the gun's `stock` point (the arm where it leaves the grip), upside down as the gun; lying
+    # on the floor it is centred on its length and laid on its side as the gun's own `world` lays the gun
+    out.append(f"""
+    model {RSH12_STOCK} {{
+        mesh     = weapons/parts/GunsOfTienPost93_RSh12_stock|RSH12_STOCK,
+        texture  = {TEX}/RSh12_Stock,
+        cullFace = None,
+        attachment world {{ offset = -0.0120 0.0920 0.0000, rotate = 0.0000 0.0000 0.0000, }}
+    }}
+""")
     out.append(f"""
     model {RSH12_CLIP} {{
         mesh     = weapons/magazines/GunsOfTienPost93_RSh12_clip|{RSH12_CLIP},
@@ -6646,6 +6697,9 @@ def rsh12():
         lines += pistol_laser_lines()
         lines += [f"{w}MarzGuns.{s} MarzGuns.{s} underbarrel underbarrel," for s in PISTOL_POINTERS]
         lines += [f"{w}MarzGuns.{f} MarzGuns.{f} foregrip foregrip," for f in FOREGRIPS]
+        lines += [f"{w}{M}.{part} {M}.{part} canon canon," for part in RSH12_MUZZLE]
+        if 'stock' in allpts[gun]:
+            lines.append(f"{w}{M}.{RSH12_STOCK} {M}.{RSH12_STOCK} stock stock,")
         if 'rail_left' in allpts[gun]:
             lines += [f"{w}MarzGuns.{o} MarzGuns.{o} laser_right laser_right," for o in LASERS]
             lines += [f"{w}GunsOfTien.LaserBeam_{o.replace('-', '')} GunsOfTien.LaserBeam_{o.replace('-', '')} "
@@ -6747,6 +6801,20 @@ def rsh12():
     }}
 """)
     items.append(f"""
+    item {RSH12_STOCK} {{
+        DisplayCategory  = WeaponPart,
+        ItemType         = base:weaponpart,
+        Icon             = GunsOfTienPost93_{RSH12_STOCK},
+        Weight           = 0.6,
+        WeightModifier   = 0.6,
+        MountOn          = {';'.join(M + '.' + g for g in RSH12_GUNS)},
+        PartType         = Stock,
+        WorldStaticModel = {M}.{RSH12_STOCK},
+        CanAttach        = MarzGuns_AttachAndDetach.requiredTools,
+        CanDetach        = MarzGuns_AttachAndDetach.requiredTools,
+    }}
+""")
+    items.append(f"""
     item {RSH12_CLIP} {{
         AmmoType         = gunsoftienpost93:bullet_127x55,
         CanStack         = false,
@@ -6781,6 +6849,7 @@ def rsh12():
         for part, _, label in g['rails']:
             names[f'{M}.{part}'] = label
     names[f'{M}.{RSH12_CLIP}'] = '5Rds 12.7x55mm Moon Clip'          # GoM's "6Rds .38 Special/.357 Magnum Speedloader"
+    names[f'{M}.{RSH12_STOCK}'] = 'RSh-12 Skeleton Stock'
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 

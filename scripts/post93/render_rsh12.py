@@ -108,7 +108,8 @@ def main():
     tex = os.path.join(TEX, ("RSh12M" if gun == "RSH12M" else "RSh12") + ".png")
     fbx = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTienPost93_%s.fbx" % ("RSh12M" if gun == "RSH12M" else "RSh12"))
     opened, cocked = "open" in argv, "cocked" in argv
-    optic = next((a for a in argv if a not in ("early", "late", "open", "cocked", "quick", "clip")), None)
+    extras = ("stock", "can", "canlong", "mount")
+    optic = next((a for a in argv if a not in ("early", "late", "open", "cocked", "quick", "clip") + extras), None)
     quick = "quick" in argv
     g = pts[gun]
     L0, H0 = pts["_extras"]["origins_mm"][gun]
@@ -121,11 +122,32 @@ def main():
         place(o, g["scope"])
         allp.append(o)
 
+    # the MTs-569 stock and the ASh-12's mount and cans (user, 2026-12-16)
+    parts = os.path.join(MEDIA, "models_X/weapons/parts")
+    if "stock" in argv:
+        o = load(os.path.join(parts, "GunsOfTienPost93_RSh12_stock.fbx"), os.path.join(TEX, "RSh12_Stock.png"),
+                 "RSH12_STOCK")
+        place(o, g["stock"])
+        allp.append(o)
+    for flag, node in (("mount", "ASH12_Muzzle_Mount_Device"), ("can", "ASH12_Suppressor"),
+                       ("canlong", "ASH12_Suppressor_Long")):
+        if flag in argv or (flag == "mount" and ("can" in argv or "canlong" in argv)):
+            o = load(os.path.join(parts, "GunsOfTienPost93_ASH12_parts.fbx"), os.path.join(TEX, "ASH12_parts.png"), node)
+            place(o, g["canon"])
+            allp.append(o)
+
     def C(L, H):
         return Vector((0.0, (L0 - L) * k, (H - H0) * k))
 
     tag = gun.lower() + ("_open" if opened else "") + ("_cocked" if cocked else "") + ("_" + optic if optic else "") + "_"
+    tag += "".join(f + "_" for f in extras if f in argv)
     centre, length = C(170.0, 70.0), 400.0 * k
+    if "stock" in argv or "canlong" in argv:
+        lo = -480.0 if "canlong" in argv else (-280.0 if "can" in argv else -20.0)
+        hi = 690.0 if "stock" in argv else 370.0
+        centre, length = C((lo + hi) / 2, 70.0), (hi - lo) * k
+    elif "can" in argv:
+        centre, length = C(80.0, 80.0), 500.0 * k
     views = (("left", (-1, 0, 0)), ("right", (1, 0, 0)), ("q_left", (-0.62, -0.5, -0.45)),
              ("q_right", (0.7, -0.45, -0.5)), ("q_front", (0.55, 0.75, -0.35)), ("q_rear_left", (-0.6, 0.65, -0.45)),
              ("top", (0, 0, -1)), ("bottom", (0, 0, 1)))

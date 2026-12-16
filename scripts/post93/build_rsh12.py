@@ -73,6 +73,7 @@ MEDIA = os.path.join(kit.ROOT, "Contents/mods/GoMExtensionGunsOfTienPost93/42/me
 TEX_DIR = os.path.join(MEDIA, "textures/weapons/GunsOfTienPost93")
 FBX_DIR = os.path.join(MEDIA, "models_X/weapons/firearms")
 FBX_CLIP = os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_RSh12_clip.fbx")
+FBX_STOCK = os.path.join(MEDIA, "models_X/weapons/parts/GunsOfTienPost93_RSh12_stock.fbx")
 POINTS_JSON = os.path.join(HERE, "rsh12_points.json")
 
 K = 0.000603
@@ -630,6 +631,16 @@ def paint(maps, kind, v):
         brushed = 0.92 + 0.16 * kit.vnoise(p * np.array([4.0, 0.2, 4.0]), 1.0, 7)
         sel = st & (np.abs(n[..., 1]) < 0.5)
         col[sel] *= brushed[sel][:, None]
+    if kind == "stock":
+        rub = mat == MATS.index("grip")
+        for ha, hb in ((33.0, 43.0), (55.0, 67.0), (77.0, 91.0), (113.0, 121.0)):   # the butt plate's side recesses
+            La, Ha = _sh(289.6, ha)
+            Lb, Hb = _sh(294.5, hb)
+            col[rub & side & kit.rounded_rect(L, H, La, Lb, Ha, Hb, 2.4)] = 14
+        Lk, Hk = _sh(221.0, 94.0)                                                        # the knob's knurl
+        rim = (mat == MATS.index("black")) & (np.abs(n[..., 0]) < 0.5)
+        col[rim & (np.mod(np.degrees(np.arctan2(H - Hk, L - Lk)), 15.0) < 6.0)] *= 0.5
+        col[(mat == MATS.index("dark")) & (kit.vnoise(p, 0.9, 6) > 0.62)] *= 0.92       # anodizing's mottle
     if kind == "clip":
         pass
     col = common(maps, col)
@@ -660,6 +671,63 @@ def weighted_normals(objects):
             bpy.ops.object.modifier_apply(modifier=mod.name)
 
 
+# ================================================================================================ the stock
+# User, 2026-12-16: KBP's own stock (on its 2014 placard: 462 folded, 679 open) was never photographed, so the gun takes
+# the real skeleton stock of the MTs-569 carbine (the same frame family; it slides into the grip's base, as the early
+# gun's slotted grip plate allows), fixed, sized so the gun reaches the placard's 679 mm open. Measured on
+# references/rsh12/search/mts_569_carbine/02.jpg (the carbine's right side, flat, 1200 px) at 1.350 px a mm from the
+# handguard's side rail (13.50 px a pitch, zero-padded FFT of the crossbars): stock frame (s, h) mm, s back from where
+# the arm leaves the grip's rear edge (photo x 430), h up from the arm's bottom row (photo y 322); read on 6x crops with
+# a 5 mm grid (references/rsh12/grids/stock_g_arm / _mid / _rear.png). The real stock reaches 298.5 mm behind
+# the grip (the butt plate's rear); the RSh-12 needs 327 (679 - its 352): the arm's straight run is 28.5 mm longer
+# (STRETCH), the frame, comb and plate keep the photo's sizes. Guesses, named: every width (no top or rear photo: arm 22, frame
+# 18, comb 36, plate 40 mm), the arm's length inside the grip (22 mm), the comb's lug.
+STOCK_O = (352.0, -13.0)                # the arm's bottom where it leaves the grip's rear edge (1.5 over its base)
+STRETCH = 28.5
+
+
+def _sh(s, h):
+    """MTs-569 stock (s, h) -> the early gun's (L, H), the arm's straight run lengthened by STRETCH."""
+    return (STOCK_O[0] + s + (STRETCH if s >= 36.0 else 0.0), STOCK_O[1] + h - 1.0)
+
+
+def _sl(pts):
+    return [_sh(s, h) for s, h in pts]
+
+
+def build_stock():
+    b = kit.Builder()
+    # the plate: the arm (from inside the grip), its bend, the lower bar, the diagonal strut, the top bar, the inner and
+    # rear posts; the two windows and the lower bar's four slots go through
+    frame = [(-22.0, 1.0), (37.0, 1.0), (75.0, 17.5), (279.0, 17.5), (280.5, 14.0), (280.5, 104.0), (167.0, 104.0),
+             (116.5, 56.0), (116.5, 42.0), (112.0, 36.5), (81.0, 36.5), (40.0, 17.0), (-22.0, 17.0)]
+    big = [(131.5, 37.5), (131.5, 59.0), (166.5, 93.0), (200.0, 93.0), (200.0, 37.5)]
+    rear = [(217.5, 37.5), (217.5, 92.6), (254.0, 92.6), (254.0, 37.5)]
+    slots = [oval(a, c, 26.0, 3.5) for a, c in ((83.0, 110.5), (124.0, 148.0), (160.0, 187.0), (196.4, 224.6))]
+    holes = [_sl(fillet(big, 3.0)), _sl(fillet(rear, 3.0))] + [_sl(sl) for sl in slots]
+    slab(b, _sl(fillet(frame, 3.0, skip=(0, 12))), holes, half=9.0, bevel=1.6, res=2, mat="dark")
+    # the arm is wider than the plate (the photo from behind the grip: about two thirds of the grip's width)
+    slab(b, _sl([(-22.0, 1.0), (37.0, 1.0), (75.0, 17.5), (90.0, 17.5), (90.0, 30.0), (81.0, 36.0), (40.0, 17.0),
+                 (-22.0, 17.0)]), half=11.0, bevel=1.6, res=2, mat="dark")
+    # the butt plate (rubber, a hole a side for its screws read as four recesses) and the comb on two posts
+    slab(b, _sl(fillet([(278.0, 12.7), (278.0, 126.3), (298.5, 126.3), (298.5, 12.7)], 7.0)), half=20.0, bevel=4.0,
+         res=3, mat="grip")
+    slab(b, _sl(fillet([(146.0, 126.0), (146.0, 134.0), (152.0, 140.0), (279.0, 140.0), (279.0, 126.0)], 4.0,
+                       skip=(4,))), half=18.0, bevel=3.0, res=3, mat="grip")
+    slab(b, _sl([(205.0, 117.0), (205.0, 127.0), (233.0, 127.0), (233.0, 117.0)]), half=8.0, bevel=1.0, res=1,
+         mat="dark")
+    for s in (191.0, 266.0):            # the comb's posts, from inside the top bar into the comb
+        L, Ha = _sh(s, 101.0)
+        Hb = _sh(s, 128.0)[1]
+        b.lathe("z", G(L, 0.0), [(Ha, 0.0), (Ha, 2.6), (Hb, 2.6), (Hb, 0.0)], seg=12, mat="steel")
+    # the comb's locking knob (knurled, on the right) and the stud behind the rear window (right)
+    for (s, h), r, a, c, mat in (((221.0, 94.0), 12.5, 9.0, 17.0, "black"), ((255.0, 65.0), 7.0, 9.0, 16.5, "steel")):
+        L, H = _sh(s, h)
+        disc_x(b, L, H, r, -a + 1.0, -c, seg=24 if r > 10 else 16, mat=mat)
+    ob = b.to_object("RSH12_STOCK")
+    return ob
+
+
 # ================================================================================================ points
 def g(L, H, x=0.0):
     y, z = P(L, H)
@@ -682,7 +750,11 @@ def gun_points(v):
     bz = (bottom - H0) * K
     pts = {
         "muzzle": {"offset": g(0.0, BORE), "rotate": [-90.0, 0.0, -180.0]},
-        "canon": {"offset": g(0.0, BORE), "rotate": ZERO},
+        # the ASh-12's mount and cans (user, 2026-12-16): 4 mm ahead of the crown (9 of the shroud's face), so the
+        # compact can's shoulder cone (9 mm deep, built for the ASh-12's wide handguard) stands clear of the narrow
+        # shroud instead of poking out of its sides; the long can's flat rear then leaves 8 mm of the mount's
+        # collar showing, as a can on a thread adapter
+        "canon": {"offset": g(-4.0 if early else 0.0, BORE), "rotate": ZERO},
         "rail_up": {"offset": [0.0, round((L0 - oL) * K, 4), round(tz - 0.0055, 4)]},
         "scope": {"offset": [0.0, round((L0 - oL) * K, 4), round(tz - 0.0032, 4)]},
         "scope_large": {"offset": [0.0, round((L0 - oL) * K, 4), round(tz - 0.0044, 4)]},
@@ -700,8 +772,12 @@ def gun_points(v):
         pts["rail_right"] = {"offset": [round(-(side * K - 0.0055), 4), ry, rz]}
         pts["light_left"] = {"offset": [round(side * K - 0.0055 + 0.0062, 4), ry, rz]}
         pts["laser_right"] = {"offset": [round(-(side * K - 0.0055 + 0.0073), 4), ry, round(rz - 0.0008, 4)]}
+    if early:                            # the MTs-569 stock (RSH12_STOCK is drawn about this point, turned with the gun)
+        pts["stock"] = {"offset": g(*STOCK_O)}
     pts = {k: kit.turned(p_, part=k not in ("cylinder", "hammer")) for k, p_ in pts.items()}
-    for k in ("cylinder", "hammer", "canon"):
+    for k in ("cylinder", "hammer", "canon", "stock"):
+        if k not in pts:
+            continue
         pts[k]["rotate"] = ZERO
     pts["world"] = {"offset": [round(-0.009 * K / K_OLD, 4), round(0.062 * K / K_OLD, 4), 0.0], "rotate": ZERO}
     return pts
@@ -772,6 +848,15 @@ def main():
         bounds.update(build_gun(E, early_body, early_cylinder, early_hammer, E_HAMMER_PIVOT, 28.0))
     if only == "late":      # dropped (user, 2026-12-15): built only when asked, never shipped
         bounds.update(build_gun(M, late_body, late_cylinder, late_hammer, M_HAMMER_PIVOT, 42.0))
+    if only in ("", "stock"):
+        set_origin(*STOCK_O)
+        stock = build_stock()
+        weighted_normals([stock])
+        kit.unwrap([stock], 0.006)
+        texture([stock], ["stock"], 512, os.path.join(TEX_DIR, "RSh12_Stock.png"), E)
+        stock.data.transform(Matrix.Diagonal((-1.0, 1.0, -1.0, 1.0)))     # upside down, as the gun
+        bounds[stock.name] = kit.bounds_of(stock)
+        kit.export([stock], FBX_STOCK)
     if only in ("", "clip"):
         set_origin(0.0, 0.0)
         clip = build_clip()

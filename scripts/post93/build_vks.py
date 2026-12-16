@@ -5,11 +5,12 @@ Tien's Post-93 add-on (Blender 5.2, headless).
     scripts/post93/vks_run.sh PASS_NAME [render_vks.py flags]      (build + review renders)
 
 Writes (M = Contents/mods/GoMExtensionGunsOfTienPost93/42/media):
-    M/models_X/weapons/firearms/GunsOfTienPost93_VKS.fbx   VKS_BODY (integral suppressor fitted, iron sights UP),
+    M/models_X/weapons/firearms/GunsOfTienPost93_VKS.fbx   VKS_BODY (no can: it comes off, iron sights UP),
                                                            VKS_BODY_FD (both sights folded: every optic),
                                                            VKS_BOLT (the charging handle on the right side's top edge),
                                                            VKS_BIPOD_FOLDED (in the forend's channel),
-                                                           VKS_BIPOD_DEPLOYED (column down, legs spread)
+                                                           VKS_BIPOD_DEPLOYED (column down, legs spread),
+                                                           VKS_SUPPRESSOR (the can, about `canon`)
     M/models_X/weapons/magazines/GunsOfTienPost93_VKS_magazines.fbx   127x55Magazine5_VKS (5 rounds)
     M/textures/weapons/GunsOfTienPost93/VKS.png (1024)
     scripts/post93/vks_points.json                         attachment points (game space)
@@ -262,10 +263,14 @@ def build_receiver():
 def build_body():
     b = kit.Builder()
     sights = {}
-    # the barrel inside the handguard (seen through its slots), the takedown pin's heads on the handguard's rear
-    lathe_y(b, BORE, [(-3.0, 0.0), (-3.0, 11.0), (190.0, 11.0), (190.0, 0.0)], seg=18, mat="dark")
-    # pass 6: the can's neck into the handguard (F1: 26 mm across) closes the slit under the handguard's rounded front
-    lathe_y(b, BORE, [(-2.0, 0.0), (-2.0, 23.0), (12.0, 23.0), (12.0, 0.0)], seg=24, mat="can")
+    # the barrel inside the handguard (seen through its slots), its crown at the floor of the can's socket; the
+    # takedown pin's heads on the handguard's rear
+    lathe_y(b, BORE, [(7.5, 0.0), (7.5, 11.0), (190.0, 11.0), (190.0, 0.0)], seg=18, mat="dark")
+    # the handguard's front wall (pass 6 closed the slit under its rounded front with the can's neck): since the can
+    # comes off (user, 2026-12-16), a plate 0.6 mm proud with the socket the can's 26 mm neck goes into (F1: the neck
+    # 62 mm long, 26 across), 8 mm deep down to the crown. The face is a guess: no photo shows the gun without its can
+    lathe_y(b, BORE, [(12.0, 0.0), (12.0, 23.0), (-0.6, 23.0), (-0.6, 14.0), (8.0, 14.0), (8.0, 0.0)], seg=24,
+            mat="black")
     for side in (1, -1):
         disc_x(b, 150.0, 95.0, 7.5, side * (WR - 1.0), side * (WR + 1.8), seg=20, mat="black")
         disc_x(b, 150.0, 95.0, 4.0, side * (WR + 1.0), side * (WR + 2.4), seg=14, mat="cover")
@@ -309,9 +314,6 @@ def build_body():
     kit.picatinny(b, *sorted((P(343.0, 0)[0], P(163.0, 0)[0])),
                   lambda u, h, y: Vector((u, y, RAIL_FACE - H0 + h)), base_w=19.0, base_h=1.0, tooth_w=21.0,
                   tooth_h=1.8, pitch=13.6, tooth_len=8.6, mat="black")
-    # the can: its body from the handguard's face (its neck runs inside), the front ring and the recessed end cap
-    lathe_y(b, BORE, [(2.0, 0.0), (2.0, CAN_R - 1.0), (0.0, CAN_R), (-CAN_L + 9.0, CAN_R), (-CAN_L + 8.0, CAN_R - 1.4),
-                      (-CAN_L + 1.5, CAN_R - 1.4), (-CAN_L, CAN_R - 3.0), (-CAN_L, 0.0)], seg=40, mat="can")
     slab(b, LUG, half=11.0, bevel=1.5, res=1, mat="black")
     # the rear sight, standing (F1)
     slab(b, REAR_BASE, half=8.0, bevel=0.8, res=0, mat="black")
@@ -344,6 +346,23 @@ def build_body():
     sights["front"] = {"hinge": FRONT_HINGE, "L": (hL - 6.0, hL + 18.0), "above": 134.8}
     ob = b.to_object("VKS_BODY")
     return sg.join(ob, [build_handguard(), build_receiver()]), sights
+
+
+def build_can():
+    """VKS_SUPPRESSOR (user, 2026-12-16: the can comes off, "Detachable, may spawn without"): the approved can as it
+    was in VKS_BODY, its body from 2 mm inside the handguard's face to its front ring and recessed end cap, plus its
+    real neck (F1: 62 mm long, 26 mm across, a step at its middle) that goes into the handguard's socket, hidden when
+    fitted. Drawn about the gun's `canon` (the handguard's face on the bore), +Y forward."""
+    b = kit.Builder()
+    lathe_y(b, BORE, [(62.0, 0.0), (62.0, 12.4), (61.0, 13.4), (32.0, 13.4), (31.0, 12.9), (2.0, 12.9), (2.0, CAN_R - 1.0),
+                      (0.0, CAN_R), (-CAN_L + 9.0, CAN_R), (-CAN_L + 8.0, CAN_R - 1.4), (-CAN_L + 1.5, CAN_R - 1.4),
+                      (-CAN_L, CAN_R - 3.0), (-CAN_L, 0.0)], seg=40, mat="can")
+    ob = b.to_object("VKS_SUPPRESSOR")
+    oy, oz = P(0.0, BORE)
+    for v in ob.data.vertices:
+        v.co.y -= oy * K
+        v.co.z += oz * K            # mesh data z is game -z (the magazine's shift)
+    return ob
 
 
 def fold_states(body, sights):
@@ -508,6 +527,8 @@ def paint(maps, kind):
     x, L, H = p[..., 0], L0 - p[..., 1], p[..., 2] + H0
     if kind == "mag":
         L, H = L + (MAG_O[0] - L0), H + (MAG_O[1] - H0)
+    if kind == "can":                    # drawn about `canon` (build_can)
+        L, H = L - L0, H + (BORE - H0)
     side = np.abs(n[..., 0]) > 0.6
     right = side & (n[..., 0] < 0)
     left = side & (n[..., 0] > 0)
@@ -522,11 +543,19 @@ def paint(maps, kind):
         cv = mat == MATS.index("cover")
         for sL, sH, _ in SCREWS:
             col[cv & side & (np.abs(L - sL) < 2.4) & (np.abs(H - sH) < 0.45)] = 20
+        # the socket and the crown's bore (the can off)
+        # (the handguard's own front wall closes it 1.2 mm in: painted as the socket's dark depth, the crown's bore)
+        sock = (n[..., 1] > 0.6) & (L > 0.0) & (L < 9.0)
+        col[sock & (np.hypot(x, H - BORE) < 14.0)] = 14
+        col[sock & (np.abs(np.hypot(x, H - BORE) - 11.0) < 0.8)] = 30
+        col[sock & (np.hypot(x, H - BORE) < 6.5)] = 4
+    if kind == "can":
         # the bore of the can, its skin
         cn = mat == MATS.index("can")
         col[cn & (n[..., 1] > 0.6) & (np.hypot(x, H - BORE) < 8.0)] = 8
         sk = cn & (np.abs(n[..., 1]) < 0.4)
         col[sk] *= (0.94 + 0.08 * kit.vnoise(p, 3.0, 7))[sk][:, None]
+    if kind == "body":
         ap = APERTURE
         col[blk & (np.abs(n[..., 1]) > 0.6) & (np.abs(L - ap[0]) < 6.0) & (np.hypot(x, H - ap[1]) < 2.0)] = 150
         col[blk & (np.abs(n[..., 1]) > 0.6) & (np.abs(L - ap[0]) < 6.0) & (np.hypot(x, H - ap[1]) < 1.3)] = 6
@@ -591,7 +620,8 @@ ZERO = [0.0, 0.0, 0.0]
 
 def points(bounds):
     out = {"VKS": {
-        "muzzle": {"offset": gp(-CAN_L, BORE), "rotate": [-90.0, 0.0, -180.0]},
+        "muzzle": {"offset": gp(-0.6, BORE), "rotate": [-90.0, 0.0, -180.0]},
+        "canon": {"offset": gp(0.0, BORE), "rotate": ZERO},
         "magazine": {"offset": gp(*MAG_O), "rotate": ZERO},
         "bolt_fired": {"offset": [0.0, round(-BOLT_TRAVEL * K, 4), 0.0], "rotate": ZERO},
         # GoM's optics on the top rail over the receiver: 4.5 mm over the slot floors (the Mk 14's rule)
@@ -606,7 +636,8 @@ def points(bounds):
         "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the "
                  "pistol grip (photo L %.0f, H %.0f)" % (L0, H0),
         "magazine": "127x55Magazine5_VKS, origin at the top of its front edge, inside the well",
-        "muzzle": "the integral can's front face (part of VKS_BODY); the gun takes no muzzle device",
+        "muzzle": "the handguard's front plate (the can off)",
+        "canon": "the handguard's face on the bore: VKS_SUPPRESSOR is drawn about it (its front %.1f mm ahead)" % CAN_L,
         "bolt_fired": "VKS_BOLT (the charging handle) back %.0f mm (a guess)" % BOLT_TRAVEL,
         "bipod": "VKS_BIPOD_FOLDED / VKS_BIPOD_DEPLOYED are modelled in place (zero offsets): show one of them",
         "sights": "VKS_BODY has both iron sights up; VKS_BODY_FD both folded (every optic: the sight line is the rail's)",
@@ -631,10 +662,11 @@ def main():
     scene.world.color = (0, 0, 0)
     os.makedirs(TEX_DIR, exist_ok=True)
     body, sights = build_body()
-    parts = [body, build_bolt(), build_bipod(False), build_bipod(True), build_magazine()]
+    can = build_can()
+    parts = [body, build_bolt(), build_bipod(False), build_bipod(True), can, build_magazine()]
     weighted_normals(parts)
     kit.unwrap(parts, 0.003)
-    texture(parts, ["body", "bolt", "bipod", "bipod", "mag"], 1024, os.path.join(TEX_DIR, "VKS.png"))
+    texture(parts, ["body", "bolt", "bipod", "bipod", "can", "mag"], 1024, os.path.join(TEX_DIR, "VKS.png"))
     bounds = {o.name: kit.bounds_of(o) for o in parts}
     mag = parts.pop()
     fd = fold_states(parts[0], sights)

@@ -5,7 +5,7 @@ module GunsOfTienPost93 {
         texture  = weapons/GunsOfTienPost93/RSh12,
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.1830 0.0048, rotate = -90.0000 0.0000 -180.0000, }
-        attachment canon { offset = 0.0000 0.1830 0.0048, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1854 0.0048, rotate = 0.0000 0.0000 0.0000, }
         attachment rail_up { offset = 0.0000 0.1107 -0.0138, rotate = -180.0000 0.0000 -180.0000, }
         attachment scope { offset = 0.0000 0.1107 -0.0161, rotate = -180.0000 0.0000 -180.0000, }
         attachment scope_large { offset = 0.0000 0.1107 -0.0083, rotate = 0.0000 0.0000 0.0000, }
@@ -14,6 +14,7 @@ module GunsOfTienPost93 {
         attachment underbarrel { offset = 0.0000 0.1468 0.0160, rotate = 0.0000 0.0000 0.0000, }
         attachment cylinder { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment hammer { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock { offset = 0.0000 -0.0292 0.0730, rotate = 0.0000 0.0000 0.0000, }
         attachment world { offset = -0.0075 0.0519 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment scope_pistol { offset = 0.0000 0.1107 -0.0083, rotate = 0.0000 0.0000 0.0000, }
     }
@@ -46,6 +47,13 @@ module GunsOfTienPost93 {
         mesh     = weapons/firearms/GunsOfTienPost93_RSh12|RSH12_HAMMER_FIRED,
         texture  = weapons/GunsOfTienPost93/RSh12,
         cullFace = None,
+    }
+
+    model RSH12_Stock {
+        mesh     = weapons/parts/GunsOfTienPost93_RSh12_stock|RSH12_STOCK,
+        texture  = weapons/GunsOfTienPost93/RSh12_Stock,
+        cullFace = None,
+        attachment world { offset = -0.0120 0.0920 0.0000, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model 127x55MoonClip5_RSH12 {

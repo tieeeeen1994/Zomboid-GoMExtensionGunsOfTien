@@ -65,7 +65,6 @@ GunLines.INTEGRATED = {
     ["GunsOfTien.SR25"] = { "3.5-10x scope" },
     ["GunsOfTienPost93.GROZA4"] = { "suppressor" },
     ["GunsOfTienPost93.SV99"] = { "suppressor" },
-    ["GunsOfTienPost93.VKS"] = { "suppressor" },
     ["MarzGuns.ASVAL"] = { "suppressor" },
     ["MarzGuns.MP5SD"] = { "suppressor" },
 }
@@ -92,8 +91,10 @@ GunLines.RULES = {
     ["MarzGuns.PYTHON"] = { "Compatible with 6-round speedloader" },
     ["MarzGuns.RHINO"] = { "Compatible with 6-round speedloader" },
     ["MarzGuns.MOSIN"] = { "Compatible with 5-round stripper clip" },
-    -- Post-93's RSh-12 (its RSh12.lua): our moon clip on Gunworks' speedloader
-    ["GunsOfTienPost93.RSH12"] = { "Compatible with 5-round moon clip" },
+    -- Post-93's RSh-12 (its RSh12.lua): our moon clip on Gunworks' speedloader, the MTs-569 stock
+    ["GunsOfTienPost93.RSH12"] = { "Compatible with 5-round moon clip", "Can attach a stock" },
+    -- Post-93's VKS (its VKS.lua): its own can, no mount device (so no "Compatible Muzzle Device" line)
+    ["GunsOfTienPost93.VKS"] = { "Compatible with VKS Suppressor" },
 }
 
 local MODULES = { MarzGuns = true, GunsOfTien = true, GunsOfTienPost93 = true }

@@ -44,6 +44,13 @@ Side: R = the gun's right side (a photo with the muzzle on the RIGHT), L = left 
 | Sling loops (butt's foot, both sides) | - | - | T1 | - | T1, position estimated |
 | Safety lever + red / white dots (left) | R1, K1 | - | - | R1 | R1 |
 
+## The can off (2026-12-16)
+
+The can comes off (F1: can and upper apart). Its neck (F1: 62 mm long, 26 mm across, a step midway) goes into the
+handguard. No photo shows the assembled gun without its can (sweeps `вкс_выхлоп_без_глушителя`,
+`всск_выхлоп_глушитель_снят`, `vks_vykhlop_suppressor_removed`: field strips, an airsoft replica, CGI): the front plate
+with its socket is a guess.
+
 ## Gaps (named guesses)
 
 - No straight top view: every width (receiver, cover, handguard and lower 45 mm = the published width; grip 30,

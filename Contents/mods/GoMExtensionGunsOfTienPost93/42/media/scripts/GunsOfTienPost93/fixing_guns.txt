@@ -98,4 +98,10 @@ module Base {
         Fixer   = GunsOfTienPost93.SLX68_Suppressor_Short; MetalWelding=2,
     }
 
+    fixing Fix VKS_Suppressor {
+        Require = GunsOfTienPost93.VKS_Suppressor,
+        Fixer   = MarzGuns.RepairPack; Aiming=5,
+        Fixer   = GunsOfTienPost93.VKS_Suppressor; MetalWelding=2,
+    }
+
 }

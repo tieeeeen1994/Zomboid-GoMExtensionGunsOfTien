@@ -1660,6 +1660,19 @@ def preview42(path, W=1024):
              gap=14)
 
 
+def preview69(path, W=1024):
+    """Post-93's VKS and RSh-12 (2026-12-16), as gun_pair: the VKS with its can, a PSO-1 and the bipod down ("vks");
+    the RSh-12 with the MTs-569 stock, the ASh-12's compact can, an EXPS3 and a foregrip ("rsh12")."""
+    post = lambda n: os.path.join(POST, "item_GunsOfTienPost93_%s.png" % n)
+    gun_pair(path, (("vks", "VKS", "12.7X55MM STS-130  ·  BOLT-ACTION  ·  SUPPRESSED"),
+                    ("rsh12", "RSH-12", "12.7X55MM  ·  5-SHOT REVOLVER")),
+             [post("VKS"), post("127x55Magazine5_VKS"), post("VKS_Suppressor"), post("127x55STs_Box_STs130"),
+              post("RSH12"), post("127x55MoonClip5_RSH12"), post("RSH12_Stock"), post("ASH12_Suppressor")],
+             "THE VKS'S 5 AND CAN  ·  THE RSH-12'S MOON CLIP, STOCK AND THE ASH-12'S CANS",
+             ("VKS: QUIET WITH ITS CAN, LOUD WITHOUT  ·  FOLDING BIPOD  ·  OPTICS",
+              "RSH-12: RED DOTS, PISTOL SIGHTS, FOREGRIPS, LIGHTS AND LASERS"), W, bottom=384, slot_y=398, gap=14)
+
+
 def four_guns(path, guns, slots, slot_label, lines, W=1024):
     """Four guns two by two at one scale, each under its name and figures (gun_pair's look), then a slot row of
     Post-93 icons and what plays. guns: (render name, label, figures); slots: icon names; lines: (y, text)."""
@@ -2503,6 +2516,8 @@ if __name__ == "__main__":
         preview64(os.path.join(ROOT, "preview64.png"))   # Post-93's Saiga-12K (2026-12-10)
     if want("preview68"):
         preview68(os.path.join(ROOT, "preview68.png"))   # Post-93's M7, M8, M250 and M250A1 (2026-12-15)
+    if want("preview69"):
+        preview69(os.path.join(ROOT, "preview69.png"))   # Post-93's VKS and RSh-12 (2026-12-16)
     if want("preview67"):
         preview67(os.path.join(ROOT, "preview67.png"))   # the cartridge holder and the nylon rest (2026-12-13)
     if want("preview66"):

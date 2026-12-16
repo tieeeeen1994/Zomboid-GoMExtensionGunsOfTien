@@ -497,6 +497,27 @@ GUNS = {
                   os.path.join(TEX, "ASH12_parts.png"), "canon")
                  for n in ("ASH12_Muzzle_Mount_Device", "ASH12_Suppressor")],
               "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    # 2026-12-16 (preview69): Post-93's VKS with its can, bipod deployed, its 5 and GoM's PSO-1 (both iron sights folded
+    # under it, the `_FD` body); the RSh-12 with the MTs-569 stock, the ASh-12's compact can on the 12.7x55 mount, GoM's
+    # EXPS3 and Stub foregrip (modelled upside down as GoM's pistols: `upright`), one scale for both (the rifles')
+    "vks": {"points": "post93/vks_points.json", "points_key": "VKS",
+            "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_VKS.fbx"), n, os.path.join(TEX, "VKS.png"), p)
+                          for n, p in (("VKS_BODY_FD", None), ("VKS_BOLT", None), ("VKS_BIPOD_DEPLOYED", None),
+                                       ("VKS_SUPPRESSOR", "canon"))]
+            + [(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_VKS_magazines.fbx"),
+                "127x55Magazine5_VKS", os.path.join(TEX, "VKS.png"), "magazine"),
+               gom_part("scopes", "PSO1_Scope", "scope")],
+            "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    "rsh12": {"points": "post93/rsh12_points.json", "points_key": "RSH12", "upright": True,
+              "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_RSh12.fbx"), n, os.path.join(TEX, "RSh12.png"),
+                             None) for n in ("RSH12_BODY", "RSH12_CYLINDER_READY", "RSH12_HAMMER_FIRED")]
+              + [(os.path.join(MEDIA, "models_X/weapons/parts/GunsOfTienPost93_RSh12_stock.fbx"), "RSH12_STOCK",
+                  os.path.join(TEX, "RSh12_Stock.png"), "stock")]
+              + [(os.path.join(MEDIA, "models_X/weapons/parts/GunsOfTienPost93_ASH12_parts.fbx"), n,
+                  os.path.join(TEX, "ASH12_parts.png"), "canon")
+                 for n in ("ASH12_Muzzle_Mount_Device", "ASH12_Suppressor")]
+              + [gom_part("scopes", "EXPS3_Sight", "scope"), gom_part("foregrips", "Stub_Foregrip", "foregrip")],
+              "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
     # 2026-12-10: Post-93's Mk 14 EBR fitted out as preview25's Mk 11: the stock pulled out, GoM's M14 20 at the
     # model script's 0.945, the SOCOM762-RC on `canon`, GoM's LR10X, bipod and laser on its integrated rails
     "m7": {"points": "post93/m7_points.json", "points_key": "M7",
