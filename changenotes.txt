@@ -1,4 +1,0 @@
-3.35.1
-
-- 7.62x54mm B-32 (Incendiary) reworked to play like the Dragon's Breath shell: every zombie it hits now catches fire (was 1 hit in 4) and burns for 10 seconds (was 3), each hit starting the burn again. It still pierces up to 4 targets and lights all of them. The bullet itself does almost no damage now (was 10% less than the standard round), so the fire does the killing. Works in every gun that takes 7.62x54mm: the Mosin-Nagant, SVD, SVU and PKM, and Post-93's SV-98 and A-91M 54 Prototype.
-- 7.62x54mm names now follow Guns of Marz: items (the B-32, Soft Point and 7N13 rounds and their boxes, the PKM's belt box, the muzzle mount) say 7.62x54mm, as its own rounds and magazines do, and the "Uses" lines in tooltips say 7.62x54mmR, as its tooltips do. It is one and the same round; nothing about what fits what has changed.
