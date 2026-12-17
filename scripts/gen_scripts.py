@@ -67,7 +67,7 @@ CALIBRES = {
                    box_scale='0.6', box_w='0.126', carton_w='1.21', crate_w='3.872', military=True, name='5.45x39mm'),
     '762x54': dict(weight='0.016', per_box=20, mesh='762x54_Round', scale='0.015', box_mesh='WorldItems/RifleAmmoBox',
                    box_scale='0.6', box_w='0.288', carton_w='2.765', crate_w='8.848', military=True,
-                   name='7.62x54mmR'),
+                   name='7.62x54mm'),
     '38': dict(weight='0.01', per_box=50, mesh='38_Round', scale='0.015', box_mesh='WorldItems/HandGunAmmoBox',
                box_scale='0.4', box_w='0.45', carton_w='4.32', crate_w='13.824', military=False, name='.38 Special'),
     '357': dict(weight='0.0115', per_box=50, mesh='357_Round', scale='0.015', box_mesh='WorldItems/HandGunAmmoBox',
@@ -6153,7 +6153,7 @@ def pkm():
     names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
     names = json.load(open(names_path))
     names[f'{MODULE}.PKM'] = 'PKM Machine Gun'
-    names[f'{MODULE}.{PKM_BOX}'] = 'PKM 100Rds 7.62x54mmR Belt Box'
+    names[f'{MODULE}.{PKM_BOX}'] = 'PKM 100Rds 7.62x54mm Belt Box'
     for part, name in PKM_PARTS:
         names[f'{MODULE}.{part}'] = name
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')

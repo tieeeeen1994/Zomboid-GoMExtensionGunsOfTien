@@ -9,6 +9,16 @@ the Mk 14, Saiga-12K with its drum and the Salvo 12, the AN-94's optic place, th
 Holder, the sawn-off pace, and the stats and loot places picked alone for the Tokarev / Makarov guns): "they're
 good".** Ticked below; my reading is that all of it is done and accepted (say so if an upload is still owed).
 
+## 3.35.1: B-32 like Dragon's Breath, 7.62x54mm names (2026-12-18, not played)
+
+Release prepared 2026-12-18 (user: "prepare for release"): both mod.info 3.35.1, changenotes.txt, README / forum
+lines, every test passing (incendiary_test.py is new), no staged copy on the server. No gun, part or loot place
+changed, so no Steam page pictures.
+
+- [ ] Commit, then upload 3.35.1.
+- [ ] **Play it** on the server: a B-32 belt in the PKM into a crowd (every zombie hit lights, 4 a shot, about 10 s,
+      no ground fire, server frame time), one zombie hit once and hit again mid-burn.
+
 ## 3.34.1: Hot Brass - Ammo Crafting support (built 2026-12-15, not played)
 
 From a player's report on 3.34.0 ("all new ammunition is turning into 308 Winchester (m7-8 and m250-a1)"); CLAUDE.md

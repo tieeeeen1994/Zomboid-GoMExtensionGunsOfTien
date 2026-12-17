@@ -24,7 +24,7 @@ CALIBRES = {
     '9x18': dict(name='9x18mm Makarov', weight='0.007', mesh='9x19_Round', scale='0.0135'),
     # Guns of Marz's calibres, with its boxes, their weights and meshes (the main mod's gen_scripts.py CALIBRES); the
     # special rounds audit's later loads (2026-11-25, TODO.md)
-    '762x54': dict(name='7.62x54mmR', weight='0.016', mesh='762x54_Round', per_box=20, box_w='0.288', carton_w='2.765',
+    '762x54': dict(name='7.62x54mm', weight='0.016', mesh='762x54_Round', per_box=20, box_w='0.288', carton_w='2.765',
                    crate_w='8.848', box_mesh='WorldItems/RifleAmmoBox', box_scale='0.6'),
     '545x39': dict(name='5.45x39mm', weight='0.007', mesh='545x39_Round', per_box=20, box_w='0.126', carton_w='1.21',
                    crate_w='3.872', box_mesh='WorldItems/RifleAmmoBox', box_scale='0.6'),

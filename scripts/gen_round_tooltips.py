@@ -49,7 +49,7 @@ NOTES = {
     # special rounds audit (2026-11-25)
     "GunsOfTien.545x39_Bullet_7U1": {"after": [SUPPRESSED]},
     "GunsOfTien.44_Bullet_Special": {"before": ["Fires from any .44 Magnum gun"]},
-    "GunsOfTien.762x54_Bullet_B32": {"after": ["1 hit in 4 sets the target on fire", "Burns for 3 seconds, 4 burns kill", "The fire stays on the target"]},
+    "GunsOfTien.762x54_Bullet_B32": {"after": ["Every hit sets the target on fire", "Burns for 10 seconds, each hit restarts it", "The fire stays on the target"]},
 }
 # Lines that go with the realistic piercing lines (option on), before them.
 PIERCING_NOTES = {}

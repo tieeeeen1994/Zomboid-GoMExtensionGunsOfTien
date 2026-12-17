@@ -2759,6 +2759,9 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   x1.3, spread x0.6; Ammo Maker part `GunsOfTien.Flechettes` from 20 nails + pliers + file, its box and carton like
   the birdshot's; art = the birdshot pellets in steel, so it reads as pellets, not darts), 7.62x54R B-32
   (AP numbers + Incendiary.lua). The plain 7.62x54R joins the RealisticPiercing list (pierce 2, as 7.62x51).
+  **Spelling follows GoM, place by place** (user, 2026-12-18: "let's follow GoM's way. we use those names in the same
+  places as well"): item names say "7.62x54mm" (round, boxes, magazines, mount), "Uses ..." / "Requires ..." tooltip
+  lines say "7.62x54mmR". Ammo Maker recipes say mmR as its own do, Hot Brass ones name the item. One round, one family.
 - **Post-93** (gen_post93_ammo.py ROUNDS, its CALIBRES now take GoM's calibres with per_box 20 / 25 / 50, box
   meshes and GoM's weights, and open / pack recipes per box size `GunsOfTienPost93_OpenBoxOf<n>Bullets`):
   4.6x30 DM21 (x1.1, no pierce), 9x18 PMM (as +P+) and RG028 (`GunsOfTienPost93_PistolAP`, pierce 2), 9x19 7N21
@@ -2766,14 +2769,14 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   7.62x54R soft point (the main mod's `GunsOfTien_RifleSoftPoint`) and 7N13 (pierce 3), .30-30 FTX (x1.15, range
   x1.15), .50 AE hollow point, 9x39 PAB-9 (x0.95, pierce 2: a worse penetrator than the SP-6's x0.9 / 3). Rule (user, 2026-11-25:
   "whatever has a higher pierce tech will get more pierces but lower damage of the family"): within a
-  calibre, more penetration = more targets and less damage; so 7N13 x0.85 / 4 above the B-32's x0.9 / 3,
+  calibre, more penetration = more targets and less damage; so 7N13 x0.85 / 5 (the B-32, 4 targets, left this rule 2026-12-18: x0.01, crit chance x0.3, crit damage x0.5 as Dragon's Breath, the fire kills),
   7N21 x0.9 like the pistol AP. GoM's own 5.56 Overpressured (x1.5, 2 targets) breaks it; 12 gauge Dragon's Breath (2026-12-07, matched to reality: x0.01 (user, after play: "Make it 0.01"), range x0.75, spread x2.5, wear x0.7 + Incendiary.lua; sparks + orange light in Post-93's DragonsBreathSparks.lua: vanilla's per-ammo tracers read only the game folder's media/effects, so the sparks are a hidden item drawn with Render3DItem, unlit by the laser shader (the model renderer lights by square otherwise; rotation >= 0 skips the lit world item atlas), tinted per draw to cool from white-yellow to red, turned along the flight by a yaw offset of 90 (the round mesh already lies flat); the lights are vanilla's muzzle flash kind, IsoLightSource with a life = native temp light that fades and removes itself (a muzzle flash, then a glow travelling with each half of the spark cloud every 100 ms, ~10 a shot: every new light relights, so none per spark) (a plain addLamppost + removeLamppost did not show); relayed by the server to other players).
   Post-93 lines are hand-written in its Tooltips.lua; the main mod's come from gen_round_tooltips.py (NOTES for the
   7U1, .44 Special, B-32).
 - **Ammo Maker**: every load has its own type (copies; AP loads copy Ammo Maker's AP types, since its own type may
   carry another mod's round and one recipe serves one type), mapped in each mod's AmmoMaker.lua.
 - **Incendiary** (`shared/GunsOfTien/Incendiary.lua`, user: "We can add incendiary rounds then"; traced in the 42.22
-  jar): a hit (OnHitZombie, the shooter's machine only) with a gun whose AmmoType is the B-32 (25 %, 3 s) or Dragon's
+  jar): a hit (OnHitZombie, the shooter's machine only) with a gun whose AmmoType is the B-32 (100 %, every pierced target, 10 s; user, 2026-12-18: "game-y route", like Dragon's Breath; was 25 %, 3 s) or Dragon's
   Breath (per pellet 80 % at 3 tiles or closer, falling to 50 % at the gun's MaxRange, linear between; 10 s, user 2026-12-07) lights the zombie. `SetOnFire` must run on the zombie's owner: the owner's ZombiePacket
   flag IsOnFire lights or puts out every other copy (NetworkZombieVariables.setBooleanVariables), so a client
   sends `GunsOfTien/ignite {id}`, the server checks the sender's gun and 80 tiles, marks the zombie and
@@ -2785,9 +2788,9 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   A burning zombie loses health until it dies (`ReduceHealthWhenBurning`, owner only, never goes out). No ground
   fire: the server / single player copy gets `setFireSpreadProbability(0)` (SpreadFireMP / SpreadFire roll it),
   and `OnZombieDead` (fired in `onKilled`, before `die()` makes the corpse, whose constructor starts a fire on
-  its square when `isOnFire`) puts it out and gives the spread (6) back. Burns 3 s from the last hit (user)
+  its square when `isOnFire`) puts it out and gives the spread (6) back. Burns from the last hit (user; a client re-sends `ignite` for a zombie at most once a second)
   at fireKillRate 0.068 on the machine that lit it (user: "4 burns kill" a normal zombie, 1.8-2.1 health),
-  the round's own time since 2026-12-07 (`ROUNDS[...].ms`: B-32 3000, Dragon's Breath 10000; every lighting hit sets
+  the round's own time since 2026-12-07 (`ROUNDS[...].ms`: both 10000 since 2026-12-18; every lighting hit sets
   the end to now + ms on every machine). **What the rate is worth** (42.22 `ReduceHealthWhenBurning`, traced
   2026-12-07): a zombie loses fireKillRate / 20 x `GameTime.getMultiplier()` per update on its owner, about rate x
   2.4 health a real second (the multiplier carries 60 / fps x 0.8), so 0.068 = 0.163 a second: 10 s = 1.63, which

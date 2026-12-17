@@ -203,7 +203,7 @@ Ammo.RegisterMultipleAmmoStats({
             a, b,
         }
     end)(),
-    -- 7N13 (1990s): the better penetrator than the B-32 (1932; x0.9, 3 targets), so a target more and lighter
+    -- 7N13 (1990s): a target more than the B-32 (1932, 4 targets), which kills by fire alone since 2026-12-18
     ["GunsOfTienPost93_762x54_7N13"] = (function()
         local a, b = pierce(5)
         return {

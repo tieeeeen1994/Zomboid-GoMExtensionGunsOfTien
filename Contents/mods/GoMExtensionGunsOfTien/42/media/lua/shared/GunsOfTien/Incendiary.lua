@@ -16,8 +16,8 @@
       fire on its square when the zombie died burning. Zombies lit here get spread 0 and a mark; `OnZombieDead`
       fires before the corpse is made (`IsoGameCharacter.die` -> `Kill` -> `onKilled` -> OnZombieDead, then
       `becomeCorpse`), so the mark puts it out first and gives the spread back (zombie objects are reused).
-    - It burns from the last hit for the round's time (B-32 3 s, Dragon's Breath 10 s) at BURN_RATE (4 burns of 3 s
-      kill a normal zombie), then goes out and gets
+    - It burns from the last hit for the round's time (both 10 s) at BURN_RATE (1.63 health a burn,
+      a normal zombie has about 2), then goes out and gets
       vanilla's rate back; the machine running it puts it out, and its next ZombiePacket puts out the other copies.
       The spread comes back too, once the server's copy is out (or 1 s later), so a zombie that survived is a
       normal zombie again for the next fire.
@@ -35,8 +35,8 @@
 local MODULE, IGNITE, BURN = "GunsOfTien", "ignite", "burn"
 local MARK = "GunsOfTien_Incendiary"
 local VANILLA_SPREAD = 6
--- user, 2026-11-25: "make it so that the fire expires after like 3 seconds? Each hit again resets the timer"
-local BURN_MS = 3000
+-- each hit starts it again (user, 2026-11-25); 10 s for both rounds since 2026-12-18 (the B-32 had 3 s)
+local BURN_MS = 10000
 -- user, 2026-11-25: "4 burns kill". ReduceHealthWhenBurning takes fireKillRate / 20 x GameTime multiplier a zombie
 -- update (about 48 a real second at 1x whatever the frame rate: the multiplier carries 60 / fps and 0.8), so 3 s
 -- of burning take 7.2 x rate. A normal-toughness zombie has 1.8-2.1 health (IsoZombie.DoZombieStats): a quarter of
@@ -49,13 +49,15 @@ local VANILLA_RATE = 0.0038
 local ROUNDS = {}
 local NEAR_TILES = 3
 local T, P = GunsOfTien_AmmoTypes, GunsOfTienPost93_AmmoTypes
-if T and T.BULLET_762x54_B32 then ROUNDS[T.BULLET_762x54_B32] = { near = 0.25, far = 0.25, ms = BURN_MS } end
+-- B-32 (user, 2026-12-18: "We take the game-y route so that B-32 is like dragon's breath", "100% to ignite", and it
+-- pierces): every zombie it hits; it was 25 %, 3 s. A real one only flashes on something hard.
+if T and T.BULLET_762x54_B32 then ROUNDS[T.BULLET_762x54_B32] = { near = 1, far = 1, ms = BURN_MS } end
 -- Dragon's breath (user, 2026-12-07: "it feels wrong" -> made to match reality): burning magnesium shards, hottest
 -- at the muzzle and cooling over the ~30 m jet, so per pellet 80 % up close down to 50 % at max range (user, 2026-12-07: "min to 50%"; was 40 / 5); a lit zombie
 -- burns 10 s from the last hit (user, 2026-12-07: "keep the timer. make it 10 seconds", each hit starts it again):
 -- 10 x 0.163 = 1.63 health, so one lighting kills a fragile zombie and a normal one (1.8-2.1) needs another hit
 if P and P.SHELL_12G_DragonsBreath then
-    ROUNDS[P.SHELL_12G_DragonsBreath] = { near = 0.8, far = 0.5, ms = 10000 }
+    ROUNDS[P.SHELL_12G_DragonsBreath] = { near = 0.8, far = 0.5, ms = BURN_MS }
 end
 
 local function chanceAt(round, weapon, wielder, zombie)
@@ -190,6 +192,10 @@ Events.OnHitZombie.Add(function(zombie, wielder, bodyPart, weapon)
     if not round or zombie:isDead() or ZombRandFloat(0, 1) >= chanceAt(round, weapon, wielder, zombie) then return end
     if zombie:isOnFire() and not burns[MP and zombie:getOnlineID() or zombie] then return end   -- not ours
     if isClient() then
+        -- lit less than a second ago: a PKM's 40 lighting hits a second need not all reach the server, which looks
+        -- each zombie up in the whole list
+        local ends = burns[zombie:getOnlineID()]
+        if ends and ends - getTimestampMs() > round.ms - 1000 then return end
         sendClientCommand(wielder, MODULE, IGNITE, { id = zombie:getOnlineID() })
     else
         contain(zombie, zombie)

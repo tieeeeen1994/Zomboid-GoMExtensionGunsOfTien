@@ -23,7 +23,7 @@ Each in boxes, cartons and crates. Like Guns of Marz's own special loads they ar
 [*]5.45x39mm 7U1 (Subsonic) and 7N10 (pierces up to 4 targets)
 [*].38 Special [+P] and Hollow Point, .357 Magnum Hollow Point
 [*].44 Special (a milder round any .44 Magnum gun fires) and .44 Magnum Hollow Point
-[*]7.62x54mmR B-32 (Incendiary): pierces up to 4 targets and 1 hit in 4 sets a zombie on fire for 3 seconds (4 burns kill); the fire stays on the zombie, never on the ground; any other fire (a Molotov, burning ground) takes over
+[*]7.62x54mm B-32 (Incendiary): almost no hitting power, but pierces up to 4 targets and sets every zombie it hits on fire for 10 seconds, each hit starting it again; the fire stays on the zombie, never on the ground; any other fire (a Molotov, burning ground) takes over
 [/list]
 
 [h2].22 LR[/h2]
@@ -249,7 +249,7 @@ Two Soviet pistol calibres. The Tokarev TT-33 and the PPSh-41 (below) fire the f
 [*]Reloaded as Guns of Marz's M60; its belt does not come apart, so it needs no belt links
 [*]The belt's last rounds run from the box into the gun, fewer as it empties
 [*]Its side rail takes Guns of Marz's AK mount and every AK optic, seated at the back of the receiver
-[*]Found with Guns of Marz's Russian guns beside the RPKs and the RPD, with its boxes and 7.62x54mmR boxes
+[*]Found with Guns of Marz's Russian guns beside the RPKs and the RPD, with its boxes and 7.62x54mm boxes
 [/list]
 
 [h2]OTs-02 Kiparis[/h2]
@@ -348,7 +348,7 @@ Enable [i]GoM Extension: Guns of Tien - Post-93[/i] as well.
 [*]4.6x30mm DM11, Subsonic
 [*]5.7x28mm SS190, SB193 (Subsonic), SS197SR (Hollow Point)
 [*]4.6x30mm DM21 (a soft-cored ball beside the DM11)
-[*]Later loads for older calibres: 7.62x25mm Tokarev Hollow Point; 9x18mm Makarov PMM (hot) and RG028 (Armor Piercing); 9x19mm 7N21 (Armor Piercing); 5.45x39mm 7N22 (Armor Piercing); 7.62x39mm Hollow Point; 7.62x54mmR Soft Point and 7N13 (Armor Piercing); 9x39mm PAB-9 (Armor Piercing, a cheaper and weaker penetrator than the SP-6); .30-30 FTX (Polymer Tip, reaches further); .50 AE Hollow Point
+[*]Later loads for older calibres: 7.62x25mm Tokarev Hollow Point; 9x18mm Makarov PMM (hot) and RG028 (Armor Piercing); 9x19mm 7N21 (Armor Piercing); 5.45x39mm 7N22 (Armor Piercing); 7.62x39mm Hollow Point; 7.62x54mm Soft Point and 7N13 (Armor Piercing); 9x39mm PAB-9 (Armor Piercing, a cheaper and weaker penetrator than the SP-6); .30-30 FTX (Polymer Tip, reaches further); .50 AE Hollow Point
 [*]12.7x55mm PS-12 (heavy subsonic, the ASh-12's standard round, hits 2 targets), PS-12A (light and supersonic: weaker, reaches further, louder), PS-12B (Armor Piercing, up to 5 targets) and PD-12 (two bullets a shot), found only with the ASh-12
 [*]12.7x55mm STs-130 for the VKS: STs-130 (the standard round, hits 2 targets), PT (sniper: hits more often), PT2 (solid bronze, up to 3 targets) and VPS (Armor Piercing, up to 5 targets), in plastic cases of five, found only with the VKS
 [*]6.8x51mm (.277 Fury) for the M7, M8 and M250s: full metal jacket (the standard round, hits 2 targets), Hybrid (a steel-based case at high pressure: more damage and range, louder, harder on the gun), Armor Piercing and Hunting, in boxes of 20, cartons and crates, and its belt link; found only with its guns

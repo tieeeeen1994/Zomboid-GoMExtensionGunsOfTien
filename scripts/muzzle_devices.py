@@ -57,7 +57,7 @@ M68_MOUNT = 'GunsOfTienPost93.68x51_Muzzle_Mount_Device'    # Post-93's own item
 # is only a string without it). Only guns that take a real part of the family get the mount ("no mount where nothing
 # of the family fits"). Drawn as SHORT_MOUNT on every gun; item icon and floor model are GoM's mount.
 MOUNTS = [
-    dict(node='762x54R_Muzzle_Mount_Device', name='7.62x54mmR Family Muzzle Mounting Device', family='7.62x54mmR',
+    dict(node='762x54R_Muzzle_Mount_Device', name='7.62x54mm Family Muzzle Mounting Device', family='7.62x54mmR',
          guns=['MarzGuns.MOSIN', 'GunsOfTienPost93.SV98']),
     dict(node='3006_Muzzle_Mount_Device', name='.30-06 Family Muzzle Mounting Device', family='.30-06',
          guns=['MarzGuns.M1903', 'MarzGuns.M1_GARAND']),
