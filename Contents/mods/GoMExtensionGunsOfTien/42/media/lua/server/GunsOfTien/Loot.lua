@@ -114,6 +114,19 @@
     The P90's ammunition moved here from Post-93 with it (the SP90 and its mount device stayed there), routed as it
     was there: the SS190 box and carton beside vanilla's 9mm box and carton in police, SWAT and gun store lists only (5% of their
     weight, scaled by GoM's LootMultiplier).
+    GoM's own high-capacity magazines keep their rate (bug report, 2026-12-18: "drum magazines in the GoM mod do not
+    spawn"): a GoM spawner picks one of its alternatives evenly (ItemSpawner.lua, r:random(#entry)), so every magazine
+    both mods add to a World_HighCap_*_Magazine_Spawner made GoM's rarer (the MP5 100 drum 1 roll in 8 in plain GoM,
+    1 in 48 with both mods). The loot lists are fixed before any addition exists (OnPostDistributionMerge is before
+    OnInitGlobalModData), so each mod counts what it will add at file load (GunsOfTien_HighCapAdded) and at the merge
+    every list weight of those spawners is multiplied by 1 / GoM's share (tactical x2, x6 with Post-93; Russian x2,
+    x4; AR x2): GoM's magazines as often as without the mods, ours on top, each as often as one of GoM's.
+    Sandbox GunsOfTien.HighCapMagLootPercent, "High-Capacity Magazine Loot (%)" (0 to 200, 100 by default; user,
+    2026-12-18: "turn it into a sandbox option where it is a percentage boost or cut") scales that: the weight of every
+    GoM high-capacity magazine spawner (the Oldies one, which gets nothing from us, too) x the factor above x the
+    percentage, so 100 is plain GoM's rate for GoM's magazines, 0 none of the loose ones, 200 twice as many. Read at
+    the merge, as GoM's LootMultiplier and Gun Loot (%) are (GunLoot.lua's header says what that means for a
+    continued single player save).
 --]]
 
 require("Items/ProceduralDistributions")
@@ -598,6 +611,91 @@ local function addBoxes()
 end
 
 Events.OnPostDistributionMerge.Add(addBoxes)
+
+-------------------------------------------------
+-- GoM's high-capacity magazine spawners: list weights x 1 / GoM's share x High-Capacity Magazine Loot (%) (see the
+-- header)
+-------------------------------------------------
+-- [mod] = { [spawner] = { alternatives = added alternatives, items = items added to the first alternative's list } }
+-- (Post-93's Loot.lua sets its own; set, not added up, so a file loaded twice counts once)
+GunsOfTien_HighCapAdded = GunsOfTien_HighCapAdded or {}
+do
+    local counts = {}
+    local function count(spawner, field, n)
+        if not string.find(spawner, "HighCap", 1, true) then return end
+        counts[spawner] = counts[spawner] or { alternatives = 0, items = 0 }
+        counts[spawner][field] = counts[spawner][field] + n
+    end
+    for _, entry in ipairs(LISTS) do count(entry[3], "items", #entry[4]) end
+    for _, entry in ipairs(UZI_ALTERNATIVES) do count(entry[1], "alternatives", 1) end
+    GunsOfTien_HighCapAdded.GunsOfTien = counts
+end
+
+local raisedWeights = {}        -- { items, index, weight before }: the lists outlive a world when Lua is not reloaded
+
+local function highCapPercent()
+    local vars = SandboxVars and SandboxVars.GunsOfTien
+    local value = vars and tonumber(vars.HighCapMagLootPercent)
+    if not value then return 1 end
+    return math.max(0, math.min(200, value)) / 100
+end
+
+local function raiseHighCapWeights()
+    for _, entry in ipairs(raisedWeights) do
+        if type(entry[1][entry[2]]) == "number" then entry[1][entry[2]] = entry[3] end
+    end
+    raisedWeights = {}
+    local ok, spawnerTable = pcall(require, "MarzWeapons/OnCreate/ItemSpawnerTable")
+    local map = ok and type(spawnerTable) == "table" and spawnerTable.ItemSpawnerMap
+    if type(map) ~= "table" then return end
+    local totals = {}
+    for _, counts in pairs(GunsOfTien_HighCapAdded) do
+        for spawner, added in pairs(counts) do
+            totals[spawner] = totals[spawner] or { alternatives = 0, items = 0 }
+            totals[spawner].alternatives = totals[spawner].alternatives + added.alternatives
+            totals[spawner].items = totals[spawner].items + added.items
+        end
+    end
+    local factors = {}
+    for spawner, total in pairs(totals) do
+        -- GoM's alternatives are the ones with a MarzGuns item in their list (ours may still be there from the last
+        -- world); the share of a roll that gives one of GoM's magazines = sum of its items' share of each / all
+        local own, share = 0, 0
+        for _, alternative in ipairs(type(map[spawner]) == "table" and map[spawner] or {}) do
+            local first = type(alternative) == "table" and alternative[1]
+            local gom = 0
+            for _, item in ipairs(type(first) == "table" and type(first.items) == "table" and first.items or {}) do
+                if string.find(item, "MarzGuns.", 1, true) == 1 then gom = gom + 1 end
+            end
+            if gom > 0 then
+                own = own + 1
+                share = share + gom / (gom + (own == 1 and total.items or 0))
+            end
+        end
+        if share > 0 then factors[spawner] = (own + total.alternatives) / share end
+    end
+    local percent = highCapPercent()
+    local seen = {}                 -- several bag lists share one items array
+    for _, distribution in ipairs({ ProceduralDistributions.list, VehicleDistributions, BagsAndContainers }) do
+        for _, list in pairs(distribution or {}) do
+            local items = type(list) == "table" and list.items
+            if type(items) == "table" and not seen[items] then
+                seen[items] = true
+                for i = 1, #items - 1, 2 do
+                    local name = items[i]
+                    local factor = type(name) == "string" and string.find(name, "HighCap", 1, true) and map[name]
+                        and (factors[name] or 1) * percent
+                    if factor and factor ~= 1 and type(items[i + 1]) == "number" then
+                        raisedWeights[#raisedWeights + 1] = { items, i + 1, items[i + 1] }
+                        items[i + 1] = items[i + 1] * factor
+                    end
+                end
+            end
+        end
+    end
+end
+
+Events.OnPostDistributionMerge.Add(raiseHighCapWeights)
 
 -------------------------------------------------
 -- The 5.7x28mm SS190 box and carton beside vanilla's 9mm ones, only in police, SWAT and gun store lists (moved from

@@ -98,3 +98,12 @@ option GunsOfTien.GunLootPercent {
     page        = GunsOfTien,
     translation = GunsOfTien_GunLootPercent,
 }
+
+option GunsOfTien.HighCapMagLootPercent {
+    type        = integer,
+    min         = 0,
+    max         = 200,
+    default     = 100,
+    page        = GunsOfTien,
+    translation = GunsOfTien_HighCapMagLootPercent,
+}

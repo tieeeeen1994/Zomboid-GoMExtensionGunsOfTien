@@ -298,6 +298,20 @@ local GUNS = {
     { G .. "World_HighCap_Russian_Magazine_Spawner", highCap(M .. "9x19Magazine30_VITYAZ_PAIR", "MarzGuns.9x19_Box"), nil, 2 },
 }
 
+-- The high-capacity alternatives above, counted for the main mod's weight raise (its Loot.lua, "GoM's own
+-- high-capacity magazines keep their rate"): the loot lists are fixed before these are added.
+GunsOfTien_HighCapAdded = GunsOfTien_HighCapAdded or {}
+do
+    local counts = {}
+    for _, entry in ipairs(GUNS) do
+        if string.find(entry[1], "HighCap", 1, true) then
+            counts[entry[1]] = counts[entry[1]] or { alternatives = 0, items = 0 }
+            counts[entry[1]].alternatives = counts[entry[1]].alternatives + 1
+        end
+    end
+    GunsOfTien_HighCapAdded.GunsOfTienPost93 = counts
+end
+
 -- GoM's spawners placed where GoM places no spawner of that kind and the guns belong: { spawner, distribution ("pd"
 -- procedural, "vd" vehicle, "bd" bag), list, weight }.
 local PLACES = {

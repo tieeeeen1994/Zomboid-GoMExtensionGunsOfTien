@@ -1056,6 +1056,17 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   from the pool's calibres, one entry per gun using it; boxes put straight into loot lists (GoM's .223, .308, .30-06,
   .50, .45-70 and ours) are turned into swapped ones at OnPostDistributionMerge. A new round of ours joins by itself.
   Test: `tests/one_gun_pool_test.py <lupa dir>` on GoM's real spawner code.
+  **GoM's high-capacity magazines keep their rate** (bug report, 2026-12-18: "drum magazines in the GoM mod do not
+  spawn"; user: "we can raise it"): every magazine both mods add to a `World_HighCap_*_Magazine_Spawner` took rolls
+  from GoM's own (MP5 100 drum 1 roll in 8 in plain GoM, 1 in 48 with both mods), with or without Extend Loot Areas.
+  Each mod's Loot.lua counts its additions at file load (`GunsOfTien_HighCapAdded[mod][spawner]`: alternatives, and
+  items put into GoM's first list) and the main mod's `raiseHighCapWeights` (OnPostDistributionMerge) multiplies
+  those spawners' list weights by 1 / GoM's share (tactical x2, x6 with Post-93; Russian x2, x4; AR x2; Oldies x1),
+  putting the old weights back first. So there are that many more high-capacity magazines and boxes in those lists.
+  Sandbox `GunsOfTien.HighCapMagLootPercent`, "High-Capacity Magazine Loot (%)" (0-200, default 100; user, the same
+  day: "turn it into a sandbox option where it is a percentage boost or cut") multiplies all four spawners' weights
+  on top: 100 = GoM's own at plain GoM's rate, 0 = none loose; read at the merge like Gun Loot (%). A new high-capacity magazine joins by being in LISTS / UZI_ALTERNATIVES / Post-93's GUNS
+  under a spawner named `HighCap`. Test: `tests/highcap_weights_test.py [main]`.
 - **FN SCAR-L and SCAR-H** (user, 2026-10-20): Mk 16 STD and Mk 17 LB (20" barrel, chosen over the TPRS of the
   user's photo) in FDE, select fire, standard side-folding stock; the SCAR-L on GoM's 5.56 family and STANAG
   magazines, the SCAR-H on its 7.62x51 family with its own 20 / 10-round magazines and its own SOCOM762-RC suppressor +
