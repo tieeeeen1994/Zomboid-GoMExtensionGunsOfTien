@@ -364,9 +364,9 @@ Ammo.RegisterMultipleAmmoStats({
         end
     ),
     -- 7.62x54R B-32 (1932) armour piercing incendiary: the fire (Incendiary.lua) does the killing, the bullet as
-    -- little as Post-93's Dragon's Breath, crits included (user, 2026-12-18; it was x0.9)
+    -- little (user, 2026-12-18; it was x0.9; x0.01 like Post-93's Dragon's Breath until 2026-12-19, now x0.05)
     ["GunsOfTien_762x54B32"] = list(
-        damage(0.01),
+        damage(0.05),
         SF.Multiply("CriticalChance", 0.3),
         SF.Multiply("CritDmgMultiplier", 0.5),
         pierce(4)

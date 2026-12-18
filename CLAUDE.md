@@ -2800,16 +2800,16 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   fire: the server / single player copy gets `setFireSpreadProbability(0)` (SpreadFireMP / SpreadFire roll it),
   and `OnZombieDead` (fired in `onKilled`, before `die()` makes the corpse, whose constructor starts a fire on
   its square when `isOnFire`) puts it out and gives the spread (6) back. Burns from the last hit (user; a client re-sends `ignite` for a zombie at most once a second)
-  at fireKillRate 0.068 on the machine that lit it (user: "4 burns kill" a normal zombie, 1.8-2.1 health),
+  at fireKillRate 0.196 on the machine that lit it (0.068 until 2026-12-19, user: "4 burns kill" a normal zombie; raised when tough ones outlived it),
   the round's own time since 2026-12-07 (`ROUNDS[...].ms`: both 10000 since 2026-12-18; every lighting hit sets
   the end to now + ms on every machine). **What the rate is worth** (42.22 `ReduceHealthWhenBurning`, traced
   2026-12-07): a zombie loses fireKillRate / 20 x `GameTime.getMultiplier()` per update on its owner, about rate x
-  2.4 health a real second (the multiplier carries 60 / fps x 0.8), so 0.068 = 0.163 a second: 10 s = 1.63, which
+  2.4 health a real second (the multiplier carries 60 / fps x 0.8), so 0.068 = 0.163 a second: 10 s = 1.63 (0.196 since 2026-12-19: 4.7, kills a tough one in ~8 s), which
   kills a fragile zombie (0.5-0.8), not a normal one (1.8-2.1) or a tough one (3.5-3.8; random toughness 0.5-3.8);
   the tooltip's "enough to kill most zombies" was wrong and now reads "each hit restarts it". The chance is no step:
   `chanceAt` is a straight line (a 12-range shotgun x 0.75 = 9 tiles: 80 % to 3, 70 % at 5, 60 % at 7, 50 % at 9).
   Players cannot be lit by it (only `OnHitZombie` starts it; fire passes from no character to another in vanilla),
-  so PvP is untouched. The user kept the timer over a burn-until-dead (2026-12-07: "let's keep the timer").
+  so PvP is untouched. The user kept the timer over a burn-until-dead (2026-12-07: "let's keep the timer"). **Spreads by contact** (user, 2026-12-19): a zombie 1 s on a burning one's square or within 0.5 tiles (same level; sprinters side by side count) catches it for 10 s and passes it on; server / single player decide (`spread`, every 100 ms, the 3x3 squares' moving objects), clients get the usual `burn`; tests/incendiary_test.py covers it.
   then `StopBurning` there and vanilla's 0.0038 back; the spread comes back once the server's copy is out (or
   1 s later). **Another fire always wins** (user, 2026-11-26: "another kind of fire source ALWAYS overwrites
   it"): a zombie already burning ignores our hit, and one of ours on a square with `IsoFlagType.burning` (what
@@ -5780,6 +5780,18 @@ with no item behind it: GoM may ship its own one day (ours is `GunsOfTienPost93.
     mounted; B1 shows it extended to 86), a 22 mm hub, two 152 mm holed flat legs (8 holes) splayed 31 degrees each
     side with bent-out feet, the whole leaning 6 degrees back (a guess from /06, /09); folded, the legs lie side by
     side under the handguard, their holes half hidden as F1's scallops. No point moved; fit_audit unchanged.
+
+## Underbarrel hotbar slot (2026-12-19; built, not played)
+
+User, 2026-12-19: on a server, switching a gun to its underbarrel weapon (or back) took it off the hotbar. Gunworks'
+`Underbarrel.PerformSwap` (42.13 `shared/WeaponSystems/Utils/Underbarrel.lua`) replaces the gun with a new item (new
+ID) and keeps the slot through `getPlayerHotbar`, a client-only global: nil on a server, where the `underbarrelMode`
+command runs the swap. `server/GunsOfTien/UnderbarrelHotbar.lua` wraps `Underbarrel.PerformSwap` (server only) and,
+for the call, the global `sendAddItemToContainer`: the first HandWeapon sent into the player's inventory gets the old
+gun's attached slot fields before it is sent (they travel in the item's bytes, as for fixed bayonets).
+`client/GunsOfTien/UnderbarrelHotbar.lua` refreshes the hotbar once Gunworks' `SWMG syncWeapon` names the local
+player and the item has arrived (5 s at most). Sandbox `UnderbarrelHotbar` ("Underbarrel Switch Keeps the Hotbar
+Slot", default on, read live). Single player is Gunworks' own path. Checked in lupa with a mock swap only.
 
 ## Fixed bayonets (2026-11-19; built, not played)
 

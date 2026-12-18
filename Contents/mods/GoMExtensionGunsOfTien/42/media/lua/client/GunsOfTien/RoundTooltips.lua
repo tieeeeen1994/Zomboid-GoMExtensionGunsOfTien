@@ -174,7 +174,7 @@ local ROUNDS = {
         "Able to hit up to 5 targets",
     },
     ["GunsOfTien.762x54_Bullet_B32"] = {
-        "Damage to targets decreased by 99%",
+        "Damage to targets decreased by 95%",
         "Critical Damage decreased by 50%",
         "Critical Chance decreased by 70%",
         "Piercing targets",
@@ -182,6 +182,7 @@ local ROUNDS = {
         "Every hit sets the target on fire",
         "Burns for 10 seconds, each hit restarts it",
         "The fire stays on the target",
+        "Spreads to zombies touching it for 1 second",
     },
     ["GunsOfTien.9x19_Bullet_HollowPoint"] = {
         "Damage to targets increased by 20%",

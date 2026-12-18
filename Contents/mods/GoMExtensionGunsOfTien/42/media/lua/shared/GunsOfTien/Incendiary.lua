@@ -1,7 +1,7 @@
 --[[
     Guns of Tien -- incendiary rounds set zombies on fire (user, 2026-11-25: "We can add incendiary rounds then"):
     the main mod's 7.62x54R B-32 and Post-93's 12 gauge Dragon's Breath. The fire stays on the zombie: it never
-    lights the ground it walks over or the square it dies on.
+    lights the ground it walks over or the square it dies on. It does pass from zombie to zombie by contact (`spread`).
 
     How the game burns a zombie (42.22 decompile, CLAUDE.md "Incendiary rounds"):
     - `SetOnFire()` lights it; `ReduceHealthWhenBurning` then takes health every update, only on the machine that
@@ -16,8 +16,8 @@
       fire on its square when the zombie died burning. Zombies lit here get spread 0 and a mark; `OnZombieDead`
       fires before the corpse is made (`IsoGameCharacter.die` -> `Kill` -> `onKilled` -> OnZombieDead, then
       `becomeCorpse`), so the mark puts it out first and gives the spread back (zombie objects are reused).
-    - It burns from the last hit for the round's time (both 10 s) at BURN_RATE (1.63 health a burn,
-      a normal zombie has about 2), then goes out and gets
+    - It burns from the last hit for the round's time (both 10 s) at BURN_RATE (4.7 health a burn,
+      a normal zombie has about 2, a tough one 3.5-3.8), then goes out and gets
       vanilla's rate back; the machine running it puts it out, and its next ZombiePacket puts out the other copies.
       The spread comes back too, once the server's copy is out (or 1 s later), so a zombie that survived is a
       normal zombie again for the next fire.
@@ -40,8 +40,9 @@ local BURN_MS = 10000
 -- user, 2026-11-25: "4 burns kill". ReduceHealthWhenBurning takes fireKillRate / 20 x GameTime multiplier a zombie
 -- update (about 48 a real second at 1x whatever the frame rate: the multiplier carries 60 / fps and 0.8), so 3 s
 -- of burning take 7.2 x rate. A normal-toughness zombie has 1.8-2.1 health (IsoZombie.DoZombieStats): a quarter of
--- 1.95 is 0.49, rate 0.068 (vanilla 0.0038). Tough zombies (3.5+) take about 8 burns, fragile ones (0.5+) one.
-local BURN_RATE = 0.068
+-- 1.95 is 0.49, rate 0.068 (vanilla 0.0038). Raised to 0.196 (user, 2026-12-19: tough zombies outlived the fire):
+-- 10 s = 4.7 health, so one lighting kills any zombie: fragile in ~2 s, normal ~4.5 s, tough (3.5-3.8) ~8 s.
+local BURN_RATE = 0.196
 local VANILLA_RATE = 0.0038
 
 -- AmmoType -> { near = chance a hit lights the target at NEAR_TILES or closer, far = at the gun's MaxRange
@@ -55,7 +56,7 @@ if T and T.BULLET_762x54_B32 then ROUNDS[T.BULLET_762x54_B32] = { near = 1, far 
 -- Dragon's breath (user, 2026-12-07: "it feels wrong" -> made to match reality): burning magnesium shards, hottest
 -- at the muzzle and cooling over the ~30 m jet, so per pellet 80 % up close down to 50 % at max range (user, 2026-12-07: "min to 50%"; was 40 / 5); a lit zombie
 -- burns 10 s from the last hit (user, 2026-12-07: "keep the timer. make it 10 seconds", each hit starts it again):
--- 10 x 0.163 = 1.63 health, so one lighting kills a fragile zombie and a normal one (1.8-2.1) needs another hit
+-- 10 x 0.47 = 4.7 health (see BURN_RATE)
 if P and P.SHELL_12G_DragonsBreath then
     ROUNDS[P.SHELL_12G_DragonsBreath] = { near = 0.8, far = 0.5, ms = BURN_MS }
 end
@@ -110,6 +111,69 @@ local function start(key, ms)
     burns[key] = getTimestampMs() + ms                 -- every hit starts the round's time again
 end
 
+-- multiplayer, key -> the zombie object last found for it (checked against its online ID before use), so the
+-- server's 100 ms check need not index the whole zombie list
+local known = {}
+
+-- server / single player: light a zombie with our fire for ms (a hit, or caught from another burning zombie)
+local function ignite(zombie, key, ms)
+    contain(zombie, key)
+    start(key, ms)
+    if MP then
+        known[key] = zombie
+        sendServerCommand(MODULE, BURN, { id = key, ms = ms })    -- every client: whoever runs it now or later
+    else
+        zombie:SetOnFire()
+        zombie:setFireKillRate(BURN_RATE)
+    end
+end
+
+-- Fire spreads between zombies (user, 2026-12-19): a zombie that stays CONTACT_MS touching one of ours that burns
+-- (on its square, or within CONTACT_TILES on the same level, so two sprinting side by side across square edges
+-- count too) catches it for BURN_MS and spreads it on in turn. A zombie burning from any fire is left alone (ours
+-- restarts only on a hit; another fire wins). Server / single player, from the zombies' positions there (the
+-- server's copy moves by the owners' packets); checked every 100 ms, so contact is measured to about 0.1 s.
+local CONTACT_MS, CONTACT_TILES = 1000, 0.5
+local contact = {}          -- key -> real time (ms) its contact with a burning zombie began, while it lasts
+
+local function spread(now, find)
+    local seen, catch = {}, {}
+    local cell = getCell()
+    for key in pairs(burns) do
+        local src = find(key)
+        local sq = src and not src:isDead() and src:getCurrentSquare()
+        if sq then
+            local sx, sy = src:getX(), src:getY()
+            for dx = -1, 1 do
+                for dy = -1, 1 do
+                    local s = cell:getGridSquare(sq:getX() + dx, sq:getY() + dy, sq:getZ())
+                    local objects = s and s:getMovingObjects()
+                    for i = 0, objects and objects:size() - 1 or -1 do
+                        local z = objects:get(i)
+                        local k = instanceof(z, "IsoZombie") and z ~= src and (MP and z:getOnlineID() or z)
+                        if k and k ~= -1 and not seen[k] and not burns[k] and not z:isDead() and not z:isOnFire()
+                                and not z:isReanimatedForGrappleOnly() then
+                            local ox, oy = z:getX() - sx, z:getY() - sy
+                            if s == sq or ox * ox + oy * oy < CONTACT_TILES * CONTACT_TILES then
+                                seen[k] = true
+                                contact[k] = contact[k] or now
+                                if now - contact[k] >= CONTACT_MS then catch[k] = z end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    for k in pairs(contact) do
+        if not seen[k] then contact[k] = nil end      -- contact broken: the next one counts from zero
+    end
+    for k, z in pairs(catch) do                        -- after the walk: no new keys in burns while it runs
+        contact[k] = nil
+        ignite(z, k, BURN_MS)
+    end
+end
+
 local function findZombie(id)
     local list = getCell():getZombieList()
     for i = 0, list:size() - 1 do
@@ -125,13 +189,18 @@ local function runsHere(zombie)
     return true
 end
 
-local tick = 0
+local lastCheck = 0
 Events.OnTick.Add(function()
-    tick = tick + 1
-    if tick % 6 ~= 0 then return end                   -- 100 ms at 60 fps; the damage itself is the game's, every update
-    local byId, now
-    local function find(key)                           -- the zombie for a table key (built once a check)
+    local now = getTimestampMs()
+    -- ~100 ms: every server update (90, so an update a few ms early is not skipped); the damage itself is the game's
+    if now - lastCheck < 90 then return end
+    lastCheck = now
+    local byId
+    local function find(key)                           -- the zombie for a table key (the list indexed once a check)
         if not MP then return key end
+        local z = known[key]
+        if z and z:getOnlineID() == key then return z end
+        known[key] = nil
         if not byId then
             byId = {}
             local list = getCell():getZombieList()
@@ -140,6 +209,7 @@ Events.OnTick.Add(function()
                 byId[z:getOnlineID()] = z
             end
         end
+        known[key] = byId[key]
         return byId[key]
     end
     for zombie, key in pairs(touched) do
@@ -151,7 +221,6 @@ Events.OnTick.Add(function()
         end
     end
     for key, ends in pairs(burns) do
-        now = now or getTimestampMs()
         local zombie = find(key)
         if zombie and zombie:isDead() then
             burns[key] = nil
@@ -172,7 +241,6 @@ Events.OnTick.Add(function()
         end
     end
     for key, deadline in pairs(cooling) do
-        now = now or getTimestampMs()
         local zombie = find(key)
         if burns[key] then
             cooling[key] = nil                         -- lit again by us: contain() still holds
@@ -182,6 +250,10 @@ Events.OnTick.Add(function()
             cooling[key] = nil
             release(zombie)
         end
+    end
+    if not isClient() then spread(now, find) end
+    for key in pairs(known) do
+        if not burns[key] and not cooling[key] then known[key] = nil end
     end
 end)
 
@@ -198,10 +270,7 @@ Events.OnHitZombie.Add(function(zombie, wielder, bodyPart, weapon)
         if ends and ends - getTimestampMs() > round.ms - 1000 then return end
         sendClientCommand(wielder, MODULE, IGNITE, { id = zombie:getOnlineID() })
     else
-        contain(zombie, zombie)
-        start(zombie, round.ms)
-        zombie:SetOnFire()
-        zombie:setFireKillRate(BURN_RATE)
+        ignite(zombie, zombie, round.ms)
     end
 end)
 
@@ -215,9 +284,7 @@ if isServer() then
         if not zombie or zombie:isDead() then return end
         if zombie:isOnFire() and not burns[args.id] then return end   -- another fire burns it: that one wins
         if math.abs(zombie:getX() - player:getX()) > 80 or math.abs(zombie:getY() - player:getY()) > 80 then return end
-        contain(zombie, args.id)
-        start(args.id, round.ms)
-        sendServerCommand(MODULE, BURN, { id = args.id, ms = round.ms })    -- every client: whoever runs it now or later
+        ignite(zombie, args.id, round.ms)
     end)
 elseif isClient() then
     Events.OnServerCommand.Add(function(module, command, args)

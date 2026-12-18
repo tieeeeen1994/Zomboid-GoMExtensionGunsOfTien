@@ -25,7 +25,7 @@ Maker they can be made.
 - 5.45x39mm 7U1 (Subsonic) and 7N10 (pierces up to 4 targets)
 - .38 Special [+P] and Hollow Point, .357 Magnum Hollow Point
 - .44 Special (a milder round any .44 Magnum gun fires) and .44 Magnum Hollow Point
-- 7.62x54mm B-32 (Incendiary): almost no hitting power, but pierces up to 4 targets and sets every zombie it hits on fire for 10 seconds, each hit starting it again; the fire stays on the zombie, never on the ground; any other fire (a Molotov, burning ground) takes over
+- 7.62x54mm B-32 (Incendiary): little hitting power (5% of a plain round), but pierces up to 4 targets and sets every zombie it hits on fire for 10 seconds, each hit starting it again; the fire stays on the zombie, never on the ground, but spreads to any zombie touching a burning one (on its square or right beside it) for 1 second, and on from there; any other fire (a Molotov, burning ground) takes over
 
 ## .22 LR
 
@@ -160,6 +160,9 @@ vz. 82, the Kiparis, the PM-63 RAK, the APS Stechkin and Post-93's PP-91 Kedr th
   grips fold with Gunworks' Swap; the M249, SCAR-L, MDRx .223 and HK416 take both sides of Guns of Marz's jungle-taped
   STANAG pair and draw its new long magazines; the HK416, HK417s, SR-25 and Mk 11 hold their bolt open after the last
   round, and the reload that follows ends with a slap on the bolt catch, as on Guns of Marz's M16s and M4A1
+- Gunworks fix: on a server, a gun switched to its underbarrel weapon (the M203, GP-25 and other grenade launchers)
+  or back stays in its hotbar slot (it fell off the hotbar; sandbox option Underbarrel Switch Keeps the Hotbar Slot,
+  on by default)
 - Guns of Marz fixes: the Karabiner 98k bayonet fits the guns the other bayonets fit, and the overpressured 5.56's
   automatic fire spread penalty applies; on 22 guns the muzzle flash and the bullet start at the end of the barrel
   (they started a little ahead of it or inside it); opening and packing ammo boxes, cartons and crates can be done
@@ -520,7 +523,7 @@ Enable *GoM Extension: Guns of Tien - Post-93* as well.
 - 12.7x55mm PS-12 (heavy subsonic, the ASh-12's standard round, hits 2 targets), PS-12A (light and supersonic: weaker, reaches further, louder), PS-12B (Armor Piercing, up to 5 targets) and PD-12 (two bullets a shot), found only with the ASh-12
 - 12.7x55mm STs-130 for the VKS: STs-130 (the standard round, hits 2 targets), PT (sniper: hits more often), PT2 (solid bronze, up to 3 targets) and VPS (Armor Piercing, up to 5 targets), in plastic cases of five, found only with the VKS
 - 6.8x51mm (.277 Fury) for the M7, M8 and M250s: full metal jacket (the standard round, hits 2 targets), Hybrid (a steel-based case at high pressure: more damage and range, louder, harder on the gun), Armor Piercing and Hunting, in boxes of 20, cartons and crates, and its belt link; found only with its guns
-- 12 Gauge Dragon's Breath (Incendiary): a jet of burning sparks that lights its surroundings orange; almost no hitting power, but each pellet hit can set a zombie on fire (80% up close, 50% at max range) for 10 seconds, each hit starting it again; wears the gun faster; the fire stays on the zombie, never on the ground; any other fire (a Molotov, burning ground) takes over
+- 12 Gauge Dragon's Breath (Incendiary): a jet of burning sparks that lights its surroundings orange; almost no hitting power, but each pellet hit can set a zombie on fire (80% up close, 50% at max range) for 10 seconds, each hit starting it again; wears the gun faster; the fire stays on the zombie, never on the ground, but spreads to any zombie touching a burning one (on its square or right beside it) for 1 second, and on from there; any other fire (a Molotov, burning ground) takes over
 
 ### Where Post-93's guns are found
 

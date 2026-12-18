@@ -517,4 +517,5 @@ lines[M .. "12Gauge_Shell_DragonsBreath"] = {
     "Each pellet hit sets the target on fire: 80% up close, 50% at max range",
     "Burns for 10 seconds, each hit restarts it",
     "The fire stays on the target",
+    "Spreads to zombies touching it for 1 second",
 }

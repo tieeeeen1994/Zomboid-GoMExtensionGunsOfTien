@@ -1,4 +1,6 @@
-3.35.2
+3.35.3
 
-- Guns of Marz's own high-capacity magazines (the MP5, M92FS, AA-12 and AK-74 drums, the 7.62x39mm 75-round magazine, the long STANAGs) are found as often again as in Guns of Marz alone. The high-capacity magazines of this mod and of the Post-93 add-on are found in the same places and had been taking their share: an MP5 drum had become about 6 times rarer with both mods on. Ours are now each found as often as one of Guns of Marz's, so there are more high-capacity magazines overall (about twice as many with this mod, more with Post-93). Needs Guns of Marz's "Spawn High-Capacity Magazines" option on, as before; applies to containers not opened yet.
-- New sandbox option High-Capacity Magazine Loot (%) (100 by default): how often those loose high-capacity magazines turn up, Guns of Marz's and ours. 100 is the amount described above, 200 doubles it, 50 halves it and 0 means none spawn loose; magazines that come with a gun are not changed. Takes effect the next time the game is loaded.
+- On a server, a gun switched to its underbarrel weapon (the M203, GP-25 and other grenade launchers) or back stays in its hotbar slot. Gunworks keeps the slot only in single player, so on a server the gun fell off the hotbar. New sandbox option Underbarrel Switch Keeps the Hotbar Slot (on by default) turns this off.
+- Incendiary fire (the 7.62x54mm B-32 and Post-93's Dragon's Breath) burns almost three times as hard: one lighting now kills any zombie, tough ones included (a tough one burns about 8 seconds).
+- Incendiary fire spreads: a zombie that touches a burning one (on its square or right beside it, sprinting ones too) for 1 second catches fire as well, and passes it on in turn. It still never lights the ground.
+- The 7.62x54mm B-32 hits a bit harder: 5% of a plain round's damage instead of 1%.

@@ -69,6 +69,13 @@ option GunsOfTien.FixedBayonets {
     translation = GunsOfTien_FixedBayonets,
 }
 
+option GunsOfTien.UnderbarrelHotbar {
+    type        = boolean,
+    default     = true,
+    page        = GunsOfTien,
+    translation = GunsOfTien_UnderbarrelHotbar,
+}
+
 option GunsOfTien.ExtendLootAreas {
     type        = boolean,
     default     = false,
