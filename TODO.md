@@ -97,7 +97,8 @@ F2000, Mk 48, M17 / M18, Scorpion EVO 3, KSG): "Let's do FN2000, M17 and M18". D
 - [ ] **Left for the user's review** (no photo settles them):
   - every width (no top view of either gun);
   - the Tactical's rail height; its sights' sizes are by eye from 1350 px and 1200 px photos;
-  - the LG1's widths, breech and leaf sight (not modelled), from a 750 px photo;
+  - the LG1's widths, breech and leaf sight (not modelled), from a 750 px photo (user on the all-views sheet,
+    2026-12-19: "ok this is fine", the spike under the launcher's muzzle and the missing leaf sight included);
   - the M17's nose depth under its slide (pass 1 photo);
   - surface detail is paint (panel lines, slots, serrations), the stipple coarse at 256 px;
   - the 23-round magazine black, the 17 / 21 with coyote bases (assumed);
