@@ -97,8 +97,12 @@ F2000, Mk 48, M17 / M18, Scorpion EVO 3, KSG): "Let's do FN2000, M17 and M18". D
 - [ ] **Left for the user's review** (no photo settles them):
   - every width (no top view of either gun);
   - the Tactical's rail height; its sights' sizes are by eye from 1350 px and 1200 px photos;
-  - the LG1's widths, breech and leaf sight (not modelled), from a 750 px photo (user on the all-views sheet,
-    2026-12-19: "ok this is fine", the spike under the launcher's muzzle and the missing leaf sight included);
+  - the LG1's widths and breech, from a 750 px photo (user on the all-views sheet, 2026-12-19: "ok this is fine",
+    the spike under the launcher's muzzle included); its ladder sight since then (user: "why don't we have that?",
+    then "Both" for it and the fire control unit): raised on the launcher weapon's body `F2000GL_BODY_LG`, read off
+    FN's own picture; its folded state is not shown (no photo, no room on the bracket); the fire control unit was
+    not modelled: every photo found (FN's brochure pair, the Slovenian soldier, FN's picture) shows the same cover
+    outside, so nothing to change; the user on the raised leaf's renders, 2026-12-19: "looks good";
   - the M17's nose depth under its slide (pass 1 photo);
   - surface detail is paint (panel lines, slots, serrations), the stipple coarse at 256 px;
   - the 23-round magazine black, the 17 / 21 with coyote bases (assumed);
@@ -110,10 +114,10 @@ F2000, Mk 48, M17 / M18, Scorpion EVO 3, KSG): "Let's do FN2000, M17 and M18". D
       `preview70`) and preview71 (`m17` / `m18`), loot pages 33-37 and attachments preview54 regenerated, suppressor
       page preview41 (133 of 156; the 5.56 line names the F2000s). The M17 / M18 also take the AWC Mk9 now (every
       9mm can on every 9mm gun). Tests 13 of 13, check_refs clean, both muzzle audits clean (973 cases). No staged
-      copy on the server. Not done: a real start in game; the Steam page (add preview70 and preview71; replace 33-37,
+      copy on the server. Re-checked after the LG1's ladder sight (same day, user: "prepare for release."): texts,
+      tests, both audits, no staged copy. Not done: a real start in game; the Steam page (add preview70 and preview71; replace 33-37,
       41, 54).
-- [ ] Commit, then upload 3.36.0: nothing is committed (branch `f2000-m17`); `references/f2000` + `references/m17` are 307 MB untracked
-      (the other guns' references are tracked): the user's call.
+- [ ] Commit the LG1 ladder sight work (the guns are in commits 1ae2de36 / 21a0ba91), then upload 3.36.0.
 
 ## 3.35.1: B-32 like Dragon's Breath, 7.62x54mm names (2026-12-18, not played)
 

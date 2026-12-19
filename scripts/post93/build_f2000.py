@@ -6,7 +6,7 @@ headless).
 Writes (P = Contents/mods/GoMExtensionGunsOfTienPost93/42/media):
     P/models_X/weapons/firearms/GunsOfTienPost93_F2000.fbx     F2000_BODY, F2000_BOLT, F2000_HANDLE
     P/models_X/weapons/firearms/GunsOfTienPost93_F2000TAC.fbx  F2000TAC_BODY, _BODY_RD, _BODY_FD, _BOLT, _HANDLE, _RAIL_LEFT, _RAIL_RIGHT
-    P/models_X/weapons/firearms/GunsOfTienPost93_F2000GL.fbx   F2000GL_BODY, _BOLT, _HANDLE
+    P/models_X/weapons/firearms/GunsOfTienPost93_F2000GL.fbx   F2000GL_BODY, _BODY_LG (the LG1's leaf raised), _BOLT, _HANDLE
     P/textures/weapons/GunsOfTienPost93/F2000.png, F2000TAC.png, F2000GL.png   256 atlases
     scripts/post93/f2000_points.json, f2000tac_points.json, f2000gl_points.json
 
@@ -161,6 +161,16 @@ GL_SHROUD = [(226.0, 62.0), (226.0, 92.0), (60.0, 92.0), (52.0, 64.0), (54.0, 54
 GL_BRACKET = [(222.0, 128.0), (222.0, 150.0), (179.0, 153.0), (150.0, 152.0), (60.0, 150.0), (52.0, 143.0),
               (52.0, 112.0), (60.0, 109.0), (222.0, 109.0)]
 GL_SIDE_RAIL = (75.0, 156.0, 117.5)          # the bracket's short side rail: its ends and centre line
+# The LG1's flip-up ladder sight (Wikipedia: "a basic flip-up ladder sight"; user, 2026-12-19: model it, raised while
+# the launcher is in use). Raised, read on a 5 mm grid over FN's own picture of the gun with the launcher
+# (references/f2000/search/fn_f2000_fcs_fire_control_system_grenade_launcher/13.jpg, 1.214 px a mm from the gun's
+# 688 mm; tmp grid ladder_grid.png): a plain dark blade on the gun's left, its root hidden behind the barrel at the
+# bracket's top about 64 mm behind the muzzle, leaning 14 degrees forward, its top 236 mm up (H), 8 mm wide at the root (6 read it too thin beside the photo).
+# GUESSES: its thickness and side offset, and the folded state: no photo shows it folded, and there is no room to
+# lie it along the bracket (the rifle's shell behind the pin, open air ahead), so the rifle's body shows none (folded
+# flush into the bracket) and only F2000GL_BODY_LG, the launcher weapon's model, carries it raised.
+GL_LEAF = [(60.0, 148.0), (68.0, 148.0), (46.0, 236.0), (39.5, 236.0)]     # 8 mm at the root, 6.5 at the top
+GL_LEAF_X, GL_LEAF_PIN = (12.0, 14.0), (64.0, 151.0)
 GL_FRAME = [(197.0, 53.0), (197.0, 112.0), (238.0, 112.0), (238.0, 104.0), (250.0, 76.0), (250.0, 53.0)]
 # the loop: a thick front part under the frame (L 197-237), the opening behind it (G1: x 990-1150)
 GL_GUARD = [(197.0, 55.0), (200.0, 38.0), (212.0, 16.0), (232.0, 2.0), (260.0, -2.0), (288.0, -1.0), (301.0, 10.0),
@@ -558,6 +568,34 @@ def build_side_rail(gun, s):
     return b.to_object("%s_RAIL_%s" % (gun, "LEFT" if s > 0 else "RIGHT"))
 
 
+def build_leaf():
+    """The LG1's ladder sight leaf, raised, with its pin boss on the bracket's top left."""
+    b = kit.Builder()
+    xa, xb = GL_LEAF_X
+    slab(b, GL_LEAF, half=(xb - xa) / 2.0, bevel=0.3, mat="dark", x0=(xa + xb) / 2.0)
+    pl, ph = GL_LEAF_PIN
+    b.lathe("x", (0, L0 - pl, ph - H0), [(xa - 1.5, 0.0), (xa - 1.5, 3.2), (xb + 1.5, 3.2), (xb + 1.5, 0.0)], seg=12,
+            mat="metal")
+    return b.to_object("F2000GL_LEAF")
+
+
+def joined(name, parts):
+    """One mesh object from copies of `parts` (their UVs kept), as build_a91m_proto.py's."""
+    copies = []
+    for o in parts:
+        c = o.copy()
+        c.data = o.data.copy()
+        bpy.context.scene.collection.objects.link(c)
+        copies.append(c)
+    bpy.ops.object.select_all(action='DESELECT')
+    for c in copies:
+        c.select_set(True)
+    bpy.context.view_layer.objects.active = copies[0]
+    bpy.ops.object.join()
+    copies[0].name = copies[0].data.name = name
+    return copies[0]
+
+
 def build_bolt(gun):
     """The forward ejection chute's door on the right (-X), on the shell's side; `bolt_fired` pushes it out."""
     b = kit.Builder()
@@ -773,10 +811,16 @@ def main():
         body, sights = build_body(gun)
         bolt, handle = build_bolt(gun), build_handle(gun)
         rails = [build_side_rail(gun, 1), build_side_rail(gun, -1)] if gun == "F2000TAC" else []
-        kit.unwrap([body, bolt, handle] + rails, 0.005)
-        texture([body, bolt, handle] + rails, [[body, handle], [body, bolt], [body, handle]] + [[r] for r in rails],
-                ["body", "bolt", "handle"] + ["rail"] * len(rails), 256, os.path.join(TEX_DIR, gun + ".png"), gun)
+        leaf = [build_leaf()] if gun == "F2000GL" else []
+        kit.unwrap([body, bolt, handle] + rails + leaf, 0.005)
+        texture([body, bolt, handle] + rails + leaf,
+                [[body, handle], [body, bolt], [body, handle]] + [[r] for r in rails] + [[x, body] for x in leaf],
+                ["body", "bolt", "handle"] + ["rail"] * len(rails) + ["leaf"] * len(leaf), 256,
+                os.path.join(TEX_DIR, gun + ".png"), gun)
         objs = [body, bolt, handle] + rails
+        if leaf:                     # the launcher weapon's body: the same body with the leaf raised
+            objs.append(joined("F2000GL_BODY_LG", [body, leaf[0]]))
+            bpy.data.objects.remove(leaf[0])
         if sights:
             objs += flip_sights.states(body, sights, K, L0, H0)[1:]
         bounds = {o.name: kit.bounds_of(o) for o in objs}

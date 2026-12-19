@@ -1,0 +1,25 @@
+# bing: FN GL1 grenade launcher ladder sight raised
+01.jpg	500x448	https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Pripadnik_Slovenske_vojske.jpg/500px-Pripadnik_Slovenske_vojske.jpg
+02.jpg	4000x3000	https://fbi.cults3d.com/uploaders/21248318/illustration-file/20a08f44-6fb6-4be1-9c83-c09ec28bd6f1/20240925_180903.jpg
+03.jpg	2500x1875	https://images.squarespace-cdn.com/content/v1/5c5b2da551f4d44f83bf6126/1670270309242-E2UC7F9VJUBDAPGUNZVY/IMG_20220530_175601.jpg?format=2500w
+04.jpg	2500x1875	https://images.squarespace-cdn.com/content/v1/5c5b2da551f4d44f83bf6126/1670270318575-5NUE5GDNH9ETYZSY7I1X/IMG_20220530_175612.jpg?format=2500w
+05.jpg	2500x1875	https://images.squarespace-cdn.com/content/v1/5c5b2da551f4d44f83bf6126/89ba2d81-b10a-4e23-a36e-7c868e90140b/20240925_175801.jpg
+06.jpg	508x339	https://media.istockphoto.com/id/1415963274/photo/grenade-launcher-sight-military-weapons.jpg?s=170667a&w=0&k=20&c=FqjY9vtQP1-kDzu146MLmqkoDtsVMYNA7UlUtd9C3VM=
+07.png	2160x1620	https://fbi.cults3d.com/uploaders/21248318/illustration-file/509d17cf-92d4-45ab-b98d-baaf04eb596f/a179c93a-501d-4b05-9fb9-a96a778cd763.png
+08.jpg	1024x682	https://media.istockphoto.com/id/1136544595/photo/grenade-launcher-with-a-telescopic-sight-on-an-armored-personnel-carrier.jpg?s=1024x1024&w=is&k=20&c=9XF06fzcRtpZVYTgfVBwI3fD3mXSYiYqatdvA2BNALE=
+09.png	356x387	https://i-enlisted.cdn.gaijin.net/original/3X/d/4/d4163395599106ab51da7c6728319fdfe944b6f5.png
+10.png	2160x1620	https://fbi.cults3d.com/uploaders/21248318/illustration-file/eb92ad8a-81d9-415c-9d9f-eabd08bbe81d/680a1b60-578a-45ef-bb2e-715f613f34b3.png
+11.webp	2100x1572	https://img-new.cgtrader.com/items/6733150/db3abec232/modular-grenade-launcher-fn-40gl-s-3d-model-db3abec232.webp
+12.jpg	640x426	http://k.sinaimg.cn/n/sinacn11/266/w640h426/20180317/1b9e-fyshfuq6661598.jpg/w700d1q75cms.jpg
+13.jpg	3840x2880	https://www.militariazone.com/upload/images/shopprod/108182/deactivated-nlaw-launcher-with-acog-sight-uk-deactivation-_108182_pic1_size1.jpg
+14.jpg	600x600	https://cdn11.bigcommerce.com/s-q9ptxvukwz/images/stencil/original/products/53108/374585/meprolight-self-illuminated-reflex-sight-gls-for-grenade-launchers-gls__08783.1766105076.jpg?c=2
+15.jpg	600x600	https://cdn11.bigcommerce.com/s-q9ptxvukwz/images/stencil/original/products/53108/374684/meprolight-self-illuminated-reflex-sight-gls-for-grenade-launchers-gls__38626.1766105282.jpg?c=2
+16.png	1536x610	https://fnherstal.com/app/uploads/1801_003_FN40GL_S_Mk2-1536x610.png
+17.jpg	500x375	https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Beretta_AR_with_thermal_sight_and_grenade_launcher.jpg/500px-Beretta_AR_with_thermal_sight_and_grenade_launcher.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail
+18.jpg	500x375	https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/SCAR-H_EP.jpg/500px-SCAR-H_EP.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail
+19.webp	668x500	https://img-new.cgtrader.com/items/6733154/e401f3adc1/large/grenade-launcher-fn-40-gl-modular-pack-3d-model-e401f3adc1.webp
+20.jpg	2500x1875	https://images.squarespace-cdn.com/content/v1/5c5b2da551f4d44f83bf6126/1670270319286-QQOBPBWBR236FUUZ8O8N/IMG_20220530_175415.jpg
+21.jpg	4000x3000	https://fbi.cults3d.com/uploaders/21248318/illustration-file/304c7fa3-cc7d-400e-8ab5-517808f3db9d/20240925_180302.jpg
+22.jpg	2500x1875	https://images.squarespace-cdn.com/content/v1/5c5b2da551f4d44f83bf6126/1670270319024-USO19ALZ1TQOHGFN8ROS/IMG_20220530_175442.jpg
+23.jpg	800x535	https://www.spuhr.biz/wp-content/gallery/40-mm/GR1.jpg
+24.jpg	1080x451	https://preview.redd.it/z0eo78p7ex881.jpg?width=1080&crop=smart&auto=webp&s=4b565e8b3efb5d70e712c592e71b406628005243

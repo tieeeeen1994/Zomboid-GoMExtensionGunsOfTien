@@ -112,7 +112,7 @@ module GunsOfTienPost93 {
     }
 
     model F2000GL_LG1 {
-        mesh     = weapons/firearms/GunsOfTienPost93_F2000GL|F2000GL_BODY,
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000GL|F2000GL_BODY_LG,
         texture  = weapons/GunsOfTienPost93/F2000GL,
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.2382 -0.0084, rotate = -90.0000 0.0000 -180.0000, }

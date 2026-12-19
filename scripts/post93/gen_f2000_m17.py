@@ -314,7 +314,8 @@ def f2000(G, names):
                            ['bayonet'], texture='F2000TAC'))
     # the launcher weapon: the same body, its muzzle at the LG1's
     gl = dict(pts['F2000GL'], muzzle=pts['F2000GL']['muzzle_gl'])
-    out.append(G.gun_model(LG1, 'GunsOfTienPost93_F2000GL', 'F2000GL_BODY', gl, [], texture='F2000GL'))
+    # its body has the LG1's ladder sight raised (build_f2000.py GL_LEAF); the rifle's shows it folded away
+    out.append(G.gun_model(LG1, 'GunsOfTienPost93_F2000GL', 'F2000GL_BODY_LG', gl, [], texture='F2000GL'))
     out.append("}\n")
     G.write(f'scripts/{M}/models_f2000.txt', ''.join(out))
 

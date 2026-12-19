@@ -5821,6 +5821,13 @@ TODO.md lists what the review has to settle. Do not read these models as approve
   preview70 (four_guns: the F2000 bare, with GoM's M9, the Tactical with side rails / EXPS3 / SR-7 / LRX-7, the LG1
   gun) and preview71 (gun_pair: the M17 with the slim 9mm mount and GoM's Shh9, the M18 with the 21). The M17 / M18
   take the AWC Mk9 too (M17.lua PARTS, gen_f2000_m17.py line), as GoM's 9mm pistols do.
+- **LG1 ladder sight** (2026-12-19, user: "why don't we have that?", then "Both"): Wikipedia gives the LG1 "a basic
+  flip-up ladder sight" and an FCS (Noptel's laser rangefinder unit). The leaf, raised, read off FN's own picture of
+  the gun (`search/fn_f2000_fcs_fire_control_system_grenade_launcher/13.jpg`, 1.214 px a mm): `GL_LEAF` /
+  `build_leaf`, joined into `F2000GL_BODY_LG`, the launcher weapon `F2000GL_LG1`'s body (Gunworks draws the
+  launcher item's own model while it is selected), as the A-91M 54's `_BODY_GL`; the rifle's body has none (folded
+  state unseen, no room on the bracket). The FCS was not modelled: every photo shows the same cover outside.
+  `render_f2000_m17.py F2000GL lg` draws the launcher body.
 - **M17 frame**: L back from the M17's muzzle, H up from the 17's base, origin (193.5, 78) = 11 mm behind the back
   strap's deepest point (pass 3: read on the M18's level photo, see below; the pass 1 `T(L)` front squeeze is gone). Magazines' `Bip01_Prop2` from GoM's Glock 17
   magazine (`kit.bip01_prop2`). Both guns are in `muzzle_devices.TURNED` (pistol-held) but in no muzzle family yet.

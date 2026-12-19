@@ -2,7 +2,7 @@
 
     blender -b --factory-startup -P scripts/post93/render_f2000_m17.py -- ABSOLUTE_OUT_DIR GUN [fd] [nomag] [OPTIC]
 
-GUN: F2000 | F2000TAC | F2000GL | M17 | M18; `rails` adds the Tactical's side rails with a light and a laser. Parts read back from the FBX and placed at their points as the engine
+GUN: F2000 | F2000TAC | F2000GL | M17 | M18; `rails` adds the Tactical's side rails with a light and a laser; `lg` draws the F2000GL's launcher body (leaf raised). Parts read back from the FBX and placed at their points as the engine
 does. The scene is the gun's mirror: flip every render left-right before reading it against a photo. Views: both
 sides, 3/4 views, top, front, rear, and `<gun>_photo` = the measuring photo's own frame (PHOTO below) for
 photo_overlay.py / openings.py / gap_scan.py.
@@ -88,8 +88,8 @@ def main():
     sc.collection.objects.link(cam)
     sc.camera = cam
 
-    fd, nomag, rails = "fd" in FLAGS, "nomag" in FLAGS, "rails" in FLAGS
-    optic = next((a for a in FLAGS if a not in ("fd", "nomag", "rails")), None)
+    fd, nomag, rails, lg = "fd" in FLAGS, "nomag" in FLAGS, "rails" in FLAGS, "lg" in FLAGS
+    optic = next((a for a in FLAGS if a not in ("fd", "nomag", "rails", "lg")), None)
     g = json.load(open(os.path.join(HERE, GUN.lower() + "_points.json")))
     ex = g["_extras"]
     k = ex["k"]
@@ -97,7 +97,8 @@ def main():
     fbx = os.path.join(MEDIA, "models_X/weapons/firearms/GunsOfTienPost93_%s.fbx" % GUN)
     tex = os.path.join(TEX, GUN + ".png")
     pistol = GUN in ("M17", "M18")
-    parts = [load(fbx, tex, GUN + "_BODY" + ("_FD" if (fd or optic) and GUN == "F2000TAC" else ""))]
+    parts = [load(fbx, tex, GUN + "_BODY" + ("_FD" if (fd or optic) and GUN == "F2000TAC" else "")
+                  + ("_LG" if lg else ""))]
     place(parts[0])
     for node in (("SLIDE",) if pistol else ("BOLT", "HANDLE")):
         o = load(fbx, tex, GUN + "_" + node)
@@ -142,7 +143,7 @@ def main():
     def C(L, H):
         return Vector((0.0, (L0 - L) * k, (H - H0) * k))
 
-    tag = GUN.lower() + ("_fd" if fd else "") + ("_nomag" if nomag else "") + ("_rails" if rails else "") + ("_" + optic.replace(":", "") if optic else "") + "_"
+    tag = GUN.lower() + ("_fd" if fd else "") + ("_nomag" if nomag else "") + ("_rails" if rails else "") + ("_lg" if lg else "") + ("_" + optic.replace(":", "") if optic else "") + "_"
     total = ex["length_mm"]
     centre = C(total / 2.0, ex.get("centre_h", 110.0))
     length = total * 1.25 * k
