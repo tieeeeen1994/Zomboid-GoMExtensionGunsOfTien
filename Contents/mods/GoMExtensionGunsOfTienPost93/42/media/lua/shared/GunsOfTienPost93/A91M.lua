@@ -4,7 +4,8 @@
     removed (user, 2026-11-25). The A-91M Prototype is the first A-91M's body, its launcher over the barrel (user,
     2026-11-25; scripts/post93/build_a91m_proto.py): in the game the longer-barrelled gun of the two, in 7.62x54R on
     the SV-98's magazines, its 10 and the 20 made for this gun (an invented chambering, the user's choice; SV98.lua's
-    profile), 600 rpm, no muzzle parts; everything
+    profile), 600 rpm, the main mod's 7.62x54R mount and on it the TS30 suppressor, TB30, TC30 and TF30 (their
+    MountOn, items_muzzle_devices.txt; not the Bramit or TGPV, whose MountOn names only the Mosin / SV-98); everything
     else below is shared, and its launcher weapon's model raises the launcher's sight leaf.
 
     The bullpup assault rifle and grenade launcher of 1998 (scripts/post93/build_a91m.py; items_a91m.txt):
