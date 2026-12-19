@@ -75,6 +75,10 @@ vz. 82, the Kiparis, the PM-63 RAK, the APS Stechkin and Post-93's PP-91 Kedr th
   in use the gun cannot fire; it stabs with Gunworks' bayonet stats, trains Spear, Strength and Fitness (also on a
   server, where bayonet hits gave no XP before) and wears the bayonet, which comes off broken at 0. A shove or a
   sprint no longer stabs (sandbox option Toggle Bayonet Usage, off by default)
+- Bayonets and muzzle devices: the M9, M5 and K98 bayonets and any muzzle device (suppressor, brake, compensator or
+  flash hider: Guns of Marz's, this mod's and Post-93's) or the M203 do not fit together, whichever goes on first
+  (the knife ran into them); Guns of Marz did this for its own parts only, and its M1905 and M1 bayonets only one way
+  round: those two now fit with any muzzle device
 - Clear tooltips: stock and bipod lines state what deploying them does; part rows that showed raw keys are named;
   every round's lines are written from its real stats (Guns of Marz's had wrong wear numbers and left critical changes
   out); bayonets, the shell holder, the Picatinny Rail, speedloaders, slings and guns that had no lines say what they do;
@@ -178,7 +182,8 @@ vz. 82, the Kiparis, the PM-63 RAK, the APS Stechkin and Post-93's PP-91 Kedr th
   also fits the Remington 870, Mossberg 590 and Trench Gun stocks (sometimes found on them); the bipod no longer fits the G36C, M4A1, XM177 or the MP5s (it overlapped the foregrip or had
   no room), and a bipod already fitted on one comes off and lies beside the gun (sandbox option Update Parts on Saved
   Guns, on by default, which also swaps the old 9mm SMG mount and fits the ASh-12's side rails on one found before 3.30.1; off once a world has been played through saves the
-  checks)
+  checks); the FAMAS's scopes, rails, foregrips, muzzle parts, bayonet and magazine sit on the gun again (Guns of
+  Marz's December 2026 update made the gun smaller but left them where they were, up to 3 cm off)
 - Sawn-off stocks: the break-action shotguns (Double Barrel, Stevens 555, TOZ-34) can have their wooden stock sawn
   off behind the pistol grip with any saw (Saw Off Shotgun Stock); lighter and quicker to aim in, but less accurate
   and slower between shots; with sawn-off barrels too they fit a holster. The sawn-off stock and barrel ends are kept
@@ -516,6 +521,8 @@ Enable *GoM Extension: Guns of Tien - Post-93* as well.
 - KBP ASh-12 (2011), the Russian special forces' 12.7x55mm bullpup: its own 10 and 20-round magazines, automatic or single shots at 650 rounds a minute, hits like a 7.62x51mm rifle at shorter range, the charging handle running with the carrier on each shot; the carrying handle carries the top rail and its iron sights, and fitting any optic takes the handle off and folds the front sight (the optic goes on the receiver's own rail); Guns of Marz's foregrips on the bottom rail and its lights (left) and lasers (right) on the handguard's short side rails; it comes bare: its own compact and long suppressors and muzzle brake all need the 12.7x55mm muzzle mount
 - TsKIB VKS "Vykhlop" (2002), the FSB's 12.7x55mm bullpup sniper rifle: its own 5-round magazine of the long STs-130 rounds, worked by hand after every shot, a bipod that folds into the handguard, flip-up iron sights that fold down under an optic, a rail for Guns of Marz optics; its suppressor comes off (most are found with it): very quiet with it on, loud without, and it hits a little harder bare
 - KBP RSh-12 (2000s), the 12.7x55mm assault revolver that goes with the ASh-12: five of the ASh-12's rounds in a cylinder that swings out to the left, loaded from its own moon clip, double action at up to 600 rounds a minute, hits hard at short range; Guns of Marz's red dots, pistol sights and PRL-1 on its top rail and its foregrips, pistol lasers and lights on the bottom one; an optional skeleton stock (the MTs-569 carbine's: steadier) and the ASh-12's compact and long suppressors on the 12.7x55mm muzzle mount (a little louder than on the rifle)
+- FN F2000 (2001), the 5.56x45mm bullpup that ejects forward: Guns of Marz's STANAG magazines, automatic or single shots at 850 rounds a minute, a built-in 1.6x sight under its cover (no other optic), Guns of Marz's AR muzzle parts and its bayonets; also as the F2000 Tactical (the cover replaced by a rail for Guns of Marz optics, with flip-up iron sights that fold down under an optic, and Guns of Marz's Picatinny rails bolted on the handguard's sides for its lights and lasers) and the F2000 with FN's LG1 grenade launcher in place of the handguard (switched to with Gunworks' underbarrel control, Guns of Marz's 40mm rounds; no bayonet)
+- SIG Sauer M17 and M18 (2017), the US services' 9x19mm pistols in coyote tan, the M18 shorter (fits an ankle holster): SIG's 17, 21 and 23-round magazines (the 21 and 23 now and then on a found gun), Guns of Marz's pistol sights, pistol lasers and pistol lights, the 9mm muzzle mount with every 9mm suppressor and the main mod's 9mm brake, compensator and flash hider
 - 4.6x30mm DM11, Subsonic
 - 5.7x28mm SS190, SB193 (Subsonic), SS197SR (Hollow Point)
 - 4.6x30mm DM21 (a soft-cored ball beside the DM11)
@@ -530,9 +537,9 @@ Enable *GoM Extension: Guns of Tien - Post-93* as well.
 Each gun joins the Guns of Marz loot spawner for its kind of gun, packed the same way, so it turns up wherever Guns of Marz's guns of that kind do (scaled by Guns of Marz's loot multiplier):
 
 - SWAT submachine guns (the MP7s, P90 TR, UMPs, Vector .45 and 9mm, AUG Para), with Guns of Marz's MP5s: SWAT vehicles, police bags, prison riot storage, and on SWAT zombies
-- Modern military rifles (the SCARs, HK416, HK417s, Mk 11, Mk 14, M7, M8; the M250s where Guns of Marz's M60 is: army zombies and heavy weapon storage), with Guns of Marz's M16s and M14: army storage, the bunker, army trucks and packs, military rifle cases, late homes and late bandit bags, and on army zombies; the HK416 and SCAR-L also as SWAT and police patrol rifles, the Mk 11 and HK417 Marksman also with army snipers in ghillie suits
-- Civilian rifles (the MDRx .223 and .308, AUG A3 and HBAR, PS90, Vector CRB, HK416 .22), with Guns of Marz's imported rifles and the AUG A1: gun stores, pawn shops, police evidence, survivalists' vehicles, rifle cases, late homes, and on survivalist zombies
-- Pistols (the Five-seveN, Vector SDP), with Guns of Marz's imported pistols: gun stores, pawn shops, police evidence, drug labs, stashes, bandits' and luxury cars; with Extend Loot Areas on also the RSh-12
+- Modern military rifles (the SCARs, HK416, HK417s, Mk 11, Mk 14, M7, M8, F2000s; the M250s where Guns of Marz's M60 is: army zombies and heavy weapon storage), with Guns of Marz's M16s and M14: army storage, the bunker, army trucks and packs, military rifle cases, late homes and late bandit bags, and on army zombies; the HK416 and SCAR-L also as SWAT and police patrol rifles, the Mk 11 and HK417 Marksman also with army snipers in ghillie suits
+- Civilian rifles (the MDRx .223 and .308, AUG A3 and HBAR, PS90, Vector CRB, HK416 .22, F2000s), with Guns of Marz's imported rifles and the AUG A1: gun stores, pawn shops, police evidence, survivalists' vehicles, rifle cases, late homes, and on survivalist zombies
+- Pistols (the Five-seveN, Vector SDP, M17, M18), with Guns of Marz's imported pistols: gun stores, pawn shops, police evidence, drug labs, stashes, bandits' and luxury cars; the M17 and M18 also on army zombies with Guns of Marz's army handguns; with Extend Loot Areas on also the RSh-12
 - Russian guns (the Grozas, SV-98, SV-99, 9A-91, VSK-94, A-91M 39, A-91M 54 Prototype, AN-94, ASh-12, VKS, RSh-12, Saiga-12K, Kedr, the Bizons and Vityaz), with Guns of Marz's AKs and SVD: drug labs, police evidence, stashes, survivalists' and bandits' vehicles, late homes and safehouses; with Extend Loot Areas on the Kedr, a holstered gun, is with the short submachine guns instead (gun stores, pawn shops, bandit bags, shoulder holsters); with Undead Survivors the Grozas, the 9A-91, the A-91Ms, the AN-94, the ASh-12, the Saiga-12K, the Bizons and the Vityaz also with its mercenaries and the SV-98, SV-99, VSK-94 and VKS with its mercenary snipers
 - Desert Eagle Auto Prototype, with Guns of Marz's post-1993 guns (G36, Benelli M4, AA-12, Rhino): late homes and safehouses, late survivor and bandit bags; with Extend Loot Areas on also with its imported pistols
 

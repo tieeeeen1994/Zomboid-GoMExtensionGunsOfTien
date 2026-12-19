@@ -230,6 +230,15 @@ for _, mag in ipairs({ "762x51Magazine10_PMAG", "762x51Magazine20_PMAG", "762x51
 end
 
 lines["MarzGuns.FIVESEVEN"] = { "Uses 5.7x28mm rounds" }
+-- The F2000s and the M17 / M18 (shared/GunsOfTienPost93/F2000.lua, M17.lua); the LG1 worded as GoM's M79
+for gun, uses in pairs({ F2000 = "Uses .223/5.56x45mm NATO rounds", F2000TAC = "Uses .223/5.56x45mm NATO rounds",
+    F2000GL = "Uses .223/5.56x45mm NATO rounds", F2000GL_LG1 = "Uses 40mm rounds", M17 = "Uses 9x19mm rounds",
+    M18 = "Uses 9x19mm rounds" }) do
+    lines[M .. gun] = { uses }
+end
+for _, mag in ipairs({ "9x19Magazine17_M17", "9x19Magazine21_M17", "9x19Magazine23_M17" }) do
+    lines[M .. mag] = { "Uses 9x19mm rounds." }
+end
 lines[M .. "57x28Magazine20_FIVESEVEN"] = { "Uses 5.7x28mm rounds." }
 lines[M .. "57x28Magazine30_FIVESEVEN"] = { "Uses 5.7x28mm rounds." }
 lines[M .. "UCP"] = { "Uses 4.6x30mm rounds" }

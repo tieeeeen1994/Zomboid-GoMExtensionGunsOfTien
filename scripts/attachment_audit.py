@@ -572,10 +572,13 @@ if "--muzzle-lines" in sys.argv:
                                "mounts": sorted(deps_any.get(part, set()) & fit)}
         if entry:
             lines[gun] = entry
-    # points our Lua gives GoM's gun models at load (GoMAttachments.POINTS: model -> point -> offset)
+    # points our Lua gives GoM's gun models at load (GoMAttachments.POINTS: model -> point -> offset; RESCALED moves
+    # GoM's own points, rotation kept: only the FAMAS, whose rotations there are 0 but the muzzle's)
     added = {}
-    for model, pts in lua_table(req("GunsOfTien/GoMAttachments").POINTS).items():
-        added[model] = {pt: lua_list(o) for pt, o in lua_table(pts).items()}
+    gom_att = req("GunsOfTien/GoMAttachments")
+    for table in (gom_att.POINTS, gom_att.RESCALED):
+        for model, pts in lua_table(table).items():
+            added.setdefault(model, {}).update({pt: lua_list(o) for pt, o in lua_table(pts).items()})
     json.dump({"names": {g: name(g) for g in lines}, "sprite": {g: items[g].get("weaponsprite") for g in lines},
                "points": added, "lines": lines},
               open(sys.argv[sys.argv.index("--muzzle-lines") + 1], "w"), indent=1)

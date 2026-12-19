@@ -92,6 +92,8 @@ local function appendAll()
     for _, part in ipairs({ STOCK_FOLDED, STOCK_DEPLOYED, MAC10_MAGS[1], MAC10_MAGS[2] }) do
         appendMountOn(part, { M3 })
     end
+    -- GoM's .45 mount its script draws (2026-12-19: never on its MountOn, so the table's .45 parts could not fit)
+    appendMountOn("MarzGuns.45_Muzzle_Mount_Device", { M3 })
 end
 Events.OnGameBoot.Add(appendAll)
 Events.OnInitGlobalModData.Add(appendAll)

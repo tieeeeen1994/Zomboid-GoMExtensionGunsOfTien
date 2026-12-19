@@ -5426,9 +5426,8 @@ yet). Models, textures, points and sheets only; the wiring is the parent session
   no meshes of their own, drawn with that family's (same 0.000603 a mm). The item names still say ".30 Calibre
   and 7.62mm Weapons". muzzle_fit_audit.py reports TIP 20-34% on the M7, M8 and M250A1 (their own modelled
   flash hider, r 0.0076, is as wide as the -30 parts; the A1's bipod collar counts as its muzzle), but its
-  `--render` pictures show each part whole ahead of the mount; M250 ok. Not seen in game. `py
-  scripts/muzzle_devices.py`'s own TURNED check fails on GunsOfTien.APS, PM63, SA24, SA26 (the unfinished
-  Tokarev / Makarov guns), not on these. **Pages**: preview68 (new: `render_ad_guns.py m7 m8 m250 m250a1`,
+  `--render` pictures show each part whole ahead of the mount; M250 ok (in the audit's ACCEPTED since 2026-12-19).
+  Not seen in game. The TURNED check's APS, PM63, SA24, SA26 and RSh-12 were added 2026-12-19. **Pages**: preview68 (new: `render_ad_guns.py m7 m8 m250 m250a1`,
   make_workshop_art.py `four_guns`, which preview49 now calls too), loot preview34 and attachments preview54
   changed, suppressor preview41 (new family line "6.8X51MM" in make_suppressor_preview.py); preview52's "-30"
   row does not name 6.8x51mm. Tests 10 of 10 with lupa (`py tests/X.py <site-packages>` on this PC:
@@ -5780,6 +5779,121 @@ with no item behind it: GoM may ship its own one day (ours is `GunsOfTienPost93.
     mounted; B1 shows it extended to 86), a 22 mm hub, two 152 mm holed flat legs (8 holes) splayed 31 degrees each
     side with bent-out feet, the whole leaning 6 degrees back (a guess from /06, /09); folded, the legs lie side by
     side under the handguard, their holes half hidden as F1's scallops. No point moved; fit_audit unchanged.
+
+## FN F2000 family and SIG M17 / M18 (Post-93, 2026-12-19; built and wired, then three remodel passes, branch `f2000-m17`, not reviewed, not played)
+
+User, 2026-12-19: "Let's do FN2000, M17 and M18"; F2000 standard + Tactical + a launcher gun on one body; "F2000 can
+have a bayonet attached"; pistols coyote, magazines 17 + 21 + 23; then "model it pls?" and "pls do end to end. script
+it if you must. ii will review later." So the working rules' passes (edges script, one weakness class a pass,
+gap_scan / openings, trigger overlay, show once) were **skipped on request**: everything here is a first pass, and
+TODO.md lists what the review has to settle. Do not read these models as approved.
+
+- **Guns**: `F2000` (1.6x sight under its cover = hidden part `F2000_Integrated_Scope`, GoM's Aimpoint numbers, the
+  AUG A1's way; no other optic), `F2000TAC` (integral `F2000TAC_Integrated_Rail_Up`, GoM's optics, flip-up sights:
+  `F2000TAC_FD` through `IronSights.Register`; GoM's optional Picatinny_Rail_Left / _Right since 2026-12-19, user:
+  "the tactical then takes picatinny rails as a part": drawn as short sections `F2000TAC_RAIL_LEFT / _RIGHT` on the
+  handguard at L 165, base sunk 2 mm and as thick as the curve's bulge (`side_rail_fit`), GoM's lights left and
+  lasers right at the MDRx's relations, `Rails.Register`; `render_f2000_m17.py ... F2000TAC rails`), `F2000GL` (hidden `F2000GL_LG1_Integrated`, PartType Underbarrel,
+  swapped by Gunworks for the weapon `F2000GL_LG1`: the Groza-1 with GP-25's way, GoM's 40mm family and M203
+  reload); `M17`, `M18` (GoM's pistol way: body + slide, magazines `9x19Magazine17 / 21 / 23_M17` in the gun's
+  space, profile "9x19mm M17" for both).
+- **Files**: `scripts/post93/build_f2000.py` (three FBX + 256 atlases + `f2000*_points.json`), `build_m17.py` (two
+  FBX, `GunsOfTienPost93_M17_magazines.fbx`, `m17 / m18_points.json`), `gen_f2000_m17.py` (items, models, fixing,
+  names; `gen_post93_guns.py` calls `run()` before its `translations()`; also writes
+  `items_f2000_fixedbayonet.txt` = `GunsOfTien.FixedBayonet_F2000 / _F2000TAC` from the main mod's fallback item's
+  block), `make_f2000_m17_icons.py`, `render_f2000_m17.py OUT GUN [fd] [nomag] [OPTIC | mag21 | mag23]` (its
+  `<gun>_photo` view is `photo_overlay.py`'s window). Lua: `shared/GunsOfTienPost93/F2000.lua`, `M17.lua`; lines
+  added to GripStances.lua, RealSingleFire.lua, server Loot.lua (kits `f2000` in GoM's army rifle spawners and import
+  rifles, `m17` in `Zombie_Army_Handgun_Spawner` and import pistols) and HotBrass.lua, client Tooltips.lua, and the
+  main mod's GunLines.lua (`INTEGRATED`: "1.6x sight").
+  Rebuild: both builders, `gen_post93_guns.py`, the icon script, `check_refs.py`, the tests.
+- **F2000 frame**: L back from the F2000's muzzle tip, H up from the butt's toe, bore H 145, origin (352, 100) = the
+  thumbhole's top front corner. Read on `photo_grid.py` tiles of an FS2000 lying flat (docs/f2000_coverage.md "What
+  the first pass used"): 5.24 px a mm, scale carried over from the Commons F2000 S cutout (688 mm = 2609 px; body
+  604 mm butt to nose; nose 83.6 mm behind the muzzle). Body = slabs (stock 25, upper 21, grip frame 15, handguard
+  24, cover 17 half widths: all guesses). `F2000_BOLT` is the forward ejection chute's door (the gun shows no bolt):
+  `bolt_fired` moves it 3 mm out of the right side. `F2000_HANDLE` on the left, back 110 mm only while racked.
+  `magazine` = GoM's STANAG lips 62 mm up the well. `bayonet` = GoM's knives' pommel point 142 mm behind the muzzle
+  and 31.5 under the bore (ring on the flash hider; on GoM's M4A1 the same point is 167 behind and 31 under), which
+  puts the knives' grips into the handguard's nose (M9 about 12 mm, M1905 / M1 / K98 about 17 mm real): fit_audit
+  reports them, known. User on a side-by-side with GoM's M4A1 (2026-12-19): "it looks fine for now": left as is.
+- **Release work for 3.36.0** (2026-12-19, user: "prepare for release!"; nothing played): see TODO. Workshop pages
+  preview70 (four_guns: the F2000 bare, with GoM's M9, the Tactical with side rails / EXPS3 / SR-7 / LRX-7, the LG1
+  gun) and preview71 (gun_pair: the M17 with the slim 9mm mount and GoM's Shh9, the M18 with the 21). The M17 / M18
+  take the AWC Mk9 too (M17.lua PARTS, gen_f2000_m17.py line), as GoM's 9mm pistols do.
+- **M17 frame**: L back from the M17's muzzle, H up from the 17's base, origin (193.5, 78) = 11 mm behind the back
+  strap's deepest point (pass 3: read on the M18's level photo, see below; the pass 1 `T(L)` front squeeze is gone). Magazines' `Bip01_Prop2` from GoM's Glock 17
+  magazine (`kit.bip01_prop2`). Both guns are in `muzzle_devices.TURNED` (pistol-held) but in no muzzle family yet.
+- **Remodel pass 1, cross-sections** (2026-12-19; user on the first sheets: "those look horrible"): the slab bodies
+  were the fault. The F2000's shell is now `build_shell()`: stations along L, each a superellipse between `TOP(L)`
+  and `BOT(L)` of half width `WIDTH(L)` and exponent `POWER(L)`, a doubled L = a step; `half_width(gun, L, H)` says
+  where a part on its side sits (door, handle, button). `f2000_edges.py` prints photo against render tops (bottoms
+  do not read: the table's shadow). Pistols: `build_grip()` lofts the grip up its height, the slide is two `"y"`
+  prisms (`Builder.prism("y", ...)` takes (x, z) profiles). Lesson for the next organic gun: start from sections, not
+  from `kit.slab`.
+- **Remodel passes 2-3** (2026-12-19; "vanilla F2000 needs the hole inside the scope", "continue until you don't find
+  anymore what's wrong"): the cover's sight tunnel is an exact boolean (`boolean_into`, `TUNNEL`; MGP photo for the
+  front hole, the 3840 px rear shot for the eyepiece); the handguard is its own loft (`HG_*`) and the receiver's
+  underside (`BOT_UP`) runs above it; the side rib is geometry (`build_rib`); the LG1 is re-read on G1 at 0.994 px a
+  mm (axis H 86, r 26.5, muzzle L -43, `GL_SHROUD`, `GL_BRACKET`, `GL_GUARD`). **Loft caps must face away from their
+  neighbouring ring** (`cap()`): the first lofts wound them against the sides, so renders with back-face culling
+  showed the F2000's nose and the slides' fronts open (the game draws `cullFace = None`, which hid it). A slab hole
+  needs a band of at least twice the bevel round it, or the curve fill closes it (the M17's guard). Pistols:
+  `build_m17.py` is now in the M17's frame with one frame / grip / tang for both guns, read on the level M18 photo
+  (`references/m17/search/sig_sauer_m18_pistol_left_side/10.jpg`, 9.361 px a mm, muzzle LEFT: `photo_overlay.py ...
+  43 1457 9.361 ... --bore 0`, no `--flip`, no `--mirror`); the M18 is that with its slide from L 20.3 (`CUT`, no
+  nose). `render_f2000_m17.py` takes `bay:M9` (GoM's knife at `bayonet`) and `mag21` / `mag23`; WINDOW has F2000,
+  F2000GL, M17, M18. Tools: `scripts/post93/f2000_edges.py` (photo vs render tops).
+- **Pass 4** (2026-12-19; user: Tactical sights bad, sight holes round, trigger needs work): `build_sights()` (the
+  Tactical's FN-style sights, returning flip_sights.fold's spec), `TUNNEL_TALL` 1.0, `TRIGGER` + `TRIGGER_SLOT` (the
+  military F2000's curved blade; the FS2000's grey block trigger is the civilian one: don't use O1 for it),
+  `SELECTOR` ribbed lever. `render_f2000_m17.py` F2000TAC adds `st_*` sight close-ups.
+- **Pass 5** (2026-12-19): **the trigger is the user's decision: the broad grey sliding block (P90-like), as on T2 and
+  O1, on every F2000**; don't swap in the Slovenian rifles' thin slotted blade again. `TRIGGER` (half `TRIGGER_W`),
+  `SELECTOR` = a disc (lathe on z) under it, `GUARD`'s two-lobed top, the eyepiece tube (cut by its own boolean: a
+  solid overlapping the cover inside one mesh makes the exact boolean return nothing, the cover vanished).
+  The user checks changes on a photo-beside-model sheet at the photo's angle (`docs/f2000_photo_compare.jpg`):
+  make one for any area they comment on. `fn_f2000_trigger_guard_grip_close_up/24.jpg` and `/11.jpg` (green turf)
+  may be an airsoft replica: don't measure on them.
+- **M18 is `HolsterSmall`** (user, 2026-12-19: "M18 can fit ankle holster"), the M17 stays `Holster`; GunLines.RULES
+  says so on the M18.
+- **M17 / M18 muzzle parts** (user, 2026-12-19: "how about flash hider and compensator and muzzle break?"): both in
+  muzzle_devices.py NINE_GUNS, so the TS-9 can, TB-9 brake, TC-9 compensator (turned twin) and TF-9 hider fit on
+  GoM's pistol mount, beside GoM's M&P / Shh9 (M17.lua). No Clark (an 1980s race part). The F2000s already had all
+  three kinds through GoM's AR parts (LR2, LX, Trix42; F2000.lua). Fit audit: none reported on the five guns.
+- **Bayonets block muzzle devices, ours too** (2026-12-19; user: "however GoM does it, we need to do the same"):
+  GoM's `Registries/Bayonets.lua` makes its five bayonets exclusive with its five devices, PBS-1 and M203 (Gunworks'
+  `Bayonet.SetExclusives`: no bayonet over a device), `UpgradeExclusives.lua` only the M9 / M5 / K98 the other way
+  (so the M1905 / M1 blocked one way only; user, 2026-12-19: "Drop the one-way block": every pair only one registry
+  holds is dropped, the M1905 / M1 take any device and the M203 either way). By kind, not shape (its LX / Trix42 clear the M9 by 1-1.5 mm on the M4A1
+  and are blocked). A mesh check of every bayonet x device on the 18 bayonet guns found ours touching the knife as
+  GoM's do, so `MuzzleFamilies.lua` registers every `MuzzleDevicesTable` part but the chokes (25-36 mm clear),
+  plus the SOCOM762-RC, both ways for the K98 / M5 / M9.
+- **Muzzle audits clean again** (user, 2026-12-19: "for other problems, let's solve these"): 971 fit cases, 0
+  reported; attachment audit 0 issues. Fixed: GoM's 9mm pistols drew the old 9mm mount as GoM's full sleeve
+  (Suppressors.lua's lines load after MuzzleFamilies.lua's slim ones and won), hiding the 9mm brake, compensator
+  and hider whole: now slim there too. The Colt 635 and M3 draw a mount their MountOn never listed, so the table's
+  parts could not fit (Colt635.lua / M3.lua append GoM's 9mm / .45 mount); the Colt 635 then hid the parts in its
+  own moderator, so it has its own family `635` (26 mm, rifle lengths; meshes `*_635`). ACCEPTED after renders:
+  the MP5s' three-lug adapter collar (39-47% clear) and the M7 / M8 / M250A1 (gun parts beside the bore). Not
+  played. GoM's FAMAS (FAMAS.fbx of 2026-12-01) is shrunk 0.936 about its origin
+  to its AK-47's scale with every point left at the old size; GoMAttachments.lua `RESCALED` moves all ten points to
+  0.936 x GoM's (muzzle at the bore's front, so out of MuzzlePoints.lua), the snapshot is updated; drop them when
+  gom_drift.py reports GoM's points moved.
+- **Pistol renders come out mirrored** (found 2026-12-19): `render_f2000_m17.py`'s `place()` shows a pistol's ejection
+  port on its left. GoM's P226 through the same path does too, so the game is right and only the picture is
+  flipped: flip pistol renders (`ImageOps.mirror`; a 3/4 view = render with the direction's x negated, then flip)
+  before putting them beside a photo (`tmp/cmp_m17.py`, `tmp/cmp_m17_sheet.py` -> `docs/m17_photo_compare.jpg`).
+  M17 / M18 atlases are 512 (256 lost the serrations; the PPK's is 512 too). Read a small curved part (the
+  beavertail) on a 15 px a mm crop beside the render at the same window, not on the 5 mm grid: two grid reads of it
+  were 2-4 mm off.
+- **Stats** (first numbers, `gen_f2000_m17.py`'s docstring): F2000 1.0-1.7, Hit 44, Aiming Time 42, RecoilDelay 14,
+  range 48, 850 rpm, sound 188 / 54 (sound_model's formula for 15.75 in); M17 0.5-1.0, Hit 53, Aiming 19, 112 / 32;
+  M18 0.45-0.95, Hit 52, Aiming 17, range 18, 119 / 34; LG1 = GoM's M203_Weapon.
+- **Checks run 2026-12-19**: check_refs 0 errors (12152 references), all 13 tests pass (one_gun_pool lists the five
+  guns), attachment_audit no ISSUE on them, fit_audit only the bayonets. Not run: a game start.
+- Searching photos: `image_search.py`'s folder names are the query words, not what a photo shows: of the pistols'
+  "right side" folders most hits are left sides (ejection port = right). Check by eye before writing a coverage row.
 
 ## Underbarrel hotbar slot (2026-12-19; built, not played)
 

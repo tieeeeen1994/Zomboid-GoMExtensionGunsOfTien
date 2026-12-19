@@ -1,0 +1,21 @@
+# bing: SIG M18 M17 comparison overlay size
+01.jpg	900x450	https://storage.googleapis.com/craftholsters-2019/filer_public_thumbnails/content/b1/17/b1171462-c0b0-42f4-b70c-c5a1e9d2c640/m17_vs_m18_handgun.jpg__900.0x450.0_q85_subsampling-2.jpg
+02.png	1116x448	https://cdn.handgunhero.com/chart/1000963/sig-sauer-p320-m17-vs-sig-sauer-p320-m18-in.png
+03.png	1116x516	https://cdn.handgunhero.com/chart/1391134/sig-sauer-p320-m17-vs-sig-sauer-m18x-out.png
+04.jpg	1280x720	https://i.ytimg.com/vi/28fWbh4e924/maxresdefault.jpg
+05.jpg	1280x720	https://i.ytimg.com/vi/wAqvpNiWoO8/maxresdefault.jpg
+06.png	1024x683	https://dzq8as2o6rtz2.cloudfront.net/wp-content/uploads/2023/05/M17-vs.-M18-1024x683.png
+07.png	1116x493	https://cdn.handgunhero.com/chart/1395911/sig-sauer-m17x-vs-sig-sauer-m18x-in.png
+08.jpg	1517x575	https://milmag.pl/2021/wp-content/uploads/2025/11/SIG-Sauer_M17_M18_MHS-GFC.jpg
+09.jpg	800x440	https://admin.spartanat.com/storage/SIGTitleM17.jpg
+10.png	1116x493	https://cdn.handgunhero.com/chart/1394105/sig-sauer-p320-m18-vs-sig-sauer-m17x-in.png
+11.jpg	2066x3661	https://i.redd.it/qjkw2zlnst381.jpg
+12.jpg	950x350	https://storage.googleapis.com/craftholsters-2019/__sized_fe_2021__/cms3-r/blog_-_m18_vs_m17-crop-c0-5__0-5-950x350-70.jpg
+13.png	1351x700	https://www.sigsauer.com/media/wysiwyg/M17_M18-FITMENT-RESIZE_3.png
+14.jpg	1536x916	https://blogmedia.wideners.com/blog/wp-content/uploads/Sig-Sauer-M18-Side-View-Web-1536x916.jpg
+15.png	1116x623	https://cdn.handgunhero.com/chart/1001012/sig-sauer-p320-m17-vs-sig-sauer-1911-full-size-up.png
+16.jpg	870x580	https://www.sigsauer.com/media/wysiwyg/Episode2_2.jpg
+17.jpg	500x305	https://storage.googleapis.com/craftholsters-2019/__sized_fe_2021__/cms3-r/blog_-_m18_vs_m17-crop-c0-5__0-5-500x305-70.jpg
+18.jpg	1000x700	https://www.sigsauer.com/media/sigsauer/gallery/M17x-feature-1.jpg
+19.jpg	2000x700	https://www.sigsauer.com/media/sigsauer/gallery/P320-XSERIES-GALLERY-6.jpg
+20.jpg	800x519	https://gununiversity.com/wp-content/uploads/2023/03/SIG-P320-M17-Review_pistol-and-mag.jpg

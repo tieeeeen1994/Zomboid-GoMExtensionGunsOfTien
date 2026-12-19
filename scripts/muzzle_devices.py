@@ -219,20 +219,22 @@ DEVICES = [
 TURNED = {
     'GunsOfTien.GLOCK21', 'GunsOfTien.MICROUZI', 'GunsOfTien.MINIUZI', 'GunsOfTien.P90', 'GunsOfTien.PPK',
     'GunsOfTien.MAKAROV', 'GunsOfTien.SKORPION', 'GunsOfTien.KIPARIS', 'GunsOfTien.TMP', 'GunsOfTien.TT33', 'GunsOfTien.UZI', 'GunsOfTienPost93.HK416QR22',
-    'GunsOfTienPost93.DEAGLEAUTO', 'GunsOfTienPost93.KEDR', 'GunsOfTienPost93.MP7A1', 'GunsOfTienPost93.MP7A2', 'GunsOfTienPost93.P90TR',
+    'GunsOfTienPost93.DEAGLEAUTO', 'GunsOfTienPost93.KEDR', 'GunsOfTienPost93.M17', 'GunsOfTienPost93.M18', 'GunsOfTienPost93.MP7A1', 'GunsOfTienPost93.MP7A2', 'GunsOfTienPost93.P90TR',
     'GunsOfTienPost93.UCP', 'GunsOfTienPost93.VECTOR9', 'GunsOfTienPost93.VECTORSDP', 'MarzGuns.COLT_SINGLE',
     'MarzGuns.DEAGLE', 'MarzGuns.DETECTIVE_38', 'MarzGuns.FIVESEVEN', 'MarzGuns.GLOCK17', 'MarzGuns.HIPOWER',
     'MarzGuns.M1911', 'MarzGuns.M92FS', 'MarzGuns.M93R', 'MarzGuns.MAC10', 'MarzGuns.MP412', 'MarzGuns.MP5K',
     'MarzGuns.P226', 'MarzGuns.PYTHON', 'MarzGuns.RHINO', 'MarzGuns.SW629', 'MarzGuns.TEC9', 'MarzGuns.USP',
-    'MarzGuns.VP70M',
+    'MarzGuns.VP70M', 'GunsOfTien.APS', 'GunsOfTien.PM63', 'GunsOfTien.SA24', 'GunsOfTien.SA26',
+    'GunsOfTienPost93.RSH12',
 }
 TURNED_CANON = {'GunsOfTienPost93.GROZA2'}          # pistol-held, but its `canon` point turns parts upright itself
 
 P93 = 'GunsOfTienPost93.'
-NINE_GUNS = ['GunsOfTien.COLT635', 'GunsOfTien.MICROUZI', 'GunsOfTien.MINIUZI', 'GunsOfTien.TMP', 'GunsOfTien.UZI', 'GunsOfTien.UZI_2H',
+NINE_GUNS = ['GunsOfTien.MICROUZI', 'GunsOfTien.MINIUZI', 'GunsOfTien.TMP', 'GunsOfTien.UZI', 'GunsOfTien.UZI_2H',
              P93 + 'AUGPARA', P93 + 'BIZON201', P93 + 'UMP9', P93 + 'VECTOR9', P93 + 'VECTORSDP', P93 + 'VITYAZ',
              'MarzGuns.GLOCK17', 'MarzGuns.HIPOWER', 'MarzGuns.M92FS', 'MarzGuns.M93R', 'MarzGuns.MP5',
-             'MarzGuns.MP5A2', 'MarzGuns.MP5K', 'MarzGuns.P226', 'MarzGuns.TEC9', 'MarzGuns.VP70M']
+             'MarzGuns.MP5A2', 'MarzGuns.MP5K', 'MarzGuns.P226', 'MarzGuns.TEC9', 'MarzGuns.VP70M',
+             P93 + 'M17', P93 + 'M18']   # user, 2026-12-19: brake, compensator, flash hider
 ACP45_GUNS = ['GunsOfTien.GLOCK21', 'GunsOfTien.M3', P93 + 'UMP45', P93 + 'VECTOR45', P93 + 'VECTORCRB', 'MarzGuns.CAMP_CARBINE',
               'MarzGuns.M1911', 'MarzGuns.MAC10', 'MarzGuns.THOMPSON', 'MarzGuns.USP']
 A91_MOUNT = P93 + '9A91_Muzzle_Mount_Device'
@@ -254,6 +256,10 @@ FAMILIES = {f['tag']: f for f in [
          can=(36, 190)),
     dict(tag='919', mounts=[NINE_MOUNT, OLD_NINE_MOUNT], family='9x19mm', guns=NINE_GUNS, bore=9.2, scale=0.00066,
          size=(22,) + PISTOL, can=(35, 180)),
+    # the Colt 635 at its own size (2026-12-19): its modelled moderator (r 0.0077 x 0.0344 from `canon`, it screws
+    # off) hid the 9x19mm parts whole (muzzle_fit_audit.py HIDDEN), so its parts are wider and longer there
+    dict(tag='635', mounts=[NINE_MOUNT, OLD_NINE_MOUNT], family='9x19mm', guns=['GunsOfTien.COLT635'], bore=9.2,
+         scale=0.00066, size=(26,) + RIFLE, can=(35, 180)),
     dict(tag='918', mounts=[MAK_MOUNT], family='9x18mm', guns=['GunsOfTien.SKORPION', 'GunsOfTien.MAKAROV', 'GunsOfTien.KIPARIS', P93 + 'BIZON', P93 + 'KEDR'],
          bore=9.5, scale=0.000603, size=(22,) + PISTOL, can=(33, 170)),
     dict(tag='939', mounts=[A91_MOUNT], family='9x39mm', guns=[P93 + '9A91', P93 + 'VSK94'], bore=9.4,
@@ -329,7 +335,7 @@ FAMILIES = {f['tag']: f for f in [
 CLASSES = [
     dict(tag='6', families=['22', '46', '57', '545'], kinds='SBCH', label='.22, 4.6mm, 5.45mm and 5.7mm Weapons',
          can=('pistol', (50, 14, 0.05, 0.05), 0.6)),
-    dict(tag='9', families=['919', '918', '939', '357'], kinds='SBCH', label='9mm, .38 and .357 Weapons',
+    dict(tag='9', families=['919', '635', '918', '939', '357'], kinds='SBCH', label='9mm, .38 and .357 Weapons',
          can=('pistol', (70, 20, 0.05, 0.1), 0.8)),
     dict(tag='30', families=['739', '725', '54R', '54S', '54P', '3006', '3030', '751', '6851'],
          kinds='SBCH',

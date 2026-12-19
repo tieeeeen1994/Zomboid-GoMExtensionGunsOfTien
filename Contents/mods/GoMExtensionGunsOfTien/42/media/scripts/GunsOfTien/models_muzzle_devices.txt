@@ -339,6 +339,12 @@ module GunsOfTien {
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 
+    model TB9_Muzzle_Brake_635 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB9_Muzzle_Brake_635,
+        texture  = weapons/GunsOfTien/TB9_Muzzle_Brake_635,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
     model TB9_Muzzle_Brake_918 {
         mesh     = weapons/parts/GunsOfTien_muzzle_devices|TB9_Muzzle_Brake_918,
         texture  = weapons/GunsOfTien/TB9_Muzzle_Brake_918,
@@ -507,6 +513,12 @@ module GunsOfTien {
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 
+    model TC9_Compensator_635 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC9_Compensator_635,
+        texture  = weapons/GunsOfTien/TC9_Compensator_635,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
     model TC9_Compensator_918 {
         mesh     = weapons/parts/GunsOfTien_muzzle_devices|TC9_Compensator_918,
         texture  = weapons/GunsOfTien/TC9_Compensator_918,
@@ -639,6 +651,12 @@ module GunsOfTien {
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 
+    model TF9_Flash_Hider_635 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF9_Flash_Hider_635,
+        texture  = weapons/GunsOfTien/TF9_Flash_Hider_635,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
     model TF9_Flash_Hider_918 {
         mesh     = weapons/parts/GunsOfTien_muzzle_devices|TF9_Flash_Hider_918,
         texture  = weapons/GunsOfTien/TF9_Flash_Hider_918,
@@ -756,6 +774,12 @@ module GunsOfTien {
     model TS9_Suppressor_357 {
         mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS9_Suppressor_357,
         texture  = weapons/GunsOfTien/TS9_Suppressor_357,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model TS9_Suppressor_635 {
+        mesh     = weapons/parts/GunsOfTien_muzzle_devices|TS9_Suppressor_635,
+        texture  = weapons/GunsOfTien/TS9_Suppressor_635,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
     }
 

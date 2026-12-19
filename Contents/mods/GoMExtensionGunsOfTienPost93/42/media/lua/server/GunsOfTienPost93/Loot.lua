@@ -134,6 +134,9 @@ local hk416 = kit({ M .. "HK416" }, { "MarzGuns.556x45Magazine30_STANAG" }, { "M
 local hk417 = kit({ M .. "HK417", M .. "HK417S" }, { M .. "762x51Magazine20_HK417" }, { "MarzGuns.762x51_Box" })
 local mk11 = kit({ M .. "MK11" }, { "GunsOfTien.762x51Magazine20_SR25" }, { "MarzGuns.762x51_Box" })
 local mk14 = kit({ M .. "MK14" }, { "MarzGuns.762x51Magazine20_M14" }, { "MarzGuns.762x51_Box" })    -- GoM's M14 magazine
+-- FN's bullpup: one of the three (standard, Tactical, with the LG1), as GoM's M16 alternative picks its M16A2_M203
+local f2000 = kit({ M .. "F2000", M .. "F2000TAC", M .. "F2000GL" }, { "MarzGuns.556x45Magazine30_STANAG" },
+    { "MarzGuns.556x45_Box" })
 local hk417s = kit({ M .. "HK417S" }, { M .. "762x51Magazine20_HK417" }, { "MarzGuns.762x51_Box" })     -- the Marksman alone
 -- the Army's 6.8x51mm rifle and carbine (the round is found only with its guns: plain ball in their kits)
 local m7 = kit({ M .. "M7", M .. "M8" }, { M .. "68x51Magazine20_M7" }, { M .. "68x51_Box" })
@@ -163,6 +166,8 @@ local ucp = kit({ M .. "UCP" }, { M .. "46x30Magazine20_UCP" }, { M .. "46x30_Bo
 -- the Desert Eagle Auto Prototype (2026-12-13) was never made: with GoM's other guns out of their time (late homes and
 -- bags), and with Extend Loot Areas beside GoM's imported pistols
 local deagleAuto = kit({ M .. "DEAGLEAUTO" }, { "MarzGuns.50Magazine8_DEAGLE" }, { "MarzGuns.50_Box" })
+-- the services' pistols of 2017 (the 21 and 23 only on found guns)
+local m17 = kit({ M .. "M17", M .. "M18" }, { M .. "9x19Magazine17_M17" }, { "MarzGuns.9x19_Box" })
 local vectorSdp = kit({ M .. "VECTORSDP" }, { "MarzGuns.9x19Magazine17_GLOCK" }, { "MarzGuns.9x19_Box" })
 
 -- Russian guns: the Grozas with GoM's standard magazines of their calibre (the Groza-1's alternative gives it or the
@@ -235,6 +240,8 @@ local GUNS = {
     { ARMY_WORLD, mk11, 6, 6 }, { ARMY_WORLD, mk14, 6, 6 }, { ARMY_WORLD, m7, 6, 6 },
     { ARMY_ZOMBIE, scarl, 4, 4 }, { ARMY_ZOMBIE, scarh, 4, 4 }, { ARMY_ZOMBIE, hk416, 4, 4 },
     { ARMY_ZOMBIE, hk417, 4, 4 }, { ARMY_ZOMBIE, mk11, 4, 4 }, { ARMY_ZOMBIE, mk14, 4, 4 }, { ARMY_ZOMBIE, m7, 4, 4 },
+    { ARMY_WORLD, f2000, 6, 6 }, { ARMY_ZOMBIE, f2000, 4, 4 }, { IMPORT_RIFLE, f2000, RANGE, RANGE },
+    { G .. "Zombie_Army_Handgun_Spawner", m17, 4, 4 }, { IMPORT_PISTOL, m17, RANGE, RANGE },
     { ARMY_ZOMBIE, m250, 2, 4 }, { G .. "World_Army_Heavy_Spawner", m250, 3, 4 },      -- the M249's places and counts
     -- the army's marksman rifles beside the M24 (Ghillie zombies)
     { ARMY_SNIPER, mk11, 4, 4 }, { ARMY_SNIPER, hk417s, 4, 4 },

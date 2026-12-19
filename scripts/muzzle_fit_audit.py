@@ -66,6 +66,15 @@ ACCEPTED |= {(g, "GunsOfTien." + p) for g in ("GunsOfTien.TMP", "GunsOfTienPost9
              for p in ("TB9_Muzzle_Brake", "TC9_Compensator", "TF9_Flash_Hider")}
 # the invented small-bore parts behind the same modelled brake and booster (GoM's AK-74 and AKS-74U)
 ACCEPTED |= {("MarzGuns." + g, "GunsOfTien." + p) for g in ("AK74", "AKS74U") for p in INVENTED6}
+# looked at in --render pictures (2026-12-19) and left: GoM's MP5s draw both 9mm mounts as the three-lug adapter
+# (Suppressors.lua), a collar round the first 17 mm of a part, the rest clear (39-47%); the M7 / M8 (own hider) and
+# M250A1 (bipod collar within GUN_R) count gun parts beside the bore as their muzzle: every part shows whole
+ACCEPTED |= {("MarzGuns." + g, "GunsOfTien." + p) for g in ("MP5", "MP5A2", "MP5K")
+             for p in ("TB9_Muzzle_Brake", "TC9_Compensator", "TF9_Flash_Hider")}
+ACCEPTED |= {("GunsOfTienPost93." + g, "GunsOfTien." + p) for g in ("M7", "M8")
+             for p in ("TB30_Muzzle_Brake", "TC30_Compensator", "TF30_Flash_Hider")}
+ACCEPTED |= {("GunsOfTienPost93.M250A1", "GunsOfTien." + p)
+             for p in ("TBLMG_Muzzle_Brake", "TCLMG_Compensator", "TFLMG_Flash_Hider")}
 
 sizes, own_cache = {}, {}
 

@@ -7010,5 +7010,7 @@ if __name__ == '__main__':
     bizon()
     muzzle_devices()
     mini14_drum()
+    import gen_f2000_m17      # the F2000 family and the M17 / M18 (2026-12-19)
+    gen_f2000_m17.run(sys.modules[__name__])
     translations()
     print('written under', os.path.normpath(ROOT))

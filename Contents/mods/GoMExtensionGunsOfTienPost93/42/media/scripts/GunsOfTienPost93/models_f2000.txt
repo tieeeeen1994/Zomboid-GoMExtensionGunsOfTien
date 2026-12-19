@@ -1,0 +1,125 @@
+module GunsOfTienPost93 {
+
+    model F2000 {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000|F2000_BODY,
+        texture  = weapons/GunsOfTienPost93/F2000,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.2123 0.0271, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 -0.0712 -0.0006, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1936 0.0271, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = -0.0018 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment handle_back { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bayonet { offset = 0.0000 0.1302 0.0081, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model F2000_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000|F2000_BOLT,
+        texture  = weapons/GunsOfTienPost93/F2000,
+        cullFace = None,
+    }
+
+    model F2000_HANDLE {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000|F2000_HANDLE,
+        texture  = weapons/GunsOfTienPost93/F2000,
+        cullFace = None,
+    }
+
+    model F2000TAC {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000TAC|F2000TAC_BODY,
+        texture  = weapons/GunsOfTienPost93/F2000TAC,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.2123 0.0271, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 -0.0712 -0.0006, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0374 0.0543, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0374 0.0530, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_left { offset = 0.0145 0.1128 -0.0005, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_right { offset = -0.0145 0.1128 -0.0005, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0201 0.1128 -0.0013, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0190 0.1128 -0.0005, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1936 0.0271, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = -0.0018 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment handle_back { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bayonet { offset = 0.0000 0.1302 0.0081, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model F2000TAC_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000TAC|F2000TAC_BOLT,
+        texture  = weapons/GunsOfTienPost93/F2000TAC,
+        cullFace = None,
+    }
+
+    model F2000TAC_HANDLE {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000TAC|F2000TAC_HANDLE,
+        texture  = weapons/GunsOfTienPost93/F2000TAC,
+        cullFace = None,
+    }
+
+    model F2000TAC_RAIL_LEFT {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000TAC|F2000TAC_RAIL_LEFT,
+        texture  = weapons/GunsOfTienPost93/F2000TAC,
+        cullFace = None,
+    }
+
+    model F2000TAC_RAIL_RIGHT {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000TAC|F2000TAC_RAIL_RIGHT,
+        texture  = weapons/GunsOfTienPost93/F2000TAC,
+        cullFace = None,
+    }
+
+    model F2000GL {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000GL|F2000GL_BODY,
+        texture  = weapons/GunsOfTienPost93/F2000GL,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.2123 0.0271, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 -0.0712 -0.0006, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1936 0.0271, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = -0.0018 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment handle_back { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model F2000GL_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000GL|F2000GL_BOLT,
+        texture  = weapons/GunsOfTienPost93/F2000GL,
+        cullFace = None,
+    }
+
+    model F2000GL_HANDLE {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000GL|F2000GL_HANDLE,
+        texture  = weapons/GunsOfTienPost93/F2000GL,
+        cullFace = None,
+    }
+
+    model F2000TAC_FD {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000TAC|F2000TAC_BODY_FD,
+        texture  = weapons/GunsOfTienPost93/F2000TAC,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.2123 0.0271, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 -0.0712 -0.0006, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0374 0.0543, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0374 0.0530, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_left { offset = 0.0145 0.1128 -0.0005, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_right { offset = -0.0145 0.1128 -0.0005, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0201 0.1128 -0.0013, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0190 0.1128 -0.0005, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1936 0.0271, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = -0.0018 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment handle_back { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment bayonet { offset = 0.0000 0.1302 0.0081, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model F2000GL_LG1 {
+        mesh     = weapons/firearms/GunsOfTienPost93_F2000GL|F2000GL_BODY,
+        texture  = weapons/GunsOfTienPost93/F2000GL,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.2382 -0.0084, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0186 0.1206 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 -0.0712 -0.0006, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1936 0.0271, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = -0.0018 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment handle_back { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
+    }
+}

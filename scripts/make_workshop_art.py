@@ -1673,6 +1673,31 @@ def preview69(path, W=1024):
               "RSH-12: RED DOTS, PISTOL SIGHTS, FOREGRIPS, LIGHTS AND LASERS"), W, bottom=384, slot_y=398, gap=14)
 
 
+def preview70(path, W=1024):
+    """Post-93's F2000 family (3.36.0, 2026-12-19), preview49's page (render_ad_guns.py "f2000": bare; "f2000bay": GoM's
+    M9 bayonet; "f2000tac": side rails, an EXPS3, SR-7 light and LRX-7 laser; "f2000gl": the LG1)."""
+    four_guns(path, (("f2000", "F2000", "5.56X45MM  ·  850 RPM  ·  1.6X SIGHT"),
+                     ("f2000bay", "F2000", "TAKES GUNS OF MARZ'S BAYONETS"),
+                     ("f2000tac", "F2000 TACTICAL", "OPTICS  ·  LIGHTS AND LASERS"),
+                     ("f2000gl", "F2000 WITH LG1", "40MM GRENADE LAUNCHER")),
+              ("F2000", "F2000TAC", "F2000GL"),
+              "GUNS OF MARZ'S STANAG MAGAZINES AND AR MUZZLE PARTS",
+              ((462, "SIGHTS FOLD UNDER AN OPTIC  ·  LG1 ON THE UNDERBARREL KEY"),), W)
+
+
+def preview71(path, W=1024):
+    """Post-93's SIG M17 and M18 (3.36.0, 2026-12-19), as gun_pair: the M17 with the 9mm mount and GoM's Shh9 ("m17"),
+    the M18 with SIG's 21 ("m18")."""
+    post = lambda n: os.path.join(POST, "item_GunsOfTienPost93_%s.png" % n)
+    gun_pair(path, (("m17", "M17", "9X19MM  ·  SUPPRESSOR ON THE 9MM MOUNT"),
+                    ("m18", "M18", "9X19MM  ·  FITS AN ANKLE HOLSTER")),
+             [post("M17"), post("M18"), post("9x19Magazine17_M17"), post("9x19Magazine21_M17"),
+              post("9x19Magazine23_M17")],
+             "SIG'S 17, 21 AND 23-ROUND MAGAZINES FOR BOTH",
+             ("PISTOL SIGHTS, LASERS AND LIGHTS  ·  EVERY 9MM SUPPRESSOR",
+              "9MM BRAKE, COMPENSATOR AND FLASH HIDER"), W, bottom=384, slot_y=398, gap=14)
+
+
 def four_guns(path, guns, slots, slot_label, lines, W=1024):
     """Four guns two by two at one scale, each under its name and figures (gun_pair's look), then a slot row of
     Post-93 icons and what plays. guns: (render name, label, figures); slots: icon names; lines: (y, text)."""
@@ -2516,6 +2541,10 @@ if __name__ == "__main__":
         preview64(os.path.join(ROOT, "preview64.png"))   # Post-93's Saiga-12K (2026-12-10)
     if want("preview68"):
         preview68(os.path.join(ROOT, "preview68.png"))   # Post-93's M7, M8, M250 and M250A1 (2026-12-15)
+    if want("preview70"):
+        preview70(os.path.join(ROOT, "preview70.png"))   # Post-93's F2000 family (2026-12-19)
+    if want("preview71"):
+        preview71(os.path.join(ROOT, "preview71.png"))   # Post-93's SIG M17 and M18 (2026-12-19)
     if want("preview69"):
         preview69(os.path.join(ROOT, "preview69.png"))   # Post-93's VKS and RSh-12 (2026-12-16)
     if want("preview67"):

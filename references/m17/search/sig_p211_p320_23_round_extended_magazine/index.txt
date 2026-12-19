@@ -1,0 +1,18 @@
+# bing: SIG P211 P320 23 round extended magazine
+01.jpg	713x713	https://www.sigguy.com/cdn/shop/files/8901964_1.jpg?v=1766859056&width=713
+02.jpg	483x960	https://cdn11.bigcommerce.com/s-vpqoeli6us/images/stencil/960x960/products/2514/5932/5628339__03773.1774644918.jpg?c=1
+03.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/8/9/8901964-gen-web-1.jpg
+04.webp	1000x700	https://www.ruoto.fi/storage/product_images/3/_798681730353_354743b444b3_2.webp
+05.jpg	900x900	https://www.robertrtg.com/images/thumbs/0092383_sig-p320-p250-flux-30rd-9mm-extended-magazine-new-black.jpeg
+06.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/m/a/mag-mod-f-9-21-gen-web-1.jpg
+07.jpg	1280x1280	https://cdn10.bigcommerce.com/s-9mlb1uwb9p/products/1158/images/2876/MGSGMAG-MOD-F-9-21-COY-1__49507.1643402723.1280.1280.jpg?c=2
+08.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/i/m/img_1445.jpg
+09.jpg	1000x700	https://www.sigsauer.com/media/sigsauer/gallery/P211-GTO-FEATURE-4.jpg
+10.jpg	900x900	https://www.robertrtg.com/images/thumbs/0092387_sig-p320-p250-flux-30rd-9mm-extended-magazine-new-black.jpeg
+11.jpg	2000x2000	https://www.boresightsolutions.com/wp-content/uploads/2025/11/SG211F-9-GTO_3_HR.jpg
+12.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/p/3/p320-mag-9mm-30rd-mecgar-gen-web-1.jpg
+13.jpg	640x368	https://www.magazineblocks.com/magento/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/s/i/sig_p211-gto_10_23_9mm_.jpg
+14.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/3/2/320-30-of-1.jpg
+15.jpg	640x424	https://www.magazineblocks.com/magento/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/s/i/sig_p211-gto_10_23_9mm_this_block_installs_into_the_follower_with_the_spring_tension_keeping_it_in_place.jpg
+16.jpg	1000x700	https://cdn11.bigcommerce.com/s-5hxmzx4c0g/images/stencil/1280x1280/products/4069/7679/8901964-gen-web-5__86396.1764902865.jpg?c=1
+17.gif	516x662	https://www.shootersconnectionstore.com/Assets/ProductImages/h300-p320_blu.gif

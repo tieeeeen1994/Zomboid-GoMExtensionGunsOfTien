@@ -1,0 +1,21 @@
+# bing: SIG P320 17 round magazine M17 coyote baseplate side
+01.png	750x750	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/1920w/products/1337/12611/M17_mag__66545.1622392211.png?c=2
+02.jpg	728x728	https://cdn11.bigcommerce.com/s-zkhrfp0f/images/stencil/728x728/products/3166/5881/MGSGMAG-MOD-F-9-17-COY_1_HR__10197.1622058529.jpg?c=2
+03.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/m/a/mag-mod-f-9-17-coy.jpg
+04.png	1280x960	https://cdn11.bigcommerce.com/s-jkwzatsr05/images/stencil/1280x1280/products/671/3522/IMG_7446__94414.1776458650.png?c=2
+05.jpg	600x600	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/2560w/products/1337/7234/sig-sauer-320-9-full-17rd-magazine-mag-mod-f-9-17-coy_left__83144.1591151483.jpg?c=2
+06.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/m/a/mag-mod-f-9-17-coy-gen-web-1.jpg
+07.png	1280x960	https://cdn11.bigcommerce.com/s-jkwzatsr05/images/stencil/1280x1280/products/671/3514/IMG_7448__22002.1776458649.png?c=2
+08.jpg	768x498	https://gununiversity.com/wp-content/uploads/2023/03/SIG-P320-M17-Review_pistol-and-mag-768x498.jpg
+09.jpg	1000x1000	https://www.robertrtg.com/images/thumbs/0080492_sig-p320-p250-17rd-9mm-magazine-new-black.jpeg
+10.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/8/9/8901373-gen-web-1.jpg
+11.jpg	599x412	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/1280x1280/products/1337/7235/m17-ms-right_1__94330.1619754880.jpg?c=2
+12.png	1280x960	https://cdn11.bigcommerce.com/s-jkwzatsr05/images/stencil/1280x1280/products/671/3513/IMG_7449__01167.1776458649.png?c=2
+13.jpg	800x800	https://www.robertrtg.com/images/thumbs/0080488_sig-p320-m17-m18-17rd-9mm-magazine-new-coy.jpeg
+14.jpg	900x900	https://www.robertrtg.com/images/thumbs/0092392_sig-p320-m17-m18-flux-30rd-9mm-extended-magazine-new-coy.jpeg
+15.jpg	700x541	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/1280x1280/products/1360/7449/320CA-9-M18-MS_PR-700x541__56575.1619755463.jpg?c=2
+16.jpg	747x747	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/1280x1280/products/1360/7451/1__48936.1619755461.jpg?c=2
+17.jpg	900x900	https://www.robertrtg.com/images/thumbs/0092394_sig-p320-m17-m18-flux-30rd-9mm-extended-magazine-new-coy.jpeg
+18.jpg	1000x700	https://cdn11.bigcommerce.com/s-ys1iyxldma/images/stencil/1280x1280/products/50883/146965/322879889__49754.1762968795.jpg?c=1
+19.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/m/a/mag-mod-f-9-21-coy-gen-web-3.jpg
+20.jpg	900x900	https://www.robertrtg.com/images/thumbs/0092390_sig-p320-m17-m18-flux-30rd-9mm-extended-magazine-new-coy.jpeg

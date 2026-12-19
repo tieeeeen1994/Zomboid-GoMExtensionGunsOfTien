@@ -53,7 +53,7 @@ FAMILIES = [
      "PBS-1 on the AK mount, the Bramit on the Mosin-Nagant, the Maxim on the M1903, the TS-30 on every gun "
      "of the class", "SOCOM762-RC on the 7.62x51mm guns, the TGP-V on the SV-98"),
     ("5.56MM", ["MarzGuns.MKI_Suppressor", "MarzGuns.NDR_Suppressor"],
-     "MKI or NDR on the AR muzzle mount", "the SCAR-L, HK416, AUG A3 and MDRx .223"),
+     "MKI or NDR on the AR muzzle mount", "the SCAR-L, HK416, AUG A3, MDRx .223 and F2000s"),
     ("6.8X51MM", [P + "SLX68_Suppressor", P + "SLX68_Suppressor_Short"], "",
      "SIG's SLX and its shorter one on the 6.8x51mm muzzle mount"),
     ("SMALL BORES", [T + "PBS4_Suppressor", T + "TS6_Suppressor", P + "Sparrow22_Suppressor",

@@ -1,0 +1,16 @@
+module Base {
+    fixing Fix F2000 {
+        Require = GunsOfTienPost93.F2000,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+
+    fixing Fix F2000TAC {
+        Require = GunsOfTienPost93.F2000TAC,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+
+    fixing Fix F2000GL {
+        Require = GunsOfTienPost93.F2000GL,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

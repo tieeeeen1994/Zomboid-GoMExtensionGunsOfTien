@@ -1,0 +1,145 @@
+{
+  "muzzle": {
+    "offset": [
+      0.0,
+      0.2123,
+      0.0271
+    ],
+    "rotate": [
+      -90.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "canon": {
+    "offset": [
+      0.0,
+      0.1936,
+      0.0271
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "magazine": {
+    "offset": [
+      0.0,
+      -0.0712,
+      -0.0006
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "bolt_fired": {
+    "offset": [
+      -0.0018,
+      0.0,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "handle_back": {
+    "offset": [
+      0.0,
+      -0.0663,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "world": {
+    "offset": [
+      0.0186,
+      0.1206,
+      0.0
+    ],
+    "rotate": [
+      180.0,
+      0.0,
+      180.0
+    ]
+  },
+  "muzzle_gl": {
+    "offset": [
+      0.0,
+      0.2382,
+      -0.0084
+    ],
+    "rotate": [
+      -90.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the pistol grip (L 352, H 100)",
+    "magazine": "GoM's STANAG magazines (the main mod's _GoT models), their feed lips, 62 mm up the well",
+    "canon": "GoM's AR mount device and its muzzle parts, 0.0187 behind the muzzle",
+    "bolt_fired": "F2000GL_BOLT (the forward ejection chute's door) out 3 mm real on each shot",
+    "handle_back": "F2000GL_HANDLE back 110 mm real, only while racked",
+    "muzzle_gl": "the LG1's muzzle (the launcher weapon's model takes it as its muzzle)"
+  },
+  "_extras": {
+    "handgun_hold": false,
+    "photo_origin_mm": [
+      352.0,
+      100.0
+    ],
+    "bore_mm": 145.0,
+    "k": 0.000603,
+    "length_mm": 688.0
+  },
+  "_bounds": {
+    "F2000GL_BODY": {
+      "min": [
+        -0.0167,
+        -0.2023,
+        -0.0615
+      ],
+      "max": [
+        0.0167,
+        0.2382,
+        0.0884
+      ],
+      "tris": 8660
+    },
+    "F2000GL_BOLT": {
+      "min": [
+        -0.0116,
+        0.1203,
+        0.0347
+      ],
+      "max": [
+        -0.0089,
+        0.1504,
+        0.0473
+      ],
+      "tris": 44
+    },
+    "F2000GL_HANDLE": {
+      "min": [
+        0.0095,
+        0.088,
+        0.0314
+      ],
+      "max": [
+        0.0185,
+        0.129,
+        0.0452
+      ],
+      "tris": 112
+    }
+  }
+}

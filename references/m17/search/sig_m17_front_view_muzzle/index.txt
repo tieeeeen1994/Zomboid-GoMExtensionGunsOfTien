@@ -1,0 +1,25 @@
+# bing: SIG M17 front view muzzle
+01.jpg	1000x630	https://gununiversity.com/wp-content/uploads/2023/03/SIGP320-M17-features.jpg
+02.jpg	800x440	https://admin.spartanat.com/storage/SIGTitleM17.jpg
+03.jpg	768x498	https://gununiversity.com/wp-content/uploads/2023/03/SIG-P320-M17-Review_pistol-and-mag-768x498.jpg
+04.webp	1200x630	https://cdn.sanity.io/images/1sxbvyx9/production/73033fae3475d1c45f197f4ad0dbc363f7b56b61-1326x746.jpg?rect=0,25,1326,696&w=1200&h=630&fm=webp&q=90&auto=format
+05.jpg	1200x900	https://cdn.airgundepot.com/ay/airgundepot/_1663701304.jpg
+06.png	1000x700	https://www.sigsauer.com/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/m/1/m17-left_2.png
+07.jpg	1200x900	https://static.wixstatic.com/media/87bc89_c94bfe9c3b874ddfa19c1441bdd92e26~mv2.jpg/v1/fill/w_1200,h_900,al_c,q_85/M17_1.jpg
+08.jpg	3060x2753	https://image.invaluable.com/housePhotos/ejsauction/10/750310/H8897-L335799874_original.jpg
+09.jpg	1000x700	https://www.sigsauer.com/media/sigsauer/gallery/M17x-feature-1.jpg
+10.jpg	2000x700	https://www.sigsauer.com/media/sigsauer/gallery/M18_Lifestyle.jpg
+11.jpg	1320x1320	https://academy.scene7.com/is/image/academy/21639395?$pdp-mobile-gallery-ng$
+12.jpg	3840x2880	https://image.invaluable.com/housePhotos/ejsauction/10/750310/H8897-L335800676_original.jpg
+13.jpg	1320x1320	https://academy.scene7.com/is/image/academy/21271339?$pdp-mobile-gallery-ng$
+14.gif	960x800	https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Sig_Sauer_M17_transparent.gif/960px-Sig_Sauer_M17_transparent.gif
+15.jpg	900x562	https://assets.basspro.com/image/upload/b_rgb:FFFFFF,c_pad,dpr_1.0,f_auto,h_562,q_auto,w_900/c_pad,h_562,w_900/v1/ProductImages/450/usedgun_101690322_main?pgw=1
+16.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/alt_images/M17X-9-RX-right1.jpg
+17.jpg	1920x1440	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2025/09/19/15588990_01_sig_sauer_m17_css_9mm_1024.jpg
+18.jpg	1980x1980	https://www.robertrtg.com/images/thumbs/0109924_sig-sauer-m17-p320f-47-ms-9mm-17rd21rd-coy.jpeg
+19.jpg	1800x1279	https://dygtyjqp7pi0m.cloudfront.net/i/71771/56143524_1.jpg?v=8DD7B8C72A36FF0
+20.jpg	3840x2160	https://img-new.cgtrader.com/items/5114359/5a7013296d/sig-sauer-m17-p320-pistol-3d-model-5a7013296d.jpg
+21.png	1000x700	https://www.sigsauer.com/media/sigsauer/gallery/M17-Feature-3.png
+22.jpg	1200x1200	https://www.robertrtg.com/images/thumbs/0109934_sig-sauer-m17-p320f-47-ms-9mm-17rd21rd-coy.jpeg
+23.jpg	2000x700	https://www.sigsauer.com/media/sigsauer/gallery/P320-XSERIES-GALLERY-5.jpg
+24.jpg	2000x700	https://www.sigsauer.com/media/sigsauer/gallery/P320-XSERIES-GALLERY-8.jpg

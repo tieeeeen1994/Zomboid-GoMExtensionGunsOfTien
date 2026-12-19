@@ -1,0 +1,22 @@
+# bing: FN FS2000 rifle
+01.jpg	800x450	https://www.breachbangclear.com/wp-content/uploads/2023/07/FS2000-3.jpg
+02.jpg	640x345	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/09/13/12492837_06_fn_fs2000__640.jpg
+03.jpg	960x488	https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/FN_F2000S.JPG/960px-FN_F2000S.JPG
+04.jpg	640x427	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/10/27/7502888_02_fn_fs2000_640.jpg
+05.jpg	640x853	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/09/27/7377875_01_fn_fs2000_bullpup_rifle_223_5__640.jpg
+06.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2016/09/05/5868516_01_fn_fs2000_tactical_bullpup_640.jpg
+07.jpg	550x413	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/02/18/11212736_02_fnh_fs2000_bullpup_640.jpg
+08.jpg	550x413	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/02/18/11212736_01_fnh_fs2000_bullpup_640.jpg
+09.jpg	640x410	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/07/22/12157864_01_fn_fs2000_bullpup_with_rare_fa_640.jpg
+10.jpg	1080x576	https://combatrifle.com/wp-content/uploads/2015/06/FNH_FS2000-1080x576.jpg
+11.webp	1600x871	https://dzq8as2o6rtz2.cloudfront.net/wp-content/uploads/2023/04/fn-fs2000-disassembled.webp
+12.jpg	640x427	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/10/27/7502888_01_fn_fs2000_640.jpg
+13.jpg	640x422	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/07/06/12065466_01_fn_fs2000_bullpup_with_rare_fa_640.jpg
+14.jpg	1200x800	https://www.breachbangclear.com/wp-content/uploads/2023/07/FS2000.jpg
+15.jpg	1600x1200	https://vistapointe.net/images/fn-f2000-bullpup-assault-rifle-11.jpg
+16.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/5d315040a0/fn-f2000-assault-rifle-3d-model-5d315040a0.jpg
+17.jpg	550x367	https://images.proxibid.com/AuctionImages/1725/292479/FullDetail/212.jpg
+18.jpg	947x307	https://collectorsfirearms.com/wp-content/uploads/2024/08/366454.jpg
+19.jpg	903x313	https://collectorsfirearms.com/wp-content/uploads/2024/08/366457.jpg
+20.jpg	1800x659	https://vistapointe.net/images/fn-f2000-bullpup-assault-rifle-wallpaper-2.jpg
+21.jpg	3582x1557	https://vistapointe.net/images/fn-f2000-bullpup-assault-rifle-7.jpg

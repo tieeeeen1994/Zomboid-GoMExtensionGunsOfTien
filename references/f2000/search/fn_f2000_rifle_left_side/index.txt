@@ -1,0 +1,23 @@
+# bing: FN F2000 rifle left side
+01.jpg	960x488	https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/FN_F2000S.JPG/960px-FN_F2000S.JPG
+02.jpg	1920x1080	https://media.sketchfab.com/models/4729be53f27443c4991cb6e690bcc08e/thumbnails/7eb9c419460c4ce3bc21e07c3454c766/b51b173e3c284eb087b21b20c04bf8e8.jpeg
+03.jpg	1200x800	https://www.breachbangclear.com/wp-content/uploads/2023/07/FS2000.jpg
+04.jpg	1920x1080	https://img2.cgtrader.com/items/4841764/5d315040a0/fn-f2000-assault-rifle-3d-model-5d315040a0.jpg
+05.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/41b963fff6/fn-f2000-assault-rifle-3d-model-41b963fff6.jpg
+06.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/94c6929753/fn-f2000-assault-rifle-3d-model-94c6929753.jpg
+07.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2022/05/28/13978596_01_used_fn_fs2000_640.jpg
+08.jpg	640x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2018/11/10/9122397_01_original_fn_fs2000_640.jpg
+09.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/34a27bfe1c/fn-f2000-assault-rifle-3d-model-34a27bfe1c.jpg
+10.jpg	640x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2018/11/10/9122397_03_original_fn_fs2000_640.jpg
+11.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/b33a614cc9/fn-f2000-assault-rifle-3d-model-b33a614cc9.jpg
+12.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/43d5ec9731/fn-f2000-assault-rifle-3d-model-43d5ec9731.jpg
+13.jpg	676x380	https://img-new.cgtrader.com/items/4841764/91c7daf7ab/large/fn-f2000-assault-rifle-3d-model-91c7daf7ab.jpg
+14.jpg	800x450	https://www.breachbangclear.com/wp-content/uploads/2023/07/FS2000-5.jpg
+15.jpg	550x367	https://images.proxibid.com/AuctionImages/1725/292479/FullDetail/212.jpg
+16.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/8f744697e6/fn-f2000-assault-rifle-3d-model-8f744697e6.jpg
+17.jpg	1400x787	https://www.battlefieldvegas.com/wp-content/uploads/sites/1507/2018/06/FN-F2000.jpg?w=700&h=700&zoom=2
+18.png	1024x576	https://ichef.bbci.co.uk/news/1024/branded_news/42EC/production/_87023171_gun.png
+19.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/7ff52fc6d7/fn-f2000-assault-rifle-3d-model-7ff52fc6d7.jpg
+20.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2016/11/16/6115333_01_fn_fs2000_with_optic_640.jpg
+21.jpg	640x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2018/11/10/9122397_02_original_fn_fs2000_640.jpg
+22.jpg	2126x823	http://www.imfdb.org/images/4/4a/FN_F2000_tactical.jpg

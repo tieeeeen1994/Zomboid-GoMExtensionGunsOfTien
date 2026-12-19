@@ -296,6 +296,28 @@ def groza(body, mag_geo, mag_tex, mag_point, extra=()):
              mag_point, RPK_SCALE)] + list(extra)
 
 
+def f2000(gun, body="", rails=False):
+    """An F2000 as its item script draws it: body (`_FD` = the Tactical's sights folded), chute door and handle at the
+    origin, GoM's STANAG 30 at our size; the Tactical's side rail sections."""
+    fbx = os.path.join(POST_FIRE, "GunsOfTienPost93_%s.fbx" % gun)
+    tex = os.path.join(TEX, gun + ".png")
+    out = [(fbx, gun + "_BODY" + body, tex, None), (fbx, gun + "_BOLT", tex, None), (fbx, gun + "_HANDLE", tex, None),
+           (os.path.join(GOM, "models_X/weapons/magazines/assault_rifles.fbx"), "556x45Magazine30_STANAG",
+            os.path.join(GOM, "textures/weapons/magazines/assault_rifles/556x45Magazine30_STANAG.png"), "magazine",
+            round(0.000603 / 0.00065, 4))]   # STANAG_GOT_SCALE (defined further down)
+    if rails:
+        out += [(fbx, gun + "_RAIL_LEFT", tex, "rail_left"), (fbx, gun + "_RAIL_RIGHT", tex, "rail_right")]
+    return out
+
+
+def m17(gun, mag):
+    fbx = os.path.join(POST_FIRE, "GunsOfTienPost93_%s.fbx" % gun)
+    return [(fbx, gun + "_BODY", os.path.join(TEX, gun + ".png"), None),
+            (fbx, gun + "_SLIDE", os.path.join(TEX, gun + ".png"), None),
+            (os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_M17_magazines.fbx"), mag,
+             os.path.join(TEX, mag + ".png"), None)]
+
+
 def gom_part(cat, name, point, tex=None):
     """tex: the texture's name when it is not the node's (GoM's two bipod nodes share bipods/Bipod.png)."""
     return (os.path.join(GOM, "models_X/weapons/parts/%s.fbx" % cat),
@@ -518,6 +540,31 @@ GUNS = {
                  for n in ("ASH12_Muzzle_Mount_Device", "ASH12_Suppressor")]
               + [gom_part("scopes", "EXPS3_Sight", "scope"), gom_part("foregrips", "Stub_Foregrip", "foregrip")],
               "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    # 2026-12-19 (preview70): Post-93's F2000 family, GoM's STANAG 30 through its `_GoT` scale: the F2000 bare and with
+    # GoM's M9 bayonet; the Tactical with its side rails, an EXPS3 (sights folded, `_FD`), SR-7 light and LRX-7 laser;
+    # the F2000 with the LG1. One view and scale for the four.
+    "f2000": {"points": "post93/f2000_points.json", "assembled": f2000("F2000"), "view": RIFLE_VIEW,
+              "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    "f2000bay": {"points": "post93/f2000_points.json",
+                 "assembled": f2000("F2000") + [(os.path.join(GOM, "models_X/weapons/melee/M9_BAYONET.fbx"), "M9_BAYONET",
+                                                 os.path.join(GOM, "textures/weapons/melee/M9_BAYONET.png"), "bayonet")],
+                 "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    "f2000tac": {"points": "post93/f2000tac_points.json",
+                 "assembled": f2000("F2000TAC", "_FD", rails=True) + [
+                     gom_part("scopes", "EXPS3_Sight", "scope"), gom_part("pointers", "SR7_Light", "light_left"),
+                     gom_part("pointers", "LRX-7_Laser", "laser_right")],
+                 "view": RIFLE_VIEW, "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    "f2000gl": {"points": "post93/f2000gl_points.json", "assembled": f2000("F2000GL"), "view": RIFLE_VIEW,
+                "scale": RIFLE_SCALE, "size": RIFLE_SIZE},
+    # (preview71): the M17 with the 9mm mount (drawn slim, as on GoM's pistols) and GoM's Shh9, the M18 with SIG's 21;
+    # modelled upside down as GoM's pistols (`upright`), magazines in the gun's space (no point)
+    "m17": {"points": "post93/m17_points.json", "upright": True, "centre_on_assembled": True,
+            "assembled": m17("M17", "9x19Magazine17_M17") + [
+                gom_part("muzzles", "Muzzle_Mount_Device", "canon") + (0.55,),
+                gom_part("suppressors", "Shh9_Suppressor", "canon")],
+            "view": G21_VIEW, "scale": G21_SCALE, "size": G21_SIZE},
+    "m18": {"points": "post93/m18_points.json", "upright": True, "centre_on_assembled": True,
+            "assembled": m17("M18", "9x19Magazine21_M17"), "view": G21_VIEW, "scale": G21_SCALE, "size": G21_SIZE},
     # 2026-12-10: Post-93's Mk 14 EBR fitted out as preview25's Mk 11: the stock pulled out, GoM's M14 20 at the
     # model script's 0.945, the SOCOM762-RC on `canon`, GoM's LR10X, bipod and laser on its integrated rails
     "m7": {"points": "post93/m7_points.json", "points_key": "M7",

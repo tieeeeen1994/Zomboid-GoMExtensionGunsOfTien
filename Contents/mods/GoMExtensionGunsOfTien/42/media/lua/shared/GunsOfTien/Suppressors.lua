@@ -34,7 +34,7 @@
     below): on guns and loose, in every chunk as it loads, in each player's inventory 10 s after joining and in each
     vehicle once loaded. Until then, and anywhere that misses, the old one works as the same item in all but its ID:
     the same name, GoM's icon and floor model, every 9mm gun in its MountOn (its script), drawn as GoM's mount on the
-    pistols (lines below), accepted by all three cans (RequiredAttachment's any-of lists), never spawned (Loot.lua).
+    pistols (slim since 2026-12-19, as GoM's own there; lines below), accepted by all three cans (RequiredAttachment's any-of lists), never spawned (Loot.lua).
 
     The MP5 and MP5A2 are GoM's own models again (user, 2026-11-23: our resized copies dropped when GoM's November 2026
     update rescaled them to 0.779 of their former size). Their `canon` point (the front face of the front sight
@@ -78,7 +78,9 @@ for _, gun in ipairs({ "MarzGuns.MP5", "MarzGuns.MP5A2", "MarzGuns.MP5K" }) do
 end
 for _, gun in ipairs({ "MarzGuns.M92FS", "MarzGuns.M93R", "MarzGuns.HIPOWER", "MarzGuns.P226", "MarzGuns.GLOCK17",
     "MarzGuns.VP70M" }) do
-    LINES[gun] = { { OLD_MOUNT, "MarzGuns.Muzzle_Mount_Device" }, { SUPPRESSOR, SUPPRESSOR } }
+    -- slim, as MuzzleFamilies.lua draws GoM's mount there (2026-12-19: GoM's full sleeve hid the 9mm brake,
+    -- compensator and hider whole: muzzle_fit_audit.py HIDDEN; this file loads after MuzzleFamilies.lua and won)
+    LINES[gun] = { { OLD_MOUNT, "GunsOfTien.Muzzle_Mount_Device_Slim" }, { SUPPRESSOR, SUPPRESSOR } }
 end
 
 CSA.RegisterMultipleParts({

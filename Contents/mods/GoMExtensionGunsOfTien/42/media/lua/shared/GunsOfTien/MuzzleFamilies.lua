@@ -238,6 +238,39 @@ end
 CSA.RegisterMultipleParts(stats)
 require("WeaponSystems/Utils/AttachmentsDurability").RegisterAttachment(cans)
 
+-- Bayonets and muzzle devices, GoM's rule for ours (user, 2026-12-19: "however GoM does it, we need to do the same").
+-- GoM's Registries/Bayonets.lua makes all five of its bayonets exclusive with its five muzzle devices, the PBS-1 and
+-- the M203 (Gunworks' Bayonet.SetExclusives: no bayonet while one is fitted), and UpgradeExclusives.lua the M9, M5
+-- and K98 the other way (no device while one of those is fitted). The M1905 and M1 are left out of the second, so
+-- they blocked one way only (a device could go on after the bayonet, not before); the user chose the relaxed side
+-- (2026-12-19, "Drop the one-way block"): every bayonet / part pair only one registry holds is dropped from the other
+-- too, so the M1905 and M1 take any muzzle device and the M203 either way, as their Upgrade side already did. By kind, not by shape: on the M4A1 its LX and Trix42 clear the M9 by 1-1.5 mm, and are
+-- blocked all the same. Ours touch the knife as GoM's do (mesh audit 2026-12-19: the 30-cal and 7.62x51 devices on
+-- the M14, G3, Garand, Mosin and M1903, the Salvo 12 on the shotguns), so every can, brake, compensator and flash
+-- hider of ours gets the same; the screw-in chokes (25-36 mm clear of every knife) do not.
+local BayonetUtil = require("WeaponSystems/Utils/Bayonet")
+local UpgradeExclusives = require("WeaponSystems/Utils/UpgradeExclusives")
+local BAYONETS = { "MarzGuns.K98_Bayonet_Attachment", "MarzGuns.M5_Bayonet_Attachment", "MarzGuns.M9_Bayonet_Attachment",
+    "MarzGuns.M1905_Bayonet_Attachment", "MarzGuns.M1_Bayonet_Attachment" }
+local blocked = { NATO762[2] }
+for device, entry in pairs(DEVICES) do
+    if entry.kind ~= "choke" then blocked[#blocked + 1] = device end
+end
+local TWO_WAY = { BAYONETS[1], BAYONETS[2], BAYONETS[3] }        -- K98, M5, M9: as GoM's UpgradeExclusives
+BayonetUtil.SetExclusives(TWO_WAY, blocked)
+for _, bayonet in ipairs(TWO_WAY) do UpgradeExclusives.SetExclusives(bayonet, blocked) end   -- one bayonet a call
+-- drop one-way bayonet blocks (GoM's M1905 / M1 vs its devices and the M203); pairs in both registries stay (the
+-- sawn-off Mosin barrel, SawnStock.lua, registers itself later both ways)
+for _, bayonet in ipairs(BAYONETS) do
+    local list, upgrade = BayonetUtil.Exclusives[bayonet], UpgradeExclusives.Exclusives[bayonet] or {}
+    for part in pairs(list or {}) do
+        if not upgrade[part] then
+            list[part] = nil
+            if BayonetUtil.Exclusives[part] then BayonetUtil.Exclusives[part][bayonet] = nil end
+        end
+    end
+end
+
 -- GoMAttachments' first apply() ran at its file load, before the muzzle entries above were in its tables, so a mod
 -- that read MountOn / model lines between then and OnGameBoot missed every muzzle part (player report, 2026-12-06)
 pcall(GoMAttachments.apply)

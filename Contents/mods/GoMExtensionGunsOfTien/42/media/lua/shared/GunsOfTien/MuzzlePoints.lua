@@ -21,7 +21,7 @@
     grenade launcher is selected). The MP5 family is GoM's own again since 2026-11-23 (our resized copies dropped),
     re-measured on the meshes of GoM's November 2026 update: the MP5, MP5A2 and MP5K points sit within 0.3 cm of the
     barrel's end, the MP5SD's 5.4 cm inside its integral can (GoM gave it the MP5's point), so it is set to the can's
-    front.
+    front. The FAMAS went to GoMAttachments.lua on 2026-12-19: GoM shrank its mesh and every point of it moves.
     The offset is set on GoM's loaded ModelScript (a model block cannot be declared again from another mod: it resets
     the mesh and texture); x and z are kept. Scripts are rebuilt on leaving a game, so it runs again at every world
     load; the values are absolute, so running twice changes nothing.
@@ -33,7 +33,6 @@ local MUZZLE_Y = {
     ["MarzGuns.ASVAL"] = 0.3893,          -- was 0.4455 (+5.6)
     ["MarzGuns.DETECTIVE_38"] = 0.1491,   -- was 0.2038 (+5.5)
     ["MarzGuns.FAL"] = 0.5512,            -- was 0.5023 (-4.9)
-    ["MarzGuns.FAMAS"] = 0.3057,          -- was 0.3158 (+1.0)
     ["MarzGuns.M16A2"] = 0.4426,          -- was 0.4966 (+5.4)
     ["MarzGuns.M16A3"] = 0.4426,          -- was 0.4966 (+5.4)
     ["MarzGuns.M1_GARAND"] = 0.5255,      -- was 0.5537 (+2.8)

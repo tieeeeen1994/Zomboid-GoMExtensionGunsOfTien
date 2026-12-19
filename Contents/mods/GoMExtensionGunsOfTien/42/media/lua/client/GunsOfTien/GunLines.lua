@@ -63,6 +63,8 @@ GunLines.INTEGRATED = {
     ["GunsOfTien.AUG"] = { "1.5x scope" },
     ["GunsOfTien.P90"] = { "ring sight" },
     ["GunsOfTien.SR25"] = { "3.5-10x scope" },
+    ["GunsOfTienPost93.F2000"] = { "1.6x sight" },
+    ["GunsOfTienPost93.F2000GL"] = { "1.6x sight" },
     ["GunsOfTienPost93.GROZA4"] = { "suppressor" },
     ["GunsOfTienPost93.SV99"] = { "suppressor" },
     ["MarzGuns.ASVAL"] = { "suppressor" },
@@ -83,6 +85,7 @@ GunLines.MLOK = {
 GunLines.RULES = {
     ["GunsOfTien.M249"] = { "Jam Chance doubled with STANAG magazines" },
     ["GunsOfTien.PPK"] = { "Fits an ankle holster" },
+    ["GunsOfTienPost93.M18"] = { "Fits an ankle holster" },
     -- Post-93's ASh-12 (its ASH12.lua): any optic takes the carrying handle off and folds the front sight
     ["GunsOfTienPost93.ASH12"] = { "Any optic replaces the carrying handle" },
     -- Post-93's AN-94 (its AN94.lua): the fast pair

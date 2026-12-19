@@ -1,0 +1,21 @@
+# bing: SIG M17 P320 muzzle straight front view
+01.jpg	768x498	https://gununiversity.com/wp-content/uploads/2023/03/SIG-P320-M17-Review_pistol-and-mag-768x498.jpg
+02.jpg	768x484	https://gununiversity.com/wp-content/uploads/2023/03/SIG-P320-M17-Review_Feature-Image-768x484.jpg
+03.png	1000x630	https://gununiversity.com/wp-content/uploads/2023/03/Sig-Sauer-M18-Feature-Image.png
+04.jpg	768x576	https://gununiversity.com/wp-content/uploads/2023/03/SIG-P320-M17-Review_on-the-range-closeup-768x576.jpg
+05.jpg	1200x800	https://www.airsoftgi.com/images/A_Pistol_with_accessories_2.jpg
+06.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/alt_images/M17-054997_1.jpg
+07.jpg	1320x1320	https://academy.scene7.com/is/image/academy/21639394?$pdp-mobile-gallery-ng$
+08.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/alt_images/M17-102129_4.jpg
+09.jpg	1920x1080	https://media.sketchfab.com/models/6cd4a570ee14460cb307fd2408bd4dfe/thumbnails/0e541f4203fa4e7cb10d639e3527f73c/c573d37179274a3b9880eeb2e71d3783.jpeg
+10.jpg	1300x975	https://www.americanfirearms.org/_next/image/?url=https:%2F%2Fcms.americanfirearms.org%2Fwp-content%2Fuploads%2F2023%2F07%2FSig-P320-M17-Review-Open-with-Mags.webp&w=3840&q=75
+11.png	1000x630	https://gununiversity.com/wp-content/uploads/2023/04/Sig-Sauer-P320-XTEN-Feature-Image.png
+12.jpg	1320x1320	https://academy.scene7.com/is/image/academy/21608887?$pdp-mobile-gallery-ng$
+13.png	768x661	https://gununiversity.com/wp-content/uploads/2025/08/US20250164203A1-20250522-D00000-768x661.png
+14.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/alt_images/M17-054997_3.jpg
+15.png	600x400	https://static.toiimg.com/thumb/129074181.jpg?photoid=129074181&width=600&resizemode=4
+16.jpg	800x496	https://gununiversity.com/wp-content/uploads/2023/03/Sig-M17-Wilson-Combat-Frame_M17-review.jpg
+17.jpg	1000x747	https://image.invaluable.com/housePhotos/ejsauction/85/776985/H8897-L380861685.jpg
+18.jpg	3840x2160	https://img-new.cgtrader.com/items/5114359/5a7013296d/sig-sauer-m17-p320-pistol-3d-model-5a7013296d.jpg
+19.jpg	3840x2160	https://img-new.cgtrader.com/items/5114359/9e1b1d99ac/sig-sauer-m17-p320-pistol-3d-model-9e1b1d99ac.jpg
+20.jpg	1000x700	https://www.sigsauer.com/pub/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/p/3/p320-m17-left-web-21.jpg

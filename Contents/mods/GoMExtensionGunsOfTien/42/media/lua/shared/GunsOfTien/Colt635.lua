@@ -111,6 +111,9 @@ end
 local function appendAll()
     for _, part in ipairs({ STOCK_FOLDED, STOCK_DEPLOYED }) do appendMountOn(part, { COLT635 }) end
     for _, mag in ipairs(MAGS) do appendMountOn(mag, { COLT635 }) end
+    -- the 9x19mm mount its script draws (2026-12-19: never on its MountOn, so the table's TS / TB / TC / TF-9 had
+    -- nothing to hang on; attachment_audit.py "never fittable")
+    appendMountOn("MarzGuns.Pistol_Muzzle_Mount_Device", { COLT635 })
 end
 Events.OnGameBoot.Add(appendAll)
 Events.OnInitGlobalModData.Add(appendAll)

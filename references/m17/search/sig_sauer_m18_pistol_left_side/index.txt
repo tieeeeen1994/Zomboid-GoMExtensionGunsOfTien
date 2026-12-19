@@ -1,0 +1,25 @@
+# bing: SIG Sauer M18 pistol left side
+01.jpg	2013x1200	https://blogmedia.wideners.com/blog/wp-content/uploads/Sig-Sauer-M18-Side-View-Web.jpg
+02.jpg	1200x900	https://www.washingtonpost.com/wp-apps/imrs.php?src=https://arc-anglerfish-washpost-prod-washpost.s3.amazonaws.com/public/GUEC3HTXXP76HRCZDY7GDSH5NA.JPEG&w=1200
+03.jpg	1320x1320	https://academy.scene7.com/is/image/academy/21613722?$pdp-mobile-gallery-ng$
+04.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/m/1/m18-commemorative-web-left.jpg
+05.jpg	1320x1320	https://academy.scene7.com/is/image/academy/21425799?$pdp-mobile-gallery-ng$
+06.jpg	1000x700	https://www.sigsauer.com/media/sigsauer/gallery/M18X-9-RX_HERO_LEFT-gallery_.jpg
+07.jpg	900x600	https://cdn11.bigcommerce.com/s-r18tpsyvwl/images/stencil/1280x1280/products/43272/590328/SIG_M18_-_M18A084159_38703-195__03960.1762537199.jpg?c=1
+08.png	1000x700	https://www.sigsauer.com/media/sigsauer/gallery/M18-RIGHT.png
+09.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/111014-DEFAULT-l.jpg
+10.jpg	1800x1500	https://dygtyjqp7pi0m.cloudfront.net/i/71771/56143525_1.jpg?v=8DD7B8C75E49130
+11.jpg	1000x750	https://www.sigsauer.com/media/sigsauer/gallery/Features-m18-3.jpg
+12.jpg	1280x720	https://www.19fortyfive.com/wp-content/uploads/2024/12/Sig-Sauer-M18-Gun.jpg
+13.jpg	1980x1980	https://www.robertrtg.com/images/thumbs/0109926_sig-sauer-m18-39-ms-9mm-17rd21rd-coy.jpeg
+14.jpg	1200x900	https://www.pyramydair.com/images/zoomed/PY-5751_SIG-Sauer-M18-Airsoft_1675889829.jpg?w=1600&h=1200&q=85&fit=scale-down
+15.jpg	1000x750	https://www.sigsauer.com/media/sigsauer/gallery/Features-m18-1.jpg
+16.jpg	1200x900	https://www.pyramydair.com/images/zoomed/PY-5751_SIG-Sauer-M18-Airsoft_1675889823.jpg?w=1600&h=1200&q=85&fit=scale-down
+17.jpg	1600x1126	https://dygtyjqp7pi0m.cloudfront.net/i/63910/50986322_1.jpg?v=8DBF42FB53D7080
+18.jpg	1320x1320	https://academy.scene7.com/is/image/academy/21336851?$pdp-mobile-gallery-ng$
+19.jpg	1280x720	https://www.19fortyfive.com/wp-content/uploads/2024/12/Sig-Sauer-M18.jpg
+20.jpg	500x500	https://scheels.scene7.com/is/image/Scheels/79868169196_2?wid=500&hei=500
+21.jpg	600x426	https://www.sigsauer.com/media/wysiwyg/pr1242023-gal-1.jpg
+22.jpg	1000x750	https://www.sigsauer.com/media/sigsauer/gallery/Features-m18-2.jpg
+23.jpg	2000x700	https://www.sigsauer.com/media/sigsauer/gallery/P320-XSERIES-GALLERY-5.jpg
+24.jpg	1200x900	https://www.pyramydair.com/images/zoomed/PY-5751_SIG-Sauer-M18-Airsoft_1675889837.jpg

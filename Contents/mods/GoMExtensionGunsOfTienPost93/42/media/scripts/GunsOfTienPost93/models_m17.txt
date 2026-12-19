@@ -1,0 +1,61 @@
+module GunsOfTienPost93 {
+
+    model M17 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M17|M17_BODY,
+        texture  = weapons/GunsOfTienPost93/M17,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1167 -0.0292, rotate = -90.0000 0.0000 -180.0000, }
+        attachment slide_fired { offset = 0.0000 -0.0205 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = -0.0075 0.0519 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0793 -0.0284, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0715 -0.0429, rotate = 0.0000 0.0000 0.0000, }
+        attachment underbarrel { offset = 0.0000 0.0938 -0.0089, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1167 -0.0292, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model M17_SLIDE {
+        mesh     = weapons/firearms/GunsOfTienPost93_M17|M17_SLIDE,
+        texture  = weapons/GunsOfTienPost93/M17,
+        cullFace = None,
+    }
+
+    model M18 {
+        mesh     = weapons/firearms/GunsOfTienPost93_M18|M18_BODY,
+        texture  = weapons/GunsOfTienPost93/M18,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1044 -0.0292, rotate = -90.0000 0.0000 -180.0000, }
+        attachment slide_fired { offset = 0.0000 -0.0205 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = -0.0075 0.0519 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment rail_up { offset = 0.0000 0.0793 -0.0284, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0715 -0.0429, rotate = 0.0000 0.0000 0.0000, }
+        attachment underbarrel { offset = 0.0000 0.0938 -0.0089, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.1044 -0.0292, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model M18_SLIDE {
+        mesh     = weapons/firearms/GunsOfTienPost93_M18|M18_SLIDE,
+        texture  = weapons/GunsOfTienPost93/M18,
+        cullFace = None,
+    }
+
+    model 9x19Magazine17_M17 {
+        mesh     = weapons/magazines/GunsOfTienPost93_M17_magazines|9x19Magazine17_M17,
+        texture  = weapons/GunsOfTienPost93/9x19Magazine17_M17,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = -0.0128 -0.0009 -0.0420, rotate = 7.4929 -4.9199 -40.7737, }
+    }
+
+    model 9x19Magazine21_M17 {
+        mesh     = weapons/magazines/GunsOfTienPost93_M17_magazines|9x19Magazine21_M17,
+        texture  = weapons/GunsOfTienPost93/9x19Magazine21_M17,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = -0.0128 -0.0009 -0.0420, rotate = 7.4929 -4.9199 -40.7737, }
+    }
+
+    model 9x19Magazine23_M17 {
+        mesh     = weapons/magazines/GunsOfTienPost93_M17_magazines|9x19Magazine23_M17,
+        texture  = weapons/GunsOfTienPost93/9x19Magazine23_M17,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = -0.0128 -0.0009 -0.0420, rotate = 7.4929 -4.9199 -40.7737, }
+    }
+}

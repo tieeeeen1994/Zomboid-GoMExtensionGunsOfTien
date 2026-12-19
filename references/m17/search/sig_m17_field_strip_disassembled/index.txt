@@ -1,0 +1,25 @@
+# bing: SIG M17 field strip disassembled
+01.jpg	1280x720	https://i.ytimg.com/vi/6IztxnbiYps/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AGUA4AC0AWKAgwIABABGGUgWChPMA8=&rs=AOn4CLC2ofNgvsGNpwki8LCO0OOqwMsjTQ
+02.jpg	1280x720	https://i.ytimg.com/vi/44RwYJtlZ2A/maxresdefault.jpg
+03.jpg	480x360	https://i.ytimg.com/vi/DInf0zt3W1Y/hqdefault.jpg
+04.jpg	1280x720	https://i.ytimg.com/vi/RDuu10IDLZE/maxresdefault.jpg
+05.jpg	1280x720	https://i.ytimg.com/vi/6aSfX_mFtLg/maxresdefault.jpg
+06.jpg	720x480	https://cdn-fastly.thefirearmblog.com/media/2024/05/19/14602876/tfb-field-strip-the-u-s-army-sig-sauer-p320-m17-pistol.jpg?size=720x845&nocrop=1
+07.jpg	1000x800	https://cerusgear.com/cdn/shop/products/0Q8A8850.jpg?v=1648590498&width=1000
+08.png	587x440	https://www.primerpeak.com/wp-content/uploads/2023/02/SIG-M17-Field-Stripped--587x440.png
+09.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/8/3/8300934-gen-web-1.jpg
+10.jpg	560x381	https://www.pyramydair.com/blog/wp-content/uploads/2018/11/11-22-18-06-Sig-M17-disassembled.jpg
+11.jpg	600x399	https://www.airgunsofarizona.com/blog/wp-content/uploads/2019/03/M17_Field_Stripped_2_01.jpg
+12.jpg	400x305	https://i.ebayimg.com/images/g/4AUAAOSwF~1cwMB8/s-l400.jpg
+13.jpg	1500x1055	https://edogusa.com/cdn/shop/products/71nnCQhuC6L._AC_SL1500_1024x1024@2x.jpg?v=1637392781
+14.jpg	720x466	https://cdn-fastly.thefirearmblog.com/media/2024/05/19/14602885/tfb-field-strip-the-u-s-army-sig-sauer-p320-m17-pistol.jpg?size=720x845&nocrop=1
+15.jpg	1280x720	https://i.ytimg.com/vi/O4ITVPqCPXo/maxresdefault.jpg
+16.jpg	1300x975	https://www.americanfirearms.org/_next/image/?url=https:%2F%2Fcms.americanfirearms.org%2Fwp-content%2Fuploads%2F2023%2F07%2FSig-P320-M17-Review-Field-Strip.webp&w=3840&q=75
+17.jpg	1200x675	https://www.smith-wesson.com/_next/image?url=https:%2F%2Fimg.youtube.com%2Fvi%2FQLe6bo7Xiek%2Fmaxresdefault.jpg&w=1200&q=75
+18.png	732x630	https://gununiversity.com/wp-content/uploads/2025/08/US20250164203A1-20250522-D00000-732x630.png
+19.jpg	500x320	https://o.quizlet.com/Rb8oh-cZv5boaY3z3R0T4Q.jpg
+20.jpg	1000x700	https://www.sigsauer.com/media/catalog/product/h/m/hm-sig-m17-sch-gry-web-1.jpg
+21.jpg	768x512	https://blogmedia.wideners.com/blog/wp-content/uploads/DSC1632-Web-768x512.jpg
+22.png	1000x700	https://www.sigsauer.com/media/catalog/product/cache/2f7933e2ff16f0ec074a16ab6b6195f2/m/1/m17-left_2.png
+23.jpg	480x360	https://i.ytimg.com/vi/hwN1_SxV_KE/hqdefault.jpg
+24.jpg	768x498	https://gununiversity.com/wp-content/uploads/2023/03/SIG-P320-M17-Review_pistol-and-mag-768x498.jpg

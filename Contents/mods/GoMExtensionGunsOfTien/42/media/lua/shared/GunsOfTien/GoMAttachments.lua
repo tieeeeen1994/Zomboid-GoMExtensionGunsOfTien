@@ -30,6 +30,11 @@
       pump stocks reach the wrist sooner and the 87 mm sleeve must end before it (ray-cast belly lines, 2026-12-12).
       Not on rifles (user, 2026-12-12: "These are rifles. It does not make sense it have shell holders on rifles"):
       the bolt-actions have a holder with their own cartridges (StockAmmo.lua).
+    - FAMAS: GoM's update of 2026-12-01 shrank FAMAS.fbx (body and bolt) to 0.936 about the model's origin (to its
+      AK-47's scale: 0.645 game units per metre of the real 757 mm gun), but kept every point of the old size, so
+      muzzle devices, scopes, rails, foregrips, the bayonet and the magazine sat up to 3 cm off the gun
+      (scripts/gom_drift.py). Every point is moved to 0.936 x GoM's (the muzzle to the bore's front, MuzzlePoints.lua's
+      old place scaled), rotations kept. When GoM moves its points, gom_drift.py reports it: drop these then.
 
     Model points are set on GoM's loaded ModelScripts (a model block cannot be declared again from another mod: it
     resets the mesh and texture), as MuzzlePoints.lua does. Item scripts get their model lines with Item.DoParam,
@@ -104,6 +109,22 @@ local POINTS = {
     -- sits 48 mm ahead, at the front sight's height
     ["MarzGuns.MP5K"] = {
         canon = { 0.0000, 0.1775, -0.0293 },
+    },
+}
+
+-- gun model -> GoM's own points moved (offset only, GoM's rotation kept); see the header's FAMAS entry
+local RESCALED = {
+    ["MarzGuns.FAMAS"] = {
+        muzzle = { 0.0000, 0.2861, 0.0169 },
+        magazine = { 0.0000, -0.0714, 0.0137 },
+        bolt_fired = { 0.0000, -0.0572, 0.0000 },
+        world = { 0.0187, 0.1217, 0.0000 },
+        rail_up = { 0.0000, 0.0444, 0.0768 },
+        rail_down = { 0.0000, 0.1578, -0.0078 },
+        scope = { 0.0000, 0.0645, 0.0797 },
+        canon = { 0.0000, 0.2638, 0.0166 },
+        bayonet = { 0.0000, 0.2180, 0.0357 },
+        foregrip = { 0.0000, 0.1688, -0.0100 },
     },
 }
 
@@ -188,6 +209,13 @@ local function addPoints()
             end
         end
     end
+    for modelName, points in pairs(RESCALED) do
+        local model = manager:getModelScript(modelName)
+        for id, o in pairs(points) do
+            local point = model and model:getAttachmentById(id)
+            if point then point:getOffset():set(o[1], o[2], o[3]) end
+        end
+    end
 end
 
 -- gun item script -> the lines it was given (scripts are new objects after a reload). Kept per line, not per gun:
@@ -231,6 +259,7 @@ pcall(apply)
 
 -- MuzzleFamilies.lua adds its muzzle parts to these three before the events fire
 GoMAttachments.POINTS = POINTS
+GoMAttachments.RESCALED = RESCALED
 GoMAttachments.LINES = LINES
 GoMAttachments.MOUNT_ADD = MOUNT_ADD
 -- MuzzleFamilies.lua calls it again once it has filled them (every step is idempotent)

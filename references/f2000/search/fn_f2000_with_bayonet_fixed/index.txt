@@ -1,0 +1,22 @@
+# bing: FN F2000 with bayonet fixed
+01.png	1080x440	https://preview.redd.it/til-about-the-f2000-bayonet-v0-w7rzagpwyo2b1.png?width=1080&crop=smart&auto=webp&s=56f56e1bbbbbd7719d6c5edb07cbfdf95b8e8af2
+02.jpg	500x375	https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/FN_F2000_partially_disassembled.jpg/500px-FN_F2000_partially_disassembled.jpg
+03.webp	2000x774	https://image.gcores.com/fdafe37b-1637-46fb-958c-ab04eb070b9c.jpg?x-oss-process=image/resize,limit_1,m_mfit,w_2000/quality,q_90/format,webp/bright,-8
+04.jpg	500x448	https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Pripadnik_Slovenske_vojske.jpg/500px-Pripadnik_Slovenske_vojske.jpg
+05.jpg	640x323	http://k.sinaimg.cn/n/front/163/w640h323/20190319/YJng-hukwxnv7581989.jpg/w700d1q75cms.jpg?by=cms_fixed_width
+06.jpg	935x340	https://bkimg.cdn.bcebos.com/smart/9922720e0cf3d7ca77ff3ed3f31fbe096b63a90d-bkimg-process,v_1,rw_693,rh_252,maxl_1386?x-bce-process=image/format,f_auto
+07.jpg	640x506	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2013/10/08/2201120_02_fnh_fs2000_tactical_forend_tri_640.jpg
+08.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/alt_images/FS2000-1.jpg
+09.jpg	1920x1080	https://img2.cgtrader.com/items/4841764/5d315040a0/fn-f2000-assault-rifle-3d-model-5d315040a0.jpg
+10.jpg	827x597	https://www.mycity-military.com/imgs2/114294_216466358_spartan.JPG
+11.jpg	1198x898	https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0308/users/7155cf2e5c20e4e3d27c1f9b8c543d3476078988/i-img1198x898-16613353537ktwqy395585.jpg
+12.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/b33a614cc9/fn-f2000-assault-rifle-3d-model-b33a614cc9.jpg
+13.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/34a27bfe1c/fn-f2000-assault-rifle-3d-model-34a27bfe1c.jpg
+14.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/7ff52fc6d7/fn-f2000-assault-rifle-3d-model-7ff52fc6d7.jpg
+15.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/94c6929753/fn-f2000-assault-rifle-3d-model-94c6929753.jpg
+16.jpg	1200x600	https://proairsoft.b-cdn.net/static/media/images/e2/original/e2aa169eff850d706c66c9c39b8ca25b.jpg
+17.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/43d5ec9731/fn-f2000-assault-rifle-3d-model-43d5ec9731.jpg
+18.jpg	500x332	https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/FN_F-2000.JPG/500px-FN_F-2000.JPG
+19.jpg	1200x800	https://www.breachbangclear.com/wp-content/uploads/2023/07/FS2000.jpg
+20.jpg	1400x787	https://www.battlefieldvegas.com/wp-content/uploads/sites/1507/2018/06/FN-F2000.jpg?w=700&h=700&zoom=2
+21.jpg	2512x1100	https://www.airsoft-brasov.ro/wp-content/uploads/Pusca-Airsoft-FN-F2000-TACTICAL-AEG-5.jpg

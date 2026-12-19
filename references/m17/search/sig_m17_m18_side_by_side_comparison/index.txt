@@ -1,0 +1,25 @@
+# bing: SIG M17 M18 side by side comparison
+01.jpg	900x450	https://storage.googleapis.com/craftholsters-2019/filer_public_thumbnails/content/b1/17/b1171462-c0b0-42f4-b70c-c5a1e9d2c640/m17_vs_m18_handgun.jpg__900x450_q85_subsampling-2.jpg
+02.jpg	1517x575	https://milmag.pl/2021/wp-content/uploads/2025/11/SIG-Sauer_M17_M18_MHS-GFC.jpg
+03.png	1024x683	https://dzq8as2o6rtz2.cloudfront.net/wp-content/uploads/2023/05/M17-vs.-M18-1024x683.png
+04.png	400x337	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/400x527/products/3537/29911/img_0969-removebg__58406.1700440035.png?c=2
+05.jpg	2000x750	https://www.sigsauer.com/media/amasty/blog/PR-Large-4-24-2023.jpg
+06.jpg	1280x720	https://i.ytimg.com/vi/28fWbh4e924/maxresdefault.jpg
+07.jpg	800x440	https://admin.spartanat.com/storage/SIGTitleM17.jpg
+08.jpg	750x375	https://planetweapon.com/wp-content/uploads/2025/06/sig-sauer-m17-vs-m18-decoding-the-ultimate-sidearm-showdown-750x375.jpg
+09.png	1116x516	https://cdn.handgunhero.com/chart/1391134/sig-sauer-p320-m17-vs-sig-sauer-m18x-out.png
+10.jpg	640x1134	https://preview.redd.it/qjkw2zlnst381.jpg?width=640&crop=smart&auto=webp&s=579cd3da032d1338e5ce1fa9bcae9e31bac8a512
+11.jpg	1280x720	https://i.ytimg.com/vi/wAqvpNiWoO8/maxresdefault.jpg
+12.jpg	1920x1609	https://us1.discourse-cdn.com/palmettostatearmory/original/3X/1/f/1f6b257e97106eb4e1c2ebada49d7aeb92f29d1a.jpeg
+13.png	1116x493	https://cdn.handgunhero.com/chart/1395911/sig-sauer-m17x-vs-sig-sauer-m18x-in.png
+14.jpg	1280x720	https://i.ytimg.com/vi/aiPvhfL_owY/maxresdefault.jpg
+15.jpg	1024x901	http://modernfirearms.net/wp-content/uploads/2017/12/m17.jpg
+16.jpg	950x350	https://storage.googleapis.com/craftholsters-2019/__sized_fe_2021__/cms3-r/blog_-_m18_vs_m17-crop-c0-5__0-5-950x350-70.jpg
+17.webp	1200x600	https://gunanalyst.com/wp-content/uploads/2022/12/Sig-P320-M17-vs-Sig-P320-M18.webp
+18.jpg	1280x720	https://i.ytimg.com/vi/Y4gt_ZDpb8U/maxresdefault.jpg
+19.png	1116x493	https://cdn.handgunhero.com/chart/1394105/sig-sauer-p320-m18-vs-sig-sauer-m17x-in.png
+20.png	768x333	https://www.pyramydair.com/blog/wp-content/uploads/2023/05/image-6.png
+21.jpg	1080x1439	https://preview.redd.it/commercial-sig-m18-vs-military-m18-youtube-video-link-in-v0-x767yojtq3ha1.jpg?width=1080&crop=smart&auto=webp&s=43d48ea4fbd848af5857ec2cb5799ee303c13bdd
+22.jpg	690x440	https://storage.googleapis.com/craftholsters-2019/__sized_fe_2021__/cms3-r/blog_-_m18_vs_m17-crop-c0-5__0-5-690x440-70.jpg
+23.jpg	870x580	https://www.sigsauer.com/media/wysiwyg/Episode2_2.jpg
+24.jpg	800x519	https://gununiversity.com/wp-content/uploads/2023/03/SIG-P320-M17-Review_pistol-and-mag.jpg

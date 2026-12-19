@@ -375,5 +375,19 @@
   "GunsOfTienPost93.RSH12_Integrated_Rail_Down": "RSh-12 Integrated Rail (Down)",
   "GunsOfTienPost93.127x55MoonClip5_RSH12": "5Rds 12.7x55mm Moon Clip",
   "GunsOfTienPost93.VKS_Suppressor": "VKS Suppressor (VKS)",
-  "GunsOfTienPost93.RSH12_Stock": "RSh-12 Skeleton Stock"
+  "GunsOfTienPost93.RSH12_Stock": "RSh-12 Skeleton Stock",
+  "GunsOfTienPost93.F2000": "F2000 Assault Rifle",
+  "GunsOfTienPost93.F2000TAC": "F2000 Tactical Assault Rifle",
+  "GunsOfTienPost93.F2000GL": "F2000 Assault Rifle with LG1",
+  "GunsOfTien.FixedBayonet_F2000": "F2000 Assault Rifle (Bayonet Fixed)",
+  "GunsOfTien.FixedBayonet_F2000TAC": "F2000 Tactical Assault Rifle (Bayonet Fixed)",
+  "GunsOfTienPost93.F2000GL_LG1": "LG1 Grenade Launcher",
+  "GunsOfTienPost93.F2000GL_LG1_Integrated": "LG1 Integrated Grenade Launcher",
+  "GunsOfTienPost93.F2000_Integrated_Scope": "F2000 Integrated Scope",
+  "GunsOfTienPost93.F2000TAC_Integrated_Rail_Up": "F2000 Tactical Integrated Rail (Up)",
+  "GunsOfTienPost93.M17": "M17 Pistol",
+  "GunsOfTienPost93.M18": "M18 Pistol",
+  "GunsOfTienPost93.9x19Magazine17_M17": "M17 17Rds 9x19mm Magazine",
+  "GunsOfTienPost93.9x19Magazine21_M17": "M17 21Rds 9x19mm Extended Magazine",
+  "GunsOfTienPost93.9x19Magazine23_M17": "M17 23Rds 9x19mm Extended Magazine"
 }

@@ -1,0 +1,271 @@
+{
+  "muzzle": {
+    "offset": [
+      0.0,
+      0.2123,
+      0.0271
+    ],
+    "rotate": [
+      -90.0,
+      0.0,
+      -180.0
+    ]
+  },
+  "canon": {
+    "offset": [
+      0.0,
+      0.1936,
+      0.0271
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "magazine": {
+    "offset": [
+      0.0,
+      -0.0712,
+      -0.0006
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "bolt_fired": {
+    "offset": [
+      -0.0018,
+      0.0,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "handle_back": {
+    "offset": [
+      0.0,
+      -0.0663,
+      0.0
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "world": {
+    "offset": [
+      0.0186,
+      0.1206,
+      0.0
+    ],
+    "rotate": [
+      180.0,
+      0.0,
+      180.0
+    ]
+  },
+  "rail_up": {
+    "offset": [
+      0.0,
+      0.0374,
+      0.053
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "scope": {
+    "offset": [
+      0.0,
+      0.0374,
+      0.0543
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "rail_left": {
+    "offset": [
+      0.0145,
+      0.1128,
+      -0.0005
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "light_left": {
+    "offset": [
+      0.019,
+      0.1128,
+      -0.0005
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "rail_right": {
+    "offset": [
+      -0.0145,
+      0.1128,
+      -0.0005
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "laser_right": {
+    "offset": [
+      -0.0201,
+      0.1128,
+      -0.0013
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "bayonet": {
+    "offset": [
+      0.0,
+      0.1302,
+      0.0081
+    ],
+    "rotate": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "_notes": {
+    "units": "game units (0.603 of real size); +Y muzzle, +Z top, +X the gun's left; origin = the rear-top of the pistol grip (L 352, H 100)",
+    "magazine": "GoM's STANAG magazines (the main mod's _GoT models), their feed lips, 62 mm up the well",
+    "canon": "GoM's AR mount device and its muzzle parts, 0.0187 behind the muzzle",
+    "bolt_fired": "F2000TAC_BOLT (the forward ejection chute's door) out 3 mm real on each shot",
+    "handle_back": "F2000TAC_HANDLE back 110 mm real, only while racked",
+    "scope": "GoM's optics on the rail at L 290 (the SCARs' relation, 1 lower: fit_audit's finding)",
+    "rail_left": "GoM's optional side rails drawn as F2000TAC_RAIL_LEFT / _RIGHT on the handguard at L 165, H 99.2; lights left, lasers right",
+    "bayonet": "GoM's bayonet knives, ring on the flash hider; the real lug is the block at L 45-72"
+  },
+  "_extras": {
+    "handgun_hold": false,
+    "photo_origin_mm": [
+      352.0,
+      100.0
+    ],
+    "bore_mm": 145.0,
+    "k": 0.000603,
+    "length_mm": 688.0
+  },
+  "_bounds": {
+    "F2000TAC_BODY": {
+      "min": [
+        -0.0169,
+        -0.2023,
+        -0.0589
+      ],
+      "max": [
+        0.0169,
+        0.2123,
+        0.0775
+      ],
+      "tris": 9308
+    },
+    "F2000TAC_BOLT": {
+      "min": [
+        -0.0139,
+        0.1203,
+        0.0347
+      ],
+      "max": [
+        -0.0112,
+        0.1504,
+        0.0473
+      ],
+      "tris": 44
+    },
+    "F2000TAC_HANDLE": {
+      "min": [
+        0.0117,
+        0.088,
+        0.0314
+      ],
+      "max": [
+        0.0208,
+        0.129,
+        0.0452
+      ],
+      "tris": 112
+    },
+    "F2000TAC_RAIL_LEFT": {
+      "min": [
+        -0.0003,
+        -0.0147,
+        -0.0064
+      ],
+      "max": [
+        0.0038,
+        0.0147,
+        0.0064
+      ],
+      "tris": 200
+    },
+    "F2000TAC_RAIL_RIGHT": {
+      "min": [
+        -0.0038,
+        -0.0147,
+        -0.0064
+      ],
+      "max": [
+        0.0003,
+        0.0147,
+        0.0064
+      ],
+      "tris": 200
+    },
+    "F2000TAC_BODY_RD": {
+      "min": [
+        -0.0169,
+        -0.2023,
+        -0.0589
+      ],
+      "max": [
+        0.0169,
+        0.2123,
+        0.0775
+      ],
+      "tris": 9308
+    },
+    "F2000TAC_BODY_FD": {
+      "min": [
+        -0.0169,
+        -0.2023,
+        -0.0589
+      ],
+      "max": [
+        0.0169,
+        0.2123,
+        0.0641
+      ],
+      "tris": 9308
+    }
+  }
+}

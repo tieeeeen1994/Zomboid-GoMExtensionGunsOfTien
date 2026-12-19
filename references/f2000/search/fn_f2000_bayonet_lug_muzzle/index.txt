@@ -1,0 +1,18 @@
+# bing: FN F2000 bayonet lug muzzle
+01.jpg	500x375	https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/FN_F2000_partially_disassembled.jpg/500px-FN_F2000_partially_disassembled.jpg
+02.mpo	6000x4000	https://static.naturabuy.fr/output/articles-test/naturabuy6802/images/6.jpg
+03.mpo	6000x4000	https://static.naturabuy.fr/output/articles-test/naturabuy6802/images/1.jpg
+04.webp	2000x774	https://image.gcores.com/fdafe37b-1637-46fb-958c-ab04eb070b9c.jpg?x-oss-process=image/resize,limit_1,m_mfit,w_2000/quality,q_90/format,webp/bright,-8
+05.jpg	500x448	https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Pripadnik_Slovenske_vojske.jpg/500px-Pripadnik_Slovenske_vojske.jpg
+06.jpg	650x312	https://www.forte.jor.br/wp-content/uploads/2009/03/fn_f2000_4.jpg
+07.jpg	640x640	http://n.sinaimg.cn/front/480/w640h640/20181007/2_lr-hkvrhps9296985.jpg
+08.jpg	1350x900	https://www.sportsmansoutdoorsuperstore.com/prodimages/48133-DEFAULT-l.jpg
+09.jpg	935x340	https://bkimg.cdn.bcebos.com/smart/9922720e0cf3d7ca77ff3ed3f31fbe096b63a90d-bkimg-process,v_1,rw_693,rh_252,maxl_1386?x-bce-process=image/format,f_auto
+10.jpg	1920x1080	https://img2.cgtrader.com/items/4841764/5d315040a0/fn-f2000-assault-rifle-3d-model-5d315040a0.jpg
+11.jpg	1200x600	https://www.proairsoft.com/static/media/images/e2/original/e2aa169eff850d706c66c9c39b8ca25b.jpg
+12.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/b33a614cc9/fn-f2000-assault-rifle-3d-model-b33a614cc9.jpg
+13.jpg	1920x1080	https://img-new.cgtrader.com/items/4841764/94c6929753/fn-f2000-assault-rifle-3d-model-94c6929753.jpg
+14.png	1080x495	https://preview.redd.it/til-about-the-f2000-bayonet-v0-mathben2zo2b1.png?width=1080&crop=smart&auto=webp&s=896998974bcb1d6d8ab2356d42d64e98c714b035
+15.jpg	640x506	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2013/10/08/2201120_02_fnh_fs2000_tactical_forend_tri_640.jpg
+16.jpg	1500x700	https://www.toro-distribution.com/15511-full_default/fusil-f2000-fn-herstal-black-batterie-et-chargeur.jpg
+17.webp	1333x1000	https://dzq8as2o6rtz2.cloudfront.net/wp-content/uploads/2023/04/fn-fs2000.webp

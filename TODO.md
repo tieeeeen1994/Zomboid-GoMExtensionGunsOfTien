@@ -9,6 +9,111 @@ the Mk 14, Saiga-12K with its drum and the Salvo 12, the AN-94's optic place, th
 Holder, the sawn-off pace, and the stats and loot places picked alone for the Tokarev / Makarov guns): "they're
 good".** Ticked below; my reading is that all of it is done and accepted (say so if an upload is still owed).
 
+## FN F2000 family and SIG M17 / M18 (Post-93; picked and built 2026-12-19 in one unreviewed pass, branch `f2000-m17`, not played)
+
+User, 2026-12-19: "we need to create a new modern gun in GoT", "not russian gun pls", then from a list (Tavor X95,
+F2000, Mk 48, M17 / M18, Scorpion EVO 3, KSG): "Let's do FN2000, M17 and M18". Decisions the same day:
+- **F2000: three guns on one body**: the standard F2000 (2001, its 1.6x sight built in, no GoM optics), the F2000
+  Tactical (rail and flip-up sights, GoM's optics; `IronSights.Register`), and a GL variant with FN's GL1 (40x46mm,
+  GoM's 40mm grenades, as the Groza GL / A-91M GL). 5.56x45, GoM's STANAG family, Auto + Single, about 850 rpm,
+  bullpup stance (the AUG's).
+- **F2000 takes a bayonet** (user, 2026-12-19: "F2000 can have a bayonet attached"): FN's optional lug near the
+  muzzle is modelled, the guns registered with Gunworks' `Bayonet.RegisterMountableWeapon` as the AC-556 is, plus a
+  `FixedBayonet_<GUN>` item each. Which knife: GoM's M9 (US lug pattern) unless a source names another; no source
+  found yet that says which bayonet the F2000's lug takes (the FNC took a spike, or an M7 type on an adapter). To
+  settle from photos: the lug's place, and whether the GL1 leaves room for a blade.
+  Sweep, 2026-12-19: the lug is a clamp-on steel block on the bare barrel between the handguard's nose and the flash
+  hider, its rail under the barrel (`references/f2000/search/fn_f2000_bayonet_lug_muzzle/02.mpo`, 6000 px close-up;
+  `03.mpo` the whole gun's left at 6000 px: the measuring photo candidate). Fixed, the knife's ring sits on the
+  flash hider and the blade hangs under the bore (`.../fn_f2000_with_bayonet_fixed/01.png`, a Tactical with a tanto
+  knife; `10.jpg`, FN's own brochure page "With Bayonet"). The knife shown is a tanto with a polymer grip (reads as
+  Extrema Ratio's Fulcrum, from memory, no source yet); ring-on-hider + lug-under = the M16's way, so GoM's M9
+  stands in. The blade lies in front of where the GL1's barrel opens: GL variant without a bayonet unless told
+  otherwise.
+- **M17 and M18**: two guns (full size 4.7 in / compact 3.9 in barrel), 9mm, coyote tan only, magazines **17, 21 and
+  23** rounds on both (23 = SIG's P211 / P320 extended magazine, sold 2025: checked on sigsauer.com).
+- [x] Reference sweep (2026-12-19: 19 + 16 queries, Commons' categories, one auction listing's 6000 px set) and
+      coverage tables `docs/f2000_coverage.md`, `docs/m17_coverage.md`.
+- [x] **Built end to end in one go, unreviewed** (user, 2026-12-19, to "model it pls?" then "pls do end to end.
+      script it if you must. ii will review later."): `build_f2000.py`, `build_m17.py`, `gen_f2000_m17.py` (called by
+      `gen_post93_guns.py`), `F2000.lua`, `M17.lua`, loot, Hot Brass, tooltips, icons
+      (`make_f2000_m17_icons.py`), review renders (`render_f2000_m17.py`). check_refs 0 errors, every test passes,
+      attachment audit no issue on the five guns, fit audit reports only the bayonets (below). CLAUDE.md "FN F2000
+      family and SIG M17 / M18" has the numbers.
+- [x] **Remodel pass 1: cross-sections** (user, 2026-12-19, on the first sheets: "i think you need a remodal pass.
+      those look horrible."). The first pass extruded flat slabs. F2000: one skin lofted from the nose to the butt
+      (stations with superellipse sections between `TOP` and `BOT`, a drawn-in roof under the sight cover, the cover a
+      domed loft of its own; `build_f2000.py` "the shell"), tops corrected from the new
+      `scripts/post93/f2000_edges.py` (cover's front slope, horn, rear face, cheek hump: now within 1.5 mm of the
+      photo except the nose and the butt pad's top; photo bottoms are not readable, the table's shadow is as dark as
+      the gun). Pistols: the grip lofted up its height into the frame's width (no ledge), the slide a prism with
+      chamfered top edges and a round-bottomed nose, the magazine's lean 0.2 instead of the front strap's 0.267 (it
+      stood out ahead of the grip), a wider beavertail. Sheets: `docs/f2000_pass1.jpg`, `docs/m17_pass1.jpg`.
+      Still open after it: surface detail (panel lines are paint only), the handguard's swoosh and the upper's rib
+      as geometry, the beavertail still reads as a fin, widths, everything listed below.
+- [x] **Remodel passes 2-3** (user, 2026-12-19: "vanilla F2000 needs the hole inside the scope....", then "please
+      continue until you don't find anymore what's wrong."), each fault found on a render or an overlay and fixed:
+  - F2000's sight: a see-through tunnel cut through the cover (exact boolean), round opening high on its front slope,
+    oval eyepiece low on its rear face (Commons "FN F2000 MGP.jpg": a marine aiming at the camera; the 3840 px rear
+    shot `fn_f2000_rear_view_butt_plate/07.jpg`).
+  - F2000: sections 28 points round (16 showed facets); the long side rib with its teardrop as geometry; the handguard
+    lofted as its own part (one loft through its rear step left a pale band), its top edge the swoosh line; guard
+    opening, FN's broad grey trigger block and the ribbed selector read on a 2 mm grid; every loft cap was wound
+    against its sides and culled away (the nose and slide fronts showed open): fixed in both builders.
+  - LG1: rebuilt from the real 750 px side photo on a pixel grid, scaled by the rifle in it (the first guess was 18 mm
+    high and 73 mm short): 53 mm tube on an axis 59 mm under the bore, muzzle 43 mm past the flash hider, grip shroud,
+    barrel bracket with its short side rail, the big trigger loop. Overlay now on the photo's outline.
+  - M17 / M18: every profile re-read on the LEVEL M18 photo (the M17 photo was turned 1.2 degrees: slide 3.4 mm high,
+    dust cover 7 mm short, grip 3-4.5 mm forward); one frame and grip for both, the M18 = the slide 20.3 mm shorter
+    with no nose (it is measured now, not derived); rail cross-slots in the outline; slide lofted with its sloped
+    rear face; the beavertail lofted, blunt and merging into the back strap; the guard's top band was under twice its
+    bevel and filled the opening.
+  - Sheets: `docs/f2000_pass2.jpg`, `docs/m17_pass2.jpg` (renders, the sight tunnel, the bayonet, both outlines on their
+    photos). Checks after it: check_refs 0 errors, every test passes, attachment audit clean, fit audit only the
+    bayonet knives (their grips pass through the lug block and end at the handguard's nose, FN's brochure layout),
+    gap_scan only the guards' real openings.
+- [x] **Pass 4** (user, 2026-12-19: "iron sights on F2000 tactical is bad. vanilla F2000 sight holes should be round.
+      the trigger on these F2000 could use some work."): the Tactical's sights are FN-style blocks (front: a wide
+      hood of two ears round a post, side screw; rear: a thick plate with a square peep and a windage knob), still
+      folding under any optic; both sight holes round; the trigger is the military F2000's curved, slotted black blade
+      (read on a 2201 px close-up of a Slovenian rifle) at the rear of a round-backed opening, the ribbed selector
+      lever on its floor (pass 2's grey block was the civilian FS2000's trigger). Sheet: `docs/f2000_pass3.jpg`.
+- [x] **Pass 5** (user, 2026-12-19, with a crop of T2: "use this trigger. It's nearly identical to how p90 triggers
+      are"; and "i need to check a comparison of the real photo"): the trigger is the broad grey sliding block again,
+      on all three F2000s (pass 4's thin slotted blade is gone), re-read on O1: concave face, round back, nearly as
+      wide as the guard; the opening's top in two lobes; the selector a flat disc under the trigger standing out of
+      both sides; the sight's eyepiece a thick round tube out of the cover's rear. Photo beside model, same angles:
+      `docs/f2000_photo_compare.jpg` (made by `tmp/cmp_render.py` + `tmp/cmp_sheet.py`, throwaway).
+- [x] **M17 / M18 pass 4** (user, 2026-12-19: "back to review m17 and M18"; found on the first photo-beside-model
+      sheet, `docs/m17_photo_compare.jpg`): serrations leaned the wrong way and were lost at 256 px (now 6 broad
+      grooves a set, tops toward the muzzle, 512 atlas as the PPK); the beavertail re-read at 15 px a mm (a horn 10 mm
+      deep at its root, blunt 3.4 mm tip; pass 3's stood 4 mm high, a first fix made a needle); safety = a wedge tall at
+      its pivot, takedown lever = paddle + ribbed tab, levers dark grey with ribs; the slide's nose facet; the guard's
+      round top front corner and front serrations; the frame's underside closed behind the guard (a hole showed);
+      painted dust cover ledge, thumb groove, back plate, recoil guide hole; lighter tan. Tests, check_refs pass.
+      Still off on the sheet: magazine bases of the 21 / 23 (plain boxes), slide top (plate narrower than the photo's),
+      no markings, slide catch a plain block. Not played.
+      User on that sheet, 2026-12-19: "this looks good." (models approved as they are; the list above is optional).
+- [ ] **Left for the user's review** (no photo settles them):
+  - every width (no top view of either gun);
+  - the Tactical's rail height; its sights' sizes are by eye from 1350 px and 1200 px photos;
+  - the LG1's widths, breech and leaf sight (not modelled), from a 750 px photo;
+  - the M17's nose depth under its slide (pass 1 photo);
+  - surface detail is paint (panel lines, slots, serrations), the stipple coarse at 256 px;
+  - the 23-round magazine black, the 17 / 21 with coyote bases (assumed);
+  - stats and sounds are first numbers (`gen_f2000_m17.py`'s docstring).
+- [x] Release work for **3.36.0** (2026-12-19, user: "prepare for release!"): both mod.info 3.36.0 (Post-93's
+      description: fifty-four guns, the F2000s and M17 / M18; the main mod's: the bayonet / muzzle device rule),
+      changenotes.txt 3.36.0, README / forum lines (the two entries, loot places, the bayonet rule, the FAMAS fix),
+      preview70 (the F2000s: render_ad_guns.py `f2000` / `f2000bay` / `f2000tac` / `f2000gl`, make_workshop_art.py
+      `preview70`) and preview71 (`m17` / `m18`), loot pages 33-37 and attachments preview54 regenerated, suppressor
+      page preview41 (133 of 156; the 5.56 line names the F2000s). The M17 / M18 also take the AWC Mk9 now (every
+      9mm can on every 9mm gun). Tests 13 of 13, check_refs clean, both muzzle audits clean (973 cases). No staged
+      copy on the server. Not done: a real start in game; the Steam page (add preview70 and preview71; replace 33-37,
+      41, 54).
+- [ ] Commit, then upload 3.36.0: nothing is committed (branch `f2000-m17`); `references/f2000` + `references/m17` are 307 MB untracked
+      (the other guns' references are tracked): the user's call.
+
 ## 3.35.1: B-32 like Dragon's Breath, 7.62x54mm names (2026-12-18, not played)
 
 Release prepared 2026-12-18 (user: "prepare for release"): both mod.info 3.35.1, changenotes.txt, README / forum
