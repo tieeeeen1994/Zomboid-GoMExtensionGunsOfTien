@@ -318,6 +318,29 @@ def m17(gun, mag):
              os.path.join(TEX, mag + ".png"), None)]
 
 
+GOM_M4A1_TEX = os.path.join(GOM, "textures/weapons/firearms/assault_rifles/M4A1.png")
+FS_MAGS = os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_FIVESEVEN_%s.fbx")
+
+
+def ar57(gun, body=""):
+    """An AR-57 as its item script draws it: body (`_FD` = sights folded), bolt and handle at the origin, GoM's M4
+    stock at its point, the P90's magazine on top."""
+    fbx = os.path.join(POST_FIRE, "GunsOfTienPost93_%s.fbx" % gun)
+    return [(fbx, gun + "_BODY" + body, GOM_M4A1_TEX, None), (fbx, gun + "_BOLT", GOM_M4A1_TEX, None),
+            (fbx, gun + "_HANDLE", GOM_M4A1_TEX, None), (fbx, gun + "_STOCK", GOM_M4A1_TEX, "stock"),
+            (os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_P90_magazines.fbx"),
+             "57x28Magazine50_P90", os.path.join(MAIN_MEDIA, "textures/weapons/GunsOfTienPost93/57x28Magazine50_P90.png"),
+             "magazine")]
+
+
+def banshee(gun, body, mag):
+    """A Banshee Mk57: body, bolt, the stock out, a Five-seveN magazine (`magazines` file) or the drum."""
+    fbx = os.path.join(POST_FIRE, "GunsOfTienPost93_%s.fbx" % gun)
+    return [(fbx, gun + "_BODY" + body, GOM_M4A1_TEX, None), (fbx, gun + "_BOLT", GOM_M4A1_TEX, None),
+            (fbx, gun + "_STOCK", GOM_M4A1_TEX, "stock"),
+            (FS_MAGS % ("drum" if "55" in mag else "magazines"), mag, os.path.join(TEX, mag + ".png"), "magazine")]
+
+
 def gom_part(cat, name, point, tex=None):
     """tex: the texture's name when it is not the node's (GoM's two bipod nodes share bipods/Bipod.png)."""
     return (os.path.join(GOM, "models_X/weapons/parts/%s.fbx" % cat),
@@ -565,6 +588,37 @@ GUNS = {
             "view": G21_VIEW, "scale": G21_SCALE, "size": G21_SIZE},
     "m18": {"points": "post93/m18_points.json", "upright": True, "centre_on_assembled": True,
             "assembled": m17("M18", "9x19Magazine21_M17"), "view": G21_VIEW, "scale": G21_SCALE, "size": G21_SIZE},
+    # 2026-12-20 (preview72): Post-93's 5.7x28mm ARs at the HK416's view and scale, GoM's M4A1 texture: the AR-57 PDW
+    # with an Aimpoint (sights folded, `_FD`), MKC foregrip and AimRight laser; the ULT Carbine bare; the Banshee
+    # Mk57 5in with the Five-seveN's 20; the 8in with the drum, an EXPS3, a Stub foregrip and an SR-7.
+    "ar57": {"points": "post93/ar57_points.json",
+             "assembled": ar57("AR57", "_FD") + [gom_part("scopes", "Aimpoint_Sight", "scope"),
+                                                 gom_part("foregrips", "MKC_Foregrip", "foregrip"),
+                                                 gom_part("pointers", "AimRight_Laser", "laser_right")],
+             "view": RIFLE_VIEW, "scale": HK_SCALE, "size": HK_SIZE},
+    "ar57ultc": {"points": "post93/ar57ultc_points.json", "assembled": ar57("AR57ULTC"),
+                 "view": RIFLE_VIEW, "scale": HK_SCALE, "size": HK_SIZE},
+    "banshee5": {"points": "post93/banshee5_points.json", "assembled": banshee("BANSHEE5", "", "57x28Magazine20_FIVESEVEN"),
+                 "view": RIFLE_VIEW, "scale": HK_SCALE, "size": HK_SIZE},
+    "banshee8": {"points": "post93/banshee8_points.json",
+                 "assembled": banshee("BANSHEE8", "_FD", "57x28Magazine55_FIVESEVEN") + [
+                     gom_part("scopes", "EXPS3_Sight", "scope"), gom_part("foregrips", "Stub_Foregrip", "foregrip"),
+                     gom_part("pointers", "SR7_Light", "light_left")],
+                 "view": RIFLE_VIEW, "scale": HK_SCALE, "size": HK_SIZE},
+    # (preview73): the P50 (pistol-held, modelled upside down: `upright`) with the P90's magazine, an Aimpoint and the
+    # SP90 on its mount, and the Five-seveN with the 55-round drum, at the P90's view and one scale
+    "p50": {"points": "post93/p50_points.json", "upright": True, "centre_on_assembled": True,
+            "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_P50.fbx"), "P50_" + n, GOM_M4A1_TEX, None)
+                          for n in ("BODY", "BOLT", "HANDLE")] + [P90_MAG] + P90_MUZZLE + [
+                gom_part("scopes", "Aimpoint_Sight", "scope")],
+            "view": P90_VIEW, "scale": P90_SCALE, "size": P90_SIZE},
+    "fiveseven_drum": {"points": "post93/fiveseven_points.json", "upright": True, "centre_on_assembled": True,
+                       "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_FIVESEVEN.fbx"), n,
+                                      os.path.join(TEX, "FIVESEVEN.png"), None)
+                                     for n in ("FIVESEVEN_BODY", "FIVESEVEN_SLIDE")] + [
+                           (FS_MAGS % "drum", "57x28Magazine55_FIVESEVEN",
+                            os.path.join(TEX, "57x28Magazine55_FIVESEVEN.png"), None)],
+                       "view": P90_VIEW, "scale": P90_SCALE, "size": P90_SIZE},
     # 2026-12-10: Post-93's Mk 14 EBR fitted out as preview25's Mk 11: the stock pulled out, GoM's M14 20 at the
     # model script's 0.945, the SOCOM762-RC on `canon`, GoM's LR10X, bipod and laser on its integrated rails
     "m7": {"points": "post93/m7_points.json", "points_key": "M7",

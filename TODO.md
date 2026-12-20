@@ -9,6 +9,98 @@ the Mk 14, Saiga-12K with its drum and the Salvo 12, the AN-94's optic place, th
 Holder, the sawn-off pace, and the stats and loot places picked alone for the Tokarev / Makarov guns): "they're
 good".** Ticked below; my reading is that all of it is done and accepted (say so if an upload is still owed).
 
+## KelTec P50, CMMG Banshee Mk57 and the Five-seveN drum (Post-93; picked 2026-12-20, branch `ar57`)
+
+User, 2026-12-20, from the list of 5.7x28mm guns: "Let's do P50 and Banshee Mk57", then "let's also add extended
+five-seven mags." Answers the same day:
+- **Five-seveN magazines**: the mod has 20 and 30; the only bigger real one found is **ProMag's 55-round drum**: add
+  it (Five-seveN and the Mk57s).
+- **Banshee Mk57: both barrels**, 5 in (the SBR with CMMG's RipStock: 18.5 / 21.75 in, 4.7 lb) and 8 in (25 in, 5
+  lb), **semi-automatic only** (the real gun; no factory full-auto found). Radial delayed blowback, FN-pattern
+  magazines (ships with ProMag 20s), introduced 2018.
+- **P50**: semi-automatic, as the real pistol (mine, not asked: held as a pistol like the P90 TR; the P90's
+  50-round magazine under its hinged upper). 2021, straight blowback, 9.6 in barrel, 15 in long, 6.7 in high, 2 in
+  wide, 1.43 kg (Wikipedia).
+- [x] Reference sweeps (7 queries each: `references/p50/`, `references/mk57/`), builders, wiring, icons. check_refs
+      clean, 13 of 13 tests, attachment / muzzle / fit audits clean. CLAUDE.md "KelTec P50, CMMG Banshee Mk57" has
+      the numbers. First pass shown as `docs/p50_mk57_pass0.jpg`.
+- [ ] **Not done, against the modelling rules**: coverage tables, a second angle per part, photo_edges / gap_scan /
+      openings on the three models. The P50 is read off one side photo; the Banshee's magazine well, RipStock and
+      handguard are simplified; the drum is the drum tool's ProMag shape at the size 55 rounds need, not from a
+      photo of the real one. Do these before calling the models reviewed.
+- [x] Banshee Mk57 model: approved (user, 2026-12-20, after the rounder stock: "the mk57 looks good already").
+- [x] P50 and drum: approved (user, 2026-12-20: the drum "is already good", the P50 after pass 2 and the trigger
+      fix "this is good").
+- [x] Names "Banshee Mk57 5in" / "8in": kept (user, 2026-12-20: "keep names").
+      Photo-beside-model sheet: `docs/review_ar57_p50_drum.jpg` (removed as stale the same day; the AR-57s' fresh one is `docs/review_ar57.jpg`) (2026-12-20). User on it: "P50 needs more detail
+      and more curves. that looks terrible. ProMag 65 needs more detail." Pass 1 of both built the same day
+      (`docs/p50_drum_pass1.jpg`): the P50 from outline slabs with grip panels, screws, a curved trigger; the drum
+      with lobes, lugs, knob, window, shoulder. (My "the drum is turned wrong" was a misread of a 3/4 photo: it
+      faces forward, as ours.) User on that sheet: "P50 needs more curves. the drum mag is already good.": **drum
+      approved**; P50 pass 2 built (rounded outlines and sections, `docs/p50_pass2.jpg`); trigger traced from the photo after
+      "fix the trigger."; user: "this is good." = **P50 approved**.
+- [ ] Not sourced, first numbers: every stat, the P50's handle travel and port side. Loot places: see the AR-57
+      section (the user left them to me, 2026-12-20).
+- [x] gap_scan.py on every side render (P50 with / without magazine, both Banshees with magazine / drum, 2026-12-20,
+      after the approvals): two slits closed, 1.6 mm of daylight above the P50's magazine (a flat keel under the
+      shroud, the housing's front 2.5 mm forward) and 1.4 mm under the Banshees' top rail (its base down into the
+      upper); what is left are rail slots, sight notches, the trigger pockets and concave corners. fit_audit.py
+      again after it: no flag on any of the five guns. `render_p50_mk57.py` prints PX_PER_MM for the scan.
+- [ ] Play: the Five-seveN magazines and the drum in the Banshee's well (turned magazine point), GoM's AR15 reload
+      with a pistol magazine, the P50's MP5K reload with the P90 magazine, the drum on the Five-seveN.
+
+## AR-57 family (Post-93; picked 2026-12-20, branch `ar57`)
+
+User, 2026-12-20: "let's make a new gun. AR-57 is an interesting gun but it does add a usage to 5.7 ammunition."
+Decisions the same day (asked as four questions):
+- **Upper: both**, "Both, but the ULT M-LOK needs an aftermarket handguard like our PS90": the original Rhineland /
+  AR57 LLC upper (2008, Picatinny rails top / sides / bottom) and the Panzer Arms ULT (M-LOK). My reading of the
+  second half: the ULT's handguard is done the PS90's way (an M-LOK handguard with no rails of its own, GoM's
+  lights / lasers / foregrips on hidden integral rail parts standing in for M-LOK sections). Say so if it meant a
+  different, third-party handguard.
+- **Barrel: both** (12 in PDW and 16 in carbine), so four guns: two uppers x two barrels.
+- **Cut to two** (user, 2026-12-20, on the sheet of four: "Drop AR57C and AR57ULT"): the original upper with 12 in
+  (`AR57`) and the ULT with 16 in (`AR57ULTC`). Removed everywhere.
+- **Flip-up sights** (user, the same message: "why are there no iron sights?"): the upper ships with bare rails; a
+  generic folding pair added, up with no optic, **folded** under any (`IronSights.Register`; user: "if they're
+  foldable, let it fold"), as every other flip-up gun.
+- **Auto + Single** (a full-auto law enforcement AR57 exists; no published rate found: the P90's 900 rpm, a guess).
+- **Empty magazine well** (cases drop through it; no brass-catcher magazine).
+Mine, not asked: Post-93 (2008); GoM's AR15 lower at its own size, as the HK416; our `57x28Magazine50_P90` on top;
+the 5.7x28mm mount device and SP90.
+- [x] Reference sweep (12 queries) and `docs/ar57_coverage.md`.
+- [x] Built and wired the same day: `build_ar57.py` (four FBX on GoM's M4A1 lower), `gen_ar57.py`, `AR57.lua`,
+      loot, Hot Brass, tooltips, icons. check_refs clean, 13 of 13 tests, attachment / muzzle / fit audits clean on
+      the guns. CLAUDE.md "AR-57 family" has the numbers. First pass of four, shown as `docs/ar57_pass0.jpg`; the two
+      kept, with sights, `docs/ar57_pass1.jpg`.
+- [x] **Models approved** (user, 2026-12-20, on `docs/review_ar57.jpg`: "this honestly looks good").
+- [ ] (optional, from the first pass; outline of the original within 2 mm of its photo, the ULT read
+      from one side photo). Weak spots named at hand-over: widths (no top view), the original's plain right side,
+      the square feed end of the shared P90 magazine, flat one-grey paint, the sights (a generic pair, thin at
+      game size).
+- [x] "The ULT M-LOK needs an aftermarket handguard like our PS90": as built (the ULT's own M-LOK handguard, GoM's
+      lights / lasers / foregrips on hidden integral parts, no bipod) is fine (user, 2026-12-20: "handguard like
+      our PS90 is good enough").
+- [x] Loot places: left to me (user 2026-12-20: "it's up to your judgment for this case"). Kept as wired for the
+      AR-57s and Banshees (GoM's import rifle spawner; with Extend Loot Areas survivalists and the JS-14 replacement
+      list = homes' closets and garages). The P50 moved to the pistols' places, as the Vector SDP (GoM's import
+      pistol spawner; with Extend Loot Areas the civilian handgun spawner), out of every rifle list.
+- [ ] Not sourced, first numbers: 900 rpm, both weights, every stat; the charging handle's
+      travel. Loot places picked alone (the PS90's + survivalists).
+- [ ] Play it: the magazine on top during GoM's FAMAS reload (the P90 magazine's `Bip01_Prop2`), cases out of the
+      well (Hot Brass), the handle on a rack, the stock in and out, optics' height over the magazine.
+- [x] Release work for **3.37.0** (2026-12-20, user: "prepare for release."; nothing played), the AR-57s, P50,
+      Banshees and drum together: both mod.info 3.37.0 (Post-93's description: fifty-nine guns), changenotes.txt
+      3.37.0, README / forum lines (three entries, the Five-seveN's drum, loot places), preview72 (four_guns: the
+      AR-57 PDW fitted, the ULT Carbine, the Banshee 5in, the 8in with the drum; render_ad_guns.py `ar57` /
+      `ar57ultc` / `banshee5` / `banshee8`) and preview73 (gun_pair: the P50 with an Aimpoint and the SP90, the
+      Five-seveN with the drum; `p50` / `fiveseven_drum`), loot pages 35 / 36 / 37 changed (33, 34, 54 came out the
+      same), suppressor page preview41 (138 of 161). Tests 13 of 13, check_refs clean, both muzzle audits clean (998
+      cases), fit_audit without a flag on the five, gap scans done. No staged copy on the server (its
+      `~/Zomboid/Workshop` is empty). Not done: a real start in game; the Steam page (add preview72 and preview73;
+      replace 35, 36, 37, 41).
+- [ ] Commit (branch `ar57`, nothing committed yet), then upload 3.37.0.
+
 ## FN F2000 family and SIG M17 / M18 (Post-93; picked and built 2026-12-19 in one unreviewed pass, branch `f2000-m17`, not played)
 
 User, 2026-12-19: "we need to create a new modern gun in GoT", "not russian gun pls", then from a list (Tavor X95,
@@ -544,6 +636,17 @@ Asked "what can we make more with GoT?". Check each against GoM's own list befor
   OSV-96, Post-93), 7.62x41 SP-4 (PSS), 9.3x64 (SVDK, Post-93), the underwater 4.5x40R / 5.66x39. Dates and
   figures here are from memory: check them before deciding the mod.
 - Post-93 ideas: PP-2000, Saiga-12 / Vepr-12, AK-12, CZ Scorpion Evo 3, Tavor / X95.
+- **More 5.7x28mm guns** (user, 2026-12-20, after the AR-57s: "are there still guns that use 5.7? We should add
+  those"; listed, none picked yet; all Post-93; makers' dates and magazine sizes below are from memory: check them
+  before building). The mod has the P90, P90 TR, PS90, Five-seveN, AR-57 PDW and AR-57 ULT Carbine.
+  No new magazine: **KelTec P50** (2021, a big pistol fed by the P90's 50-round magazine), **CMMG Banshee Mk57**
+  (2019, an AR pistol / SBR on the Five-seveN's magazines; our AR-57 lower pipeline), **Diamondback DBX57** (2020,
+  a small PDW on the Five-seveN's magazines).
+  One new magazine for two guns: **Ruger-57** (2019, 20 rounds) + **Ruger LC Carbine** (2022, the same magazine).
+  Pistols with their own magazine: S&W M&P 5.7 (2023, 22), PSA 5.7 Rock (2022, 23), Tisas PX-5.7 (2023), Fort-28
+  (Ukraine, 2014), Five-seveN Mk3 MRD (2022). Others: Springfield Kuna (2025 PDW), Excel Arms Accelerator / X-5.7.
+  Offered first: the P50 + Banshee Mk57 (no new magazine), or the Ruger pair. **Picked 2026-12-20: the P50 and the
+  Banshee Mk57** (built: see the top of this file); the rest stay ideas.
 - **M17 / M18** (SIG P320, 9x19mm; Post-93; 2026-12-14): the Army sidearm that goes with the M7 / M250, no new round
   needed. Neither GoM nor our mods have it (GoM has the P226). GoM's `MarzGuns.M18` is the smoke grenade: avoid a
   plain "M18" name for the pistol.

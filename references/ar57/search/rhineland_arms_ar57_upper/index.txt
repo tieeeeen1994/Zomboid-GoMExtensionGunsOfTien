@@ -1,0 +1,24 @@
+# bing: Rhineland Arms AR57 upper
+01.jpg	1000x1000	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/1000x/9df78eab33525d08d6e5fb8d27136e95/b/a/ba8e83d1aaa005f48b386798f9b9e7c1_1.jpg
+02.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2019/09/04/10442438_01_ar57_5_7x28_rifle_640.jpg
+03.png	1920x1080	https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/548ad90f-e77b-4ade-9c90-34fe7fecbfc6/dbgasd2-aea2b7fe-1b34-497b-9967-1e05913dec97.png
+04.jpg	1000x1000	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/1000x/9df78eab33525d08d6e5fb8d27136e95/b/a/ba8e83d1aaa005f48b386798f9b9e7c1_4.jpg
+05.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/07/04/7030551_01_ar_57_640.jpg
+06.jpg	722x542	https://cdn.classicfirearms.com/media/catalog/product/cache/1/image/722x542/9df78eab33525d08d6e5fb8d27136e95/p/w/pw57-upper_3_web-min.png
+07.jpg	1280x848	https://www.breachbangclear.com/wp-content/uploads/2020/05/AR57-rifle-5.7mmx28-1280x848.jpg
+08.jpg	864x648	https://forum.308ar.com/uploads/monthly_2023_07/AR572.jpg.7f52528ff793746664fb7e9ed15b599d.jpg
+09.jpg	1024x678	https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/1d9fb7e6-c95f-4c48-8229-cb3536f6da64/dej4sgm-c732e514-9bc0-4e6e-b927-49b4818ac67c.jpg/v1/fill/w_1024,h_678,q_75,strp/ar_57_by_corvuscoalition01_dej4sgm-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9Njc4IiwicGF0aCI6IlwvZlwvMWQ5ZmI3ZTYtYzk1Zi00YzQ4LTgyMjktY2IzNTM2ZjZkYTY0XC9kZWo0c2dtLWM3MzJlNTE0LTliYzAtNGU2ZS1iOTI3LTQ5YjQ4MThhYzY3Yy5qcGciLCJ3aWR0aCI6Ijw9MTAyNCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.QBeF1G6rLBTpMGC3-MjRdGQ6YrslMPaatvjj5oyXCqM
+10.jpg	640x311	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/11/22/7612533_01_ar57_5_7x28_ar15_640.jpg
+11.jpg	640x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2013/09/06/2084564_01_fn_5_7x28_ar57_rifle_and_pisto_640.jpg
+12.jpg	640x426	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2013/01/30/962281_02_complete_ar_57_rifle_640.jpg
+13.webp	1200x750	https://image.gcores.com/329e0e89-0e90-405f-be24-5c4882f73914.jpg?x-oss-process=image/resize,limit_1,m_mfit,w_2000/quality,q_90/format,webp/bright,-20
+14.jpg	722x542	https://cdn.classicfirearms.com/media/catalog/product/cache/1/image/722x542/9df78eab33525d08d6e5fb8d27136e95/a/c/acc-ar57-001-slc16_2_web_1.jpg
+15.jpg	722x542	https://cdn.classicfirearms.com/media/catalog/product/cache/1/image/722x542/9df78eab33525d08d6e5fb8d27136e95/a/c/acc-ar57-001-slc16_4_web_1.jpg
+16.jpg	749x589	https://i.blackmarketarms.com/Custom/Files/2025/02/67b74c836e384.JPG
+17.jpg	1000x1000	https://images.coreware.com/images/products/100078-888180.jpg
+18.jpg	434x336	https://palmettostatearmory.com/media/catalog/product/cache/b58f8310bd83805a3fa3e038c16ad36c/5/1/51655133903_1.jpg
+19.jpg	5721x1861	https://i.pinimg.com/originals/74/f6/5e/74f65ebd094d86ead00f8978f108d79b.jpg
+20.jpg	1000x750	https://i.blackmarketarms.com/generated/Files/2025/02/67b74c7e28ee9_large.JPG?cc=1&fas=1
+21.jpg	722x542	https://cdn.classicfirearms.com/media/catalog/product/cache/1/image/722x542/9df78eab33525d08d6e5fb8d27136e95/a/c/acc-ar57-001-slc16_1_web_1.jpg
+22.jpg	640x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2016/12/07/6190888_01_ar_57_pistol_640.jpg
+23.jpg	1280x720	https://i.ytimg.com/vi/doFaE_S5d9M/maxresdefault.jpg

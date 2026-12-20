@@ -62,7 +62,7 @@ module GunsOfTienPost93 {
         Icon             = GunsOfTienPost93_57x28Magazine50_P90,
         ItemType         = base:weaponpart,
         MaxAmmo          = 50,
-        MountOn          = GunsOfTien.P90;GunsOfTienPost93.P90TR;GunsOfTienPost93.PS90,
+        MountOn          = GunsOfTien.P90;GunsOfTienPost93.P90TR;GunsOfTienPost93.PS90;GunsOfTienPost93.AR57;GunsOfTienPost93.AR57ULTC;GunsOfTienPost93.P50,
         PartType         = Clip,
         Tags             = base:hasmetal;base:riflemagazine,
         Weight           = 0.25,

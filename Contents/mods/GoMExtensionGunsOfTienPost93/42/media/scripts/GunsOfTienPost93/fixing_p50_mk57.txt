@@ -1,0 +1,16 @@
+module Base {
+    fixing Fix P50 {
+        Require = GunsOfTienPost93.P50,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+
+    fixing Fix BANSHEE5 {
+        Require = GunsOfTienPost93.BANSHEE5,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+
+    fixing Fix BANSHEE8 {
+        Require = GunsOfTienPost93.BANSHEE8,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

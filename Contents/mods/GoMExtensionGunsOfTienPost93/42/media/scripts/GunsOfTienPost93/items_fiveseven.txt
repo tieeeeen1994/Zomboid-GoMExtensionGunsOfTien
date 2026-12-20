@@ -88,6 +88,7 @@ module MarzGuns {
         ModelWeaponPart             = MarzGuns.Slide_Fired GunsOfTienPost93.FIVESEVEN_SLIDE slide_fired slide_fired,
         ModelWeaponPart             = GunsOfTienPost93.57x28Magazine20_FIVESEVEN GunsOfTienPost93.57x28Magazine20_FIVESEVEN magazine magazine,
         ModelWeaponPart             = GunsOfTienPost93.57x28Magazine30_FIVESEVEN GunsOfTienPost93.57x28Magazine30_FIVESEVEN magazine magazine,
+        ModelWeaponPart             = GunsOfTienPost93.57x28Magazine55_FIVESEVEN GunsOfTienPost93.57x28Magazine55_FIVESEVEN magazine magazine,
         ModelWeaponPart             = MarzGuns.Beretta_Mount MarzGuns.Beretta_Mount rail_up rail_up,
         ModelWeaponPart             = MarzGuns.PL4_Sight MarzGuns.PL4_Sight scope scope,
         ModelWeaponPart             = MarzGuns.PM2_Sight MarzGuns.PM2_Sight scope scope,

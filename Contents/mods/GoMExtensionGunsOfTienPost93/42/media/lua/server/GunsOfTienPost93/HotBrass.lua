@@ -102,6 +102,29 @@ SpentCasingPhysics.RegisterWeaponParams({
         verticalForce = -0.05,
         spinForce     = { 24, 34 },
     },
+    -- The AR-57s drop theirs straight down through the lower's empty magazine well (the PS90's values).
+    ["GunsOfTienPost93.AR57"] = {
+        forwardOffset = 0.30,
+        sideOffset    = 0.0,
+        heightOffset  = 0.45,
+        shellForce    = 0.15,
+        sideSpread    = 10,
+        heightSpread  = { 0, 10 },
+        ejectAngle    = 0,
+        verticalForce = -0.05,
+        spinForce     = { 24, 34 },
+    },
+    ["GunsOfTienPost93.AR57ULTC"] = {
+        forwardOffset = 0.30,
+        sideOffset    = 0.0,
+        heightOffset  = 0.45,
+        shellForce    = 0.15,
+        sideSpread    = 10,
+        heightSpread  = { 0, 10 },
+        ejectAngle    = 0,
+        verticalForce = -0.05,
+        spinForce     = { 24, 34 },
+    },
     -- Pistols ejecting to the right: GoM's M92FS values.
     ["GunsOfTienPost93.UCP"] = {
         forwardOffset = 0.384,
@@ -154,6 +177,36 @@ SpentCasingPhysics.RegisterWeaponParams({
         heightSpread  = 30,
         ejectAngle    = 75,
         spinForce     = { 64, 128 },
+    },
+    -- The Banshee Mk57s eject from their AR port (the HK416's values); the P50 to its right as a pistol (the Five-seveN's).
+    ["GunsOfTienPost93.BANSHEE5"] = {
+        forwardOffset = 0.291,
+        sideOffset    = 0.10,
+        heightOffset  = 0.45,
+        shellForce    = 0.90,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 75,
+        spinForce     = { 64, 128 },
+    },
+    ["GunsOfTienPost93.BANSHEE8"] = {
+        forwardOffset = 0.291,
+        sideOffset    = 0.10,
+        heightOffset  = 0.45,
+        shellForce    = 0.90,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 75,
+        spinForce     = { 64, 128 },
+    },
+    ["GunsOfTienPost93.P50"] = {
+        forwardOffset = 0.383,
+        sideOffset    = 0.0,
+        heightOffset  = 0.50,
+        shellForce    = 0.60,
+        sideSpread    = 45,
+        heightSpread  = 60,
+        spinForce     = { 12, 16 },
     },
     -- The Mk 11 Mod 0 throws its cases out of its AR port as the main mod's SR-25 (GoM's AR15's angles, a 7.62x51's
     -- force).

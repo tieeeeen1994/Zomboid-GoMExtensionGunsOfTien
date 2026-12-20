@@ -1,0 +1,9 @@
+3.37.0
+
+Post-93 (five new guns for 5.7x28mm, and a drum):
+- New: AR-57 PDW and AR-57 ULT Carbine (2008), the 5.7x28mm upper on an AR lower: the P90's 50-round magazine lying on top, empty cases dropping out through the magazine well, automatic or single shots at 900 rounds a minute, a telescoping stock, flip-up iron sights that fold down under an optic. The ULT Carbine has the longer barrel: more range, quieter.
+- New: KelTec P50 (2021), a big semi-automatic 5.7x28mm pistol on the P90's 50-round magazine, with a top rail for Guns of Marz optics.
+- New: CMMG Banshee Mk57 5in and 8in, short semi-automatic 5.7x28mm ARs on the Five-seveN's magazines, with a pull-out stock and flip-up iron sights that fold down under an optic.
+- New: ProMag's 55-round drum for the Five-seveN; the Banshee Mk57s take it too. Rare: with the loose high-capacity magazines, and now and then on a found gun.
+- All five take Guns of Marz optics, the SP90 suppressor on the 5.7x28mm muzzle mount and the main mod's small-bore brake, compensator, flash hider and suppressor; the AR-57s and Banshees also its lights, lasers and foregrips.
+- Where found: the AR-57s and Banshees with imported rifles (gun stores, pawn shops, police evidence, survivalists' vehicles, rifle cases), the P50 with imported pistols. With Extend Loot Areas also on survivalists, in homes in place of the game's own semi-automatic rifle, and the P50 with civilians' handguns.

@@ -1,0 +1,20 @@
+# bing: AR57 LEM 16 inch carbine 5.7x28
+01.jpg	800x600	https://cdn.classicfirearms.com/media/catalog/product/cache/1/image/800x600/9df78eab33525d08d6e5fb8d27136e95/a/r/91xNxar_five-seven_leftside_whitebg_1000w.png.pagespeed.ic.YleNofCoun.png
+02.jpg	722x542	https://cdn.classicfirearms.com/media/catalog/product/cache/1/image/722x542/9df78eab33525d08d6e5fb8d27136e95/a/r/ar_five-seven_rightside_whitebg_1000w.png
+03.jpg	1280x515	https://gunswarehousellc.com/wp-content/uploads/2022/12/pwarms-094922395665-1__13430.1504808922.jpg
+04.jpg	480x360	https://cdn.classicfirearms.com/media/catalog/product/cache/1/image/480x360/9df78eab33525d08d6e5fb8d27136e95/a/r/ar_five-seven_receiver_leftside_whitebg_1000w.png
+05.jpg	800x353	https://cdn.classicfirearms.com/media/catalog/product/cache/1/image/9df78eab33525d08d6e5fb8d27136e95/a/r/ar_five-seven_angled_cc_v2_whitebg_1000w_ac.png
+06.jpg	722x542	https://cdn.classicfirearms.com/media/catalog/product/cache/1/image/722x542/9df78eab33525d08d6e5fb8d27136e95/a/r/ar_five-seven_receiver_rightside_whitebg_1000w.png
+07.jpg	2200x1650	https://ammoasap.com/cdn/shop/files/image-full-5222-7ca92ee1cd2c9fba6b83f1089b25595e.jpg?v=1776182006&width=4096
+08.jpg	1000x1000	https://images.coreware.com/images/products/100078-888180.jpg
+09.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/10/17/12724638_02_ar15_ar57_5_7x28_cmmg_resolute_640.jpg
+10.jpg	640x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2013/09/06/2084564_01_fn_5_7x28_ar57_rifle_and_pisto_640.jpg
+11.jpg	640x384	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2016/03/29/5319711_04_ar_fiveseven_ar57_ar_57_5_7x28_640.jpg
+12.jpg	638x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/08/24/7239769_06_ar57_5_7x28_ar_15_upper_ar_57__640.jpg
+13.jpg	480x360	https://cdn.classicfirearms.com/media/catalog/product/cache/1/image/480x360/9df78eab33525d08d6e5fb8d27136e95/a/r/ar_five-seven_muzzle_whitebg_1000w.png
+14.jpg	1000x1000	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/1000x/9df78eab33525d08d6e5fb8d27136e95/b/a/ba8e83d1aaa005f48b386798f9b9e7c1_4.jpg
+15.jpg	1000x1000	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/1000x/9df78eab33525d08d6e5fb8d27136e95/b/a/ba8e83d1aaa005f48b386798f9b9e7c1_1.jpg
+16.jpg	1000x1000	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/1000x/9df78eab33525d08d6e5fb8d27136e95/b/a/ba8e83d1aaa005f48b386798f9b9e7c1_3.jpg
+17.jpg	1200x800	https://content.osgnetworks.tv/firearmsnews/content/photos/rug-57-car-01-1200x800.jpg
+18.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/10/17/12724638_03_ar15_ar57_5_7x28_cmmg_resolute_640.jpg
+19.jpg	640x311	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/11/22/7612533_01_ar57_5_7x28_ar15_640.jpg

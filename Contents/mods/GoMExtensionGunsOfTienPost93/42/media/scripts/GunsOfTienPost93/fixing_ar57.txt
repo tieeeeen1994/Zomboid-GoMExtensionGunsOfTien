@@ -1,0 +1,11 @@
+module Base {
+    fixing Fix AR57 {
+        Require = GunsOfTienPost93.AR57,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+
+    fixing Fix AR57ULTC {
+        Require = GunsOfTienPost93.AR57ULTC,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

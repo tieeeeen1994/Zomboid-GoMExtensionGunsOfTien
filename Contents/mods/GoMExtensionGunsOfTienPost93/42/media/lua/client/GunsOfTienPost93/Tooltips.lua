@@ -219,7 +219,9 @@ for _, gun in ipairs({ "BIZON201", "VITYAZ" }) do
 end
 
 for gun, uses in pairs({ MP7A1 = "Uses 4.6x30mm rounds", MP7A2 = "Uses 4.6x30mm rounds", P90TR = "Uses 5.7x28mm rounds",
-    PS90 = "Uses 5.7x28mm rounds", MDR223 = "Uses .223/5.56x45mm NATO rounds",
+    PS90 = "Uses 5.7x28mm rounds", AR57 = "Uses 5.7x28mm rounds",
+    AR57ULTC = "Uses 5.7x28mm rounds", P50 = "Uses 5.7x28mm rounds", BANSHEE5 = "Uses 5.7x28mm rounds",
+    BANSHEE8 = "Uses 5.7x28mm rounds", MDR223 = "Uses .223/5.56x45mm NATO rounds",
     MDR308 = "Uses .308/7.62x51mm NATO rounds" }) do
     lines[M .. gun] = { uses }
 end
@@ -243,6 +245,7 @@ lines[M .. "57x28Magazine20_FIVESEVEN"] = { "Uses 5.7x28mm rounds." }
 lines[M .. "57x28Magazine30_FIVESEVEN"] = { "Uses 5.7x28mm rounds." }
 lines[M .. "UCP"] = { "Uses 4.6x30mm rounds" }
 lines[M .. "50Magazine30_DEAGLE"] = { "Uses .50 rounds" }
+lines[M .. "57x28Magazine55_FIVESEVEN"] = { "Uses 5.7x28mm rounds" }
 lines[M .. "DEAGLEAUTO"] = { "Uses .50 rounds" }          -- GoM's words for its Desert Eagle
 lines[M .. "46x30Magazine20_UCP"] = { "Uses 4.6x30mm rounds." }
 lines[M .. "46x30Magazine40_UCP"] = { "Uses 4.6x30mm rounds." }

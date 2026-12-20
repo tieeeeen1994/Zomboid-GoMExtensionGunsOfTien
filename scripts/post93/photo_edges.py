@@ -63,6 +63,16 @@ PHOTOS = {
     # 640: 3.15 px a mm) and the frame's bottom over the guard (H 73 = row 263); brake and housing read long here
     "rsh12m": {"file": "references/rsh12/RSh12-2.jpg", "s": 3.15, "x0": -35.3, "y0": 178.0, "dir": 1,
                "mask": "white", "white": 330, "mirror": True},
+    # the KelTec P50 (KelTec's studio photo, references/p50/k1_left.jpg, 1086 px): the LEFT side, muzzle left, level;
+    # 2.153 px a mm from the published 15 in (818 px); L from the muzzle (x 138), bore H 100 on row 168
+    "p50": {"file": "references/p50/k1_left.jpg", "s": 2.153, "x0": 138.0, "y0": 168.0, "dir": 1, "mask": "white",
+            "white": 660},
+    # the original AR-57 PDW (12 in) on an AR-15 lower with an M4 stock (references/ar57/o1_left.jpg, a dealer's studio
+    # photo, 1536 px): the LEFT side, muzzle left, level; 1.961 px a mm from the lower's pins (6.375 in apart = 317.5
+    # px), cross-checked by the P90 magazine (531 px = our 271 mm) and the length (1490 px = 760 mm against the
+    # published 30 in); L from the brake's tip (x 22), bore H 100 on row 324 (the brake's middle)
+    "ar57": {"file": "references/ar57/o1_left.jpg", "s": 1.961, "x0": 22.0, "y0": 324.0, "dir": 1, "mask": "white",
+             "white": 600},
     # the late RSh-12's RIGHT side in a hand (pikabu 2026 / Kalashnikov magazine, 1200 px): muzzle right, 3.75 px a mm
     # from the side rail block's pitch (37.5 px); no clean mask (grey-green wall, the hand): grids only
     "rsh12m_r": {"file": "references/rsh12/l2_kalash_right.jpg", "s": 3.75, "x0": 1165.0, "y0": 324.5, "dir": -1,

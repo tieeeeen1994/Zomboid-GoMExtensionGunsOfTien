@@ -225,7 +225,7 @@ TURNED = {
     'MarzGuns.M1911', 'MarzGuns.M92FS', 'MarzGuns.M93R', 'MarzGuns.MAC10', 'MarzGuns.MP412', 'MarzGuns.MP5K',
     'MarzGuns.P226', 'MarzGuns.PYTHON', 'MarzGuns.RHINO', 'MarzGuns.SW629', 'MarzGuns.TEC9', 'MarzGuns.USP',
     'MarzGuns.VP70M', 'GunsOfTien.APS', 'GunsOfTien.PM63', 'GunsOfTien.SA24', 'GunsOfTien.SA26',
-    'GunsOfTienPost93.RSH12',
+    'GunsOfTienPost93.RSH12', 'GunsOfTienPost93.P50',
 }
 TURNED_CANON = {'GunsOfTienPost93.GROZA2'}          # pistol-held, but its `canon` point turns parts upright itself
 
@@ -249,7 +249,8 @@ FAMILIES = {f['tag']: f for f in [
     dict(tag='46', mounts=[MP7_MOUNT], family='4.6x30mm', guns=[P93 + 'MP7A1', P93 + 'MP7A2', P93 + 'UCP'], bore=4.9,
          scale=0.000603, size=(21,) + PDW, can=(30, 150)),
     dict(tag='57', mounts=[P90_MOUNT], family='5.7x28mm',
-         guns=['GunsOfTien.P90', P93 + 'P90TR', P93 + 'PS90', 'MarzGuns.FIVESEVEN'], bore=6.0, scale=0.000603,
+         guns=['GunsOfTien.P90', P93 + 'P90TR', P93 + 'PS90', 'MarzGuns.FIVESEVEN', P93 + 'AR57',
+               P93 + 'AR57ULTC', P93 + 'P50', P93 + 'BANSHEE5', P93 + 'BANSHEE8'], bore=6.0, scale=0.000603,
          size=(27,) + PDW, can=(32, 160)),
     # 24 mm: wider than the RPK-74's own flash hider (r 0.0070), which a part hangs behind
     dict(tag='545', mounts=[AK_MOUNT], family='AK', guns=AK545, bore=5.9, scale=0.00064, size=(24,) + RIFLE,

@@ -1,0 +1,17 @@
+# bing: KelTec P50 pistol left side
+01.jpg	1086x610	https://athlonoutdoors.com/wp-content/uploads/2021/01/keltec-p50-left.jpg
+02.jpg	1280x690	https://cdn11.bigcommerce.com/s-q2p7sykxga/images/stencil/1280x1280/products/159/549/TH_Folded__94015.1643437355.jpg?c=2
+03.webp	1000x638	https://blog-images.ammoman.com/blog/media/Keltec-P50-right-side-1.webp
+04.jpg	800x383	https://cdn11.bigcommerce.com/s-ys1iyxldma/images/stencil/1280x1280/products/13156/116361/259211021__58189.1761253796.jpg?c=1
+05.jpg	1280x533	https://cdn11.bigcommerce.com/s-q2p7sykxga/images/stencil/1280x1280/products/159/548/TH_Ext__87127.1643437354.jpg?c=2
+06.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2021/12/01/13662599_01_kel_tec_p50_5_7x28_640.jpg
+07.jpg	1200x630	https://img.officer.com/files/base/cygnus/ofcr/image/2021/02/16x9/P50.6021b735863fb.png?auto=format,compress&fit=fill&fill=blur&w=1200&h=630
+08.jpg	1280x730	https://cdn11.bigcommerce.com/s-q2p7sykxga/images/stencil/1280w/products/147/490/DSC_3932__62820.1593549539.JPG?c=2
+09.jpg	1920x1135	https://cdn11.bigcommerce.com/s-q2p7sykxga/images/stencil/1920w/products/159/547/SB_Folded__96631.1643437347.JPG?c=2
+10.jpg	1920x1080	https://media.sketchfab.com/models/657348408c40412d846421ee7c4f764b/thumbnails/614d085578914329a8e484f393b6c50a/8747b9e801254797b66ebf61b71990f5.jpeg
+11.jpg	516x516	https://www.calranch.com/globalassets/catalogs/product_06930_174210_923_altimagetext_primary_1_1.jpg?width=516&height=516&rmode=BoxPad&bgcolor=fff
+12.webp	1002x668	https://blog-images.ammoman.com/blog/media/Keltec-P50-ejection-port-1.webp
+13.jpg	1200x630	https://img.officer.com/files/base/cygnus/ofcr/image/2022/08/16x9/KelTecp50.62f425ef82779.png?auto=format,compress&fit=fill&fill=blur&w=1200&h=630
+14.jpg	676x380	https://img2.cgtrader.com/items/4392989/a71f473cfd/large/keltec-p50-pistol-3d-model-a71f473cfd.jpg
+15.jpg	1219x720	https://www.19fortyfive.com/cdn-cgi/image/width=1219,height=720,fit=crop,quality=80,format=auto,onerror=redirect,metadata=none/wp-content/uploads/2021/09/KelTec-P50.jpg
+16.jpg	550x413	https://images.proxibid.com/AuctionImages/10712/282899/FullDetail/22-1.jpg

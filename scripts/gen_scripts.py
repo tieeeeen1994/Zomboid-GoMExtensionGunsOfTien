@@ -4824,7 +4824,7 @@ Q57 = {k: f"{M93}.57x28_{v}" for k, v in (('round', 'Bullet'), ('box', 'Box'), (
 # GoM's packing bonus as Post-93's gen_post93_ammo.py works it out for 5.7x28mm (6.0 g a round, 50 a box)
 W57 = dict(round='0.0042', box='0.189', carton='1.814', crate='5.805')
 # the guns the P90's magazine fits
-P90_FAMILY = f"GunsOfTien.P90;{M93}.P90TR;{M93}.PS90"
+P90_FAMILY = f"GunsOfTien.P90;{M93}.P90TR;{M93}.PS90;{M93}.AR57;{M93}.AR57ULTC;{M93}.P50"   # and the AR-57s (2026-12-20)
 # the .22 LR's items (ammo_22lr())
 Q22 = {k: f"{MODULE}.22LR_{v}" for k, v in (('round', 'Bullet'), ('box', 'Box'), ('carton', 'Carton'),
                                             ('crate', 'Crate'))}

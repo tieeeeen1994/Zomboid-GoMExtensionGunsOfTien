@@ -1465,6 +1465,34 @@ def mod_icon(path, item, W=128):
     print("wrote", path)
 
 
+def preview72(path, W=1024):
+    """Post-93's 5.7x28mm ARs (3.37.0, 2026-12-20), preview49's page (render_ad_guns.py "ar57": an Aimpoint, MKC
+    foregrip, laser; "ar57ultc": bare; "banshee5": the Five-seveN's 20; "banshee8": the drum, an EXPS3, a foregrip,
+    a light)."""
+    four_guns(path, (("ar57", "AR-57 PDW", "5.7X28MM  ·  900 RPM"),
+                     ("ar57ultc", "AR-57 ULT CARBINE", "5.7X28MM  ·  900 RPM"),
+                     ("banshee5", "BANSHEE MK57 5IN", "5.7X28MM  ·  SEMI-AUTO"),
+                     ("banshee8", "BANSHEE MK57 8IN", "TAKES THE DRUM")),
+              ("AR57", "AR57ULTC", "BANSHEE5", "BANSHEE8", "57x28Magazine20_FIVESEVEN", "57x28Magazine30_FIVESEVEN",
+               "57x28Magazine55_FIVESEVEN"),
+              "AR-57S: THE P90'S MAGAZINE ON TOP  ·  BANSHEES: THE FIVE-SEVEN'S MAGAZINES",
+              ((462, "SIGHTS FOLD UNDER AN OPTIC  ·  OPTICS, LIGHTS, LASERS, FOREGRIPS"),), W)
+
+
+def preview73(path, W=1024):
+    """Post-93's KelTec P50 and the 55-round Five-seveN drum (3.37.0, 2026-12-20), as gun_pair: the P50 with the
+    P90's magazine, an Aimpoint and the SP90 ("p50"); the Five-seveN with the drum ("fiveseven_drum")."""
+    post = lambda n: os.path.join(POST, "item_GunsOfTienPost93_%s.png" % n)
+    gun_pair(path, (("p50", "P50", "5.7X28MM  ·  THE P90'S 50-ROUND MAGAZINE"),
+                    ("fiveseven_drum", "FIVE-SEVEN", "55-ROUND DRUM")),
+             [post("P50"), os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(POST)))),
+                                        "GoMExtensionGunsOfTien/42/media/textures/item_GunsOfTienPost93_57x28Magazine50_P90.png"),
+              post("P90_Suppressor"), post("57x28Magazine55_FIVESEVEN")],
+             "THE P50 TAKES THE P90'S MAGAZINE AND SUPPRESSOR",
+             ("P50: OPTICS ON ITS RAIL  ·  5.7X28MM MUZZLE PARTS",
+              "THE DRUM ALSO FITS THE BANSHEE MK57S"), W, bottom=384, slot_y=398, gap=14)
+
+
 def gun_pair(path, guns, slots, slot_label, lines, W=1024, bottom=396, slot_y=414, gap=22,
              header="OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION"):
     """Two (or more) guns laid out like preview6 (no big title, the add-on line on top): both fitted out at one scale (their
@@ -2541,6 +2569,10 @@ if __name__ == "__main__":
         preview64(os.path.join(ROOT, "preview64.png"))   # Post-93's Saiga-12K (2026-12-10)
     if want("preview68"):
         preview68(os.path.join(ROOT, "preview68.png"))   # Post-93's M7, M8, M250 and M250A1 (2026-12-15)
+    if want("preview72"):
+        preview72(os.path.join(ROOT, "preview72.png"))   # Post-93's AR-57s and Banshee Mk57s (2026-12-20)
+    if want("preview73"):
+        preview73(os.path.join(ROOT, "preview73.png"))   # Post-93's P50 and the Five-seveN drum (2026-12-20)
     if want("preview70"):
         preview70(os.path.join(ROOT, "preview70.png"))   # Post-93's F2000 family (2026-12-19)
     if want("preview71"):

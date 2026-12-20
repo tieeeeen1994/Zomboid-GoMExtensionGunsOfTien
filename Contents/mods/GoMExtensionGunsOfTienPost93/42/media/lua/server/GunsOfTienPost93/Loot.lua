@@ -157,6 +157,12 @@ local mdr308 = kit({ M .. "MDR308" }, { M .. "762x51Magazine20_PMAG" }, { "MarzG
 local augA3 = kit({ M .. "AUGA3" }, { "GunsOfTien.556x45Magazine30_AUG" }, { "MarzGuns.556x45_Box" })
 local augHbar = kit({ M .. "AUGHBAR" }, { M .. "762x39Magazine30_AUG" }, { "MarzGuns.762x39_Box" })
 local ps90 = kit({ M .. "PS90" }, { M .. "57x28Magazine50_P90" }, { M .. "57x28_Box" })
+-- the AR-57s (2026-12-20): one of the two, the PS90's places (a civilian upper) and survivalists' AR builds
+local ar57 = kit({ M .. "AR57", M .. "AR57ULTC" }, { M .. "57x28Magazine50_P90" }, { M .. "57x28_Box" })
+-- the KelTec P50: a pistol, so the Vector SDP's places (import pistols; civilians' with Extend Loot Areas), never a
+-- rifle's (user 2026-12-20: "up to your judgment"). The Banshee Mk57s (one of the two): the AR-57s' places
+local p50 = kit({ M .. "P50" }, { M .. "57x28Magazine50_P90" }, { M .. "57x28_Box" })
+local banshee = kit({ M .. "BANSHEE5", M .. "BANSHEE8" }, { M .. "57x28Magazine20_FIVESEVEN" }, { M .. "57x28_Box" })
 local vectorCrb = kit({ M .. "VECTORCRB" }, { "GunsOfTien.45Magazine13_GLOCK21" }, { "MarzGuns.45_Box" })
 local hk416qr22 = kit({ M .. "HK416QR22" }, { M .. "22LRMagazine20_HK416" }, { "GunsOfTien.22LR_Box" })
 
@@ -248,9 +254,11 @@ local GUNS = {
     -- civilian rifles, the AUG A3 and HBAR beside the main mod's AUG A1
     { IMPORT_RIFLE, mdr223, RANGE, RANGE }, { IMPORT_RIFLE, mdr308, RANGE, RANGE }, { IMPORT_RIFLE, augA3, RANGE, RANGE },
     { IMPORT_RIFLE, augHbar, RANGE, RANGE }, { IMPORT_RIFLE, ps90, RANGE, RANGE }, { IMPORT_RIFLE, vectorCrb, RANGE, RANGE },
-    { IMPORT_RIFLE, hk416qr22, RANGE, RANGE },
+    { IMPORT_RIFLE, hk416qr22, RANGE, RANGE }, { IMPORT_RIFLE, ar57, RANGE, RANGE },
+    { IMPORT_RIFLE, banshee, RANGE, RANGE },
     -- pistols
     { IMPORT_PISTOL, fiveseven, RANGE, RANGE }, { IMPORT_PISTOL, vectorSdp, RANGE, RANGE },
+    { IMPORT_PISTOL, p50, RANGE, RANGE },
     { POLICE_HANDGUN, fiveseven, 4, 4 }, { SWAT_HANDGUN, fiveseven, 4, 4 },
     { POLICE_HANDGUN, ucp, 4, 4 }, { SWAT_HANDGUN, ucp, 4, 4 },
     { ANACHRONISTIC, deagleAuto, 4, 4 },
@@ -282,6 +290,7 @@ local GUNS = {
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "46x30Magazine40_MP7", M .. "46x30_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "46x30Magazine60_MP7", M .. "46x30_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "57x28Magazine30_FIVESEVEN", M .. "57x28_Box"), nil, 2 },
+    { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "57x28Magazine55_FIVESEVEN", M .. "57x28_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "46x30Magazine40_UCP", M .. "46x30_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "762x51Magazine50_SCARH", "MarzGuns.762x51_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "12GMagazine20_SAIGA12", "MarzGuns.12Gauge_Box_Buckshot"), nil, 2 },
@@ -371,8 +380,10 @@ local EXTENDED_GUNS = {
     { CRIME_RIFLE, vector9, { 2, 4 }, { 2, 4 } },
     -- survivalists with military and Russian rifles
     { SURVIVALIST_RIFLE, scarl, 4, 4 }, { SURVIVALIST_RIFLE, hk416, 4, 4 }, { SURVIVALIST_RIFLE, groza1, 4, 4 },
+    { SURVIVALIST_RIFLE, ar57, 4, 4 }, { SURVIVALIST_RIFLE, banshee, 4, 4 },
     -- civilians with the modern pistols
     { CIVILIAN_HANDGUN, fiveseven, { 2, 4 }, 3 }, { CIVILIAN_HANDGUN, vectorSdp, { 2, 4 }, 3 },
+    { CIVILIAN_HANDGUN, p50, { 2, 4 }, 3 },
 }
 local EXTENDED_PLACES = {
     -- regular police with SMGs (under the patrol rifles)
@@ -386,7 +397,7 @@ local EXTENDED_SLOTS = {
 -- The civilian rifles among GoM's replacements for vanilla's AR-type rifle (homes, closets, garages, police storage),
 -- in the replacement table's own form: { items, amountChance } with 0..amountChance of each later group.
 local EXTENDED_REPLACEMENTS = {
-    { "Base.JS14_Rifle", { mdr223, mdr308, augA3, augHbar, ps90, vectorCrb, hk416qr22 }, 4, 4 },
+    { "Base.JS14_Rifle", { mdr223, mdr308, augA3, augHbar, ps90, vectorCrb, hk416qr22, ar57, banshee }, 4, 4 },
 }
 
 local function extendLootAreas()

@@ -5817,6 +5817,11 @@ TODO.md lists what the review has to settle. Do not read these models as approve
   and 31.5 under the bore (ring on the flash hider; on GoM's M4A1 the same point is 167 behind and 31 under), which
   puts the knives' grips into the handguard's nose (M9 about 12 mm, M1905 / M1 / K98 about 17 mm real): fit_audit
   reports them, known. User on a side-by-side with GoM's M4A1 (2026-12-19): "it looks fine for now": left as is.
+- **Release work for 3.37.0** (2026-12-20, user: "prepare for release."; nothing played): the AR-57s, P50, Banshee
+  Mk57s and the Five-seveN drum; see TODO "AR-57 family". Workshop pages preview72 (four_guns at the HK416's view and
+  scale: `render_ad_guns.py ar57 ar57ultc banshee5 banshee8`, helpers `ar57()` / `banshee()`, GoM's M4A1 texture) and
+  preview73 (gun_pair at the P90's view: `p50`, `fiveseven_drum`), then `make_workshop_art.py --renders <dir>
+  preview72 preview73`. Not yet on the Steam page. `render_p50_mk57.py` prints PX_PER_MM for gap_scan.py.
 - **Release work for 3.36.0** (2026-12-19, user: "prepare for release!"; nothing played): see TODO. Workshop pages
   preview70 (four_guns: the F2000 bare, with GoM's M9, the Tactical with side rails / EXPS3 / SR-7 / LRX-7, the LG1
   gun) and preview71 (gun_pair: the M17 with the slim 9mm mount and GoM's Shh9, the M18 with the 21). The M17 / M18
@@ -5901,6 +5906,194 @@ TODO.md lists what the review has to settle. Do not read these models as approve
   guns), attachment_audit no ISSUE on them, fit_audit only the bayonets. Not run: a game start.
 - Searching photos: `image_search.py`'s folder names are the query words, not what a photo shows: of the pistols'
   "right side" folders most hits are left sides (ejection port = right). Check by eye before writing a coverage row.
+
+## AR-57 family (Post-93, 2026-12-20; built and wired in one sitting, branch `ar57`; both models approved by the user that day, not played)
+
+**Models approved** (user, 2026-12-20, on `docs/review_ar57.jpg`: "this honestly looks good"): the weak spots listed
+below (faint side windows / slots, the plain right side, the ULT's square handguard step, plain brakes) are optional;
+don't remodel unasked. **How the user wants a review sheet** (the same day, on a sheet of small dark renders beside
+thin photo strips: "what the hell should i review? I'm not seeing the proper pics"): each measuring photo with the
+model **directly under it, the same window at the same scale**, the render's shadows lifted (these guns are
+near-black: nothing shows otherwise), then large 3/4 views; few panels. `scripts/post93/ar57_review.py` does it
+(`model_window`, `lift`): copy it for the next gun.
+
+User, 2026-12-20: "let's make a new gun. AR-57 is an interesting gun but it does add a usage to 5.7 ammunition."
+Four questions answered the same day: **both uppers** ("Both, but the ULT M-LOK needs an aftermarket handguard like
+our PS90": read as the PS90's way, hidden integral rail parts on an M-LOK handguard with no rails drawn; not
+confirmed), **both barrels**, **Auto + Single**, **empty magazine well**. Four guns were built and shown
+(`docs/ar57_pass0.jpg`); the user on that sheet: **"Drop AR57C and AR57ULT"** and "why are there no iron sights?".
+So **two guns**: `AR57` "AR-57 PDW" (original upper, 12 in) and `AR57ULTC` "AR-57 ULT Carbine" (ULT, 16 in); the
+other two's files, items, names and registrations were removed (never uploaded). Don't re-offer them.
+
+- **Flip-up sights** (the user's question, 2026-12-20; the rule "Flip-up iron sights fold down under ANY optic"): the
+  upper ships with bare rails, the front riser's short rail being there for a front sight; the LE AR57 PDW's and
+  owners' photos show a folding pair. `build_ar57.py` `SIGHTS` / `add_sights`: a generic pair (no named make: a
+  guess), front post between two wings on the riser's rail, aperture plate at the rear rail's end, line of sight 30
+  mm over the rear rail (clear of the magazine). Two bodies, `<GUN>_BODY` (up) and `<GUN>_BODY_FD` (**folded**: the rear a 3 mm
+  block, the front's leaf lying back. User, 2026-12-20: "when there is sight or scope, iron sight should be gone" was
+  first built as no sights at all on that body; then "we can do the folding sights on AR-57. if they're foldable, let
+  it fold": "gone" = folded out of the way, as on every other flip-up gun. Don't strip sights off an `_FD` body), models `<GUN>` / `<GUN>_FD`, `IronSights.Register(gun)` in AR57.lua,
+  both guns in tests/iron_sights_test.py (18 guns). fit_audit with the sights up: every optic within GoM's ranges.
+  render_ar57.py draws `_FD` with `fd` or any optic. Sheet `docs/ar57_pass1.jpg`. They read thin at game size: the
+  first thing to thicken if the user says so (the F2000 Tactical's first pair got "iron sights ... is bad").
+
+- **What it is**: a 5.7x28mm blowback upper for AR-15 lowers (Rhineland Arms 2008, then AR57 LLC / 57Center; Panzer
+  Arms' ULT later), the P90's magazine lying on top, cases out through the magazine well. Post-93.
+- **Model** (`scripts/post93/build_ar57.py`, one file for the four): GoM's **M4A1** stripped to its lower (lower
+  receiver, A2 grip, trigger, buffer tube; `M4A1_STOCK` kept as `<GUN>_STOCK`), exactly the measuring photo's lower.
+  `strip_lower` drops every island over the deck (z >= 22.5 ahead of the buffer tube), the open dust cover and the
+  barrel group. Everything else is drawn in the photo's (L, H) frame by `Kit` (L back from the 12 in brake's tip, bore
+  H 100) with build_mk11's `prism` / `rail`, build_sr25's lathes and build_hk416's `loft`.
+- **GoM's lower is 5.7 % long**: its pins are 171.1 mm apart against the real 161.9. `Y(L)` maps real mm ahead of
+  the pivot pin and stretches 1.0568 behind it, so the upper sits on GoM's pins and the magazine (real size, shared
+  with the P90s) still fits its tray. Rails keep the true 10 mm pitch (the rear rail has a crossbar more than the
+  photo's). `ar57_edges.py` resamples the world render into the photo's frame for photo_edges.py / photo_overlay.py.
+- **Frame facts** (photo O1, `photo_edges.py` "ar57": 1.961 px a mm, x0 22, bore row 324): pivot pin L 347.8,
+  takedown 509.7, handguard L 75-323, tray floor H 115.6 (our magazine is 24.1 thick against the photo's 19.5: sunk
+  4.4 so its top is level with the rail's, H 139.7), magazine front L 133.6, rear rail L 407-548, side rails H
+  96-117 with five oval windows, six more ovals on the slanting flank, bottom rail faces H 71.8, the front riser's
+  rail 2 mm over the rear one. ULT (photo U1, 3.454 px a mm): rails at H 136, slim
+  handguard (ridge at H 104.5, 24 mm flat bottom at H 79), slots H 107-113 and 93-99, a short rail under the nose,
+  thin barrel r 7.3, brake tip L -84. (The dropped 16 in original had GoM's birdcage, tip L -96.6 from photo O2.)
+- **Paint**: the guns keep GoM's M4A1 texture. `flat_patch` picks the most even, least coloured 8 px block as bright
+  as the lower's mean texel (`sr.uv_patch` landed on a shadow of the busy 256 px atlas: the upper came out as dark as
+  the window patch); rail spines 0.6 of it (`groove`) so the slots read from the side; `DARK` for windows and holes.
+  render_ar57.py sets roughness 1: with Workbench's default shine black patches rendered grey.
+- **Nodes**: `<GUN>_BODY`, `_BOLT` (a block over the magazine well, GoM's Bolt swap), `_HANDLE` (right-side knob and
+  paddle on the original, a knob on top of the ULT; `handle_back` 50 mm, a guess), `_STOCK`.
+- **Points**: `magazine` = the tray's front (the model lies back from its origin), `scope` over the rear rail (L 470),
+  `canon` at the step of the original's brake (L 34: at its rear the brake hid our 5.7 muzzle parts whole,
+  muzzle_fit_audit) and at the ULT's brake's rear, `foregrip` / `bipod` under the bottom rail (ULT:
+  the nose rail, no bipod), `light_left` / `laser_right` 1.2 mm inside the side rails' faces (fit_audit), GoM's
+  `bolt_fired` / `world` / `stock_folded`.
+- **gap_scan findings fixed**: the upper's underside is at GoM's own upper's depth (`RECV_BOT` H 80.5, not the
+  photo's seam at 85-87: slits over both pins), the tail runs on into the buffer ring, the bottom block reaches the
+  lower's front. Named real openings: under the rail's rear overhang (photo O1 shows it), rail slots, the magazine
+  model's own end caps.
+- **Wiring**: `gen_ar57.py` (called by gen_post93_guns.py after gen_f2000_m17; models_ar57.txt, items_ar57.txt,
+  fixing_ar57.txt, names), `shared/GunsOfTienPost93/AR57.lua` (the PS90's registrations in a loop over the two +
+  the HK416's FoldingStock; bipods on the original only), lines in Tooltips.lua, GripStances.lua (FAMAS reload =
+  GoM's SMG stance), HotBrass.lua (the PS90's values: down through the well), Loot.lua (kit `ar57`, one of the two:
+  import rifles, the JS-14 replacement list, survivalists), the main mod's GunLines.lua `MLOK` (the ULT's Down / Left
+  / Right), `P90_FAMILY` in gen_scripts.py (the magazine's MountOn), the SP90's and mount's MountOn, family "57" in
+  muzzle_devices.py. Icons: `make_ar57_icons.py` (the SCARs' rifle camera). Reload: GoM's "famas_rifle" (the PS90's;
+  no top-loading reload in GoM).
+- **Stats** (first numbers, gen_ar57.py's docstring): the round by barrel as the P90 family's (the ULT's 16 in = the
+  PS90's 1.1-1.7 / range 40 / 104-30; the original's 12 in between the TR and that: 1.0-1.6 / 34 / 114-33), handling
+  beside the HK416 (Hit 53 / 54, Aiming Time 16 / 17, RecoilDelay 11), weights 3.1 / 3.0 (neither sourced: the
+  complete 16 in original rifle is 3.4 kg), 900 rpm
+  (the P90's; no published rate found), the PS90's spread.
+- **Checks run 2026-12-20** (again after the cut to two guns and the sights): check_refs clean (12446 references),
+  13 of 13 tests (one_gun_pool lists 156 guns), attachment_audit as intended, muzzle fit 983 cases 0 hidden,
+  fit_audit within GoM's ranges. Not run: a
+  game start. Review sheet `docs/ar57_pass0.jpg`, coverage `docs/ar57_coverage.md`.
+- **Known weak** (said to the user at hand-over): every width (no top view); the original's right side is plain
+  (photo O3's rounded bulge, scallop and logo are not modelled; the left strap is); the 12 in brake's ports and the
+  ULT's left side are by eye; the sights are a generic pair; the magazine's feed end is the P90 model's square box where the real one is a round
+  tower; side detail is flat paint on one grey.
+- Searching: Bing's "left side" / "right side" folders hold both; the original and the ULT come mixed under every
+  query. A photo's side is told by the charging handle's slot (right) and the strap with three screws (left).
+
+## KelTec P50, CMMG Banshee Mk57 5in / 8in, ProMag's 55-round Five-seveN drum (Post-93, 2026-12-20; built and wired in one sitting, branch `ar57`; the Banshees' model approved by the user that day, the P50 and the drum not reviewed; not played)
+
+**Banshee Mk57 model approved** (user, 2026-12-20, after the stock was rounded: "the mk57 looks good already"): the
+skipped photo passes are not owed on it; don't remodel it unasked.
+
+**P50 and drum, pass 1** (user, 2026-12-20, on the photo-beside-model sheet `docs/review_ar57_p50_drum.jpg` (removed as stale the same day; the AR-57s' fresh one is `docs/review_ar57.jpg`): "P50
+needs more detail and more curves. that looks terrible. ProMag 65 needs more detail"; the drum is the 55-round one,
+"65" read as a slip). Sheet `docs/p50_drum_pass1.jpg`; not yet seen by the user.
+- P50: every part a bevelled `slab` of its side outline read from `photo_edges.py` "p50" (by column: the forend's
+  underside sloping from H 36 at the rail to 17 at the guard, the guard's bar, the raked grip's straps and toe, the
+  rear rising to the charging block), a curved trigger (`ribbon`), KelTec's waffle panels on the grip (4 x 3 a
+  side), screws, a swept line on the forend, a bright chamfer ring round each shroud hole (black holes on a black
+  shroud did not read). Still weak: the holes are paint-like rings, not cut; the forend's sculpted bulge is a line;
+  the rear housing is one block; the right side is the left's mirror (no right-side photo measured).
+- **Drum approved, P50 pass 2** (user on the pass 1 sheet, 2026-12-20: "P50 needs more curves. the drum mag is
+  already good."): don't touch the drum. P50: outlines' corners rounded (`rounded`: a 3-step curve per corner,
+  capped by the edges' lengths), every slab's edge a quarter round in three steps (`slab`: frame 7 of 24, grip 8.5
+  of 13.5 = an oval, housing 7), the shroud a rounded tube (`round_rect`), the forend's bulge a raised lens slab on
+  each side, the guard one curved round bar. Sheet `docs/p50_pass2.jpg`. Lesson: a single chamfer on a wide slab
+  still reads as a flat plate; round the section AND the outline.
+- **P50 approved** (user, 2026-12-20, on the trigger overlay after pass 2: "this is good"): model, trigger and drum
+  are accepted as they are; the weak spots listed here (ringed holes, mirrored right side) are optional.
+- **P50 trigger** (user on pass 2, 2026-12-20: "fix the trigger"; pass 2's was a thin strip bowed the wrong way,
+  drawn by eye, against the rule "Triggers match the photo"): `TRIGGER` = its outline row by row from
+  `photo_edges.py p50 14 48 2 205 262 --rows` (a straight back at L 235.5 turning forward into the tip, a hollow
+  front: L 228.5 at the root, 232.2 at H 29, 228.1 at the tip H 20.2), a 5.2 mm wide steel slab; the same rows gave
+  the guard opening, L 205-244 (it was 213-258): the frame's notch moved and a wall added behind the trigger (the
+  grip's root). Overlay `docs/p50_trigger.jpg` (the outline on the photo, the render beside it). The photo is only
+  2.15 px a mm: the blade's width is good to about half a millimetre.
+- **Slab caps must be cut into triangles by `tessellate_polygon`**: left as one many-sided face (hk._skin's caps
+  + bmesh.ops.triangulate), a concave outline's notch was filled in: the guard opening rendered closed.
+- Drum (`build_fiveseven_drum.py` `build`): sunken end panels, twelve rim lobes, four screw lugs with screws, a hex
+  winding knob on the front, an arc window on the back, a wide shoulder and collar under the tower, witness slots.
+  From dealer photos in `references/fiveseven_drum/search/` (02, 06, 01, 12). **It faces forward, as the real one**:
+  I first told the user it was "turned 90 degrees" from the 3/4 photo; the face-on photo (06: the tower narrow) shows
+  the round face is the front. Read a drum's facing on a face-on photo, not a 3/4.
+
+User, 2026-12-20, asked what other 5.7x28mm guns exist ("We should add those"), from the list: "Let's do P50 and
+Banshee Mk57", then "let's also add extended five-seven mags." Answers: the mod had the 20 and 30, the only bigger
+real one found is **ProMag's 55-round drum** (add it); **both Banshee barrels**; the Banshee **semi-automatic only**
+(the P50 too, as the real pistol). The rest of the list is in TODO.md "Gun ideas not picked yet".
+
+- **Items**: `P50` "P50 Pistol"; `BANSHEE5` "Banshee Mk57 5in", `BANSHEE8` "Banshee Mk57 8in" (names mine: GoM has
+  no pattern for two barrels of one gun); `57x28Magazine55_FIVESEVEN` "Five-SeveN 55Rds 5.7x28mm Drum Magazine"
+  (Five-seveN and both Banshees).
+- **Facts used**: P50 (2021): straight blowback, 9.6 in barrel, 15 x 6.7 x 2 in, 1.43 kg, the P90's magazine under a
+  hinged upper (Wikipedia; keltecweapons.com refused the fetch). Banshee Mk57 (2018): radial delayed blowback,
+  FN-pattern magazines (ships with ProMag 20s), 5 in SBR with the RipStock 18.5 / 21.75 in and 4.7 lb, 8 in 25 in and
+  5 lb (CMMG's listings through a search summary; cmmg.com's pages answered 404). The drum: gunmagwarehouse's
+  listing; no 40-round stick was found.
+- **Builder** `scripts/post93/build_p50_mk57.py` (imports build_ar57.py: `Kit` now maps through `self.Y`, so
+  `Frame(y0, sy, z0)` draws in any frame; `grey_patch(level)` picks a paint by brightness alone; `xprism` = a prism
+  across the gun; `flip_sights` = the AR-57's pair in any frame).
+  - **P50**: all new, in its photo's (L, H) (`references/p50/k1_left.jpg`, KelTec's studio left side, 1086 px, 2.153
+    px a mm from the published 15 in; muzzle x 138, bore row 168; the magazine then reads 24 mm thick, ours). Origin
+    (L 333, H 42). Upper L 7-354 with nine 12 mm holes a side, rail top H 116, the magazine between H 61 and 85,
+    frame deepening to the guard, bottom rail L 31-96, a big raked grip. Held as a pistol: vertices turned (x, z
+    negated) at export, points through build_mp7's `handgun_points`. Nodes `P50_BODY`, `_BOLT` (a port plate on the
+    right: a guess, no right-side photo measured), `_HANDLE` (the charging handle at the rear, back 40 mm: a guess).
+    Sight nubs at the rail's ends as the photo's bumps.
+  - **Banshees**: GoM's M4A1 with the carrying handle (islands z >= 50), barrel group, buffer tube and STANAG well
+    (the 214-vertex island) dropped; drawn straight in GoM's mm: flat-top rail (spine z 66) on over the handguard,
+    a short pistol-magazine well with a slanting brace (GoM's well's width, so its catches still sit on it), the
+    RipStock's fixed housing, an octagon M-LOK handguard (116 / 179 mm) with slots, barrel and brake (tip 160 / 222
+    mm ahead of the upper), flip-up sights (`_BODY` / `_BODY_FD`). `_STOCK` = the butt on two rods, 82 mm travel (user on the first sheet's slab butt and
+    square bars: "make the banshee stock... rounder": now an eight-sided pad with a curved back, round rods with
+    collars, the housing eight-sided too; `docs/mk57_stock_pass1.jpg`; `docs/p50_mk57_pass0.jpg` shows the old one).
+    `_BOLT` = GoM's. **The 3931 px studio photo (`references/mk57/m1_right.jpg`) is the 8 in gun** (611 mm long at
+    6.2 px a mm from the rail and the pins: its 179 mm handguard cannot hold a 5 in barrel); the 5 in's lengths are
+    from `search/cmmg_banshee_mk57_5_7x28_left_side/08.jpg` (931 px). The rail's FFT pitch (6.14) and the pins
+    (6.30) disagree by 2 %.
+  - **Magazine point on the Banshees**: the Five-seveN's magazines are modelled in the pistol's turned space, so
+    `magazine` carries rotate (-180, 0, -180) and an offset that puts their feed end (y 21.6-61.6, 13.2 over their
+    origin) against the well's front wall.
+- **Drum** `build_fiveseven_drum.py` (build_deagle_drum.py's recipe, drums.py `ROUND["57"]`): r 38, fitted to our
+  20-round magazine; by geometry it holds 62 of 7.95 x 40.5 mm rounds. **No photo of the real drum was measured**:
+  its look is the tool's ProMag Glock drum. Icon through make_drum_art.py.
+- **Wiring**: `gen_p50_mk57.py` derives each item from its nearest gun's generated block (P50 = the P90 TR's with
+  Single fire and only the top rail; Banshee = the HK416's with the 5.7 round, the Five-seveN's magazines, the 5.7
+  muzzle parts, Single fire), so GoM-driven changes there follow. `shared/GunsOfTienPost93/P50Mk57.lua` (profiles
+  "5.7x28mm P90" / "5.7x28mm Five-seveN" + the drum appended, reloads "handgun2" / "ar15_rifle", FoldingStock,
+  rails, IronSights, spawn tables, MountOn), RealSingleFire.lua, Tooltips.lua, HotBrass.lua (the Banshees = the
+  HK416's values, the P50 = the Five-seveN's), Loot.lua (kit `banshee` = one of the two: import rifles, the
+  JS-14 list, survivalists; kit `p50` = a pistol, so the Vector SDP's places: GoM's import pistol spawner, and its
+  civilian handgun spawner with Extend Loot Areas, in no rifle list (user 2026-12-20: loot places "up to your
+  judgment"; vanilla homes do hold guns, 42.23 ProceduralDistributions: handguns in bedroom dressers / side tables
+  0.001-0.5, long guns in wardrobes 0.01-0.05 and closets 0.5-1, `GarageFirearms`, plank stashes, hollow books); the drum in GoM's high-capacity magazine spawner), Guns.lua (the drum
+  1 in 100 on a found Five-seveN), GunLines.lua `MLOK`, muzzle_devices.py family "57" + `TURNED` (the P50),
+  `P90_FAMILY` (the P50), the Five-seveN's own item (its drum line). Icons `make_p50_mk57_icons.py`.
+- **Stats** (first numbers, gen_p50_mk57.py's docstring): P50 0.95-1.45, Hit 52, Aiming Time 30, range 30, 120 / 34,
+  weight 1.1; Banshee 5in 0.6-1.0 (the Five-seveN's round), Hit 54, range 24, 146 / 42, weight 2.1; 8in 0.8-1.3, Hit
+  55, range 28, 131 / 37, weight 2.3; drum 55 rounds, weight 0.25.
+- **Checks run 2026-12-20**: check_refs clean (12728 references), 13 of 13 tests (iron sights 20 guns, one_gun_pool
+  159 guns), attachment_audit as intended (the drum on the Five-seveN and both Banshees), muzzle fit 998 cases 0
+  hidden, fit_audit: lights were 1.9-2.2 deep on the Banshees (side point moved out 1.5 mm), the P50's handle
+  floated 1 mm (closed). **Not run**: photo_edges / gap_scan / openings on any of the three, a game start.
+  Review sheet `docs/p50_mk57_pass0.jpg`.
+- **Known weak** (said at hand-over): no coverage table was written and no second angle was studied for any part
+  (the rule's steps were cut short to fit the sitting): the P50 is boxes read off one side photo; the Banshee's
+  well, stock and handguard are simplified; every width is by eye; the drum is not from a photo.
 
 ## Underbarrel hotbar slot (2026-12-19; built, not played)
 

@@ -33,7 +33,7 @@ end
 g = lua.globals()
 cm = g.define("WeaponSystems/Utils/ConditionalModel", GUNWORKS[0].replace("\\", "/"))
 sights = g.define("IronSights", os.path.join(POST, "lua/shared/GunsOfTienPost93/IronSights.lua").replace("\\", "/"))
-for extra in ("M7", "M8", "M250", "M250A1", "HK417", "HK417S", "HK416QR22"):        # registered in their own files
+for extra in ("M7", "M8", "M250", "M250A1", "HK417", "HK417S", "HK416QR22", "AR57", "AR57ULTC", "BANSHEE5", "BANSHEE8"):        # registered in their own files
     sights.Register("GunsOfTienPost93." + extra)
 
 models = set()

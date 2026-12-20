@@ -406,7 +406,7 @@ def fiveseven_item():
     parts = [f"        ModelWeaponPart             = MarzGuns.Slide_Lock {M}.FIVESEVEN_SLIDE slide_Lock slide_Lock,",
              f"        ModelWeaponPart             = MarzGuns.Slide_Fired {M}.FIVESEVEN_SLIDE slide_fired slide_fired,"]
     parts += [f"        ModelWeaponPart             = {M}.57x28Magazine{n}_FIVESEVEN {M}.57x28Magazine{n}_FIVESEVEN "
-              f"magazine magazine," for n in (20, 30)]
+              f"magazine magazine," for n in (20, 30, 55)]      # 55: ProMag's drum (gen_p50_mk57.py, 2026-12-20)
     parts += ["        ModelWeaponPart             = MarzGuns.Beretta_Mount MarzGuns.Beretta_Mount rail_up rail_up,"]
     parts += [f"        ModelWeaponPart             = MarzGuns.{s} MarzGuns.{s} scope scope," for s in PISTOL_SIGHTS]
     parts += pistol_laser_lines()
@@ -725,10 +725,10 @@ def items(mp7, p90):
     # mm) and the SFN-57 (33 x 170) as its P45 (33 x 181) 0.8, the SP90 (38 x 172) as its NDR 0.9; every mount device 0.5
     for part, ptype, weight, gun in [('MP7_Suppressor', 'Canon', 0.8, f'{M}.MP7A1;{M}.MP7A2;{M}.UCP'),
                                      ('MP7_Muzzle_Mount_Device', 'CanonMount', 0.5, f'{M}.MP7A1;{M}.MP7A2;{M}.UCP'),
-                                     ('P90_Suppressor', 'Canon', 0.9, f'{M}.P90TR;{M}.PS90;GunsOfTien.P90'),
+                                     ('P90_Suppressor', 'Canon', 0.9, f'{M}.P90TR;{M}.PS90;GunsOfTien.P90;{M}.AR57;{M}.AR57ULTC;{M}.P50;{M}.BANSHEE5;{M}.BANSHEE8'),
                                      ('FIVESEVEN_Suppressor', 'Canon', 0.8, 'MarzGuns.FIVESEVEN'),
                                      ('P90_Muzzle_Mount_Device', 'CanonMount', 0.5,
-                                      f'{M}.P90TR;MarzGuns.FIVESEVEN;{M}.PS90;GunsOfTien.P90')]:
+                                      f'{M}.P90TR;MarzGuns.FIVESEVEN;{M}.PS90;GunsOfTien.P90;{M}.AR57;{M}.AR57ULTC;{M}.P50;{M}.BANSHEE5;{M}.BANSHEE8')]:
         out.append(f"""
     item {part} {{{can_durability(part)}
         DisplayCategory  = WeaponPart,
@@ -7012,5 +7012,9 @@ if __name__ == '__main__':
     mini14_drum()
     import gen_f2000_m17      # the F2000 family and the M17 / M18 (2026-12-19)
     gen_f2000_m17.run(sys.modules[__name__])
+    import gen_ar57           # the AR-57 family (2026-12-20)
+    gen_ar57.run(sys.modules[__name__])
+    import gen_p50_mk57       # the KelTec P50, the Banshee Mk57s, the Five-seveN drum (2026-12-20)
+    gen_p50_mk57.run(sys.modules[__name__])
     translations()
     print('written under', os.path.normpath(ROOT))

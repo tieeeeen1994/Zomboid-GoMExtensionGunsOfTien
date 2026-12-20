@@ -1,0 +1,110 @@
+module GunsOfTienPost93 {
+
+    model AR57 {
+        mesh     = weapons/firearms/GunsOfTienPost93_AR57|AR57_BODY,
+        texture  = weapons/firearms/assault_rifles/M4A1,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3372 0.0258, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0200 0.1300 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.2566 0.0352, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0496 0.0465, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0207 0.2467 0.0289, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0196 0.2467 0.0297, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.3167 0.0258, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0473 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment handle_back { offset = 0.0000 -0.0301 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 0.0538 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.1985 0.0118, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2558 0.0074, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model AR57_FD {
+        mesh     = weapons/firearms/GunsOfTienPost93_AR57|AR57_BODY_FD,
+        texture  = weapons/firearms/assault_rifles/M4A1,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3372 0.0258, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0200 0.1300 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.2566 0.0352, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0496 0.0465, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0207 0.2467 0.0289, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0196 0.2467 0.0297, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.3167 0.0258, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0473 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment handle_back { offset = 0.0000 -0.0301 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 0.0538 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.1985 0.0118, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2558 0.0074, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model AR57_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_AR57|AR57_BOLT,
+        texture  = weapons/firearms/assault_rifles/M4A1,
+        cullFace = None,
+    }
+
+    model AR57_HANDLE {
+        mesh     = weapons/firearms/GunsOfTienPost93_AR57|AR57_HANDLE,
+        texture  = weapons/firearms/assault_rifles/M4A1,
+        cullFace = None,
+    }
+
+    model AR57_STOCK {
+        mesh     = weapons/firearms/GunsOfTienPost93_AR57|AR57_STOCK,
+        texture  = weapons/firearms/assault_rifles/M4A1,
+        cullFace = None,
+    }
+
+    model AR57ULTC {
+        mesh     = weapons/firearms/GunsOfTienPost93_AR57ULTC|AR57ULTC_BODY,
+        texture  = weapons/firearms/assault_rifles/M4A1,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3878 0.0258, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0200 0.1300 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.2566 0.0352, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0496 0.0443, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0184 0.2467 0.0310, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0173 0.2467 0.0318, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.3625 0.0258, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0473 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment handle_back { offset = 0.0000 -0.0301 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 0.0538 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2720 0.0131, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2720 0.0087, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model AR57ULTC_FD {
+        mesh     = weapons/firearms/GunsOfTienPost93_AR57ULTC|AR57ULTC_BODY_FD,
+        texture  = weapons/firearms/assault_rifles/M4A1,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3878 0.0258, rotate = -90.0000 0.0000 -180.0000, }
+        attachment world { offset = 0.0200 0.1300 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment magazine { offset = 0.0000 0.2566 0.0352, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0496 0.0443, rotate = 0.0000 0.0000 0.0000, }
+        attachment laser_right { offset = -0.0184 0.2467 0.0310, rotate = 0.0000 0.0000 0.0000, }
+        attachment light_left { offset = 0.0173 0.2467 0.0318, rotate = 0.0000 0.0000 0.0000, }
+        attachment canon { offset = 0.0000 0.3625 0.0258, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0473 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment handle_back { offset = 0.0000 -0.0301 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment stock_folded { offset = 0.0000 0.0538 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2720 0.0131, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2720 0.0087, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model AR57ULTC_BOLT {
+        mesh     = weapons/firearms/GunsOfTienPost93_AR57ULTC|AR57ULTC_BOLT,
+        texture  = weapons/firearms/assault_rifles/M4A1,
+        cullFace = None,
+    }
+
+    model AR57ULTC_HANDLE {
+        mesh     = weapons/firearms/GunsOfTienPost93_AR57ULTC|AR57ULTC_HANDLE,
+        texture  = weapons/firearms/assault_rifles/M4A1,
+        cullFace = None,
+    }
+
+    model AR57ULTC_STOCK {
+        mesh     = weapons/firearms/GunsOfTienPost93_AR57ULTC|AR57ULTC_STOCK,
+        texture  = weapons/firearms/assault_rifles/M4A1,
+        cullFace = None,
+    }
+}

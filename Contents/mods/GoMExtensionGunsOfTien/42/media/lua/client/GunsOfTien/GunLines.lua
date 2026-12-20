@@ -79,6 +79,17 @@ GunLines.MLOK = {
     ["GunsOfTienPost93.PS90_Integrated_Rail_Left"] = true,
     ["GunsOfTienPost93.PS90_Integrated_Rail_Right"] = true,
     ["GunsOfTienPost93.MDR_Integrated_Rail_Down"] = true,
+    -- the Banshee Mk57s' M-LOK handguards
+    ["GunsOfTienPost93.BANSHEE5_Integrated_Rail_Down"] = true,
+    ["GunsOfTienPost93.BANSHEE5_Integrated_Rail_Left"] = true,
+    ["GunsOfTienPost93.BANSHEE5_Integrated_Rail_Right"] = true,
+    ["GunsOfTienPost93.BANSHEE8_Integrated_Rail_Down"] = true,
+    ["GunsOfTienPost93.BANSHEE8_Integrated_Rail_Left"] = true,
+    ["GunsOfTienPost93.BANSHEE8_Integrated_Rail_Right"] = true,
+    -- the AR-57 ULT's M-LOK handguard (its top rail is a real one)
+    ["GunsOfTienPost93.AR57ULTC_Integrated_Rail_Down"] = true,
+    ["GunsOfTienPost93.AR57ULTC_Integrated_Rail_Left"] = true,
+    ["GunsOfTienPost93.AR57ULTC_Integrated_Rail_Right"] = true,
 }
 
 -- rules the game applies that the lines built here do not say

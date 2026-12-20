@@ -460,6 +460,7 @@ if spawnTable then
         optionals = {
             M .. "57x28Magazine20_FIVESEVEN:50",
             M .. "57x28Magazine30_FIVESEVEN:5",
+            M .. "57x28Magazine55_FIVESEVEN:1",          -- ProMag's drum (P50Mk57.lua, 2026-12-20)
             "MarzGuns.PL4_Sight:5:BM", "MarzGuns.PM2_Sight:5:BM", "MarzGuns.PS1_Sight:5:BM",
             "MarzGuns.PJ-3_Laser:5", "MarzGuns.PX1_Laser:5", "MarzGuns.TR-1_Laser:5",
             "MarzGuns.LP_Light:5", "MarzGuns.TL_Light:5",
