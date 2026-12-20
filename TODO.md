@@ -9,6 +9,31 @@ the Mk 14, Saiga-12K with its drum and the Salvo 12, the AN-94's optic place, th
 Holder, the sawn-off pace, and the stats and loot places picked alone for the Tokarev / Makarov guns): "they're
 good".** Ticked below; my reading is that all of it is done and accepted (say so if an upload is still owed).
 
+## Bug reports from the Workshop page (2026-12-20; none reproduced, causes not found)
+
+Read from the code only (no log, no repro); the user asked "can we resolve this?".
+- [ ] FLCL: "All weapons with burst or full-auto fire modes fail to shoot bullets at the start of the game, even though
+      the gunshot sound plays ... only the weapons added by this mod." Ruled out by comparing ours with GoM's: item
+      script keys of every automatic gun (FireMode, FireModePossibilities, IsAimedFirearm, ProjectileCount, MaxHitCount,
+      reload type), every body model's `muzzle` point (same rotate as GoM's, none missing), Gunworks' RateOfFire
+      registration (every gun named), the animated bolt parts (GoM's own entry), our wrappers (AN94.lua's canFire only
+      acts on the AN-94; HoldOpen / GoMFixes re-register onShoot after removing it; nothing of ours touches the attack
+      hook). Gunworks and GoM have not changed since 2026-12-01. Needs from the reporter: build, single player or
+      server, which gun, whether a semi-automatic gun of ours hits, the mod list, console.txt.
+- [ ] Зецубо33: no hits in Project Viewpoint (workshop 3809306528, a Java mod on ZombieBuddy), fine in isometric. Its
+      `Viewpoint.jar` patches `CombatManager.calculateHitInfoList` (skipped for a ranged weapon while the shooter has
+      no ballistics controller) and resolves shots itself (`viewpoint.gunplay.*`: its own gathering, odds and hit
+      list); it reads nothing gun-mod specific (aim origin, the ballistics muzzle position, sight ranges, projectile
+      count / spread). Not known: whether GoM's own guns hit for them with our mod off. Our shot-path Lua
+      (FirearmMinimumDamage, FirearmCrits) does nothing at the defaults on 42.23, but on 42.22 the default 100 % sets
+      MINIMUM_TO_HIT_CHANCE to 100 for the shot: ask the build and both options.
+- [ ] Chicken Joe: with The Crossed Mod (3836374090, ZombieBuddy too) a zombie "loading in with a null weapon",
+      fixed by disabling this mod. Crossed takes a zombie's attached firearm (`takeAttachedFirearm`) and describes
+      any gun from its item (`describeGun`: ammo type's item key, magazine type, capacity); it lists only GoM's mod
+      ids for its own pool. No item type was removed from our scripts since 2026-11-01 (checked against four
+      commits). GoM's resolver leaves the spawner item on the zombie when the picked gun cannot be made. Needs the
+      console.txt error and whether Extend Loot Areas / One Gun Pool were on.
+
 ## KelTec P50, CMMG Banshee Mk57 and the Five-seveN drum (Post-93; picked 2026-12-20, branch `ar57`)
 
 User, 2026-12-20, from the list of 5.7x28mm guns: "Let's do P50 and Banshee Mk57", then "let's also add extended
@@ -98,11 +123,11 @@ the 5.7x28mm mount device and SP90.
       3.37.0, README / forum lines (three entries, the Five-seveN's drum, loot places), preview72 (four_guns: the
       AR-57 PDW fitted, the ULT Carbine, the Banshee 5in, the 8in with the drum; render_ad_guns.py `ar57` /
       `ar57ultc` / `banshee5` / `banshee8`) and preview73 (gun_pair: the P50 with an Aimpoint and the SP90, the
-      Five-seveN with the drum; `p50` / `fiveseven_drum`), loot pages 35 / 37 changed (33, 34, 36, 54 came out the
-      same), suppressor page preview41 (138 of 161). Tests 13 of 13, check_refs clean, both muzzle audits clean (998
+      Five-seveN with the drum; `p50` / `fiveseven_drum`), loot pages 35 / 36 / 37 changed against 3.36.0 (33, 34, 54 came out the
+      same; `git diff --name-status 8c535610 -- 'preview*.png'`), suppressor page preview41 (138 of 161). Tests 13 of 13, check_refs clean, both muzzle audits clean (998
       cases), fit_audit without a flag on the five, gap scans done. No staged copy on the server (its
       `~/Zomboid/Workshop` is empty). Not done: a real start in game; the Steam page (add preview72 and preview73;
-      replace 35, 37, 41).
+      replace 35, 36, 37, 41).
 - [ ] The user committed the guns on `main` (9c0d9ca6, 2026-12-20 17:10). Still to commit: the P50 / Vector 9mm
       Pistol loot move (Loot.lua, ExtendLootAreas.lua's comment, Sandbox.json, README, forum, changenotes, pages 35 /
       37, these notes). Then upload 3.37.0. Re-checked after that move (user again: "prepare for release."): both
