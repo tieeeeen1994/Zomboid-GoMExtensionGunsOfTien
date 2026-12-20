@@ -6077,8 +6077,12 @@ real one found is **ProMag's 55-round drum** (add it); **both Banshee barrels**;
   "5.7x28mm P90" / "5.7x28mm Five-seveN" + the drum appended, reloads "handgun2" / "ar15_rifle", FoldingStock,
   rails, IronSights, spawn tables, MountOn), RealSingleFire.lua, Tooltips.lua, HotBrass.lua (the Banshees = the
   HK416's values, the P50 = the Five-seveN's), Loot.lua (kit `banshee` = one of the two: import rifles, the
-  JS-14 list, survivalists; kit `p50` = a pistol, so the Vector SDP's places: GoM's import pistol spawner, and its
-  civilian handgun spawner with Extend Loot Areas, in no rifle list (user 2026-12-20: loot places "up to your
+  JS-14 list, survivalists; kit `p50` the same without the survivalists. **A gun carried on the back never goes in a
+  pistol spawner** (2026-12-20; the P50 was in GoM's import pistol and civilian handgun spawners for an hour): with
+  Extend Loot Areas LootAreas.lua puts both in zombies' `handgunHolster` / `handgunHolsterShoulder` slots, and GoM's
+  `SyncZombieAttachments` sets the picked gun at the spawner's own slot, so it would hang in a holster. The shipped
+  Vector SDP was in both and moved with the P50 (user: "move the vector pistol to imported rifles too"): the import
+  rifle spawner and the JS-14 list. (User 2026-12-20: loot places "up to your
   judgment"; vanilla homes do hold guns, 42.23 ProceduralDistributions: handguns in bedroom dressers / side tables
   0.001-0.5, long guns in wardrobes 0.01-0.05 and closets 0.5-1, `GarageFirearms`, plank stashes, hollow books); the drum in GoM's high-capacity magazine spawner), Guns.lua (the drum
   1 in 100 on a found Five-seveN), GunLines.lua `MLOK`, muzzle_devices.py family "57" + `TURNED` (the P50),

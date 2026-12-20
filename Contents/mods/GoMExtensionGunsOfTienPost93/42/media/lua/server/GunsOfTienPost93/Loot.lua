@@ -20,7 +20,8 @@
     - Each gun is an alternative in the GoM spawner that holds its kind of gun, packed as that spawner packs its own
       (GUNS below): the law-enforcement SMGs in the police SMG spawner, the modern military rifles in the army rifle
       spawners, the civilian rifles (the AUG A3 and HBAR with the main mod's AUG A1) in the import rifle spawner, the
-      Five-seveN and Vector SDP in the import pistol spawner, the Russian guns in the Russian rifle spawner. Zombies
+      Five-seveN in the import pistol spawner (the Vector SDP and the P50, pistols carried on the back, with the
+      import rifles: user 2026-12-20, "move the vector pistol to imported rifles too"), the Russian guns in the Russian rifle spawner. Zombies
       come with those spawners' slots, plus the Grozas in the mercenary rifle spawner and the SV-98 / SV-99 in the
       mercenary sniper spawner (Undead Survivors' outfits), the HK416 and SCAR-L in GoM's police rifle spawner (SWAT
       zombies' back slot), the Five-seveN and UCP in the police and SWAT handgun spawners (beside the Glock 17 and
@@ -50,7 +51,7 @@
       server/GunsOfTien/ExtendLootAreas.lua, since they hand out GoM's guns too.) Regular police with SMGs (police
       SMG spawner in PoliceStorageGuns 3, police cars 4 / 3, the `shotgunPolice` slot), criminals with Grozas, UMP45s and Vector 9mms (GoM's crime rifle spawner: bank
       robbers, bandit bags, stashes, the special pawn shop list), survivalists with SCAR-Ls, HK416s and Groza-1s (its
-      survivalist rifle spawner: survivor bags, survivalists' vehicles), civilians with Five-seveNs and Vector SDPs
+      survivalist rifle spawner: survivor bags, survivalists' vehicles), civilians with Five-seveNs
       (its civilian handgun spawner: civilian holsters, homes, pawn shops, stashes, pistol cases), and the civilian
       rifles among GoM's replacements for vanilla's JS-2000 / AR-type `Base.JS14_Rifle` (homes, closets, garages,
       police storage; only with GoM's sandbox VanillaWeaponReplacement on; its entries count `amountChance` 0..n).
@@ -159,8 +160,11 @@ local augHbar = kit({ M .. "AUGHBAR" }, { M .. "762x39Magazine30_AUG" }, { "Marz
 local ps90 = kit({ M .. "PS90" }, { M .. "57x28Magazine50_P90" }, { M .. "57x28_Box" })
 -- the AR-57s (2026-12-20): one of the two, the PS90's places (a civilian upper) and survivalists' AR builds
 local ar57 = kit({ M .. "AR57", M .. "AR57ULTC" }, { M .. "57x28Magazine50_P90" }, { M .. "57x28_Box" })
--- the KelTec P50: a pistol, so the Vector SDP's places (import pistols; civilians' with Extend Loot Areas), never a
--- rifle's (user 2026-12-20: "up to your judgment"). The Banshee Mk57s (one of the two): the AR-57s' places
+-- The KelTec P50 and the Banshee Mk57s (one of the two): the AR-57s' places. The P50 is carried on the back, so it
+-- stays with the rifles: with Extend Loot Areas both pistol spawners fill zombies' hip and shoulder holsters
+-- (LootAreas.lua; GoM's SyncZombieAttachments puts the gun at the spawner's slot). It was with the import pistols
+-- and civilian handguns for an hour on 2026-12-20; user: "that means ... P50 will go to holster in a zombie?"; the
+-- Vector SDP, there since 2026-11-21, moved with it.
 local p50 = kit({ M .. "P50" }, { M .. "57x28Magazine50_P90" }, { M .. "57x28_Box" })
 local banshee = kit({ M .. "BANSHEE5", M .. "BANSHEE8" }, { M .. "57x28Magazine20_FIVESEVEN" }, { M .. "57x28_Box" })
 local vectorCrb = kit({ M .. "VECTORCRB" }, { "GunsOfTien.45Magazine13_GLOCK21" }, { "MarzGuns.45_Box" })
@@ -255,10 +259,9 @@ local GUNS = {
     { IMPORT_RIFLE, mdr223, RANGE, RANGE }, { IMPORT_RIFLE, mdr308, RANGE, RANGE }, { IMPORT_RIFLE, augA3, RANGE, RANGE },
     { IMPORT_RIFLE, augHbar, RANGE, RANGE }, { IMPORT_RIFLE, ps90, RANGE, RANGE }, { IMPORT_RIFLE, vectorCrb, RANGE, RANGE },
     { IMPORT_RIFLE, hk416qr22, RANGE, RANGE }, { IMPORT_RIFLE, ar57, RANGE, RANGE },
-    { IMPORT_RIFLE, banshee, RANGE, RANGE },
+    { IMPORT_RIFLE, p50, RANGE, RANGE }, { IMPORT_RIFLE, banshee, RANGE, RANGE },
     -- pistols
-    { IMPORT_PISTOL, fiveseven, RANGE, RANGE }, { IMPORT_PISTOL, vectorSdp, RANGE, RANGE },
-    { IMPORT_PISTOL, p50, RANGE, RANGE },
+    { IMPORT_PISTOL, fiveseven, RANGE, RANGE }, { IMPORT_RIFLE, vectorSdp, RANGE, RANGE },   -- the SDP: see the P50
     { POLICE_HANDGUN, fiveseven, 4, 4 }, { SWAT_HANDGUN, fiveseven, 4, 4 },
     { POLICE_HANDGUN, ucp, 4, 4 }, { SWAT_HANDGUN, ucp, 4, 4 },
     { ANACHRONISTIC, deagleAuto, 4, 4 },
@@ -382,8 +385,7 @@ local EXTENDED_GUNS = {
     { SURVIVALIST_RIFLE, scarl, 4, 4 }, { SURVIVALIST_RIFLE, hk416, 4, 4 }, { SURVIVALIST_RIFLE, groza1, 4, 4 },
     { SURVIVALIST_RIFLE, ar57, 4, 4 }, { SURVIVALIST_RIFLE, banshee, 4, 4 },
     -- civilians with the modern pistols
-    { CIVILIAN_HANDGUN, fiveseven, { 2, 4 }, 3 }, { CIVILIAN_HANDGUN, vectorSdp, { 2, 4 }, 3 },
-    { CIVILIAN_HANDGUN, p50, { 2, 4 }, 3 },
+    { CIVILIAN_HANDGUN, fiveseven, { 2, 4 }, 3 },
 }
 local EXTENDED_PLACES = {
     -- regular police with SMGs (under the patrol rifles)
@@ -397,7 +399,7 @@ local EXTENDED_SLOTS = {
 -- The civilian rifles among GoM's replacements for vanilla's AR-type rifle (homes, closets, garages, police storage),
 -- in the replacement table's own form: { items, amountChance } with 0..amountChance of each later group.
 local EXTENDED_REPLACEMENTS = {
-    { "Base.JS14_Rifle", { mdr223, mdr308, augA3, augHbar, ps90, vectorCrb, hk416qr22, ar57, banshee }, 4, 4 },
+    { "Base.JS14_Rifle", { mdr223, mdr308, augA3, augHbar, ps90, vectorCrb, hk416qr22, ar57, p50, banshee, vectorSdp }, 4, 4 },
 }
 
 local function extendLootAreas()
