@@ -263,8 +263,8 @@ rounds, the Hot Brass - Ammo Crafting casing line), all 14 tests and check_refs 
 changed, so no Steam page pictures. The server's staged copies were not checked (no ZF_SERVER on this PC).
 
 - [x] Commit (49635b0b, 2026-12-21).
-- [ ] Upload 3.37.1.
-- [ ] **Play it** with Hot Brass: a Makarov, a TT-33, an RSh-12 / ASh-12 and an M7 throw casings named for their
+- [x] Upload 3.37.1 (2026-12-21).
+- [x] **Play it** with Hot Brass: a Makarov, a TT-33, an RSh-12 / ASh-12 and an M7 throw casings named for their
       round, with the brass landing sound; with Hot Brass - Ammo Crafting each goes back into its own round only.
 
 ## HK416: "can not mod with any possible scope, handles, anything ... can not wear muzzles" (player, 2026-12-21)
@@ -718,4 +718,3 @@ Asked "what can we make more with GoT?". Check each against GoM's own list befor
       problem too. Note them for now."; parked again 2026-12-01: not in the muzzle-devices release): parts built as a side outline pushed out to a width read square in section in
       3/4 views. Make them polygonal (rounded or stepped sections, lofted like build_bizon.py ak_stock): the Bizons and
       the Vityaz (receiver, Bizon handguard, Vityaz lower handguard, grips), the HK416, HK417s and SCARs.
-
