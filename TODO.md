@@ -256,9 +256,14 @@ changed, so no Steam page pictures.
 
 ## 3.37.1: casings of our own (built 2026-12-21, not played)
 
-From a player's report ("Makarov is spiting out 380 shells"); CLAUDE.md "Casings of our own". changenotes.txt
-written; mod.info still 3.37.0 (bump at release). Audit: `tests/casing_test.py`, run with the others before release.
+From a player's report ("Makarov is spiting out 380 shells"); CLAUDE.md "Casings of our own". Audit:
+`tests/casing_test.py`, run with the others before release. Release prepared 2026-12-21 (user: "prepare for
+release"): both mod.info 3.37.1, changenotes.txt, README / forum lines (the Tokarev / Makarov, 12.7x55mm and 6.8x51mm
+rounds, the Hot Brass - Ammo Crafting casing line), all 14 tests and check_refs passing. No gun, part or loot place
+changed, so no Steam page pictures. The server's staged copies were not checked (no ZF_SERVER on this PC).
 
+- [x] Commit (49635b0b, 2026-12-21).
+- [ ] Upload 3.37.1.
 - [ ] **Play it** with Hot Brass: a Makarov, a TT-33, an RSh-12 / ASh-12 and an M7 throw casings named for their
       round, with the brass landing sound; with Hot Brass - Ammo Crafting each goes back into its own round only.
 
