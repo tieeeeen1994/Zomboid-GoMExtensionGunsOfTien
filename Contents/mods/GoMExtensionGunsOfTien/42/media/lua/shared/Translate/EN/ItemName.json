@@ -549,5 +549,7 @@
   "GunsOfTien.FixedBayonet_REMINGTON_870": "Model 870 Shotgun (Bayonet Fixed)",
   "GunsOfTien.FixedBayonet_SKS": "SKS Carbine (Bayonet Fixed)",
   "GunsOfTien.FixedBayonet": "Rifle (Bayonet Fixed)",
-  "GunsOfTien.223Magazine100_Mini14": "Mini-14 BETA CMAG 100Rds 5.56x45mm Magazine"
+  "GunsOfTien.223Magazine100_Mini14": "Mini-14 BETA CMAG 100Rds 5.56x45mm Magazine",
+  "GunsOfTien.9x18_Casing": "9x18mm Makarov Casing",
+  "GunsOfTien.762x25_Casing": "7.62x25mm Tokarev Casing"
 }

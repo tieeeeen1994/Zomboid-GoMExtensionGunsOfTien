@@ -254,6 +254,25 @@ changed, so no Steam page pictures.
 - [ ] **Play it** on the server: a B-32 belt in the PKM into a crowd (every zombie hit lights, 4 a shot, about 10 s,
       no ground fire, server frame time), one zombie hit once and hit again mid-burn.
 
+## 3.37.1: casings of our own (built 2026-12-21, not played)
+
+From a player's report ("Makarov is spiting out 380 shells"); CLAUDE.md "Casings of our own". changenotes.txt
+written; mod.info still 3.37.0 (bump at release). Audit: `tests/casing_test.py`, run with the others before release.
+
+- [ ] **Play it** with Hot Brass: a Makarov, a TT-33, an RSh-12 / ASh-12 and an M7 throw casings named for their
+      round, with the brass landing sound; with Hot Brass - Ammo Crafting each goes back into its own round only.
+
+## HK416: "can not mod with any possible scope, handles, anything ... can not wear muzzles" (player, 2026-12-21)
+
+Not reproduced: `scripts/attachment_audit.py` (every Lua file of GoM, Gunworks and both mods run in lupa, all events
+fired) gives the HK416 the same optics, foregrips, bipods, lights, lasers and muzzle line as the SCAR-L. Missing
+integrated rails would not block muzzles (the AR mount device needs no rail), so all of it points at GoM parts'
+MountOn without the HK416 (another mod rewriting it after our OnInitGlobalModData) or at a misread (a suppressor needs
+GoM's AR mount device first, fitted with a wrench).
+
+- [ ] Ask the player: every Guns of Tien gun or only the HK416; where the gun came from; a fresh one from the item
+      list; trying the AR mount device before a suppressor; their mod list.
+
 ## 3.34.1: Hot Brass - Ammo Crafting support (built 2026-12-15, not played)
 
 From a player's report on 3.34.0 ("all new ammunition is turning into 308 Winchester (m7-8 and m250-a1)"); CLAUDE.md

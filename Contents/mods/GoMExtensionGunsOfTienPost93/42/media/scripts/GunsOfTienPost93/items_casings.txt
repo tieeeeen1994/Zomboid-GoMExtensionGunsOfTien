@@ -1,0 +1,26 @@
+module GunsOfTienPost93 {
+    /* Spent casings for Hot Brass (HotBrass.lua) where it has none of its own: its nearest case's mesh and icon,
+       named for the round (the main mod's items_casings.txt, 2026-12-21). */
+
+    item 127x55_Casing {
+        CanStack         = true,
+        Weight           = 0.015,
+        ItemType         = base:normal,
+        DisplayCategory  = Casings,
+        Icon             = 4570_Casing,
+        MetalValue       = 1,
+        StaticModel      = HBVCEF.4570_Casing,
+        WorldStaticModel = HBVCEF.4570_Casing,
+    }
+
+    item 68x51_Casing {
+        CanStack         = true,
+        Weight           = 0.015,
+        ItemType         = base:normal,
+        DisplayCategory  = Casings,
+        Icon             = 762x51_Casing,
+        MetalValue       = 1,
+        StaticModel      = HBVCEF.762x51_Casing,
+        WorldStaticModel = HBVCEF.762x51_Casing,
+    }
+}

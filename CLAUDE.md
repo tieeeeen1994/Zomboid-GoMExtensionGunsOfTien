@@ -2840,8 +2840,8 @@ Vector Arms' bayonet lug rails). Post-93's guns all have integral rails on every
   (Soviet service rounds of 1930 and 1951). Items `GunsOfTien.762x25_Bullet / _Box / _Carton / _Crate` and
   `9x18_...` ("7.62x25mm Tokarev Round" ..., "9x18mm Makarov Round" ...), AmmoTypes `gunsoftien:bullet_762x25`,
   `bullet_9x18` (registries.lua), Gunworks families "7.62x25mm" / "9x18mm" (the rounds only; their guns' magazines
-  join where they are defined), Ammo Maker's own `762x25Tok` / `9x18Mak`, Hot Brass the 5.7x28's and the .380's
-  casings (none of their own). Boxes of 50, GoM's carton and crate, the main mod's recipes (`EXTRA_50`).
+  join where they are defined), Ammo Maker's own `762x25Tok` / `9x18Mak`, Hot Brass casings of our own on its
+  5.7x28's and .380's meshes (it has none for these calibres; see "Casings of our own"). Boxes of 50, GoM's carton and crate, the main mod's recipes (`EXTRA_50`).
   `gen_scripts.py ammo_762x25_9x18()` (items_762x25_9x18.txt, models_762x25_9x18.txt, names).
 - **Loads, real and pre-1993 only** (Wikipedia's lists, which date none of them; the services' dates): Tokarev
   plain = the Soviet P (85 gr lead-core FMJ), **Steel Core** = the Soviet Pst (57-N-134s; profile as the 7.62x39
@@ -4934,7 +4934,7 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   too (user, 2026-12-06), see "Boxes".
 - **Guesses** (named to the user): the round weight 0.037 (about 53 g; no published cartridge weight).
 - **Models**: GoM's `4570_Round` mesh at 0.0169 (73 / 64.8 of the .45-70; rimmed and shoulderless, a stand-in) with
-  its Pistol_Standard texture, bullets in GoM's copper; Hot Brass `HBVCEF.4570_Casing`. Ammo Maker: the plain
+  its Pistol_Standard texture, bullets in GoM's copper; Hot Brass `GunsOfTienPost93.127x55_Casing` (its .45-70 mesh). Ammo Maker: the plain
   round is its own `127x55`; `127x55PS12A` (small rifle bullet), `127x55PS12B` (large AP), `127x55PD12` (two medium).
 - **Boxes**: 10 rounds (user, 2026-12-06: "boxes only contain 10 rounds", as the real one; was 20), with their own
   `OpenBoxOf10Bullets` / `Place10BulletsInBox` recipes and `gunsoftienpost93:ammobox10` tag; the ASh-12 kits carry
@@ -5151,7 +5151,7 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   the +P loads), `68x51AP` (its medium AP bullet), `68x51Hunting` (the main mod's filed soft point
   `GunsOfTien.BulletRifleMSP`), each a copy of its `762x51NATO` with 76 grains for its 86 (medium rifle bullet, medium bottleneck
   casing; the generic casing is shared with 7.62x51mm), with Make / Produce placeholders.
-- **Hot Brass**: `HBVCEF.762x51_Casing` for all four; pressure 1.3 for the Hybrid profile (the main mod's +P value).
+- **Hot Brass**: `GunsOfTienPost93.68x51_Casing` (its 7.62x51 mesh) for all four; pressure 1.3 for the Hybrid profile (the main mod's +P value).
 - **Belt link** (`gen_post93_ammo.py belt_link()`, `shared/GunsOfTienPost93/BeltLinks.lua`):
   `GunsOfTienPost93.68x51_Link` "6.8mm Belt Link" and `LinkBox_68x51` (100, one M250 belt), recipes
   `GunsOfTienPost93_OpenLinkBox_68x51` / `_PackLinkBox_68x51` / `_Make68x51_Links` (44 from a small sheet, weight
@@ -7027,6 +7027,27 @@ HB = `W/3610677934/mods/Hot_Brass_Visible_Casing_Ejection_Framework/42.15/media`
   read at world load) exists because Ammo Maker's author plans the same feature: off hides only the two packing
   recipes, so packed ones can still be opened. Checked in lupa with mocked recipes (on / off / no Ammo Maker,
   a missing box skipped, a second load adds nothing).
+
+## Casings of our own (Hot Brass, 2026-12-21)
+
+- **Why** (player report on 3.35.0: "Makarov is spiting out 380 shells"): Hot Brass throws the item its
+  `AMMO_TO_CASING` names, and for calibres it has no casing of we named its nearest one, so the brass was another
+  round's by name: 9x18 ".380 Casing", 7.62x25 "5.7x28mm Casing", 12.7x55 ".45-70 Casing", 6.8x51
+  "7.62x51mm Casing" (which Hot Brass - Ammo Crafting then also offered as .308 / 7.62x51 brass).
+- **Built**: `GunsOfTien.9x18_Casing` / `762x25_Casing` and `GunsOfTienPost93.127x55_Casing` / `68x51_Casing`
+  (`scripts/<module>/items_casings.txt`, hand-written): Hot Brass's item block copied (weight, MetalValue,
+  DisplayCategory Casings) with its stand-in's mesh and icon, named for the round; each HotBrass.lua maps the rounds
+  to them. No RegisterItemSound needed: a casing missing from Hot Brass's ItemSound lands with the "Bullet" sound
+  (`getCasingSoundFamily`; Post-93's 4.6x30 / 5.7x28 entries are redundant). Hot Brass - Ammo Crafting follows by itself (casing read from `AMMO_TO_CASING`). Casings already
+  picked up keep their old name. The items reference Hot Brass's models and icons; they only ever spawn with it on.
+- **Rule** (user, 2026-12-21, after the second wrong-casing report: "do a hot brass audit so this does not happen
+  again"): every round of both mods throws a casing of its own calibre; a calibre Hot Brass has no casing for gets
+  one of ours, never a bare `HBVCEF.*` of another calibre. `py tests/casing_test.py` (lupa) runs both HotBrass.lua
+  tables and GoM's over every AmmoType registered by both mods, Gunworks and GoM: each of ours has a casing, the
+  casing is an item, its calibre is the round's (22LR = 22, 127x55STs = 127x55, .308 = 7.62x51, .223 = 5.56x45),
+  and no table key names a missing round; GoM's are notes. `standin` must print FAILED. Run it with the other tests
+  before every release, and after adding a round. Audit of 2026-12-21: 61 rounds of ours, all of their own
+  calibre after the four above; notes: GoM maps no casing to Gunworks' 5.7x28 and the PG-7V rocket.
 
 ## Hot Brass - Ammo Crafting (workshop 3610677934, mod id `HBAmmoCraft`, by Marz, optional; 2026-12-15)
 

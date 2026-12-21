@@ -165,7 +165,7 @@ flech = loads.get(names('GunsOfTien.12Gauge_Shell_Flechette')[1], '')
 check('item 10 GunsOfTien.Flechettes flags[HasOneUse]' in flech, 'flechettes not single uses')
 check('item 10 [GunsOfTien.Flechettes]' in loads.get(names('GunsOfTien.12Gauge_Shell_Flechette')[0], ''), 'flechette shell')
 m7 = loads.get(names('GunsOfTienPost93.68x51_Bullet')[0], '')
-check('[HBVCEF.762x51_Casing]' in m7, '6.8x51 not from the casing the M7 throws')
+check('[GunsOfTienPost93.68x51_Casing]' in m7, '6.8x51 not from the casing the M7 throws')
 
 # 2. main mod alone: SS190 is ours then
 loads, hidden = scenario(['HBVCEFb42', 'HBAmmoCraft', 'GoMExtensionGunsOfTien'])

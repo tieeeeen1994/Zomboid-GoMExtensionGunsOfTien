@@ -4,6 +4,8 @@
     Hot Brass looks a casing up by the gun's round (AmmoType item key); a round with no entry ejects nothing when
     fired. Pressure profiles are keyed by the Gunworks ammo profile name and scale how hard the casing is thrown
     (Guns of Marz: subsonic 0.25, AP / HP 1.1, overpressured 1.7). Only when Hot Brass (mod id HBVCEFb42) is on.
+    Every round gets a casing of its own calibre: when Hot Brass has none, make one (items_casings.txt), never borrow
+    another calibre's. Check: py tests/casing_test.py.
 --]]
 
 if not getActivatedMods():contains("HBVCEFb42") then return end
@@ -31,11 +33,12 @@ SpentCasingPhysics.RegisterCasingToAmmo({
     ["GunsOfTien.22LR_Bullet_Subsonic"] = "HBVCEF.22_Casing",
     ["GunsOfTien.22LR_Bullet_HollowPoint"] = "HBVCEF.22_Casing",
     ["GunsOfTien.22LR_Bullet_HyperVelocity"] = "HBVCEF.22_Casing",
-    -- no 7.62x25 or 9x18 casing in Hot Brass: the nearest, the 5.7x28's small bottleneck and the .380's (9x17)
-    ["GunsOfTien.762x25_Bullet"] = "HBVCEF.57x28_Casing",
-    ["GunsOfTien.762x25_Bullet_SteelCore"] = "HBVCEF.57x28_Casing",
-    ["GunsOfTien.762x25_Bullet_Subsonic"] = "HBVCEF.57x28_Casing",
-    ["GunsOfTien.9x18_Bullet"] = "HBVCEF.380_Casing",
+    -- no 7.62x25 or 9x18 casing in Hot Brass: our own (items_casings.txt) on the nearest one's mesh, the 5.7x28's small
+    -- bottleneck and the .380's (9x17); until 2026-12-21 Hot Brass's own, so a Makarov threw ".380 Casing"s
+    ["GunsOfTien.762x25_Bullet"] = "GunsOfTien.762x25_Casing",
+    ["GunsOfTien.762x25_Bullet_SteelCore"] = "GunsOfTien.762x25_Casing",
+    ["GunsOfTien.762x25_Bullet_Subsonic"] = "GunsOfTien.762x25_Casing",
+    ["GunsOfTien.9x18_Bullet"] = "GunsOfTien.9x18_Casing",
     ["GunsOfTien.762x51_Bullet_M61"] = "HBVCEF.762x51_Casing",
     ["GunsOfTien.3006_Bullet_M2"] = "HBVCEF.3006_Casing",
     ["GunsOfTien.545x39_Bullet_7U1"] = "HBVCEF.545x39_Casing",

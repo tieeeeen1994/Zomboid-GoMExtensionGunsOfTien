@@ -1,0 +1,26 @@
+module GunsOfTien {
+    /* Spent casings for Hot Brass (HotBrass.lua) where it has none of its own: its nearest case's mesh and icon,
+       named for the round (a Makarov threw ".380 Casing"s, reported 2026-12-21). */
+
+    item 9x18_Casing {
+        CanStack         = true,
+        Weight           = 0.015,
+        ItemType         = base:normal,
+        DisplayCategory  = Casings,
+        Icon             = 380_Casing,
+        MetalValue       = 1,
+        StaticModel      = HBVCEF.380_Casing,
+        WorldStaticModel = HBVCEF.380_Casing,
+    }
+
+    item 762x25_Casing {
+        CanStack         = true,
+        Weight           = 0.02,
+        ItemType         = base:normal,
+        DisplayCategory  = Casings,
+        Icon             = 57x28_Casing,
+        MetalValue       = 1,
+        StaticModel      = HBVCEF.57x28_Casing,
+        WorldStaticModel = HBVCEF.57x28_Casing,
+    }
+}

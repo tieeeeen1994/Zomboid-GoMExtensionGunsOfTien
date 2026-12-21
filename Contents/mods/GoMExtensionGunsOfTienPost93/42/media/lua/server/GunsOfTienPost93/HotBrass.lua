@@ -4,6 +4,8 @@
 
     Casings by round item key, ejection by gun full type (falls back to a default per reload type), pressure by the
     Gunworks ammo profile name. Hot Brass ships the casings HBVCEF.46x30_Casing / 57x28_Casing. Only with Hot Brass (HBVCEFb42).
+    Every round gets a casing of its own calibre: when Hot Brass has none, make one (items_casings.txt), never borrow
+    another calibre's. Check: py tests/casing_test.py.
 --]]
 
 if not getActivatedMods():contains("HBVCEFb42") then return end
@@ -17,12 +19,12 @@ SpentCasingPhysics.RegisterCasingToAmmo({
     -- SS190 (GunsOfTienPost93.57x28_Bullet) is the main mod's since 2026-11-03 (its HotBrass.lua)
     ["GunsOfTienPost93.57x28_Bullet_SB193"] = "HBVCEF.57x28_Casing",
     ["GunsOfTienPost93.57x28_Bullet_SS197SR"] = "HBVCEF.57x28_Casing",
-    -- the Tokarev hollow point on the casing the main mod gives its Tokarev rounds (Hot Brass has none of its own)
-    ["GunsOfTienPost93.762x25_Bullet_HollowPoint"] = "HBVCEF.57x28_Casing",
-    -- Special rounds audit (2026-11-25); the 9x18 on the .380's casing as the main mod's
+    -- the Tokarev hollow point on the main mod's Tokarev casing (Hot Brass has none of its own)
+    ["GunsOfTienPost93.762x25_Bullet_HollowPoint"] = "GunsOfTien.762x25_Casing",
+    -- Special rounds audit (2026-11-25); the 9x18 on the main mod's 9x18 casing
     ["GunsOfTienPost93.46x30_Bullet_DM21"] = "HBVCEF.46x30_Casing",
-    ["GunsOfTienPost93.9x18_Bullet_PMM"] = "HBVCEF.380_Casing",
-    ["GunsOfTienPost93.9x18_Bullet_RG028"] = "HBVCEF.380_Casing",
+    ["GunsOfTienPost93.9x18_Bullet_PMM"] = "GunsOfTien.9x18_Casing",
+    ["GunsOfTienPost93.9x18_Bullet_RG028"] = "GunsOfTien.9x18_Casing",
     ["GunsOfTienPost93.762x54_Bullet_SP"] = "HBVCEF.762x54_Casing",
     ["GunsOfTienPost93.762x54_Bullet_7N13"] = "HBVCEF.762x54_Casing",
     ["GunsOfTienPost93.545x39_Bullet_7N22"] = "HBVCEF.545x39_Casing",
@@ -32,21 +34,22 @@ SpentCasingPhysics.RegisterCasingToAmmo({
     ["GunsOfTienPost93.50_Bullet_HollowPoint"] = "HBVCEF.50_Casing",
     ["GunsOfTienPost93.12Gauge_Shell_DragonsBreath"] = "HBVCEF.12Gauge_Hull_Red",
     ["GunsOfTienPost93.9x39_Bullet_PAB9"] = "HBVCEF.9x39_Casing",
-    -- 12.7x55mm (Hot Brass has none): the .45-70's, the nearest long straight case, as its round mesh
-    ["GunsOfTienPost93.127x55_Bullet"] = "HBVCEF.4570_Casing",
-    ["GunsOfTienPost93.127x55_Bullet_PS12A"] = "HBVCEF.4570_Casing",
-    ["GunsOfTienPost93.127x55_Bullet_PS12B"] = "HBVCEF.4570_Casing",
-    ["GunsOfTienPost93.127x55_Bullet_PD12"] = "HBVCEF.4570_Casing",
+    -- 12.7x55mm (Hot Brass has none): our own casing (items_casings.txt) on the .45-70's mesh, the nearest long
+    -- straight case, as its round mesh (Hot Brass's own until 2026-12-21, so it was named ".45-70 Casing")
+    ["GunsOfTienPost93.127x55_Bullet"] = "GunsOfTienPost93.127x55_Casing",
+    ["GunsOfTienPost93.127x55_Bullet_PS12A"] = "GunsOfTienPost93.127x55_Casing",
+    ["GunsOfTienPost93.127x55_Bullet_PS12B"] = "GunsOfTienPost93.127x55_Casing",
+    ["GunsOfTienPost93.127x55_Bullet_PD12"] = "GunsOfTienPost93.127x55_Casing",
     -- 12.7x55mm STs-130: the PS-12's case
-    ["GunsOfTienPost93.127x55STs_Bullet"] = "HBVCEF.4570_Casing",
-    ["GunsOfTienPost93.127x55STs_Bullet_PT"] = "HBVCEF.4570_Casing",
-    ["GunsOfTienPost93.127x55STs_Bullet_PT2"] = "HBVCEF.4570_Casing",
-    ["GunsOfTienPost93.127x55STs_Bullet_VPS"] = "HBVCEF.4570_Casing",
-    -- 6.8x51mm (Hot Brass has none): the 7.62x51's, the same case but for the neck
-    ["GunsOfTienPost93.68x51_Bullet"] = "HBVCEF.762x51_Casing",
-    ["GunsOfTienPost93.68x51_Bullet_Hybrid"] = "HBVCEF.762x51_Casing",
-    ["GunsOfTienPost93.68x51_Bullet_AP"] = "HBVCEF.762x51_Casing",
-    ["GunsOfTienPost93.68x51_Bullet_Hunting"] = "HBVCEF.762x51_Casing",
+    ["GunsOfTienPost93.127x55STs_Bullet"] = "GunsOfTienPost93.127x55_Casing",
+    ["GunsOfTienPost93.127x55STs_Bullet_PT"] = "GunsOfTienPost93.127x55_Casing",
+    ["GunsOfTienPost93.127x55STs_Bullet_PT2"] = "GunsOfTienPost93.127x55_Casing",
+    ["GunsOfTienPost93.127x55STs_Bullet_VPS"] = "GunsOfTienPost93.127x55_Casing",
+    -- 6.8x51mm (Hot Brass has none): our own casing on the 7.62x51's mesh, the same case but for the neck
+    ["GunsOfTienPost93.68x51_Bullet"] = "GunsOfTienPost93.68x51_Casing",
+    ["GunsOfTienPost93.68x51_Bullet_Hybrid"] = "GunsOfTienPost93.68x51_Casing",
+    ["GunsOfTienPost93.68x51_Bullet_AP"] = "GunsOfTienPost93.68x51_Casing",
+    ["GunsOfTienPost93.68x51_Bullet_Hunting"] = "GunsOfTienPost93.68x51_Casing",
 })
 
 -- Hot Brass launches a casing from a point in front of the shooter (forward / side / height, tiles and levels from

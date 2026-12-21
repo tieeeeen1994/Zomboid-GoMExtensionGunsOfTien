@@ -47,7 +47,7 @@ vz. 82, the Kiparis, the PM-63 RAK, the APS Stechkin and Post-93's PP-91 Kedr th
 - 9x18mm Makarov, the Soviet police and army pistol round, in boxes of 50, cartons and crates
 - Their own boxes: a falcon on the Tokarev's olive surplus boxes, a boar on the Makarov's
 - Boxes and cartons in gun stores beside the 9mm ones (with Extend Loot Areas on, wherever 9mm boxes are) and with their guns; also made with Ammo Maker
-- With Hot Brass their spent casings fly out like any other
+- With Hot Brass their spent casings fly out like any other, as 7.62x25mm and 9x18mm casings of their own
 
 ## Changes to Guns of Marz
 
@@ -469,7 +469,7 @@ players log in and areas load, as for any removed mod. Guns of Tien's rounds sta
 Used when it is enabled. It has recipes of its own for some of this mod's and Post-93's rounds; every other round
 gets one here, written like its own:
 
-- Assemble at its Reloading Bench from the brass the gun throws (Hot Brass's casing for that round), a projectile,
+- Assemble at its Reloading Bench from the brass the gun throws (the casing Hot Brass throws for that round: its own, or one of ours named for the round where it has none), a projectile,
   primers and gunpowder; Disassemble on any surface with pliers or vise grips gives them back
 - Each round on its calibre's projectile, primers and powder (a subsonic load a powder less, a +P load one more).
   Where it has no projectile of the calibre, the nearest one: the 7.62x39mm's for the 7.62x25mm Tokarev, the 9x19mm's
@@ -530,9 +530,9 @@ Enable *GoM Extension: Guns of Tien - Post-93* as well.
 - 5.7x28mm SS190, SB193 (Subsonic), SS197SR (Hollow Point)
 - 4.6x30mm DM21 (a soft-cored ball beside the DM11)
 - Later loads for older calibres: 7.62x25mm Tokarev Hollow Point; 9x18mm Makarov PMM (hot) and RG028 (Armor Piercing); 9x19mm 7N21 (Armor Piercing); 5.45x39mm 7N22 (Armor Piercing); 7.62x39mm Hollow Point; 7.62x54mm Soft Point and 7N13 (Armor Piercing); 9x39mm PAB-9 (Armor Piercing, a cheaper and weaker penetrator than the SP-6); .30-30 FTX (Polymer Tip, reaches further); .50 AE Hollow Point
-- 12.7x55mm PS-12 (heavy subsonic, the ASh-12's standard round, hits 2 targets), PS-12A (light and supersonic: weaker, reaches further, louder), PS-12B (Armor Piercing, up to 5 targets) and PD-12 (two bullets a shot), found only with the ASh-12
-- 12.7x55mm STs-130 for the VKS: STs-130 (the standard round, hits 2 targets), PT (sniper: hits more often), PT2 (solid bronze, up to 3 targets) and VPS (Armor Piercing, up to 5 targets), in plastic cases of five, found only with the VKS
-- 6.8x51mm (.277 Fury) for the M7, M8 and M250s: full metal jacket (the standard round, hits 2 targets), Hybrid (a steel-based case at high pressure: more damage and range, louder, harder on the gun), Armor Piercing and Hunting, in boxes of 20, cartons and crates, and its belt link; found only with its guns
+- 12.7x55mm PS-12 (heavy subsonic, the ASh-12's standard round, hits 2 targets), PS-12A (light and supersonic: weaker, reaches further, louder), PS-12B (Armor Piercing, up to 5 targets) and PD-12 (two bullets a shot), found only with the ASh-12; with Hot Brass they throw 12.7x55mm casings of their own
+- 12.7x55mm STs-130 for the VKS: STs-130 (the standard round, hits 2 targets), PT (sniper: hits more often), PT2 (solid bronze, up to 3 targets) and VPS (Armor Piercing, up to 5 targets), in plastic cases of five, found only with the VKS; with Hot Brass the same 12.7x55mm casings
+- 6.8x51mm (.277 Fury) for the M7, M8 and M250s: full metal jacket (the standard round, hits 2 targets), Hybrid (a steel-based case at high pressure: more damage and range, louder, harder on the gun), Armor Piercing and Hunting, in boxes of 20, cartons and crates, and its belt link; found only with its guns; with Hot Brass they throw 6.8x51mm casings of their own
 - 12 Gauge Dragon's Breath (Incendiary): a jet of burning sparks that lights its surroundings orange; almost no hitting power, but each pellet hit can set a zombie on fire (80% up close, 50% at max range) for 10 seconds, each hit starting it again; wears the gun faster; the fire stays on the zombie, never on the ground, but spreads to any zombie touching a burning one (on its square or right beside it) for 1 second, and on from there; any other fire (a Molotov, burning ground) takes over
 
 ### Where Post-93's guns are found
