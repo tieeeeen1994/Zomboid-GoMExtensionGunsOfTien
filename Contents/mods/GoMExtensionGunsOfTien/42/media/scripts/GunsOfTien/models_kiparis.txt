@@ -4,8 +4,8 @@ module GunsOfTien {
         mesh     = weapons/firearms/GunsOfTien_KIPARIS|KIPARIS_BODY,
         texture  = weapons/GunsOfTien/KIPARIS,
         cullFace = None,
-        attachment muzzle { offset = 0.0000 0.1863 -0.0157, rotate = -90.0000 0.0000 -180.0000, }
-        attachment canon { offset = 0.0000 0.1863 -0.0157, rotate = 0.0000 0.0000 0.0000, }
+        attachment muzzle { offset = 0.0000 0.1863 -0.0223, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.1863 -0.0223, rotate = 0.0000 0.0000 0.0000, }
         attachment world { offset = -0.0232 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment magazine { offset = 0.0000 0.0748 -0.0060, rotate = -180.0000 0.0000 -180.0000, }
         attachment bolt_fired { offset = 0.0000 -0.0332 0.0000, rotate = 0.0000 0.0000 0.0000, }

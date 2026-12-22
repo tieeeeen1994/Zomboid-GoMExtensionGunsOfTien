@@ -2,7 +2,7 @@ module GunsOfTienPost93 {
 
     model P50 {
         mesh     = weapons/firearms/GunsOfTienPost93_P50|P50_BODY,
-        texture  = weapons/firearms/assault_rifles/M4A1,
+        texture  = weapons/GunsOfTienPost93/P50,
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.2008 -0.0350, rotate = -90.0000 0.0000 -180.0000, }
         attachment world { offset = -0.0209 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
@@ -17,7 +17,7 @@ module GunsOfTienPost93 {
 
     model BANSHEE5 {
         mesh     = weapons/firearms/GunsOfTienPost93_BANSHEE5|BANSHEE5_BODY,
-        texture  = weapons/firearms/assault_rifles/M4A1,
+        texture  = weapons/GunsOfTienPost93/BANSHEE5,
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.2282 0.0258, rotate = -90.0000 0.0000 -180.0000, }
         attachment world { offset = 0.0200 0.1300 0.0000, rotate = 180.0000 0.0000 180.0000, }
@@ -33,7 +33,7 @@ module GunsOfTienPost93 {
 
     model BANSHEE5_FD {
         mesh     = weapons/firearms/GunsOfTienPost93_BANSHEE5|BANSHEE5_BODY_FD,
-        texture  = weapons/firearms/assault_rifles/M4A1,
+        texture  = weapons/GunsOfTienPost93/BANSHEE5,
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.2282 0.0258, rotate = -90.0000 0.0000 -180.0000, }
         attachment world { offset = 0.0200 0.1300 0.0000, rotate = 180.0000 0.0000 180.0000, }
@@ -49,7 +49,7 @@ module GunsOfTienPost93 {
 
     model BANSHEE8 {
         mesh     = weapons/firearms/GunsOfTienPost93_BANSHEE8|BANSHEE8_BODY,
-        texture  = weapons/firearms/assault_rifles/M4A1,
+        texture  = weapons/GunsOfTienPost93/BANSHEE8,
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.2656 0.0258, rotate = -90.0000 0.0000 -180.0000, }
         attachment world { offset = 0.0200 0.1300 0.0000, rotate = 180.0000 0.0000 180.0000, }
@@ -65,7 +65,7 @@ module GunsOfTienPost93 {
 
     model BANSHEE8_FD {
         mesh     = weapons/firearms/GunsOfTienPost93_BANSHEE8|BANSHEE8_BODY_FD,
-        texture  = weapons/firearms/assault_rifles/M4A1,
+        texture  = weapons/GunsOfTienPost93/BANSHEE8,
         cullFace = None,
         attachment muzzle { offset = 0.0000 0.2656 0.0258, rotate = -90.0000 0.0000 -180.0000, }
         attachment world { offset = 0.0200 0.1300 0.0000, rotate = 180.0000 0.0000 180.0000, }
@@ -81,37 +81,37 @@ module GunsOfTienPost93 {
 
     model P50_BOLT {
         mesh     = weapons/firearms/GunsOfTienPost93_P50|P50_BOLT,
-        texture  = weapons/firearms/assault_rifles/M4A1,
+        texture  = weapons/GunsOfTienPost93/P50,
         cullFace = None,
     }
 
     model P50_HANDLE {
         mesh     = weapons/firearms/GunsOfTienPost93_P50|P50_HANDLE,
-        texture  = weapons/firearms/assault_rifles/M4A1,
+        texture  = weapons/GunsOfTienPost93/P50,
         cullFace = None,
     }
 
     model BANSHEE5_BOLT {
         mesh     = weapons/firearms/GunsOfTienPost93_BANSHEE5|BANSHEE5_BOLT,
-        texture  = weapons/firearms/assault_rifles/M4A1,
+        texture  = weapons/GunsOfTienPost93/BANSHEE5,
         cullFace = None,
     }
 
     model BANSHEE5_STOCK {
         mesh     = weapons/firearms/GunsOfTienPost93_BANSHEE5|BANSHEE5_STOCK,
-        texture  = weapons/firearms/assault_rifles/M4A1,
+        texture  = weapons/GunsOfTienPost93/BANSHEE5,
         cullFace = None,
     }
 
     model BANSHEE8_BOLT {
         mesh     = weapons/firearms/GunsOfTienPost93_BANSHEE8|BANSHEE8_BOLT,
-        texture  = weapons/firearms/assault_rifles/M4A1,
+        texture  = weapons/GunsOfTienPost93/BANSHEE8,
         cullFace = None,
     }
 
     model BANSHEE8_STOCK {
         mesh     = weapons/firearms/GunsOfTienPost93_BANSHEE8|BANSHEE8_STOCK,
-        texture  = weapons/firearms/assault_rifles/M4A1,
+        texture  = weapons/GunsOfTienPost93/BANSHEE8,
         cullFace = None,
     }
 

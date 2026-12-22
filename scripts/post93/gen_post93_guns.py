@@ -2268,7 +2268,7 @@ def hk416():
         out.append(f"""
     model {model} {{
         mesh     = weapons/firearms/GunsOfTienPost93_HK416|{node},
-        texture  = {HK416_TEX},
+        texture  = {TEX}/HK416,
         cullFace = None,
 """)
         for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'charging_handle_open', 'canon', 'stock_folded',
@@ -2288,7 +2288,7 @@ def hk416():
         out.append(f"""
     model HK416_{node} {{
         mesh     = weapons/firearms/GunsOfTienPost93_HK416|HK416_{node},
-        texture  = {HK416_TEX},
+        texture  = {TEX}/HK416,
         cullFace = None,
     }}
 """)
@@ -2470,7 +2470,7 @@ def hk417():
             out.append(f"""
     model {gun}{suffix} {{
         mesh     = weapons/firearms/GunsOfTienPost93_HK417|{gun}_BODY{suffix},
-        texture  = {HK416_TEX},
+        texture  = {TEX}/HK417,
         cullFace = None,
 """)
             for name in ('muzzle', 'world', 'magazine', 'bolt_fired', 'charging_handle_open', 'canon', 'stock_folded',
@@ -2488,7 +2488,7 @@ def hk417():
         out.append(f"""
     model HK417_{node} {{
         mesh     = weapons/firearms/GunsOfTienPost93_HK417|HK417_{node},
-        texture  = {HK416_TEX},
+        texture  = {TEX}/HK417,
         cullFace = None,
     }}
 """)
@@ -6072,7 +6072,7 @@ def bizon():
         out.append(f"""
     model {gun} {{
         mesh     = weapons/firearms/GunsOfTienPost93_BIZON|{g['body']},
-        texture  = {TEX}/BIZON,
+        texture  = {TEX}/{gun if gun in ('VITYAZ', 'BIZON207') else 'BIZON'},
         cullFace = None,
 """)
         for name in sorted(pts[gun]):

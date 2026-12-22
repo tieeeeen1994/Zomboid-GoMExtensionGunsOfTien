@@ -10,6 +10,10 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
 
 ## Working rules (the user's; kept here because Claude's memory stays on one computer)
 
+- **Reports dropped as other mods' incompatibilities** (user, 2026-12-22: "Drop these. they're mod incompatibilities
+  that aren't this mod's responsibility."), don't re-open: automatic guns firing no bullets, no hits in Project
+  Viewpoint, a null weapon with The Crossed Mod, the HK416 taking no attachments. None was reproduced here.
+
 - **No animal names on box art, ever** (2026-12-16, user: "for box art, remove the animal name. never add animal
   names ever again"; "Yes" to taking them off the older boxes too): no made-up maker named after an animal.
   ROSOMAKHA (PS-12, STs-130), IRON WASP (5.7x28), SAKER (7.62x25) and TUSKER (9x18) came off the same day. An
@@ -1429,6 +1433,38 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
   and 9mm"), `scripts/post93/build_vectorcrb.py` / `build_vectorsdp.py` (the Vector CRB and SDP, sections "Vector CRB" and
   "Vector SDP"); `scripts/post93/build_ps90.py`, `render_ps90.py`, `make_ps90_art.py` (section "PS90 Carbine"); `scripts/build_p90std.py`,
   `render_p90std.py`, `make_p90std_art.py` (the main mod's P90, section "P90 with its ring sight").
+
+## Remodel pass (2026-12-22, not played)
+
+Release work for 4.0.0 (user, 2026-12-22: "prep for a major release"; major = 4.0.0 was my reading): see TODO "Release work
+for 4.0.0". Attachments had no photo pass: only the SCAR, UMP and Vector stocks changed with their guns.
+
+User: audit all guns against photos, 80 % like the photo is enough, model again what fails. Table of all 93, with the photo
+used: `docs/model_audit.md`. 48 were modelled again with a new tool, `scripts/remodel/`; the other 45 stay (nine with a gap closed).
+
+- `core.py` = the kit (`@gun(...)` specs: plates, rods, lathes, rails, painted lines and areas in real mm: +y muzzle, +z up,
+  +x the gun's left), `paint.py` = colours and grain, `specs_*.py` = the guns. `py scripts/remodel/build_all.py [GUN...]`
+  builds the ones named (or all) 4 at a time and keeps guns that share a file in one Blender. It starts from the meshes of
+  commit `d5c17114` (`BASE`), so that commit must stay in the history.
+- **Never rerun the old `build_*.py` / `build_sight_states.py` of a gun that has a spec: it writes the old model back.** The
+  generators (`gen_scripts.py`, `gen_post93_guns.py`, `gen_p50_mk57.py`) are in step. HK416, HK417, P50, both Banshees,
+  BIZON207 and VITYAZ now have a texture of their own.
+- Attachment, hand and magazine points were not moved, but for the Kiparis' `muzzle` / `canon` (onto its real bore).
+- Traps: a plate thinner than twice its bevel loses its face; an outline that runs back over itself gives a broken side; a
+  node's `clear()` empties its shells in place, so copy one to keep it.
+- `scripts/audit/render_guns.py` renders any gun as the game puts it together. `fit_audit.py` measures corners only: the
+  AimRight on the P90 TR reads 2.8 off while it does clamp the short rail.
+- **Icons stay the old ones** (user, 2026-12-22: icons made from the new side renders "look bad"; folded stocks look better,
+  as on the MP7). A search photo can be a 3D render sold as a photo (the first AUG one was): check the source.
+- **Trigger and guard: a gap only where the real gun has it** (user, 2026-12-22, on the Uzi: "all your models have some gaps
+  that I don't want ... Audit all the trigger guards and triggers", "not unless the real one is like that"). Never call a slit
+  a real opening without looking at the photo. Both ends of a guard run into the part they are fixed to, the grip meets the
+  guard's rear leg, the trigger hangs from the receiver. Before showing any gun: `py scripts/audit/close_ups.py OUT_DIR
+  [GUN...]` (both sides, slits in magenta, sheets to look at). 31 modelled guns fixed in their specs; nine kept ones
+  (BIZON, BIZON201, AN94, KEDR, PKM, AC556, PPSH41, RPK74, A91M) in `specs_kept.py`, which only moves vertices of the old
+  mesh (`raw=True`: normals, UVs and texture stay), so the "no old build script" rule now holds for them too. Real
+  spaces left alone: behind the Skorpion's magazine, the 9A-91's and VSK-94's catch.
+- `build_all.py` builds every gun that shares a mesh file with a named one: naming only BIZON put the old BIZON207 and VITYAZ back.
 
 ## Build 42.23 manual chambering vs Gunworks (parked, 2026-12-11; user: leave the Gunworks problems alone for now)
 

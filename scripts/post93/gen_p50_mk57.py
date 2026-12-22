@@ -104,7 +104,6 @@ def run(G):
     M = G.M
     path = os.path.join(G.ROOT, 'lua/shared/Translate/EN/ItemName.json')
     names = json.load(open(path, encoding='utf-8'))
-    tex = "weapons/firearms/assault_rifles/M4A1"          # the guns are painted with patches of GoM's M4A1 texture
     out = [f"module {M} {{\n"]
     pts = G.load_points('p50_points.json')
     out.append(G.gun_model('P50', 'GunsOfTienPost93_P50', 'P50_BODY', pts, ['rifle_back', 'rifle_back_bag'],
@@ -120,7 +119,7 @@ def run(G):
         out.append(f"""
     model {gun}_{node} {{
         mesh     = weapons/firearms/GunsOfTienPost93_{gun}|{gun}_{node},
-        texture  = {tex},
+        texture  = {G.TEX}/{gun},
         cullFace = None,
     }}
 """)
@@ -134,8 +133,6 @@ def run(G):
 }}
 """)
     text = ''.join(out)
-    for gun in ['P50'] + list(BANSHEES):
-        text = text.replace(f"texture  = {G.TEX}/{gun},", f"texture  = {tex},")
     G.write(f'scripts/{M}/models_p50_mk57.txt', text)
     drum = f"""
     item {DRUM} {{

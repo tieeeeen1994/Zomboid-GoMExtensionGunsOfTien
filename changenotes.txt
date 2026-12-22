@@ -1,0 +1,15 @@
+4.0.0
+
+New guns:
+- SP101 revolver, three versions, each with its speedloader: 2.25-inch .357 Magnum (fits the ankle holster), 3-inch .357 Magnum and 4-inch .22 LR. The .357s hold five and also fire .38 Special, the .22 holds six. Found with Guns of Marz's civilian revolvers, the .357s with the police ones too.
+- 10/22 Carbine and 10/22 International in .22 LR: light, quiet semi-automatic rifles that shoot alike, the International with its walnut stock to the muzzle. 10, 25 and 30-round magazines, Guns of Marz's top rail and optics, the TS-6 suppressor. Found with Guns of Marz's civilian and hunting rifles.
+
+New models:
+- Every gun of the mod was compared with photos of the real one, and 48 of them (13 here, 35 in Post-93) were modelled again. Only their looks change: stats, magazines, attachments and icons are the same, and guns in your save simply show the new model.
+- Modelled again: AUG A1 and its magazines, Galil ARM and SAR, Glock 21, Kiparis, M249, P90, RPD, SVU, TMP, Uzi, Mini Uzi and Micro Uzi.
+- AC-556, PKM, PPSh-41 and RPK-74: small gaps around the trigger and its guard closed.
+
+Post-93:
+- BX-25 (2011), a 25-round magazine for the 10/22s.
+- Modelled again: AUG A3, Para and HBAR, Banshee Mk57 5in and 8in, Bizon-2-07 and Vityaz, the F2000s, the Grozas, HK416, both HK417s, both MDRx, MP7A1 and A2, P50, P90 TR, PS90, SCAR-L and SCAR-H, SV-98, SV-99, UMP45 and UMP9, the Vectors, VSK-94.
+- A-91M 39, AN-94, Bizon, Bizon-2-01 and Kedr: small gaps around the trigger and its guard closed.

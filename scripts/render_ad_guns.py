@@ -336,8 +336,9 @@ def ar57(gun, body=""):
 def banshee(gun, body, mag):
     """A Banshee Mk57: body, bolt, the stock out, a Five-seveN magazine (`magazines` file) or the drum."""
     fbx = os.path.join(POST_FIRE, "GunsOfTienPost93_%s.fbx" % gun)
-    return [(fbx, gun + "_BODY" + body, GOM_M4A1_TEX, None), (fbx, gun + "_BOLT", GOM_M4A1_TEX, None),
-            (fbx, gun + "_STOCK", GOM_M4A1_TEX, "stock"),
+    tex = os.path.join(TEX, gun + ".png")
+    return [(fbx, gun + "_BODY" + body, tex, None), (fbx, gun + "_BOLT", tex, None),
+            (fbx, gun + "_STOCK", tex, "stock"),
             (FS_MAGS % ("drum" if "55" in mag else "magazines"), mag, os.path.join(TEX, mag + ".png"), "magazine")]
 
 
@@ -361,10 +362,11 @@ HK_SCALE, HK_SIZE = 1.1, (2400, 1000)
 
 def hk(fbx, gun, body, stock=True):
     """An HK416 / HK417 / .22 body as its item script draws it (`gun` names the nodes, `body` the sight state)."""
-    nodes = [(gun + "_BODY" + body, GOM_AR15_TEX, None), (gun + "_BOLT", GOM_AR15_TEX, None),
-             (gun + "_CHARGING_HANDLE", GOM_AR15_TEX, None), (gun + "_MARKINGS", HK_MARKS, None)]
+    tex = GOM_AR15_TEX if gun == "HK416QR22" else os.path.join(TEX, gun + ".png")
+    nodes = [(gun + "_BODY" + body, tex, None), (gun + "_BOLT", tex, None),
+             (gun + "_CHARGING_HANDLE", tex, None), (gun + "_MARKINGS", HK_MARKS, None)]
     if stock:
-        nodes.append((gun + "_STOCK", GOM_AR15_TEX, "stock"))
+        nodes.append((gun + "_STOCK", tex, "stock"))
     return [(fbx, n, t, p) for n, t, p in nodes]
 
 
@@ -435,7 +437,8 @@ GOM_RAILS = os.path.join(GOM, "models_X/weapons/parts/rails.fbx")
 
 
 def bizon(body, mag, at, scope, stock=None, ak_mount=True, extra=()):
-    parts = [(BIZON_FBX, body, BIZON_TEX, None), (BIZON_FBX, "BIZON_BOLT", BIZON_TEX, None),
+    own = os.path.join(TEX, body.replace("_BODY", "") + ".png")
+    parts = [(BIZON_FBX, body, own if body in ("BIZON207_BODY", "VITYAZ_BODY") else BIZON_TEX, None), (BIZON_FBX, "BIZON_BOLT", BIZON_TEX, None),
              (BIZON_MAGS_FBX, mag, os.path.join(TEX, mag + ".png"), at), gom_part("scopes", scope, "scope")]
     if stock:
         parts.append((BIZON_FBX, stock, BIZON_TEX, None))
@@ -473,6 +476,22 @@ def m250(gun, sights, extra):
     return [(fbx, "%s_%s" % (gun, n), tex, at) for n, at in nodes] + [
         (M250_BOX_FBX, "68x51Box100_M250", M250_BOX_TEX, "box")] + [
         (M250_BOX_FBX, "68x51_M250_%d" % i, M250_BOX_TEX, None) for i in range(1, 10)] + list(extra)
+
+
+# the 10/22's rail and optic points (models_ruger1022.txt; not in ruger1022_points.json)
+R1022_TOP = {"rail_up": {"offset": [0.0, 0.0805, 0.0205]}, "scope": {"offset": [0.0, 0.0829, 0.0239]}}
+
+
+def r1022(gun, mag):
+    return [(os.path.join(MAIN_FIRE, "GunsOfTien_%s.fbx" % gun), gun + n, os.path.join(MAIN_TEX, gun + ".png"), None)
+            for n in ("_BODY", "_BOLT")] + [
+        (os.path.join(MAIN_MEDIA, "models_X/weapons/magazines/GunsOfTien_R1022_magazines.fbx"), mag,
+         os.path.join(MAIN_TEX, "22LRMagazines_R1022.png"), "magazine")]
+
+
+def sp101(gun, cylinder="READY"):
+    return [(os.path.join(MAIN_FIRE, "GunsOfTien_%s.fbx" % gun), gun + n, os.path.join(MAIN_TEX, gun + ".png"), None)
+            for n in ("_BODY", "_CYLINDER_" + cylinder, "_HAMMER_FIRED")]
 
 
 GUNS = {
@@ -608,7 +627,7 @@ GUNS = {
     # (preview73): the P50 (pistol-held, modelled upside down: `upright`) with the P90's magazine, an Aimpoint and the
     # SP90 on its mount, and the Five-seveN with the 55-round drum, at the P90's view and one scale
     "p50": {"points": "post93/p50_points.json", "upright": True, "centre_on_assembled": True,
-            "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_P50.fbx"), "P50_" + n, GOM_M4A1_TEX, None)
+            "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_P50.fbx"), "P50_" + n, os.path.join(TEX, "P50.png"), None)
                           for n in ("BODY", "BOLT", "HANDLE")] + [P90_MAG] + P90_MUZZLE + [
                 gom_part("scopes", "Aimpoint_Sight", "scope")],
             "view": P90_VIEW, "scale": P90_SCALE, "size": P90_SIZE},
@@ -830,6 +849,25 @@ GUNS = {
                        "magazine")],
         "view": RPK_VIEW, "scale": RPK_ORTHO, "size": RPK_SIZE,
     },
+    # 2026-12-22 (preview74 / preview75): the main mod's 10/22s (the Carbine with GoM's rail, LR4X and the 25; the
+    # International bare with its 10) and its SP101s, one view and scale each; "sp101_22_open": crane out, speedloader
+    "r1022": {"points": "ruger1022_points.json", "points_key": "R1022", "extra": R1022_TOP,
+              "assembled": r1022("R1022", "22LRMagazine25_R1022") + [
+                  (GOM_RAILS, "Picatinny_Rail_Up", os.path.join(GOM, "textures/weapons/parts/rails/Picatinny_Rail.png"),
+                   "rail_up"), gom_part("scopes", "LR4X_Scope", "scope")],
+              "view": RPK_VIEW, "scale": RPK_ORTHO, "size": RPK_SIZE},
+    "r1022intl": {"points": "ruger1022_points.json", "points_key": "R1022INTL",
+                  "assembled": r1022("R1022INTL", "22LRMagazine10_R1022"),
+                  "view": RPK_VIEW, "scale": RPK_ORTHO, "size": RPK_SIZE},
+    "sp101_2": {"points": "sp101_points.json", "points_key": "SP101_2", "assembled": sp101("SP101_2"),
+                "upright": True, "view": G21_VIEW, "scale": PPK_SCALE, "size": G21_SIZE},
+    "sp101_3": {"points": "sp101_points.json", "points_key": "SP101_3", "assembled": sp101("SP101_3"),
+                "upright": True, "view": G21_VIEW, "scale": PPK_SCALE, "size": G21_SIZE},
+    "sp101_22": {"points": "sp101_points.json", "points_key": "SP101_22", "assembled": sp101("SP101_22"),
+                 "upright": True, "view": G21_VIEW, "scale": PPK_SCALE, "size": G21_SIZE},
+    "sp101_22_open": {"points": "sp101_points.json", "points_key": "SP101_22",
+                      "assembled": sp101("SP101_22", "OPEN"),
+                      "upright": True, "view": G21_VIEW, "scale": PPK_SCALE, "size": G21_SIZE},
     "galil_arm": {
         "points": "galil_points.json", "points_key": "GALIL_ARM",
         "assembled": [(GALIL_FBX, "GALIL_ARM_BODY", GALIL_TEX, None), (GALIL_FBX, "GALIL_BOLT", GALIL_TEX, None),
@@ -1356,7 +1394,8 @@ def build(spec):
         objs = []
         for fbx, node, tex, point, *scale in spec["assembled"]:
             o = load(fbx, tex, node)
-            place(o, points[point] if point else None, upright=spec.get("upright", False),
+            place(o, points.get(point, spec.get("extra", {}).get(point)) if point else None,
+                  upright=spec.get("upright", False),
                   scale=scale[0] if scale else 1.0)
             objs.append(o)
         return objs

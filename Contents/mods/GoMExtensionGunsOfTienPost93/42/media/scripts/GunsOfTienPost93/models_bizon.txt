@@ -36,7 +36,7 @@ module GunsOfTienPost93 {
 
     model BIZON207 {
         mesh     = weapons/firearms/GunsOfTienPost93_BIZON|BIZON207_BODY,
-        texture  = weapons/GunsOfTienPost93/BIZON,
+        texture  = weapons/GunsOfTienPost93/BIZON207,
         cullFace = None,
         attachment bolt_fired { offset = 0.0000 -0.0422 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment canon { offset = 0.0000 0.3205 0.0148, rotate = 0.0000 0.0000 0.0000, }
@@ -54,7 +54,7 @@ module GunsOfTienPost93 {
 
     model VITYAZ {
         mesh     = weapons/firearms/GunsOfTienPost93_BIZON|VITYAZ_BODY,
-        texture  = weapons/GunsOfTienPost93/BIZON,
+        texture  = weapons/GunsOfTienPost93/VITYAZ,
         cullFace = None,
         attachment bolt_fired { offset = 0.0000 -0.0422 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment canon { offset = 0.0000 0.2783 0.0174, rotate = 0.0000 0.0000 0.0000, }

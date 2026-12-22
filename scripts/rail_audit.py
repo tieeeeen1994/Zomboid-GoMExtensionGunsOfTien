@@ -32,6 +32,7 @@ KNOWN = {
     ("GunsOfTienPost93.HK416QR22", "bottom"): "(turned body) the handguard's top rail ahead of the receiver",
     ("GunsOfTienPost93.AN94", "top"): "not a rail: the upper handguard's 24 ribs",
     ("GunsOfTienPost93.AN94", "bottom"): "not a rail: the lower handguard's grooves",
+    ("GunsOfTienPost93.F2000GL", "bottom"): "the LG1's bracket: its side strips take nothing on the real gun's kit either",
     ("GunsOfTienPost93.A91M", "bottom"): "not a rail: the handguard's 10 ribs",
 }
 

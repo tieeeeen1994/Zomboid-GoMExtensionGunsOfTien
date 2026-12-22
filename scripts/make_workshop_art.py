@@ -1493,6 +1493,36 @@ def preview73(path, W=1024):
               "THE DRUM ALSO FITS THE BANSHEE MK57S"), W, bottom=384, slot_y=398, gap=14)
 
 
+def preview74(path, W=1024):
+    """The main mod's 10/22 Carbine and International (2026-12-22), as gun_pair (render_ad_guns.py "r1022": GoM's rail,
+    LR4X and the 25; "r1022intl": bare, its 10)."""
+    main = lambda n: os.path.join(MAIN, "item_GunsOfTien_%s.png" % n)
+    gun_pair(path, (("r1022", "10/22 CARBINE", ".22 LR  \u00b7  SEMI-AUTOMATIC"),
+                    ("r1022intl", "10/22 INTERNATIONAL", ".22 LR  \u00b7  WALNUT TO THE MUZZLE")),
+             [main("R1022"), main("R1022INTL"), main("22LRMagazine10_R1022"), main("22LRMagazine25_R1022"),
+              main("22LRMagazine30_R1022"), main("TS6_Suppressor"), main("22LR_Box")],
+             "10, 25 AND 30-ROUND MAGAZINES  \u00b7  THE TS-6 SUPPRESSOR",
+             ("LIGHT AND QUIET, NEXT TO NO RECOIL  \u00b7  OPTICS ON GUNS OF MARZ'S TOP RAIL",
+              "FOUND WITH THE CIVILIAN AND HUNTING RIFLES"), W, bottom=384, slot_y=398, gap=14,
+             header="GUNS OF MARZ EXTENSION")
+
+
+def preview75(path, W=1024):
+    """The main mod's three SP101s (2026-12-22), preview49's page (render_ad_guns.py "sp101_2", "sp101_3", "sp101_22"
+    and "sp101_22_open", the crane out)."""
+    main = lambda n: os.path.join(MAIN, "item_GunsOfTien_%s.png" % n)
+    gom = lambda n: os.path.join(GOM, "item_%s.png" % n)
+    four_guns(path, (("sp101_2", "SP101 2.25-INCH", ".357 MAGNUM  \u00b7  5 SHOTS  \u00b7  ANKLE HOLSTER"),
+                     ("sp101_3", "SP101 3-INCH", ".357 MAGNUM  \u00b7  5 SHOTS"),
+                     ("sp101_22", "SP101 4-INCH", ".22 LR  \u00b7  6 SHOTS"),
+                     ("sp101_22_open", "SPEEDLOADERS", "ONE FOR THE .357S, ONE FOR THE .22")),
+              [main("SP101_2"), main("SP101_3"), main("SP101_22"), main("38357SpeedLoader5_SP101"),
+               main("22LRSpeedLoader6_SP101"), gom("357_Box"), gom("38_Box"), main("22LR_Box")],
+              "THE .357S ALSO FIRE .38 SPECIAL",
+              ((462, "FOUND WITH THE CIVILIAN REVOLVERS, THE .357S WITH THE POLICE'S TOO"),), W,
+              header="GUNS OF MARZ EXTENSION")
+
+
 def gun_pair(path, guns, slots, slot_label, lines, W=1024, bottom=396, slot_y=414, gap=22,
              header="OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION"):
     """Two (or more) guns laid out like preview6 (no big title, the add-on line on top): both fitted out at one scale (their
@@ -1726,9 +1756,10 @@ def preview71(path, W=1024):
               "9MM BRAKE, COMPENSATOR AND FLASH HIDER"), W, bottom=384, slot_y=398, gap=14)
 
 
-def four_guns(path, guns, slots, slot_label, lines, W=1024):
+def four_guns(path, guns, slots, slot_label, lines, W=1024, header="OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION"):
     """Four guns two by two at one scale, each under its name and figures (gun_pair's look), then a slot row of
-    Post-93 icons and what plays. guns: (render name, label, figures); slots: icon names; lines: (y, text)."""
+    icons and what plays. guns: (render name, label, figures); slots: Post-93 icon names or full paths; lines:
+    (y, text)."""
     size = (W, W)
     k = W / 512
 
@@ -1736,7 +1767,7 @@ def four_guns(path, guns, slots, slot_label, lines, W=1024):
         return round(v * k)
 
     page = background(size).convert("RGBA")
-    page.alpha_composite(text_layer(size, (W // 2, u(34)), "OPTIONAL ADD-ON FOR GUNS OF MARZ EXTENSION",
+    page.alpha_composite(text_layer(size, (W // 2, u(34)), header,
                                     font(BOLD, u(14), b"Bold"), (60, 64, 70, 255), anchor="mm", spacing=u(2)))
     ims = {}
     for name, _, _ in guns:
@@ -1755,7 +1786,8 @@ def four_guns(path, guns, slots, slot_label, lines, W=1024):
         im = ims[name].resize((round(ims[name].width * s), round(ims[name].height * s)), Image.LANCZOS)
         y_im = y + label_h + (rows_h - label_h - u(8) - im.height) // 2
         paste_with_shadow(page, placed(size, im, (cx - im.width // 2, y_im)), (0, u(6)), u(6), 160)
-    slot_row(page, [os.path.join(POST, "item_GunsOfTienPost93_%s.png" % n) for n in slots], 256, 404, slot_label)
+    slot_row(page, [n if os.path.isabs(n) else os.path.join(POST, "item_GunsOfTienPost93_%s.png" % n) for n in slots],
+             256, 404, slot_label)
     for y, text in lines:
         caption(page, y, text)
     save_under(page.convert("RGB"), path)
@@ -2571,6 +2603,10 @@ if __name__ == "__main__":
         preview68(os.path.join(ROOT, "preview68.png"))   # Post-93's M7, M8, M250 and M250A1 (2026-12-15)
     if want("preview72"):
         preview72(os.path.join(ROOT, "preview72.png"))   # Post-93's AR-57s and Banshee Mk57s (2026-12-20)
+    if want("preview74"):
+        preview74(os.path.join(ROOT, "preview74.png"))   # the main mod's 10/22s (2026-12-22)
+    if want("preview75"):
+        preview75(os.path.join(ROOT, "preview75.png"))   # the main mod's SP101s (2026-12-22)
     if want("preview73"):
         preview73(os.path.join(ROOT, "preview73.png"))   # Post-93's P50 and the Five-seveN drum (2026-12-20)
     if want("preview70"):

@@ -9,30 +9,16 @@ the Mk 14, Saiga-12K with its drum and the Salvo 12, the AN-94's optic place, th
 Holder, the sawn-off pace, and the stats and loot places picked alone for the Tokarev / Makarov guns): "they're
 good".** Ticked below; my reading is that all of it is done and accepted (say so if an upload is still owed).
 
-## Bug reports from the Workshop page (2026-12-20; none reproduced, causes not found)
+## Remodel pass (2026-12-22, not played, goes out with 4.0.0; CLAUDE.md "Remodel pass")
 
-Read from the code only (no log, no repro); the user asked "can we resolve this?".
-- [ ] FLCL: "All weapons with burst or full-auto fire modes fail to shoot bullets at the start of the game, even though
-      the gunshot sound plays ... only the weapons added by this mod." Ruled out by comparing ours with GoM's: item
-      script keys of every automatic gun (FireMode, FireModePossibilities, IsAimedFirearm, ProjectileCount, MaxHitCount,
-      reload type), every body model's `muzzle` point (same rotate as GoM's, none missing), Gunworks' RateOfFire
-      registration (every gun named), the animated bolt parts (GoM's own entry), our wrappers (AN94.lua's canFire only
-      acts on the AN-94; HoldOpen / GoMFixes re-register onShoot after removing it; nothing of ours touches the attack
-      hook). Gunworks and GoM have not changed since 2026-12-01. Needs from the reporter: build, single player or
-      server, which gun, whether a semi-automatic gun of ours hits, the mod list, console.txt.
-- [ ] Зецубо33: no hits in Project Viewpoint (workshop 3809306528, a Java mod on ZombieBuddy), fine in isometric. Its
-      `Viewpoint.jar` patches `CombatManager.calculateHitInfoList` (skipped for a ranged weapon while the shooter has
-      no ballistics controller) and resolves shots itself (`viewpoint.gunplay.*`: its own gathering, odds and hit
-      list); it reads nothing gun-mod specific (aim origin, the ballistics muzzle position, sight ranges, projectile
-      count / spread). Not known: whether GoM's own guns hit for them with our mod off. Our shot-path Lua
-      (FirearmMinimumDamage, FirearmCrits) does nothing at the defaults on 42.23, but on 42.22 the default 100 % sets
-      MINIMUM_TO_HIT_CHANCE to 100 for the shot: ask the build and both options.
-- [ ] Chicken Joe: with The Crossed Mod (3836374090, ZombieBuddy too) a zombie "loading in with a null weapon",
-      fixed by disabling this mod. Crossed takes a zombie's attached firearm (`takeAttachedFirearm`) and describes
-      any gun from its item (`describeGun`: ammo type's item key, magazine type, capacity); it lists only GoM's mod
-      ids for its own pool. No item type was removed from our scripts since 2026-11-01 (checked against four
-      commits). GoM's resolver leaves the spawner item on the zombie when the picked gun cannot be made. Needs the
-      console.txt error and whether Extend Loot Areas / One Gun Pool were on.
+- [x] All 93 guns beside a photo (`docs/model_audit.md`), 48 modelled again, Workshop pages of those guns redone.
+- [x] Gaps at triggers and guards closed on 40 guns (user, 2026-12-22); all 15 tests and the audits pass after it.
+- [ ] **User: is the new Uzi model (not its icon) all right**, or back to the old one?
+- [ ] Play: the 48 in the hands, on the back and on the floor; optics, lasers, muzzle parts, folding stocks and sights on
+      them; the AUG's new 30 / 42-round magazines.
+- Not done: magazines were looked at only in the guns, not one by one. Attachments were not looked at against photos at all:
+  of them only the SCAR, UMP and Vector stocks changed (they belong to their guns). Suppressors, muzzle devices, pads,
+  shell holders, rails and mounts are the old models.
 
 ## SP101 and 10/22 (picked and built 2026-12-22, not played, not released; CLAUDE.md has the numbers)
 
@@ -42,7 +28,7 @@ in step with the generators; all 15 tests passed before the last model pass, whi
 
 - [x] Models approved (user, 2026-12-22, on `docs/review_ruger.jpg`: "wow these actually look great"), then a pass on
       the weak spots they asked for (lettering, wood grain, daylight round the cylinder, the wrist's highlight).
-- [ ] **User: a look at that last pass** on the refreshed `docs/review_ruger.jpg` (not seen by them yet).
+- [x] That last pass: approved (user, 2026-12-22: "models are good").
 - [ ] Play, SP101s: GoM's revolver reload with the speedloaders (5 and 6 rounds) and with loose rounds, .38 Special in the
       .357s, the cylinder swinging out left, the hammer; the ankle holster takes the 2.25 in only; the calibre mount with
       brake / compensator / flash hider, and no suppressor on any of them.
@@ -53,11 +39,13 @@ in step with the generators; all 15 tests passed before the last model pass, whi
       repairs. BX-25: only with Post-93 on.
 - [ ] First numbers, ours: every stat, sound and loot place. No dated source for Butler Creek's 25 and Ram-Line's 30, nor
       for the first year of the .357 and .22 SP101s. Widths and the speedloaders' sizes are guesses (CLAUDE.md lists them).
-- [ ] Release (two guns, so enough for one; 3.38.0): both mod.info versions (still 3.37.2, which is live) and gun counts;
-      changenotes.txt (empty now, the user clears it after each upload); loot pages 33-37, preview41 (the 10/22 takes the
-      TS-6), attachments preview54, a new preview picture of the guns; README / forum lines are written, re-read them; every
-      test, check_refs and both audits again; a real start in game; staged copies off the server; commit; upload; the
-      Steam page's pictures.
+- [x] Release work for **4.0.0** (2026-12-22, user: "prep for a major release"; nothing played), with the remodel pass:
+      both mod.info 4.0.0, changenotes.txt, preview74 (the 10/22s) and preview75 (the SP101s), loot pages 33 and 35 and
+      suppressor page 41 (140 of 166) changed, 34, 36, 37 and 54 came out the same. Tests 15 of 15, check_refs, attachment,
+      muzzle and rail audits clean.
+- [ ] 4.0.0, left: a real start in game; the server's `~/Zomboid/Workshop` must hold no copy of this mod (server not
+      reachable on 2026-12-22, not checked); commit; upload; Steam page: add preview74 and 75, replace 4, 6-10, 12, 14-22,
+      24, 26-28, 31-33, 35, 41-44, 46, 49, 56-59, 70, 72, 73.
 - On another computer: Blender 5.2, GoM subscribed. `iron_sights`, `one_gun_pool`, `stock_ammo` and `stock_pads` tests take
   the folder holding `lupa` as their argument. Never two bakes of the same builder at once. The script that laid out
   `docs/review_ruger.jpg` was throwaway; the renders come from `render_sp101.py` and `render_ruger1022.py`.
@@ -310,17 +298,6 @@ changed, so no Steam page pictures. The server's staged copies were not checked 
 - [x] Upload 3.37.1 (2026-12-21).
 - [x] **Play it** with Hot Brass: a Makarov, a TT-33, an RSh-12 / ASh-12 and an M7 throw casings named for their
       round, with the brass landing sound; with Hot Brass - Ammo Crafting each goes back into its own round only.
-
-## HK416: "can not mod with any possible scope, handles, anything ... can not wear muzzles" (player, 2026-12-21)
-
-Not reproduced: `scripts/attachment_audit.py` (every Lua file of GoM, Gunworks and both mods run in lupa, all events
-fired) gives the HK416 the same optics, foregrips, bipods, lights, lasers and muzzle line as the SCAR-L. Missing
-integrated rails would not block muzzles (the AR mount device needs no rail), so all of it points at GoM parts'
-MountOn without the HK416 (another mod rewriting it after our OnInitGlobalModData) or at a misread (a suppressor needs
-GoM's AR mount device first, fitted with a wrench).
-
-- [ ] Ask the player: every Guns of Tien gun or only the HK416; where the gun came from; a fresh one from the item
-      list; trying the AR mount device before a suppressor; their mod list.
 
 ## 3.34.1: Hot Brass - Ammo Crafting support (built 2026-12-15, not played)
 
