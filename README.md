@@ -162,7 +162,7 @@ vz. 82, the Kiparis, the PM-63 RAK, the APS Stechkin and Post-93's PP-91 Kedr th
   once their mount is on; the two-handed submachine guns and bullpups (UMPs, Vector .45 and Carbine, AUGs, MDRx, PS90,
   SVU, Groza-1 and Groza-4) are held with Guns of Marz's MP5 / FAMAS stance and its foregrip stance; the AUG's and MP7A1's front
   grips fold with Gunworks' Swap; the M249, SCAR-L, MDRx .223 and HK416 take both sides of Guns of Marz's jungle-taped
-  STANAG pair and draw its new long magazines; the HK416, HK417s, SR-25 and Mk 11 hold their bolt open after the last
+  STANAG pair and draw its new long magazines; the HK416, HK417s, SR-25, Mk 11 and Colt 635 hold their bolt open after the last
   round, and the reload that follows ends with a slap on the bolt catch, as on Guns of Marz's M16s and M4A1
 - Gunworks fix: on a server, a gun switched to its underbarrel weapon (the M203, GP-25 and other grenade launchers)
   or back stays in its hotbar slot (it fell off the hotbar; sandbox option Underbarrel Switch Keeps the Hotbar Slot,
@@ -376,7 +376,7 @@ vz. 82, the Kiparis, the PM-63 RAK, the APS Stechkin and Post-93's PP-91 Kedr th
 
 - Colt's Model 635 9mm submachine gun (1982; US police, the DEA, the Marshals), built on Guns of Marz's XM177 with the
   A2 upper's brass deflector behind the ejection port and, as on the real gun, no forward assist: its sliding
-  stock, the AR charging handle, automatic at 900 rounds a minute or single shots
+  stock, the AR charging handle, the bolt held open on the last round, automatic at 900 rounds a minute or single shots
 - Takes the Uzi magazines (Colt's 9mm magazines are made from Uzi ones): 20, 25, 32, 40, 50 and the 9mm C-Mag
 - Guns of Marz's rails, optics, foregrips, lights and lasers as on its XM177; the 9mm muzzle mount and parts
 - Found with Guns of Marz's police SMGs and on SWAT zombies, with Uzi magazines and 9mm boxes

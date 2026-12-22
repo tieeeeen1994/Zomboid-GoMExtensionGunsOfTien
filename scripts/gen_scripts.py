@@ -508,6 +508,8 @@ module Base {
         'Tooltip_weapon_BoosterScope': 'Magnifier',
         'Tooltip_weapon_Shellholder': 'Shell Holder',
         'Tooltip_weapon_UnderbarrelChamber': 'Underbarrel Chamber',
+        # GoM's pistol lasers and lights (pointers.txt), untranslated by GoM (audit of 2026-12-22)
+        'Tooltip_weapon_Pistol_Underbarrel': 'Pistol Underbarrel',
         'Tooltip_weapon_Cheekpad': 'Cheek Pad',
         # GoM's own charging handle parts (animated.txt, GoM update of 2026-11-04), worded as ours
         'Tooltip_weapon_Charging_Handle': 'Charging Handle',
@@ -5251,6 +5253,8 @@ def ammo_762x25_9x18():
             cal = f"{calname} {label}" if label else calname
             names.update({q['round']: f'{cal} Round', q['box']: f'{cal} Box', q['carton']: f'Carton of {cal} Boxes',
                           q['crate']: f'Crate of {cal} Boxes'})
+        # the calibre's spent casing (items_casings.txt, hand-written)
+        names[f'{MODULE}.{prefix}_Casing'] = f'{calname} Casing'
     items.append("}\n")
     models.append("}\n")
     write('scripts/GunsOfTien/items_762x25_9x18.txt', ''.join(items))

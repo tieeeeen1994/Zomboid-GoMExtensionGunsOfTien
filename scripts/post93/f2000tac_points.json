@@ -146,7 +146,7 @@
   "bayonet": {
     "offset": [
       0.0,
-      0.1302,
+      0.1574,
       0.0081
     ],
     "rotate": [
@@ -163,7 +163,7 @@
     "handle_back": "F2000TAC_HANDLE back 110 mm real, only while racked",
     "scope": "GoM's optics on the rail at L 290 (the SCARs' relation, 1 lower: fit_audit's finding)",
     "rail_left": "GoM's optional side rails drawn as F2000TAC_RAIL_LEFT / _RIGHT on the handguard at L 165, H 99.2; lights left, lasers right",
-    "bayonet": "GoM's bayonet knives, ring on the flash hider; the real lug is the block at L 45-72"
+    "bayonet": "GoM's bayonet knives, grip ending at the handguard's nose, hung from the lug at L 45-72"
   },
   "_extras": {
     "handgun_hold": false,

@@ -56,7 +56,8 @@ Animations.RegisterWeaponWithAnimatedParts(SV98, {
     SingleAttachment = { open = "MarzGuns.Bolt_Fired", locked = "MarzGuns.Bolt_Lock" },
     cycleTicks = 3,
 })
-ReloadAnim.RegisterWeapon(SV98, GoMReloads.profile("boltaction"))
+-- a hand-worked bolt stays where a stopped rack left it, as GoM's bolt rifles ("boltAction" preset)
+ReloadAnim.RegisterWeapon(SV98, GoMReloads.profile("boltaction", { rules = "keepActionWhenStopped" }))
 
 -------------------------------------------------
 -- The rail on the receiver, parent of GoM's optics

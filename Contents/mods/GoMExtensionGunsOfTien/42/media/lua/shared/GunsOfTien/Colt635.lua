@@ -59,7 +59,10 @@ Animations.RegisterWeaponWithAnimatedParts(COLT635, {
         },
     },
 })
-ReloadAnim.RegisterWeapon(COLT635, GoMReloads.profile("ar15_rifle"))
+-- GoM's XM177 reload with its bolt catch rule; the real 635's Uzi-pattern magazines trip an extended bolt catch on
+-- the last round (Small Arms Review, Bartocci), so it holds open as GoM's XM177 does (audit of 2026-12-22)
+ReloadAnim.RegisterWeapon(COLT635, GoMReloads.profile("ar15_rifle", { rules = "boltCatchAfterEmptyInsert" }))
+require("GunsOfTien/HoldOpen").register(COLT635)
 RateOfFire.RegisterWeapon(COLT635, { rpm = 900, enableSpread = true, sustainedSpread = 0.10, maxSpread = 2.0 })
 
 -------------------------------------------------

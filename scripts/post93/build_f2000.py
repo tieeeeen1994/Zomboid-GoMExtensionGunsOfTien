@@ -130,7 +130,7 @@ LUG = (45.0, 72.0, 127.0, 139.0)                 # the clamp-on bayonet lug's bl
 HANDLE_KNOB = [(138.0, 152.0), (138.0, 173.0), (146.0, 175.0), (160.0, 170.0), (162.0, 160.0), (158.0, 152.0)]
 HANDLE_SHAFT = (158.0, 206.0, 157.5, 166.5)
 HANDLE_SLOT = (160.0, 335.0, 157.0, 165.0)
-BAYONET_L = 136.0                                # GoM's knives' origin (the pommel): see points()
+BAYONET_L = 91.0                                 # GoM's knives' origin (the pommel): see points()
 CH_TRAVEL = 110.0
 DOOR_OUT = 3.0                                   # the chute door's swing, mm out of the right side
 # the Tactical's top
@@ -782,12 +782,12 @@ def points(gun, bounds):
         pts["muzzle_gl"] = {"offset": gp(GL_MUZZLE, GL_AXIS), "rotate": [-90.0, 0.0, -180.0]}
         notes["muzzle_gl"] = "the LG1's muzzle (the launcher weapon's model takes it as its muzzle)"
     else:
-        # GoM's bayonet knives (stand-ins: the F2000's own knife is not modelled) have their origin at the pommel:
-        # on GoM's M4A1 it is 167 mm behind the muzzle and 31 mm under the bore, the ring on the flash hider. The
-        # F2000's lug is only 45-72 mm behind its muzzle, so with the ring on the hider the knife's grip ends at the
-        # handguard's nose, as in FN's brochure photo (B1); pass 3: 6 mm forward, the M9's pommel just touching.
+        # GoM's bayonet knives (stand-ins: the F2000's own knife is not modelled) have their origin at the pommel. FN's
+        # knife hangs from the lug with its grip ending at the handguard's nose and its guard well ahead of the flash
+        # hider (B1, both photos), so GoM's go there too: at L 136, with the ring on the hider, their grips ran
+        # 12-17 mm into the nose (fit_audit; user, 2026-12-22: "fix the found problems").
         pts["bayonet"] = {"offset": gp(BAYONET_L, BORE - 31.5), "rotate": ZERO}
-        notes["bayonet"] = ("GoM's bayonet knives, ring on the flash hider; the real lug is the block at "
+        notes["bayonet"] = ("GoM's bayonet knives, grip ending at the handguard's nose, hung from the lug at "
                             "L %.0f-%.0f" % LUG[:2])
     pts["_notes"] = notes
     pts["_extras"] = {"handgun_hold": False, "photo_origin_mm": [L0, H0], "bore_mm": BORE, "k": K,

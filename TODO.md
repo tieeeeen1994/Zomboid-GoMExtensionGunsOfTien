@@ -254,6 +254,19 @@ changed, so no Steam page pictures.
 - [ ] **Play it** on the server: a B-32 belt in the PKM into a crowd (every zombie hit lights, 4 a shot, about 10 s,
       no ground fire, server frame time), one zombie hit once and hit again mid-burn.
 
+## 3.37.2: GoM audit follow-ups (built 2026-12-22, not played)
+
+From the audit of GoM's 2026-11-24 / 12-01 updates (CLAUDE.md "Gunworks / GoM updates of 2026-11-24 and 2026-12-01").
+Release prepared 2026-12-22 (user: "prepare this for release"): both mod.info 3.37.2, changenotes.txt, README / forum
+lines (Colt 635), preview70 re-rendered (the bayonet), new `tests/reload_rules_test.py`. No gun, part or loot place
+changed, so no other Steam page picture. The server's staged copies were not checked (no ZF_SERVER on this PC).
+Before / after renders of the four changes approved by the user the same day ("they all look good.").
+
+- [ ] Commit, then upload 3.37.2.
+- [ ] Steam page: replace preview70 (the F2000s).
+- [ ] **Play it**: a Colt 635 emptied (bolt open, the reload ends with the slap); an F2000 with a bayonet; an SV-98
+      bolt stroke cut short by running, then a trigger pull and a full rack; a pistol laser's row in the gun tooltip.
+
 ## 3.37.1: casings of our own (built 2026-12-21, not played)
 
 From a player's report ("Makarov is spiting out 380 shells"); CLAUDE.md "Casings of our own". Audit:

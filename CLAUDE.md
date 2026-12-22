@@ -123,6 +123,8 @@ master) and is listed in `~/Zomboid/Workshop/TienMods.code-workspace`. Work happ
   photos by per-column foreground runs.
 - **Preview captions**: only what plays (calibre, hold, magazines, attachments, fire rate); no barrel lengths, rails,
   variant trivia or visual details.
+- **No `Co-Authored-By: Claude` line in commits**, no "Generated with" line in PRs (user, 2026-12-22: "remove the
+  co-authored crap").
 - **Follow GoM's balance** on every GoM / Gunworks update without asking. Custom carry stances (short SMG) stay dropped.
 - **Ammo Maker** (2788256295) forbids extending it or AI use without STIMP's permission; the user has it (2026-11-21).
   If they say it ended, stop.
@@ -5813,10 +5815,11 @@ TODO.md lists what the review has to settle. Do not read these models as approve
   604 mm butt to nose; nose 83.6 mm behind the muzzle). Body = slabs (stock 25, upper 21, grip frame 15, handguard
   24, cover 17 half widths: all guesses). `F2000_BOLT` is the forward ejection chute's door (the gun shows no bolt):
   `bolt_fired` moves it 3 mm out of the right side. `F2000_HANDLE` on the left, back 110 mm only while racked.
-  `magazine` = GoM's STANAG lips 62 mm up the well. `bayonet` = GoM's knives' pommel point 142 mm behind the muzzle
-  and 31.5 under the bore (ring on the flash hider; on GoM's M4A1 the same point is 167 behind and 31 under), which
-  puts the knives' grips into the handguard's nose (M9 about 12 mm, M1905 / M1 / K98 about 17 mm real): fit_audit
-  reports them, known. User on a side-by-side with GoM's M4A1 (2026-12-19): "it looks fine for now": left as is.
+  `magazine` = GoM's STANAG lips 62 mm up the well. `bayonet` = GoM's knives' pommel point 91 mm behind the muzzle
+  and 31.5 under the bore: the grip ends at the handguard's nose, hung from the lug, the guard 10-17 mm ahead of the
+  muzzle, as FN's knife sits in both photos (B1). Until 2026-12-22 it was at 136 (ring on the flash hider, as GoM's
+  M4A1), with the grips 12-17 mm inside the nose (user on 2026-12-19: "it looks fine for now"; 2026-12-22: "fix the
+  found problems"). fit_audit: no bayonet flagged. preview70 re-rendered; rebuild of the FBX not needed (a point only).
 - **Release work for 3.37.0** (2026-12-20, user: "prepare for release."; nothing played): the AR-57s, P50, Banshee
   Mk57s and the Five-seveN drum; see TODO "AR-57 family". Workshop pages preview72 (four_guns at the HK416's view and
   scale: `render_ad_guns.py ar57 ar57ultc banshee5 banshee8`, helpers `ar57()` / `banshee()`, GoM's M4A1 texture) and
@@ -7500,6 +7503,26 @@ Scratch tools of that trace (inspect_fbx.py, bounds.py, gripzoom.py, rt.py, synt
 ## Gun data and registries in GoM (MP5 family as the template; traced 2026-10-14)
 
 Full report kept in the session; the essentials, all `require`-able public Gunworks modules (call after GoM's file):
+- **Gunworks / GoM updates of 2026-11-24 and 2026-12-01** (checked 2026-12-22; Workshop history: GoM 11-23, 11-24,
+  12-01, nothing since; Steam's file dates on this PC are download dates, so "changed since" = files newer than the
+  11-23 download). 12-01 changed: GoM `Compatibility/ModularGoMBridge.lua` (adds an unreleased mod `MarzModular`'s
+  STANAG / PMAG / CMAG items as ModelWeaponParts to GoM's AR guns at OnInitGlobalModData; not followed: the mod is on
+  no Workshop page yet, and our STANAG guns draw GoM's magazines at their own size, so its items would need `_GoT`
+  copies), FAMAS.fbx (followed 12-19, `RESCALED`), bipods.fbx / foregrips.fbx and their textures (fit_audit: no
+  foregrip or bipod flag; gom_drift 0 reported); Gunworks `ReloadAnim/Rules.lua` (new `flipMag` step for
+  ISStackedMagazine, `planReload`; `hasRules` / `buildContext` / `evaluate` unchanged for GoMFixes.lua),
+  ISStackedMagazine.lua, API_DOCS. Every borrowed animId is still in GoM's AnimSets, GoMReloads DURATIONS equal GoM's
+  RELOAD_DURATIONS, gen_scripts / gen_post93_guns / tooltip generators gave no data change. Followed the 11-24 rules
+  where we had missed them: the Colt 635 got GoM's XM177 `boltCatchAfterEmptyInsert` and HoldOpen (the real gun holds
+  open; `tests/reload_rules_test.py` now checks every borrowed reload for GoM's rules, run it after a GoM update), the SV-98 / SV-99 `keepActionWhenStopped` (every GoM bolt rifle's preset has it); GoM's
+  `Tooltip_weapon_Pistol_Underbarrel` got English (gen_scripts.py).
+  gen_scripts.py also writes the 9x18 / 7.62x25 casing names now (they were only in ItemName.json, so a run dropped
+  them). fit_audit's 40 other flags are all false alarms, checked 2026-12-22: M250 / M250A1 (rail on the cover, a part),
+  SCARs and HK416 / HK416 .22 / HK417 (measured on the sights-up body; on `_FD`, which any optic draws, at most 3.4
+  deep, within the limit of GoM's). The 9A-91 / VSK-94 optics "4 deep" were the audit's own mistake: its inside test
+  counted ray hits through all overlapping boxes at once, so faces lying on each other were counted once and clamps in
+  the open air beside the bracket read as inside. `is_inside` asks each solid on its own now; those optics sit 0.1-0.8
+  in the strip (GoM's median 0.2-1.6), renders agree, no gun file changed.
 - **Gunworks / GoM update of 2026-11-10** (checked 2026-11-12, files dated after 2026-11-05): GoM's item spawner reads
   `minAmountChance` / `maxAmountChance` now (our kits renamed from `amountChance`, see "SCAR loot"), and it resolves
   spawners on zombies itself (Hooks/ZombieAttachmentSpawners.lua); GoM reworked its own reloads (new `ak47_marz`,

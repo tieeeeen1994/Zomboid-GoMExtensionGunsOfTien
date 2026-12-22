@@ -10,7 +10,7 @@ module GunsOfTienPost93 {
         attachment canon { offset = 0.0000 0.1936 0.0271, rotate = 0.0000 0.0000 0.0000, }
         attachment bolt_fired { offset = -0.0018 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment handle_back { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
-        attachment bayonet { offset = 0.0000 0.1302 0.0081, rotate = 0.0000 0.0000 0.0000, }
+        attachment bayonet { offset = 0.0000 0.1574 0.0081, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model F2000_BOLT {
@@ -41,7 +41,7 @@ module GunsOfTienPost93 {
         attachment canon { offset = 0.0000 0.1936 0.0271, rotate = 0.0000 0.0000 0.0000, }
         attachment bolt_fired { offset = -0.0018 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment handle_back { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
-        attachment bayonet { offset = 0.0000 0.1302 0.0081, rotate = 0.0000 0.0000 0.0000, }
+        attachment bayonet { offset = 0.0000 0.1574 0.0081, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model F2000TAC_BOLT {
@@ -108,7 +108,7 @@ module GunsOfTienPost93 {
         attachment canon { offset = 0.0000 0.1936 0.0271, rotate = 0.0000 0.0000 0.0000, }
         attachment bolt_fired { offset = -0.0018 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment handle_back { offset = 0.0000 -0.0663 0.0000, rotate = 0.0000 0.0000 0.0000, }
-        attachment bayonet { offset = 0.0000 0.1302 0.0081, rotate = 0.0000 0.0000 0.0000, }
+        attachment bayonet { offset = 0.0000 0.1574 0.0081, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model F2000GL_LG1 {

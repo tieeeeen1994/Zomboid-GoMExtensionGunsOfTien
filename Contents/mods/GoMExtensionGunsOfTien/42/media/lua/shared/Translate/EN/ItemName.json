@@ -133,10 +133,12 @@
   "GunsOfTien.762x25_Box_Subsonic": "7.62x25mm Tokarev Subsonic Box",
   "GunsOfTien.762x25_Carton_Subsonic": "Carton of 7.62x25mm Tokarev Subsonic Boxes",
   "GunsOfTien.762x25_Crate_Subsonic": "Crate of 7.62x25mm Tokarev Subsonic Boxes",
+  "GunsOfTien.762x25_Casing": "7.62x25mm Tokarev Casing",
   "GunsOfTien.9x18_Bullet": "9x18mm Makarov Round",
   "GunsOfTien.9x18_Box": "9x18mm Makarov Box",
   "GunsOfTien.9x18_Carton": "Carton of 9x18mm Makarov Boxes",
   "GunsOfTien.9x18_Crate": "Crate of 9x18mm Makarov Boxes",
+  "GunsOfTien.9x18_Casing": "9x18mm Makarov Casing",
   "GunsOfTien.P90": "P90 Submachine Gun",
   "GunsOfTien.BulletRifleSSP": "Bullet Rifle S SP",
   "GunsOfTien.BulletRifleMSP": "Bullet Rifle M SP",
@@ -549,7 +551,5 @@
   "GunsOfTien.FixedBayonet_REMINGTON_870": "Model 870 Shotgun (Bayonet Fixed)",
   "GunsOfTien.FixedBayonet_SKS": "SKS Carbine (Bayonet Fixed)",
   "GunsOfTien.FixedBayonet": "Rifle (Bayonet Fixed)",
-  "GunsOfTien.223Magazine100_Mini14": "Mini-14 BETA CMAG 100Rds 5.56x45mm Magazine",
-  "GunsOfTien.9x18_Casing": "9x18mm Makarov Casing",
-  "GunsOfTien.762x25_Casing": "7.62x25mm Tokarev Casing"
+  "GunsOfTien.223Magazine100_Mini14": "Mini-14 BETA CMAG 100Rds 5.56x45mm Magazine"
 }

@@ -60,7 +60,8 @@ for _, gun in ipairs(GUNS) do
         SingleAttachment = { open = "MarzGuns.Bolt_Fired", locked = "MarzGuns.Bolt_Lock" },
         cycleTicks = 3,
     })
-    ReloadAnim.RegisterWeapon(gun, GoMReloads.profile("boltaction"))
+    -- a hand-worked bolt stays where a stopped rack left it, as GoM's bolt rifles ("boltAction" preset)
+    ReloadAnim.RegisterWeapon(gun, GoMReloads.profile("boltaction", { rules = "keepActionWhenStopped" }))
     FoldingBipod.RegisterWeapon(gun, {
         attachments = { partType = "BipodIntegrated", folded = FOLDED, deployed = DEPLOYED },
         initialState = "folded",

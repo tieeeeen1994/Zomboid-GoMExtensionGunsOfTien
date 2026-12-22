@@ -74,7 +74,7 @@
   "bayonet": {
     "offset": [
       0.0,
-      0.1302,
+      0.1574,
       0.0081
     ],
     "rotate": [
@@ -89,7 +89,7 @@
     "canon": "GoM's AR mount device and its muzzle parts, 0.0187 behind the muzzle",
     "bolt_fired": "F2000_BOLT (the forward ejection chute's door) out 3 mm real on each shot",
     "handle_back": "F2000_HANDLE back 110 mm real, only while racked",
-    "bayonet": "GoM's bayonet knives, ring on the flash hider; the real lug is the block at L 45-72"
+    "bayonet": "GoM's bayonet knives, grip ending at the handguard's nose, hung from the lug at L 45-72"
   },
   "_extras": {
     "handgun_hold": false,

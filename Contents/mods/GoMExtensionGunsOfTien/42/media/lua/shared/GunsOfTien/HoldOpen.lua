@@ -19,6 +19,8 @@
     - SR-25 and Mk 11 Mod 0: Stoner's AR-10 pattern, the bolt catch a labelled control in Knight's M110 / Mk 11
       manual (ArmaLite's AR-10 SuperSASS manual, the same pattern: the carrier locks to the rear when the last
       round is fired; reload by pressing the top of the catch).
+    - Colt 635 (2026-12-22): its Uzi-pattern magazines' follower trips an extended bolt catch on the last round
+      (Bartocci, Small Arms Review); GoM's XM177, whose body and reload it uses, is on GoM's list.
     Not listed: Walther's HK416 .22 (its bolt catch is a dummy, and its reload is GoM's MP5K one, with no slap).
     Our other guns that lock open in reality (AUGs, UMPs, Vectors, SCARs, pistols) have no closing stroke among
     GoM's reloads; Gunworks already draws their bolt back while they are empty.

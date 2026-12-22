@@ -67,13 +67,49 @@ def body_tree(gun_model, with_mounts=True):
                 verts += [Vector(v) for v in place(gun_model, pmodel, a_self, a_parent)]
                 polys += [tuple(i + base for i in poly) for poly in pp]
         trees[key] = BVHTree.FromPolygons(verts, polys)
+        SOLIDS[id(trees[key])] = solids(verts, polys)
     return trees[key]
+
+
+SOLIDS = {}                       # id of a body tree -> its separate solids, for is_inside
+
+
+def solids(verts, polys):
+    """The mesh's connected pieces (vertices at one place count as one), each as (low corner, high corner, tree)."""
+    root = {}
+
+    def find(a):
+        while root.setdefault(a, a) != a:
+            root[a] = root[root[a]]
+            a = root[a]
+        return a
+
+    keys = [tuple(round(c, 6) for c in v) for v in verts]
+    for poly in polys:
+        for i in poly[1:]:
+            root[find(keys[i])] = find(keys[poly[0]])
+    pieces = {}
+    for poly in polys:
+        pieces.setdefault(find(keys[poly[0]]), []).append(poly)
+    out = []
+    for piece in pieces.values():
+        pts = [verts[i] for poly in piece for i in poly]
+        out.append((Vector([min(v[i] for v in pts) for i in range(3)]), Vector([max(v[i] for v in pts) for i in range(3)]),
+                    BVHTree.FromPolygons(verts, piece)))
+    return out
 
 
 DIRS = (Vector((0, 0, 1)), Vector((1, 0, 0)), Vector((0.3, 0.2, -0.93)).normalized())
 
 
 def is_inside(tree, p):
+    """Inside any one solid of the body. Each is asked on its own: our models are overlapping boxes, and a ray through
+    the whole pile counts two faces lying on each other once, which put points in the open air inside (2026-12-22: the
+    9A-91's optics "4 deep" in its AK mount, their clamps hanging free beside it)."""
+    return any(all(lo[i] <= p[i] <= hi[i] for i in range(3)) and in_solid(t, p) for lo, hi, t in SOLIDS[id(tree)])
+
+
+def in_solid(tree, p):
     """Ray parity, majority of three directions (GoM's meshes are double-sided, so face normals cannot tell)."""
     votes = 0
     for d in DIRS:
