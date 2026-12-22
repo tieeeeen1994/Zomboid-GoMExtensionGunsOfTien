@@ -16,9 +16,11 @@ good".** Ticked below; my reading is that all of it is done and accepted (say so
 - [ ] **User: is the new Uzi model (not its icon) all right**, or back to the old one?
 - [ ] Play: the 48 in the hands, on the back and on the floor; optics, lasers, muzzle parts, folding stocks and sights on
       them; the AUG's new 30 / 42-round magazines.
-- Not done: magazines were looked at only in the guns, not one by one. Attachments were not looked at against photos at all:
-  of them only the SCAR, UMP and Vector stocks changed (they belong to their guns). Suppressors, muzzle devices, pads,
-  shell holders, rails and mounts are the old models.
+- [x] Attachments modelled again from photos (user, 2026-12-22; branch `attachments-remodel`, CLAUDE.md "Attachments, the
+      remodel"). Ammo boxes stay (user). Leather and nylon pads, shell holders, belt links and lasers looked at and kept.
+- [x] Attachments: the Workshop pages that show them redone; tests and audits clean; looks approved by the user (2026-12-22).
+- [ ] Attachments: play them.
+- Not done: magazines were looked at only in the guns, not one by one.
 
 ## SP101 and 10/22 (picked and built 2026-12-22, not played, not released; CLAUDE.md has the numbers)
 
@@ -44,8 +46,8 @@ in step with the generators; all 15 tests passed before the last model pass, whi
       suppressor page 41 (140 of 166) changed, 34, 36, 37 and 54 came out the same. Tests 15 of 15, check_refs, attachment,
       muzzle and rail audits clean.
 - [ ] 4.0.0, left: a real start in game; the server's `~/Zomboid/Workshop` must hold no copy of this mod (server not
-      reachable on 2026-12-22, not checked); commit; upload; Steam page: add preview74 and 75, replace 4, 6-10, 12, 14-22,
-      24, 26-28, 31-33, 35, 41-44, 46, 49, 56-59, 70, 72, 73.
+      reachable on 2026-12-22, not checked); commit; upload; Steam page: add preview74 and 75, replace 2-4, 6-10, 12, 14-22, 24-28, 31-33, 35, 39-44,
+      46, 49-53, 56-60, 62, 63, 65, 67-70, 72, 73.
 - On another computer: Blender 5.2, GoM subscribed. `iron_sights`, `one_gun_pool`, `stock_ammo` and `stock_pads` tests take
   the folder holding `lupa` as their argument. Never two bakes of the same builder at once. The script that laid out
   `docs/review_ruger.jpg` was throwaway; the renders come from `render_sp101.py` and `render_ruger1022.py`.

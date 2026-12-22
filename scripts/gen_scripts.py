@@ -1152,7 +1152,7 @@ def cheekpads():
         for suffix in guns:
             node = f"CHEEKPAD_{kind}_{suffix}"
             mesh, texture = {'NYLON': ('NylonRests', 'NYLONREST'), 'UNIVERSAL': ('UniversalPads', 'UNIVERSALPAD')}.get(
-                kind, ('CheekPads', 'CHEEKPADS'))
+                kind, ('CheekPads', 'CHEEKPADS' if kind == 'LEATHER' else 'HARDPADS'))
             box = (universal if kind == 'UNIVERSAL' else bounds)[suffix]['bounds']
             models.append(f"""
     model {node} {{

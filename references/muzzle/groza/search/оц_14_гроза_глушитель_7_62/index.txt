@@ -1,0 +1,17 @@
+# bing: ОЦ-14 Гроза глушитель 7.62
+01.jpg	600x450	https://www.armoury-online.ru/usr/templates/images/icon_1280425864825.jpg
+02.jpg	650x313	http://www.sinopa.ee/sor/bo001/bo04av/bo04av05/oc14groza06.jpg
+03.jpg	600x450	https://www.armoury-online.ru/usr/templates/images/icon_1280426121635.jpg
+04.png	1114x842	https://forum-cdn.exbo.net/2026-01-10/1768022285-777988-image.png
+05.jpg	3060x2520	https://popadiv10.ru/image/catalog/product/14279/straykbolnyy-glushitel-straykarms-ots-14-groza-1714652314-1.jpg
+06.jpg	840x363	https://zonwar.ru/images/spesial_podgotovka/ots14/os_14_besshumnaja_mod.jpg
+07.jpg	1200x1600	https://pnevmat24.ru/image/catalog/products/38969/glushitel-straykarms-dlya-ots-14-groza-1.jpg
+08.jpg	640x427	https://weaponland.ru/images/statyi/automat-2/3/OC-14-Storm-6.jpg
+09.jpg	600x800	https://cdn.vmasshtabe.ru/uploads/2025/11/qi8lvanyrsnysmre2gk_wy4w6n4vsuf43w6av0tl-3iyi4ewi0xxdeqeqqqrwyzgohblnzwxwoeli9wkhtgqe8h-600x800.jpg
+10.jpg	1800x2400	https://pnevmat24.ru/image/catalog/products/41214/straykbolnyy-avtomat-straykarms-ots-14-groza-aeg-komplekt-podstvol-modul-udl-stvola-glushitel-ris-planka-7.jpg
+11.jpg	1067x800	https://cdn.vmasshtabe.ru/uploads/2025/11/pwmodjrdb7zcn3wm1rmbmvfrtyh6qcwmfby7_0t9bcyeks3zw7ogb8q5dfo3kk32a-tsqsephwynm-20zkdhdng4-1067x800.jpg
+12.jpg	1800x2400	https://pnevmat24.ru/image/catalog/products/41214/straykbolnyy-avtomat-straykarms-ots-14-groza-aeg-komplekt-podstvol-modul-udl-stvola-glushitel-ris-planka-3.jpg
+13.jpg	1800x2400	https://pnevmat24.ru/image/catalog/products/41214/straykbolnyy-avtomat-straykarms-ots-14-groza-komplekt-aeg-stvolik-250-mm-1.jpg
+14.jpg	1800x2400	https://pnevmat24.ru/image/catalog/products/41214/straykbolnyy-avtomat-straykarms-ots-14-groza-aeg-komplekt-podstvol-modul-udl-stvola-glushitel-ris-planka-6.jpg
+15.png	1800x2400	https://pnevmat24.ru/image/catalog/products/41214/straykbolnyy-avtomat-straykarms-ots-14-groza-aeg-komplekt-podstvol-modul-udl-stvola-glushitel-ris-planka-12.png
+16.jpg	1280x720	https://i.ytimg.com/vi/ENbX7CBipl4/maxresdefault.jpg

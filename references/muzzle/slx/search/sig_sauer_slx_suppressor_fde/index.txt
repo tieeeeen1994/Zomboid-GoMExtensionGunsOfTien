@@ -1,0 +1,17 @@
+# bing: SIG Sauer SLX suppressor FDE
+01.jpg	1200x800	https://cdn11.bigcommerce.com/s-fuc2h3y6qe/images/stencil/1280x1280/products/1251/2984/sig_sauer_suppressor_NG68SPEAR-QD_2__18495.1728938171.jpg?c=1
+02.jpg	1200x800	https://cdn11.bigcommerce.com/s-fuc2h3y6qe/images/stencil/1280x1280/products/1251/2983/sig_sauer_suppressor_NG68SPEAR-QD_1__46620.1728938171.jpg?c=1
+03.jpg	2000x700	https://www.sigsauer.com/media/sigsauer/gallery/suppressor-slider-update-gal-1.jpg
+04.jpg	1440x960	https://www.ontargetmagazine.com/wp-content/uploads/2023/01/1-SIG-SLX556-MountC.jpg
+05.jpg	2000x943	https://www.sigsauer.com/media/wysiwyg/SLX556-GALLERY.jpg
+06.jpg	936x384	https://cdn11.bigcommerce.com/s-ys1iyxldma/images/stencil/1280x1280/products/3690/108426/259217545__22626.1761220442.jpg?c=1
+07.jpg	1280x720	https://i.ytimg.com/vi/XyFmmcb5_2w/maxresdefault.jpg
+08.jpg	2000x943	https://www.sigsauer.com/media/wysiwyg/SLX556C-QD-GALLERY.jpg
+09.jpg	1410x794	https://cdn.tacretailer.com/uploads/images/Sig-Sauer-SLX.jpg?v=1767964770
+10.jpg	1000x750	https://www.sigsauer.com/media/sigsauer/gallery/Features-sl-14_1.jpg
+11.jpg	2000x700	https://www.sigsauer.com/media/sigsauer/gallery/suppressor-slider-update-gal-2.jpg
+12.jpg	1000x750	https://www.sigsauer.com/media/sigsauer/gallery/SLH-SUPPRESSOR-FEATURE-3.jpg
+13.jpg	1000x1000	https://images.eurooptic.com/images/products/sig-sauer/SLX762-QD-Sig.jpg?w=3840&q=75
+14.jpg	1920x1080	https://www.recoilweb.com/wp-content/uploads/2020/01/sig-sauer-suppressor.jpg
+15.png	546x546	https://palmettostatearmory.com/media/catalog/product/cache/7af8331bf1196ca28793bd1e8f6ecc7b/5/1/51655203237.png
+16.jpg	1000x314	https://www.shootingillustrated.com/media/bhhnbbkx/slx-surg.jpg?mode=crop&width=1000&height=314

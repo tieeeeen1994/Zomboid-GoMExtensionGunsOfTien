@@ -1,0 +1,17 @@
+# bing: Зенитка УП-1 щека приклад
+01.png	1200x800	https://line-f.ru/i/galleries/cache/45/65/4565f67444721f2a00ece8b2bdb4c8eb.png
+02.png	1064x1064	https://4range.ru/images/thumbnails/1064/1064/detailed/92/2024-11-29_14-20-36.png
+03.jpg	1016x746	https://forum.guns.ru/forums/icons/forum_pictures/026511/26511934_29870.jpg
+04.jpg	1200x1200	https://ir.ozone.ru/s3/multimedia-1-6/7422494334.jpg
+05.jpg	1730x1280	https://forum.guns.ru/forums/icons/forum_pictures/030789/30789895_17322.jpg
+06.jpg	1512x2016	https://ishooter.ru/uploads/product/48/48356_987351261.jpg
+07.jpg	1920x1080	https://forum.guns.ru/forums/icons/forum_pictures/026511/26511934_29801.jpg
+08.jpg	1145x736	https://forum.guns.ru/forums/icons/forum_pictures/026511/26511951_29880.jpg
+09.jpg	960x1280	https://forum.guns.ru/forums/icons/forum_pictures/033376/33376801_22787.jpg
+10.jpg	750x500	https://50bmg.ru/wa-data/public/shop/products/58/26/52658/images/132908/132908.750x0.jpg
+11.jpg	1512x2016	https://ishooter.ru/uploads/product/48/48356_3506151248.jpg
+12.jpg	1200x800	https://static.insales-cdn.com/images/products/1/2333/590907677/PT-3S_Vepr_black2.jpeg
+13.jpg	1512x2016	https://ishooter.ru/uploads/product/48/48356_785757992.jpg
+14.jpg	761x571	https://forum.guns.ru/forums/icons/forum_pictures/026511/26511934_29865.jpg
+15.jpg	1200x800	https://static.insales-cdn.com/images/products/1/870/590914406/PT-1_vepr_black2.jpeg
+16.jpg	1280x720	https://i.ytimg.com/vi/edMhGT27CQI/maxresdefault.jpg

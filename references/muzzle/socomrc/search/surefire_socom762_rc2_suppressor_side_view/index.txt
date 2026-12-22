@@ -1,0 +1,17 @@
+# bing: SureFire SOCOM762-RC2 suppressor side view
+01.png	800x800	https://www.paidefense.com/wp-content/uploads/2022/05/SOCOM762-RC2-SUPPRESSOR.png
+02.jpg	2000x2000	https://www.boresightsolutions.com/wp-content/uploads/2024/11/SFSOCOM762-RC2-BK_2_HR.jpg
+03.jpg	1800x1013	https://cdnb.artstation.com/p/marketplace/presentation_assets/003/701/813/large/file.jpg?1715595850
+04.jpg	700x700	https://www.topgunsupply.com/images/D/SOCOM762-RC2-BK.jpg
+05.jpg	676x380	https://img-new.cgtrader.com/items/5273684/e27ee6de37/large/surefire-socom762-rc2-suppressor-3d-model-e27ee6de37.jpg
+06.jpg	600x500	https://cdnb.artstation.com/p/marketplace/presentation_assets/003/701/811/medium/file.jpg?1715595845
+07.jpg	1000x1000	https://cdn11.bigcommerce.com/s-egqpynymlz/images/stencil/1280x1280/products/90938/161388/10822_source_1607552068-1000x1000__76514.1773946066.jpg?c=1
+08.jpg	500x500	https://cdn11.bigcommerce.com/s-fecqh2764q/products/961/images/871/SOCOM762-RC2-BK-isoL__11058.1607551004.500.750.jpg?c=2
+09.jpg	1800x1013	https://cdna.artstation.com/p/marketplace/presentation_assets/003/701/824/large/file.jpg?1715595884
+10.jpg	1800x1013	https://cdnb.artstation.com/p/marketplace/presentation_assets/003/701/819/large/file.jpg?1715595869
+11.jpg	1800x1013	https://cdnb.artstation.com/p/marketplace/presentation_assets/003/701/823/large/file.jpg?1715595879
+12.jpg	1200x1200	https://cdn.media.amplience.net/i/scheelspoc/08487132450
+13.jpg	500x500	https://www.interstateguns.com/media/catalog/product/cache/00c1379a6199e7be75a9d1ef8922e028/s/o/socom762-rc2-bk_1.jpg
+14.jpg	600x500	https://cdna.artstation.com/p/marketplace/presentation_assets/003/701/824/medium/file.jpg?1715595884
+15.webp	1280x1280	https://cdn11.bigcommerce.com/s-fecqh2764q/images/stencil/original/products/889/747/SOCOM762-MINI2-BK-isoL__67456.1568654831.1280.1280__53237.1616780908.jpg?c=2
+16.png	960x960	https://surefire.jp/wp-content/uploads/2023/09/01-1.png

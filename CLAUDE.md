@@ -1437,7 +1437,7 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
 ## Remodel pass (2026-12-22, not played)
 
 Release work for 4.0.0 (user, 2026-12-22: "prep for a major release"; major = 4.0.0 was my reading): see TODO "Release work
-for 4.0.0". Attachments had no photo pass: only the SCAR, UMP and Vector stocks changed with their guns.
+for 4.0.0". Attachments had their own pass (below).
 
 User: audit all guns against photos, 80 % like the photo is enough, model again what fails. Table of all 93, with the photo
 used: `docs/model_audit.md`. 48 were modelled again with a new tool, `scripts/remodel/`; the other 45 stay (nine with a gap closed).
@@ -1465,6 +1465,23 @@ used: `docs/model_audit.md`. 48 were modelled again with a new tool, `scripts/re
   mesh (`raw=True`: normals, UVs and texture stay), so the "no old build script" rule now holds for them too. Real
   spaces left alone: behind the Skorpion's magazine, the 9A-91's and VSK-94's catch.
 - `build_all.py` builds every gun that shares a mesh file with a named one: naming only BIZON put the old BIZON207 and VITYAZ back.
+
+### Attachments, the remodel (2026-12-22, not played)
+
+`scripts/remodel/parts.py` (framework) runs `attach_muzzle.py` (every suppressor, muzzle device, mount and choke) and
+`attach_other.py` (rails, the 9A-91's side mount, hard pads, butt pads, APS / RSh-12 stocks):
+`blender -b --factory-startup -P scripts/remodel/parts.py -- [--out MEDIA_DIR] [REGEX of nodes]` (the `--` is needed; all
+muzzle parts take ~3.5 min). These replace the shapes in build_muzzle_devices.py, build_mk9.py, build_rails.py and the
+Post-93 can builders: don't run those again.
+- **A run starts each FBX file from commit `BASE`** (core.BASE, e4ee8dd7), so a REGEX that takes only some of a file's
+  parts puts the file's other parts back to the old models. Partial runs are for looking; end with the full file.
+- Each part keeps the old one's box (`BOX` lines name those that leave it), so attachment points and stats stay.
+- The TB / TC / TF / TS line starts 1.2 mm behind the muzzle point: flush with it a hairline showed on the M3.
+- Pads and stocks keep their shape and get a new texture (`repaint=True`); `like=` nodes take the texture layout of
+  their donor. Hard pads (AUG, HK, P90, UP1) use `HARDPADS.png`, leather ones keep `CHEEKPADS.png`.
+- `fit_audit.py`'s gap is the distance to the nearest **vertex**: parts on the new rails read 0.1-0.5 because the teeth
+  have fewer vertices, not because they float (their height is the old one's).
+- Look at them with `scripts/audit/render_parts.py -- ABS_OUT_DIR [REGEX]` and `py scripts/audit/sheet.py`.
 
 ## Build 42.23 manual chambering vs Gunworks (parked, 2026-12-11; user: leave the Gunworks problems alone for now)
 

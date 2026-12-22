@@ -109,7 +109,7 @@ def main():
         mesh, tex = next((f for k, f in (("NYLON", ("NylonRests", "NYLONREST")),
                                                ("UNIVERSAL", ("UniversalPads", "UNIVERSALPAD")), ("HOLDER", ("RoundHolders", "ROUNDHOLDERS")),
                                                ("BUTTPAD", ("ButtPads", "BUTTPADS")))
-                          if k in info["pad_node"]), ("CheekPads", "CHEEKPADS"))
+                          if k in info["pad_node"]), ("CheekPads", "CHEEKPADS" if "_LEATHER_" in info["pad_node"] else "HARDPADS"))
         pad = load(os.path.join(MEDIA, f"models_X/weapons/parts/GunsOfTien_{mesh}.fbx"),
                    os.path.join(MEDIA, f"textures/weapons/GunsOfTien/{tex}.png"),
                    keep={info["pad_node"]})

@@ -1,0 +1,17 @@
+# bing: two port muzzle brake 5/8x24 black nitride
+01.jpg	2560x2500	https://txarms.com/wp-content/uploads/2026/04/Photo-Apr-10-2026-2-26-41-PM-scaled.jpg
+02.jpg	1500x1500	https://i.ebayimg.com/images/g/NR4AAOSwZ9FlDoi~/s-l1600.jpg
+03.jpg	1000x1000	https://tigerrockinc.com/image/cache/0-TIGERROCK/MBR10HX/2-1000x1000.jpg
+04.png	1000x1000	https://d3ue8e8tc2my2n.cloudfront.net/product_images/480/thumb/xl_1746654120.png
+05.jpg	913x1500	https://sentryammo.com/cdn/shop/files/184328.jpg?v=1776729941&width=1200
+06.jpg	1200x600	https://davidsondefense.com/assets/images/MD-5824-42130.jpg
+07.jpg	853x1280	https://cdn11.bigcommerce.com/s-k5jq3j85wp/images/stencil/1280x1280/products/4283/37913/LPM-2010_1_HR__86533.1731116117.jpg?c=2
+08.jpg	590x590	https://cdn11.bigcommerce.com/s-50c7cl/images/stencil/590x590/products/7170/32029/Hellfire-Brake-Black-02-scaled__61774.1699917687.jpg?c=2
+09.jpg	1000x1000	https://tigerrockinc.com/image/cache/0-TIGERROCK/MBR10HX/3-1000x1000.jpg
+10.jpg	650x650	https://www.tesro.ca/media/catalog/product/cache/1/image/650x/040ec09b1e35df139433887a97daa66f/5/p/5p-06_1.jpg
+11.jpg	791x1024	https://txarms.com/wp-content/uploads/2026/04/Photo-Apr-10-2026-2-26-18-PM-791x1024.jpg
+12.jpg	1500x1500	https://i.ebayimg.com/images/g/MuMAAOSwgD9j-7Ps/s-l1600.jpg
+13.jpg	1600x1600	https://i.ebayimg.com/images/g/mn4AAOSwEB5klf60/s-l1600.jpg
+14.jpg	1280x1280	https://cdn11.bigcommerce.com/s-oc22puts7/images/stencil/1280x1280/products/54326/509358/RRMDT103516-BLK_1__91979.1758790478.jpg?c=2
+15.jpg	510x510	https://cdn11.bigcommerce.com/s-50c7cl/images/stencil/1920w/products/7170/32030/Hellfire-Brake-Black-06-510x510__01135.1699917716.jpg?c=2
+16.jpg	1082x1182	https://cdn11.bigcommerce.com/s-yigphekoqi/images/stencil/1280x1280/products/1400/7115/mcs-58x24-muzzle-brake-short-black-steel-.308__48165.1718308407.jpg?c=2

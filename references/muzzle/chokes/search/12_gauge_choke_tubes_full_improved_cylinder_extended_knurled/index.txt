@@ -1,0 +1,17 @@
+# bing: 12 gauge choke tubes full improved cylinder extended knurled
+01.jpg	1000x1000	https://cdn.cheaperthandirt.com/media/catalog/product/cache/17/image/1000x/9df78eab33525d08d6e5fb8d27136e95/4/3/43838.jpg
+02.jpg	1000x784	https://krieghoff.com/wp-content/uploads/K-Chokes_12_Extended_002_C.jpg
+03.jpg	1200x1200	https://cdn11.bigcommerce.com/s-tz6xv0ocgq/images/stencil/1280x1280/products/71260/87611/CCT-12FMIC__17230.1727711573.jpg?c=1
+04.jpg	1280x1280	https://cdn11.bigcommerce.com/s-tz6xv0ocgq/images/stencil/1280w/products/74887/99957/KIK12HFCTEFMain__56838.1755543450.jpg?c=1
+05.webp	600x452	https://images.coreware.com/images/products/148426-14253730.jpg
+06.png	700x700	https://dam.beretta.com/content/dam/beretta-usa/dam-project/web-assets/onedb-specific-assets/pro-shop/PR0178_3.png/_jcr_content/renditions/Web-700.png
+07.jpg	1000x1000	https://www.bullseyenorth.com/prodimages/16382-DEFAULT-l.jpg
+08.png	700x700	https://dam.beretta.com/content/dam/beretta-usa/dam-project/web-assets/onedb-specific-assets/pro-shop/PR0178_1.png/_jcr_content/renditions/Web-700.png
+09.jpg	1600x1600	https://i.ebayimg.com/images/g/DzIAAeSwKsNpc7ir/s-l1600.jpg
+10.jpg	600x600	https://www.choketube.com/wp-content/uploads/imported/CARLSONS-Choke-Tubes-12-Gauge-for-Browning-Invector-Plus-Improved-Cylinder-0730-Diameter-Stainless-Steel-Sport-B000JMO19A.jpg
+11.png	700x700	https://dam.beretta.com/content/dam/beretta-usa/dam-project/web-assets/onedb-specific-assets/pro-shop/PR0178_4.png/_jcr_content/renditions/Web-700.png
+12.jpg	1320x1320	https://academy.scene7.com/is/image/academy/20503272?$pdp-mobile-gallery-ng$
+13.jpg	500x500	https://www.choketube.com/wp-content/uploads/imported/CARLSONS-Choke-Tubes-12-Gauge-for-Tru-Choke-Improved-Cylinder-0720-Diameter-Stainless-Steel-Small-Diameter-F-B01N7BKGMY.jpg
+14.jpg	1320x1320	https://academy.scene7.com/is/image/academy/20503276?$pdp-mobile-gallery-ng$
+15.png	700x700	https://dam.beretta.com/content/dam/beretta-usa/dam-project/web-assets/onedb-specific-assets/pro-shop/PR0178_7.png/_jcr_content/renditions/Web-700.png
+16.jpg	1200x1600	https://i.ebayimg.com/images/g/uCAAAeSwdqlqcUZ-/s-l1600.jpg

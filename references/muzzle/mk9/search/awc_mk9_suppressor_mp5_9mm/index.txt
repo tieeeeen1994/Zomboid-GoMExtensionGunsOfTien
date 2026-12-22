@@ -1,0 +1,17 @@
+# bing: AWC Mk9 suppressor MP5 9mm
+01.jpg	1800x349	https://dygtyjqp7pi0m.cloudfront.net/i/78329/60001036_1.jpg?v=8DEBBF99ABE4240
+02.jpg	2400x1350	https://cdn.rockislandauction.com/dev_cdn/2026/513.jpg?cachebust=2019-09-30T14:46:22.000Z
+03.jpg	650x476	http://www.autoweapons.com/photos14/aug/12899stenz.jpg
+04.jpg	1800x348	https://dygtyjqp7pi0m.cloudfront.net/i/78329/60001036_2.jpg?v=8DEBBF99ABE4240
+05.jpg	600x585	https://www.autoweapons.com/photos16/nov/6548stenp.jpg
+06.jpg	750x515	https://autoweapons.com/photos23/mar/580smith76n.jpg
+07.jpg	3600x932	https://auctions.morphyauctions.com/ItemImages/000531/22080340_1_lg.jpeg
+08.jpg	2317x600	https://auctions.morphyauctions.com/ItemImages/000531/22080340_1_med.jpeg
+09.jpg	1024x768	http://www.uzitalk.com/reference/shoots/uzitalk2007/guns/mp5-2.jpg
+10.jpg	650x347	http://www.autoweapons.com/photos15/nov/13217stend.jpg
+11.jpg	600x600	https://dygtyjqp7pi0m.cloudfront.net/i/78329/60001036_1m.jpg?v=8DEAFE497826AA0
+12.jpg	600x465	http://www.autoweapons.com/photos16/nov/4748stenn.jpg
+13.jpg	600x523	http://www.autoweapons.com/photos16/nov/4748stenz.jpg
+14.jpg	650x444	https://www.autoweapons.com/photos17/jan/1667mk760n.jpg
+15.jpg	650x308	http://www.autoweapons.com/photos17/jan/mk760suppa.jpg
+16.jpg	750x808	https://autoweapons.com/photos23/mar/3133steno.jpg

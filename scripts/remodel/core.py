@@ -536,6 +536,11 @@ class Gun:
                 assert move and len(hit) == len(move), (name, len(hit), len(move))
             self.write(dict.fromkeys(self.nodes), media)
             return
+        data = self.collect()
+        self.write(self.unwrapped(self.paint(data, media)), media)
+
+    def collect(self):
+        """Every node's shells as one triangulated mesh, and what paint.py needs of it."""
         data = {}
         for name, n in self.nodes.items():
             if name in self.joins:
@@ -565,7 +570,9 @@ class Gun:
             data[name] = dict(V=np.array([v.co[:] for v in bm.verts]), F=np.array([[v.index for v in f.verts] for f in bm.faces]),
                               S=np.array([f[lay] for f in bm.faces]), UV=np.array([[l[uvl].uv[:] for l in f.loops] for f in bm.faces]),
                               mats=[s.mat for s in n.shells], rgbs=[s.rgb for s in n.shells], old=n.oldtex)
-        uvs = self.paint(data, media)
+        return data
+
+    def unwrapped(self, uvs):
         meshes = {}
         for name, n in self.nodes.items():
             if name in self.joins:
@@ -586,8 +593,8 @@ class Gun:
                 meshes[q].to_mesh(me)
                 bm.from_mesh(me)
             meshes[name] = bm
-        self.write(meshes, media)
         print("  %s: %s" % (self.name, ", ".join("%s %d" % (n, len(b.faces)) for n, b in meshes.items() if self.nodes[n].file)))
+        return meshes
 
     def paint(self, data, media):
         out = rel("/textures/", self.texname, ".png") if not self.kw.get("tex") else None
@@ -596,12 +603,16 @@ class Gun:
         out = os.path.join(media or REPO, out)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         job = os.path.join(TMP, self.name + ".pkl")
-        pickle.dump(dict(nodes=data, decals=self.decals, mats=self.mats, size=self.kw.get("size", (512, 512)), out=out), open(job, "wb"))
+        pickle.dump(dict(nodes=data, decals=self.decals, mats=self.mats, round=self.kw.get("round"), size=self.kw.get("size", (512, 512)), out=out), open(job, "wb"))
         env = {k_: v for k_, v in os.environ.items() if not k_.startswith("PYTHON")}
         subprocess.run(["py", "-I", os.path.join(HERE, "paint.py"), job], check=True, env=env)
         for t in self.kw.get("also", ()):                            # guns on the same mesh with a texture name of their own
             shutil.copy(out, os.path.join(os.path.dirname(out), t.split("/")[-1] + ".png"))
         return pickle.load(open(job + ".uv", "rb"))
+
+    def normals(self, me, name, G):
+        """parts.py sets the normals of turned parts itself."""
+        return False
 
     def write(self, meshes, media):
         files = {}
@@ -633,6 +644,8 @@ class Gun:
                     b2.free()
                     me.shade_smooth()
                     me.set_sharp_from_angle(angle=math.radians(38))
+                    if self.normals(me, nm, G):
+                        me["own_normals"] = True
                     keep[nm] = me
                 me = keep.get(nm) or o.data
                 obs.append((nm, me))
@@ -652,7 +665,7 @@ class Gun:
                 assert c.name == nm, nm
                 c.data.name = nm
                 bpy.context.scene.collection.objects.link(c)
-                if nm in keep:
+                if nm in keep and not me.get("own_normals"):
                     bpy.context.view_layer.objects.active = c
                     m = c.modifiers.new("w", "WEIGHTED_NORMAL")
                     m.keep_sharp, m.weight = True, 100

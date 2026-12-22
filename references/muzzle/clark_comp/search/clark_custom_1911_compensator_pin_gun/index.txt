@@ -1,0 +1,17 @@
+# bing: Clark Custom 1911 compensator pin gun
+01.png	1024x1024	https://clarkcustomguns.com/wp-content/uploads/2018/02/CLK-165-460-1.png
+02.jpg	640x303	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2022/03/26/13870320_01_colt_clark_custom_pin_master_1_640.jpg
+03.jpg	640x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/06/06/6921499_02_clark_custom_colt_xse_1911_w_n_640.jpg
+04.jpg	3264x2448	https://clarkcustomguns.com/wp-content/uploads/2018/02/IMG_0103.jpg
+05.png	1024x1024	https://clarkcustomguns.com/wp-content/uploads/2019/09/CLK-161.png
+06.jpg	736x473	https://clarkcustomguns.com/wp-content/uploads/2017/12/12508754_936913286363870_6714888956481936699_n.jpg
+07.jpg	960x960	https://clarkcustomguns.com/wp-content/uploads/2017/12/12643022_949071705148028_8435969930289382628_n.jpg
+08.png	1024x1024	https://clarkcustomguns.com/wp-content/uploads/2018/02/CLK-164_Main.png
+09.png	1024x1024	https://clarkcustomguns.com/wp-content/uploads/2018/09/CCGPremiumBullseye1.png
+10.jpg	2560x1589	https://clarkcustomguns.com/wp-content/uploads/2023/02/5-scaled.jpg
+11.png	1024x1024	https://clarkcustomguns.com/wp-content/uploads/2018/02/HERR-HB1.png
+12.jpg	1280x866	https://collectorsfirearms.com/wp-content/uploads/2024/09/244156.jpg
+13.jpg	5370x1308	https://collectorsfirearms.com/wp-content/uploads/2024/09/909410.jpg
+14.jpg	1280x487	https://collectorsfirearms.com/wp-content/uploads/2024/09/244159.jpg
+15.jpg	3840x2748	https://boisegunclub.com/_next/image?url=https:%2F%2Fcollectorsfirearms.com%2Fwp-content%2Fuploads%2F2024%2F09%2F909408.jpg&w=3840&q=75
+16.jpg	1280x351	https://collectorsfirearms.com/wp-content/uploads/2024/09/244154.jpg

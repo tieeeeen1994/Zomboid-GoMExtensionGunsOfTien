@@ -44,7 +44,7 @@ def icon(node, camera, upside=False):
     light = json.load(open(A.CAMERAS_JSON))["mount"]["light"]
     if any(node.startswith(p) for p in FILES):          # cloth and brass: the mount's light, meant for steel, is blue
         light = dict(light, coef=[[1.35, 0.3] if "UNIVERSAL" in node or "BUTT" in node else [0.95, 0.19]] * 3)     # all black: lit up
-    fbx, tex = next((f for p, f in FILES.items() if node.startswith(p)), (os.path.basename(FBX), "CHEEKPADS.png"))
+    fbx, tex = next((f for p, f in FILES.items() if node.startswith(p)), (os.path.basename(FBX), "CHEEKPADS.png" if "_LEATHER_" in node else "HARDPADS.png"))
     tris = A.load_game(os.path.join(os.path.dirname(FBX), fbx), node)
     if upside:                               # 180 degrees about the bore (y): x and z flip
         tris = [([(-x, y, -z) for x, y, z in ps], uvs) for ps, uvs in tris]

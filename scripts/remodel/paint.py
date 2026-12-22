@@ -205,7 +205,9 @@ def main():
         for vi, v, sel, scale, key, (u0, v0, wmm, hmm) in n["sheets"]:
             rx, ry, rw, rh = place[key]
             px = s * SS * scale
-            w, h = rw * SS, rh * SS
+            pad = int(4 * px) if job.get("round") else 0              # round parts: shaded over the neighbouring views' faces too
+            u0, v0 = u0 - pad / px, v0 - pad / px
+            w, h = rw * SS + 2 * pad, rh * SS + 2 * pad
             U, Vv, Dd = project(T, v)
             P = np.stack([(U - u0) * px, (Vv - v0) * px, Dd], -1)
             D, I, A = raster(P[sel], n["UV"][sel], w, h)
@@ -249,6 +251,8 @@ def main():
                     f = ImageFont.truetype("arialbd.ttf", max(4, int(d["h"] * px * 1.38)))
                     x0, y0, x1, y1 = dr.textbbox((0, 0), d["text"], font=f)
                     dr.text((pts[0][0] - (x0 + x1) / 2, pts[0][1] - (y0 + y1) / 2), d["text"], font=f, fill=255)
+                    if d.get("flip"):                                # on a part the gun draws upside down
+                        im = im.rotate(180, center=pts[0])
                 k = np.asarray(im, np.float32) / 255 * m
                 if d.get("on"):
                     ok = np.isin(sh, [i for i, q in enumerate(n["mats"]) if q in d["on"]])
@@ -282,6 +286,12 @@ def main():
                 elif d.get("stipple"):
                     k = k * np.clip(noise((h, w), d["stipple"] * px, rng) * 3 + .5, 0, 1)
                 bump += amp * k
+            mcol = m
+            if pad:
+                N = n["N"] @ np.array({"L": (1, 0, 0), "R": (-1, 0, 0), "T": (0, 0, 1), "B": (0, 0, -1), "F": (0, 1, 0), "K": (0, -1, 0)}[v])
+                D2, _, _ = raster(P[N > .02], n["UV"][N > .02], w, h)
+                m = m | (D2 > -1e8)
+                D = np.where(D2 > -1e8, D2, D)
             # shading: contact shadow and edge light from the height map, relief from the details
             far = blur(np.where(m, D, 0), m, 3.2 * px)
             near = blur(np.where(m, D, 0), m, .9 * px)
@@ -300,18 +310,22 @@ def main():
             sink = np.clip(-sm / 1.0, 0, 1) * .52
             lift = np.clip(sm, 0, 1) * .14
             col *= np.clip(1 - ao - sink + edge + lift + relief * 1.05, .16, 2.3)[..., None]
+            m = mcol
             cy, cx = ry * SS, rx * SS
-            canvas[cy:cy + h, cx:cx + w][m] = col[m]
-            cover[cy:cy + h, cx:cx + w] |= m
+            cr = (slice(pad, h - pad), slice(pad, w - pad))
+            canvas[cy:cy + rh * SS, cx:cx + rw * SS][m[cr]] = col[cr][m[cr]]
+            cover[cy:cy + rh * SS, cx:cx + rw * SS] |= m[cr]
             # corners: this rectangle, or the material's swatch when other shells hide most of the face
-            uv[sel, :, 0] = rx + P[sel, :, 0] / SS
-            uv[sel, :, 1] = ry + P[sel, :, 1] / SS
+            uv[sel, :, 0] = rx + (P[sel, :, 0] - pad) / SS
+            uv[sel, :, 1] = ry + (P[sel, :, 1] - pad) / SS
             seen = np.bincount(I[m], minlength=len(sel)) if m.any() else np.zeros(len(sel))
             want = n["area"][sel] * np.abs(n["N"][sel][:, [0, 0, 2, 2, 1, 1][vi]]) * px * px
             hid = np.nonzero((seen < .35 * want) & (want > 3))[0]
             for i in hid:                                             # hidden: what covers it, is it another material?
                 p = P[sel[i], :, :2].mean(0).astype(int)
                 if not (0 <= p[1] < h and 0 <= p[0] < w) or sh[p[1], p[0]] < 0:
+                    continue
+                if pad and D[p[1], p[0]] - P[sel[i], :, 2].mean() < 1.5 * px:   # flush under it: what shows is its own
                     continue
                 a, b = n["mats"][sh[p[1], p[0]]], n["mats"][S[sel[i]]]
                 ca, cb = n["rgbs"][sh[p[1], p[0]]], n["rgbs"][S[sel[i]]]
