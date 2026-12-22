@@ -1,8 +1,0 @@
-3.37.2
-
-- Colt 635: reloading it empty ends with a slap on the bolt catch instead of a pull on the charging handle, as on Guns of Marz's XM177; on a server its bolt now shows open after the last round, as the real gun's.
-- Gun tooltips: the row for a pistol's laser or light no longer shows a raw text key.
-
-Post-93:
-- F2000 and F2000 Tactical: a fitted bayonet sits ahead of the handguard, as on the real rifle; its grip ran into the handguard.
-- SV-98 and SV-99: a bolt stroke that is interrupted leaves the bolt where it was, as on Guns of Marz's bolt-action rifles; it snapped shut by itself.
