@@ -1,0 +1,25 @@
+# bing: hk mp7a2 side view
+01.jpg	1024x723	https://hk-usa.com/wp-content/uploads/2025/07/MP7A2-RIGHT-1024x723.jpg
+02.jpg	1920x1080	https://media.sketchfab.com/models/9a22ac7636c846d29f792919753a2509/thumbnails/180cac75af844194960ea2286d3345c4/1f8f46c97cf34014b27af881b943e3d1.jpeg
+03.jpg	3840x2160	https://img-new.cgtrader.com/items/4130896/110c83955a/tactical-modular-tactical-smg-hk-mp7a2-3d-model-110c83955a.jpg
+04.jpg	3840x2160	https://img-new.cgtrader.com/items/4164007/bb17b08b2b/modular-smg-hk-mp7a2-3d-model-bb17b08b2b.jpg
+05.jpg	3840x2160	https://img-new.cgtrader.com/items/4164007/2ee3da9c2e/modular-smg-hk-mp7a2-3d-model-2ee3da9c2e.jpg
+06.jpg	3840x2160	https://img-new.cgtrader.com/items/4164007/9612ea8069/modular-smg-hk-mp7a2-3d-model-9612ea8069.jpg
+07.jpg	3840x2160	https://img-new.cgtrader.com/items/5439050/b77ab63923/hk-mp7-a2-3d-model-b77ab63923.jpg
+08.jpg	3840x2160	https://img-new.cgtrader.com/items/4164007/9be89931da/modular-smg-hk-mp7a2-3d-model-9be89931da.jpg
+09.jpg	3840x2160	https://img1.cgtrader.com/items/4164007/5fd2dddfdc/modular-smg-hk-mp7a2-3d-model-5fd2dddfdc.jpg
+10.jpg	3840x2160	https://img-new.cgtrader.com/items/4164007/a322f9fb8d/modular-smg-hk-mp7a2-3d-model-a322f9fb8d.jpg
+11.jpg	1920x1080	https://media.sketchfab.com/models/26d44c0ec67b4ba29cde145b1a6be6a9/thumbnails/32fa0034290545019b1fb066be95d815/cc8963b896264877850f3e6bb66d2585.jpeg
+12.jpg	3840x2160	https://img2.cgtrader.com/items/4164007/79cf91543c/modular-smg-hk-mp7a2-3d-model-79cf91543c.jpg
+13.jpg	3840x2160	https://img1.cgtrader.com/items/4164007/94b3a64c20/modular-smg-hk-mp7a2-3d-model-94b3a64c20.jpg
+14.jpg	3840x2160	https://img-new.cgtrader.com/items/4164007/c1adb4afe2/modular-smg-hk-mp7a2-3d-model-c1adb4afe2.jpg
+15.jpg	1920x1080	https://media.sketchfab.com/models/7d4037e5cb564058b91535fb1b40b0c3/thumbnails/34f09e80182d4f17b6fe8f4ec8953eee/4af7451100294d4189dc2aac9677bff5.jpeg
+16.jpg	2640x2160	https://img1.cgtrader.com/items/4164007/cb5c059a49/modular-smg-hk-mp7a2-3d-model-cb5c059a49.jpg
+17.jpg	3840x2160	https://img-new.cgtrader.com/items/4130896/5499b96d84/tactical-modular-tactical-smg-hk-mp7a2-3d-model-5499b96d84.jpg
+18.jpg	3840x2160	https://img-new.cgtrader.com/items/5439050/54155475db/hk-mp7-a2-3d-model-54155475db.jpg
+19.jpg	3840x2160	https://img-new.cgtrader.com/items/4130896/6e933a2539/tactical-modular-tactical-smg-hk-mp7a2-3d-model-6e933a2539.jpg
+20.jpg	3840x2160	https://img-new.cgtrader.com/items/4130896/f0dda2bab8/tactical-modular-tactical-smg-hk-mp7a2-3d-model-f0dda2bab8.jpg
+21.jpg	3840x2160	https://img-new.cgtrader.com/items/5439050/da214fb7cd/hk-mp7-a2-3d-model-da214fb7cd.jpg
+22.jpg	3840x2160	https://img-new.cgtrader.com/items/4164007/f9956fdb9f/modular-smg-hk-mp7a2-3d-model-f9956fdb9f.jpg
+23.jpg	3840x2160	https://img-new.cgtrader.com/items/4130896/047964bf49/tactical-modular-tactical-smg-hk-mp7a2-3d-model-047964bf49.jpg
+24.jpg	1920x1080	https://img2.cgtrader.com/items/4164007/6e079ecf3c/modular-smg-hk-mp7a2-3d-model-6e079ecf3c.jpg

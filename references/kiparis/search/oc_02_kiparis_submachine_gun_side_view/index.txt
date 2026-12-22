@@ -1,0 +1,25 @@
+# bing: oc-02 kiparis submachine gun side view
+01.webp	768x316	https://sp-ao.shortpixel.ai/client/to_webp,q_lossy,ret_img/https://dockeryarmory.com/wp-content/uploads/2019/10/OTs-02-KIPARIS-02-768x316.jpg
+02.jpg	861x416	https://gunrf.ru/wp-content/uploads/img/pp/kiparis.jpg
+03.jpg	1920x1080	https://p.turbosquid.com/ts-thumb/3x/mMF1WJ/Ou/preview/jpg/1733170525/1920x1080/turn_fit_q99/0691a2f128cbd8c01bf56ef489828c0c569e78f1/preview-1.jpg
+04.jpg	1920x1080	https://cdnb.artstation.com/p/assets/images/images/049/931/339/large/robert-verkhovod-screenshot09.jpg?1653654609
+05.jpg	1024x682	https://i.pinimg.com/originals/ea/bf/4a/eabf4a5f319affeeba6771e19222adae.jpg
+06.webp	2560x1600	https://staticdelivery.nexusmods.com/images/1151/431125-1475363240.jpg
+07.jpg	1280x800	https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0a8f7ae5-a035-4ce2-a3d0-9446830d8166/dfg48k9-5d68eb1e-4911-4301-9cc1-aa1e4ee94c13.png/v1/fill/w_1280,h_800,q_80,strp/ots_02_kiparis_russian_submachine_gun_by_alexander517_dfg48k9-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9ODAwIiwicGF0aCI6IlwvZlwvMGE4ZjdhZTUtYTAzNS00Y2UyLWEzZDAtOTQ0NjgzMGQ4MTY2XC9kZmc0OGs5LTVkNjhlYjFlLTQ5MTEtNDMwMS05Y2MxLWFhMWU0ZWU5NGMxMy5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.FOm3SaiHvB_NH7qSBrKQphK49ijaH7QIdk3Eug9q8bI
+08.jpg	1920x1080	https://p.turbosquid.com/ts-thumb/3x/mMF1WJ/kj/previewwire0004/jpg/1733169194/1920x1080/fit_q87/46b191f83f662aff9ed059e73ac741fe9037f914/previewwire0004.jpg
+09.jpg	557x305	https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/64b14b74-882f-42f1-8c09-a9c1a7030875/d99jyyu-f49e2667-96fa-4c5e-8408-2a5b67663d84.png/v1/fill/w_557,h_305,q_80,strp/ots_02_kiparis___rigged_by_progammernetwork_d99jyyu-fullview.jpg
+10.jpg	1920x1080	https://www.imfdb.org/images/c/cb/Survarium_final_OTs-02_Kiparis_menu.jpg
+11.jpg	1280x720	https://i.pinimg.com/originals/72/9e/9b/729e9b703f606fc119fc9ab1a06e7c1a.jpg
+12.jpg	500x375	http://www.nazarian.no/images/wep/497_kiparis.jpg
+13.webp	1315x740	https://ugcmods.bethesda.net/image/eyJidWNrZXQiOiJ1Z2Ntb2RzLmJldGhlc2RhLm5ldCIsImtleSI6InB1YmxpYy9jb250ZW50L0ZBTExPVVQ0LzcwNTk2NS9DTEFTU0lGSUNBVElPTl9DT1ZFUl9JTUFHRS9xNTVEZkY2MUhIQU1UcGpWcXp0UFdBPT0vMTczODY3MTY0NzA3OC5wbmciLCJlZGl0cyI6eyJyZXNpemUiOnt9fSwib3V0cHV0Rm9ybWF0Ijoid2VicCJ9
+14.jpg	1280x720	https://i.ytimg.com/vi/KmlS5WNLL2s/maxresdefault.jpg
+15.jpg	1024x683	https://photos.smugmug.com/Firearms/Sub-machine-Guns/OTs-02-Kiparis/Walkaround/i-gQ2Bh2z/0/2983a9ba/XL/SPb-Artillery-0796-XL.jpg
+16.png	670x532	https://i.pinimg.com/originals/ea/8b/8d/ea8b8def037472ea53a9ee51c6e03fb6.png
+17.jpg	1919x1021	https://media.moddb.com/images/downloads/1/227/226491/DSC02010.jpg
+18.jpg	1280x720	https://i.ytimg.com/vi/NqiXULExpxs/maxresdefault.jpg
+19.jpg	1280x720	https://i.ytimg.com/vi/qtzX4JW8EFg/maxresdefault.jpg
+20.jpg	1280x720	https://i.ytimg.com/vi/4_kTvlPwcCM/maxresdefault.jpg
+21.jpg	1280x853	https://i.pinimg.com/originals/9d/a3/55/9da355b973a48a61c6d1b1679e32ef02.jpg
+22.jpg	1000x562	https://as1.ftcdn.net/jpg/13/02/41/20/1000_F_1302412068_VqProwgvQ2kvWrseMkUakPmBwWq4BYbv.jpg
+23.png	920x490	https://w7.pngwing.com/pngs/950/576/png-transparent-ots-02-kiparis-survarium-firearm-submachine-gun-pp-91-kedr-others-miscellaneous-logo-vehicle.png
+24.jpg	1280x720	https://i.ytimg.com/vi/Ur-NEfETKsA/maxresdefault.jpg

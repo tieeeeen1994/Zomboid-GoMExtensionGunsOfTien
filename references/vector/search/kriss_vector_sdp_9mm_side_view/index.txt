@@ -1,0 +1,7 @@
+# bing: kriss vector sdp 9mm side view
+01.webp	1500x1199	https://images.coreware.com/images/products/1152887-14351596.jpg
+02.jpg	1280x1280	https://cdn11.bigcommerce.com/s-1kqh9qmybo/images/stencil/1280x1280/products/126535/244755/kriss-kv903pbl00__81842.1735577507.jpg?c=2
+03.jpg	600x600	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2016/11/09/6092831_01_kriss_vector_sdp_9mm_fde_new_9_640.jpg
+04.jpg	2048x1442	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2025/09/22/15594033_01_kriss_vector_sdp_9mm_820176_1024.jpg
+05.jpg	2160x1440	https://cash-for-arms-pictures.s3.amazonaws.com/recwqavsILbFxDdAe/1.jpg
+06.jpg	2048x1536	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2025/12/10/15695074_02_kriss_vector_sdp_gen_2_9mm_pcc_1024.jpg

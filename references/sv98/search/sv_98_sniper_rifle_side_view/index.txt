@@ -1,0 +1,25 @@
+# bing: sv-98 sniper rifle side view
+01.jpg	1920x1080	https://media.sketchfab.com/models/9167543c8cee476a9c027dd9e6f5aee4/thumbnails/83dc77ff67124f67b3e352a702aa49b5/79d0a000ec6e47ccb830ef83eadde98f.jpeg
+02.jpg	1920x1080	https://media.sketchfab.com/models/13bd2168f86a45fa82ab769e57a08b94/thumbnails/e96ebf32cc624ab793036da80e9b79db/54b2c861bd3f4fd0b17f47369d863011.jpeg
+03.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/jg/SwEqIh/hMX193JX/3/jpg/1373387181/1920x1080/fit_q87/8e822c6c51b7d8b68ea27f2d6b37d6c5117d2c33/3.jpg
+04.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/jg/SwEqIh/qEkGx8Y6/6/jpg/1373387181/1920x1080/fit_q87/9d7e0322157af9f707362cd785aedc5d8bc45936/6.jpg
+05.png	1897x1110	https://fbi.cults3d.com/uploaders/23928993/illustration-file/26ff726f-366c-430c-80a7-2a07ee11fb00/Soviet-SV-98-sniper-rifle-3D-model-material-7.png
+06.png	1704x1123	https://fbi.cults3d.com/uploaders/23928993/illustration-file/61376c51-9aeb-44ba-83bd-1fa676a3f167/Soviet-SV-98-sniper-rifle-3D-model-material-4.png
+07.jpg	1920x1080	https://media.sketchfab.com/models/0d9ffc647973441d871994f1cb04aad7/thumbnails/bf228567f07344d2bddeb875cc479063/d869183a28954bba806dc382016da67d.jpeg
+08.png	1920x1248	https://fbi.cults3d.com/uploaders/23928993/illustration-file/499e360b-c5f6-4297-9b5b-550f47244fd8/Soviet-SV-98-sniper-rifle-3D-model-material-6.png
+09.webp	910x512	https://download-warehouse.sketchup.com/warehouse/v1.0/content/public/68dc415b-a115-4746-8ecb-2549acc663ba
+10.png	2560x1440	https://us.v-cdn.net/5021068/uploads/editor/5k/puwibsxkf9pe.png
+11.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/jg/SwEqIh/jMXxzsqy/1/jpg/1373387180/1920x1080/fit_q87/ea355e704443cb7037eca76fb9c4a442c8fb91d8/1.jpg
+12.jpg	1920x1080	https://p.turbosquid.com/ts-thumb/4v/eGymSg/U9LXq5FG/screenshot007/jpg/1519847527/1920x1080/fit_q87/a85277d6ecfd8a2f2527b963ef9109136dc22700/screenshot007.jpg
+13.jpg	1920x1080	https://p.turbosquid.com/ts-thumb/4v/eGymSg/8stRPDaB/screenshot003/jpg/1519847527/1920x1080/fit_q87/ce208d5b078834fa82e485c6486cb6f8e3e26280/screenshot003.jpg
+14.jpg	600x600	https://p.turbosquid.com/ts-thumb/jg/SwEqIh/J85hge2w/2/jpg/1373387180/600x600/fit_q87/c9e0097090e019513ae2a4b8fa997bd950c96d32/2.jpg
+15.jpg	1920x1080	https://p.turbosquid.com/ts-thumb/4v/eGymSg/hUTbjDHj/screenshot000/jpg/1519847527/1920x1080/fit_q87/eca55ed11dfd16f824d334ac86e73dc0b114ff16/screenshot000.jpg
+16.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/jg/SwEqIh/Ye1kF2HP/7/jpg/1373387181/1920x1080/fit_q87/058528bcd4c19cb0598a6ee5520244173a07e619/7.jpg
+17.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/jg/SwEqIh/SnKKoEvY/10/jpg/1373387181/1920x1080/fit_q87/ab515141a180e998b4d618314312398dfe17e733/10.jpg
+18.jpg	2048x729	https://gunrf.ru/wp-content/uploads/2018/02/rg-vintovki-sv-98-eng-im-1.jpg
+19.jpg	1920x1080	https://media.sketchfab.com/models/78113391c07e447f8c60f73ba983f69d/thumbnails/f2dfb35e2f384118b623544db0d389e7/41d8f479f23e44989ceb89f7a60c7702.jpeg
+20.jpg	2048x729	https://gunrf.ru/wp-content/uploads/2018/02/rg-vintovki-sv-98-eng-im-2.jpg
+21.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/jg/SwEqIh/zpV8vfb7/5/jpg/1373387181/1920x1080/fit_q87/a14346f7c7b3acd2ca89868c56ca31846bdc3f09/5.jpg
+22.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/jg/SwEqIh/DTaM4suW/8/jpg/1373387181/1920x1080/fit_q87/d51e30a086c9a118a7617df1af27223fafc5ed3c/8.jpg
+23.jpg	640x427	https://www.armyrecognition.com/images/stories/east_europe/russia/weapons/sv-98m/SV-98M_7-62x45R_caliber_sniper_rifle_Izhmash_Kalashnikov_Group_Russia_Russian_defense_industry_640_001.jpg
+24.jpg	640x307	https://photo.weaponsystems.net/image/s-carousel/n-fa_sr_sv98_p05.jpg/--/img/ws/fa_sr_sv98_p05.jpg

@@ -1,0 +1,25 @@
+# bing: vsk-94 sniper rifle side view
+01.jpg	1920x1080	https://media.fab.com/image_previews/gallery_images/4e8b3a3e-29b0-4f08-8d85-be48f94bc88b/29e278f7-0ad2-45a5-8978-7c0e8649cd55.jpg
+02.jpg	1920x1080	https://media.sketchfab.com/models/2a38f8e36cae4952b6f04ec27b6c60da/thumbnails/546f1771e92a40569291d160aa67efb1/dead00dd33af4dc480def1a91ad52ce5.jpeg
+03.jpg	900x675	https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/15f7cced-bb00-48ca-a6cb-3e7c01565fc4/d2rzv8u-644ee17e-741a-4287-b9f8-519e52d3126a.jpg/v1/fill/w_900,h_675,q_75,strp/vss_vsk_94_sniper_rifles_2_by_garr1971_d2rzv8u-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9Njc1IiwicGF0aCI6IlwvZlwvMTVmN2NjZWQtYmIwMC00OGNhLWE2Y2ItM2U3YzAxNTY1ZmM0XC9kMnJ6djh1LTY0NGVlMTdlLTc0MWEtNDI4Ny1iOWY4LTUxOWU1MmQzMTI2YS5qcGciLCJ3aWR0aCI6Ijw9OTAwIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmltYWdlLm9wZXJhdGlvbnMiXX0.TcspPWScinaOAP3f-Aq04wu3UfsFqub4mD5BgZXkNT4
+04.jpg	2048x729	https://gunrf.ru/wp-content/uploads/2018/02/rg-spesial-vsk-94-eng-im-1.jpg
+05.png	894x488	https://cdn1.epicgames.com/ue/product/Featured/SniperRifle_featured-894x488-c68cef7f77785ce7b191eb30a075e9c6.png
+06.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/emKVRAki/19/jpg/1483116004/1920x1080/fit_q87/aae88df9d6dd6e03c1c8e01010f23e8e7d8c9d64/19.jpg
+07.jpg	1024x649	https://truemensvibe.com/assets/manager/img/article/2246/vsk-94.jpeg
+08.webp	1200x1200	https://img-new.cgtrader.com/items/769394/bf4877e960/sniper-rifle-vsk-94-3d-model-bf4877e960.webp
+09.png	500x344	https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/VSK-94-removebg-preview.png/500px-VSK-94-removebg-preview.png
+10.jpg	1280x512	https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/38e8ec44-e67f-40bf-8178-cb494ccfdb1f/dg60udf-86a8a403-b56c-49e1-ba84-57dc72c8adc2.jpg/v1/fill/w_1280,h_512,q_75,strp/vsk94_sniper_rifle_gameready_lowpoly_free_3d_model_by_valterjherson_dg60udf-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NTEyIiwicGF0aCI6IlwvZlwvMzhlOGVjNDQtZTY3Zi00MGJmLTgxNzgtY2I0OTRjY2ZkYjFmXC9kZzYwdWRmLTg2YThhNDAzLWI1NmMtNDllMS1iYTg0LTU3ZGM3MmM4YWRjMi5qcGciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.M86Uw8PiKsDHOGwyCMyNU3IjuKoF7_mmGCMAVLJpCKA
+11.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/8Q8vSFu4/3/jpg/1487584979/1920x1080/fit_q87/0ebe9bffaf101a3a717a31ddd8da0697f9f36920/3.jpg
+12.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/pH3RY6Fw/25/jpg/1483116004/1920x1080/fit_q87/70962be87dd092ab5d4f016f5126be29fe519881/25.jpg
+13.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/HZ3hhQZ8/5/jpg/1487584979/1920x1080/fit_q87/15240d98fd0d3eeabd929fb594bcd2a5df4a6060/5.jpg
+14.jpg	800x550	https://www.militaryfactory.com/smallarms/imgs/lrg/vsk-94-sniper-rifle.jpg
+15.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/qdWl9jFW/7/jpg/1487584979/1920x1080/fit_q87/f18a202d5419f03879a3cdf986d0fa957bfb7dfd/7.jpg
+16.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/Q7AnwHwH/23/jpg/1483116004/1920x1080/fit_q87/20363052af0c0966d010574ff7f7caf6ae89130f/23.jpg
+17.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/ST75ncit/4/jpg/1487584979/1920x1080/fit_q87/5b3c8b48505fbf48ecbc6eb593b6a162c99de10f/4.jpg
+18.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/JqMmouiP/6/jpg/1487584979/1920x1080/fit_q87/fbe1d6c36bcba6913dcb5c1d16f62e3a02f2758d/6.jpg
+19.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/MkubjMal/11/jpg/1487584979/1920x1080/fit_q87/cbf78072b5d3ccf99c04c5ea62b03ba09b87f5e5/11.jpg
+20.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/GHG1ANhW/2/jpg/1487584979/1920x1080/fit_q87/0f8a2189e6fd516349f38e17664f890c0529e7d3/2.jpg
+21.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/gbco9ske/10/jpg/1487584979/1920x1080/fit_q87/b956ae35b66914017afb016b4c22b5b305980b51/10.jpg
+22.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Qi/CjXw8D/Zd9KqCyf/13/jpg/1487584979/1920x1080/fit_q87/96c98d063384b2b51222a71c89985f778552471f/13.jpg
+23.webp	676x380	https://img-new.cgtrader.com/items/3083537/d71cf4190b/large/vsk-94-sniper-rifle-3d-model-d71cf4190b.webp
+24.jpg	1920x1080	https://cdn1.epicgames.com/ue/product/Screenshot/HighresScreenshot00001-1920x1080-1d5b18e2856fc6a9c3e3b1d46aab452e.jpg?resize=1&w=1920

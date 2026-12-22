@@ -1,0 +1,14 @@
+# bing: desert tech mdrx 223 side view white background
+01.jpg	1000x1000	https://images.eurooptic.com/images/products/desert-tech/desert-tech-mdrx-sa-tungsten-se-30rd-rifle.JPG?w=3840&q=75
+02.jpg	1000x1000	https://images.eurooptic.com/images/products/desert-tech/desert-tech-ua2423.JPG?w=3840&q=75
+03.jpg	1000x1000	https://images.eurooptic.com/images/products/desert-tech/desert-tech-mdr-rf-b2030-se-t.jpg?w=3840&q=75
+04.jpg	1000x1000	https://images.eurooptic.com/images/products/desert-tech/desert-tech-mdr-rf-b2010-sec-t.jpg?w=3840&q=75
+05.jpg	1000x1000	https://images.eurooptic.com/images/products/desert-tech/desert-tech-mdr-ch-sec-t.jpg
+06.jpg	1200x800	https://armelit.com.ua/image/cache/catalog/armelit/product/7679/api_snmgdk7a38-1200x800.jpg
+07.jpg	1100x650	https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/4b8b7bc0-f454-451a-bd47-636589d3f67b/dfhecef-cb494472-4a1c-4bf7-9cb4-71a80d3c7023.png/v1/fill/w_1100,h_650,q_80,strp/desert_tech_mdrx_by_niazek_dfhecef-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NjUwIiwicGF0aCI6IlwvZlwvNGI4YjdiYzAtZjQ1NC00NTFhLWJkNDctNjM2NTg5ZDNmNjdiXC9kZmhlY2VmLWNiNDk0NDcyLTRhMWMtNGJmNy05Y2I0LTcxYTgwZDNjNzAyMy5wbmciLCJ3aWR0aCI6Ijw9MTEwMCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.k-pzJy0ElerAlvyHdBv2hlA3Eg_cwJ1yx3ldoZVl4Tw
+08.jpg	1200x800	https://armelit.com.ua/image/cache/catalog/armelit/product/7679/api_7lbsmibd7o-1200x800.jpg
+09.jpg	768x512	https://p1.liveauctioneers.com/516/340346/184550231_1_x.jpg?height=512&quality=70&version=1724088749
+10.jpg	1890x1064	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2026/01/18/15741932_02_desert_tech_mdrx_se_20_inch_22_1024.jpg
+11.jpg	1000x1000	https://images.eurooptic.com/images/products/desert-tech/desert-tech-mdrx-sa-tungsten-20inch-fe-10rd-rifle.jpg?w=1200&q=75
+12.jpg	1200x800	https://armelit.com.ua/image/cache/catalog/armelit/product/7679/api_os76ah95mc-1200x800.jpg
+13.jpg	1000x1000	https://images.eurooptic.com/images/products/desert-tech/desert-tech-mdr-rf-c2010-sec-b.JPG

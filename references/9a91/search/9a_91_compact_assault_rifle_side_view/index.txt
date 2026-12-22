@@ -1,0 +1,25 @@
+# bing: 9a-91 compact assault rifle side view
+01.jpg	900x675	https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/15f7cced-bb00-48ca-a6cb-3e7c01565fc4/d2tcr05-cf369473-c12b-4696-ad0c-35055b592680.jpg/v1/fill/w_900,h_675,q_75,strp/9a_91_compact_rifle_1_by_garr1971_d2tcr05-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9Njc1IiwicGF0aCI6IlwvZlwvMTVmN2NjZWQtYmIwMC00OGNhLWE2Y2ItM2U3YzAxNTY1ZmM0XC9kMnRjcjA1LWNmMzY5NDczLWMxMmItNDY5Ni1hZDBjLTM1MDU1YjU5MjY4MC5qcGciLCJ3aWR0aCI6Ijw9OTAwIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmltYWdlLm9wZXJhdGlvbnMiXX0.PWfuRdFadZOkwR9GDkTdVL7SPkZw5l9y-XzqXJT39HA
+02.jpg	1500x1500	https://cdna.artstation.com/p/assets/images/images/066/182/918/large/ilya-nikolaev-1003-viewport.jpg?1692257575
+03.jpg	1800x1013	https://cdna.artstation.com/p/marketplace/presentation_assets/001/270/206/large/file.jpg?1633424822
+04.jpg	1920x1080	https://media.sketchfab.com/models/788797a8a6284a29a04961cb09072eda/thumbnails/dfc0c18bb8bf4598b97f19cfcec1f869/0bfcddd6efe44fcb89e0561624bc51f6.jpeg
+05.jpg	2250x1500	https://wallup.net/wp-content/uploads/2019/09/297020-9a-91-compact-assault-rifle.jpg
+06.jpg	1920x1080	https://media.sketchfab.com/models/cbda687ccf1c4b3281769e9f71d9db19/thumbnails/816d8921a5494d2aa5c96f38c059bf46/0c67cba4824540a590dc593c59eda32d.jpeg
+07.jpg	1024x640	https://static.3d-baza.com/models/350259/295d3bfe8a2f4d309f203c50.jpg
+08.jpg	1479x927	https://cdna.artstation.com/p/marketplace/presentation_assets/003/316/590/large/file.jpg?1703584685
+09.jpg	900x398	https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/41d74b5e-1dbd-41f2-8e1f-b88b98c41441/d30fnyr-91f76e1b-28c2-4b42-afbd-2aef45a95979.jpg/v1/fill/w_900,h_398,q_75,strp/9a_91_compact_assault_rifle_by_czechbiohazard_d30fnyr-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9Mzk4IiwicGF0aCI6IlwvZlwvNDFkNzRiNWUtMWRiZC00MWYyLThlMWYtYjg4Yjk4YzQxNDQxXC9kMzBmbnlyLTkxZjc2ZTFiLTI4YzItNGI0Mi1hZmJkLTJhZWY0NWE5NTk3OS5qcGciLCJ3aWR0aCI6Ijw9OTAwIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmltYWdlLm9wZXJhdGlvbnMiXX0.Wp2S9wO_gNj2jfmF2LBaAc4SV0ZLD3Oy3Q3DBF36Dnc
+10.webp	512x350	https://assets.tarkov.dev/657eb19b7ba4217c5e65b689-image.webp
+11.jpg	1024x671	https://static.3d-baza.com/models/350259/e52ac57f6b994cd59e794b6a.jpg
+12.jpg	1479x927	https://cdnb.artstation.com/p/marketplace/presentation_assets/003/316/591/large/file.jpg?1703584687
+13.jpg	1414x927	https://cdnb.artstation.com/p/marketplace/presentation_assets/003/316/613/large/file.jpg?1703584725
+14.jpg	700x394	https://slm-assets.secondlife.com/assets/30479990/lightbox/9a91hz401.jpg?1635352977
+15.jpg	1414x927	https://cdnb.artstation.com/p/marketplace/presentation_assets/003/316/599/large/file.jpg?1703584703
+16.webp	512x350	https://assets.tarkov.dev/657eb1c4aebd1b6d254bf6d5-image.webp
+17.jpg	1800x1013	https://cdna.artstation.com/p/marketplace/presentation_assets/001/270/208/large/file.jpg?1633424847
+18.jpg	1414x927	https://cdna.artstation.com/p/marketplace/presentation_assets/003/316/614/large/file.jpg?1703584727
+19.jpg	600x500	https://cdnb.artstation.com/p/marketplace/presentation_assets/003/316/613/medium/file.jpg?1703584725
+20.jpg	700x394	https://slm-assets.secondlife.com/assets/30497122/lightbox/9a91ZZZZZZZZZ771.jpg?1635609457
+21.jpg	1414x927	https://cdna.artstation.com/p/marketplace/presentation_assets/003/316/602/large/file.jpg?1703584706
+22.jpg	1920x1080	https://media.sketchfab.com/models/6153f41392cc404caa4953b66e0628ad/thumbnails/2c98942aded54f47b6b4592f506e00d1/f1b6b68e78f44609b3e989c8d664f2f2.jpeg
+23.jpg	1414x927	https://cdnb.artstation.com/p/marketplace/presentation_assets/003/316/593/large/file.jpg?1703584692
+24.jpg	1800x1013	https://cdna.artstation.com/p/marketplace/presentation_assets/003/316/616/large/file.jpg?1703584731

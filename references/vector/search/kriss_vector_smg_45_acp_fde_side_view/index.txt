@@ -1,0 +1,20 @@
+# bing: kriss vector smg 45 acp fde side view
+01.jpg	1920x1080	https://media.sketchfab.com/models/0ad9466f2286455987bc4b5ca7fb1cc6/thumbnails/5e219abab6e246249c622e093da45473/479280b0682d4b6786e65b66aa13c2b5.jpeg
+02.jpg	1920x1080	https://media.sketchfab.com/models/c2cbde9741e8405a99007321ddab3f0b/thumbnails/fdb7e0c900f1465cabb16490771605ee/66c5af1c5ecf4c129c425a27b16c9f82.jpeg
+03.jpg	1920x1080	https://img-new.cgtrader.com/items/3845166/dd7aaf5686/kriss-vector-gen-1-smg-45-acp-3d-model-obj-fbx-blend.jpg
+04.jpg	1040x1040	https://kartusarms.com/uploads/kartus/eYfxjtivI5UlEWGBNCApJ6iQ5Qu95ClJ9UZGojv3.jpg
+05.jpg	1920x1080	https://img1.cgtrader.com/items/3845166/5c96ee6703/kriss-vector-gen-1-smg-45-acp-3d-model-obj-fbx-blend.jpg
+06.jpg	1741x935	https://cdna.artstation.com/p/assets/images/images/008/732/176/large/adriano-grasso-asset.jpg?1516119975
+07.png	1448x1086	https://fbi.cults3d.com/uploaders/50237797/illustration-file/c80a39a4-3229-4c7a-a54b-492103ec4efe/KRISS_Vector_SMG_45_ACP-2.png
+08.jpg	1920x1080	https://media.sketchfab.com/models/23be5a3932eb4cd18fd14d498d602c95/thumbnails/b2be4758a04f4016a46cae5768c65c47/0bd5636a71064e8a8dbddb2d7ff750d8.jpeg
+09.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Lr/1CumPI/dDAU6VmM/kriss_vector_smg_45_acp_600_0009/jpg/1491931932/1920x1080/fit_q87/9dbbb09d4216912e50fd4629ea7bee195cf1f0ef/kriss_vector_smg_45_acp_600_0009.jpg
+10.jpg	1080x1080	https://p.turbosquid.com/ts-thumb/Lr/1CumPI/Yj6u6OqZ/kriss_vector_smg_45_acp_600_0004/jpg/1491931932/1920x1080/fit_q87/dccd688796ee9c52d14107b00379b807339b7f5c/kriss_vector_smg_45_acp_600_0004.jpg
+11.jpg	1920x1080	https://img2.cgtrader.com/items/3845166/7f6261b4ef/kriss-vector-gen-1-smg-45-acp-3d-model-obj-fbx-blend.jpg
+12.png	1920x1080	https://fbi.cults3d.com/uploaders/14777289/illustration-file/afc4df3f-9392-4951-8c3b-5df4f68aa153/1.png
+13.jpg	1920x1080	https://media.sketchfab.com/models/9846f9087793476f80c9815c6007f26f/thumbnails/5992e8e04596424cb200f3122796331e/5581fa7d7b144a1f944469828f7cfd32.jpeg
+14.jpg	1280x512	https://cdn11.bigcommerce.com/s-1kqh9qmybo/images/stencil/1280x1280/products/86010/202725/kriss-krissvectorsdp-kv45pmcfde20-1__61756.1699987906.jpg?c=2
+15.jpg	2160x1440	https://cash-for-arms-pictures.s3.amazonaws.com/rec7ZbE6XOMwpBCef/1.jpg
+16.jpg	1920x1080	https://cdna.artstation.com/p/assets/images/images/062/635/474/large/mykyta-shabayev-5-2.jpg?1683614061
+17.jpg	2160x1440	https://cash-for-arms-pictures.s3.amazonaws.com/rec7G4kRYm3uZ8U6u/1.jpg
+18.jpg	1024x768	https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/d668ae5f-91e7-41fc-b1f7-25f7c9f50cb1/d7nmhcr-3f61534e-f555-4cfc-a108-3fc062a98751.png/v1/fill/w_1024,h_768,q_80,strp/kriss_vector_smg__45_acp__2_by_kutejnikov_d7nmhcr-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzY4IiwicGF0aCI6IlwvZlwvZDY2OGFlNWYtOTFlNy00MWZjLWIxZjctMjVmN2M5ZjUwY2IxXC9kN25taGNyLTNmNjE1MzRlLWY1NTUtNGNmYy1hMTA4LTNmYzA2MmE5ODc1MS5wbmciLCJ3aWR0aCI6Ijw9MTAyNCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.dtXvVYWlDhvLokXXvg2JHnmgSi-7fTR6IxaXC-wPB_Y
+19.jpg	676x380	https://img1.cgtrader.com/items/3598272/275f16feb3/large/kriss-vector-gen-1-smg-45-acp-3d-model-obj-fbx-blend.jpg

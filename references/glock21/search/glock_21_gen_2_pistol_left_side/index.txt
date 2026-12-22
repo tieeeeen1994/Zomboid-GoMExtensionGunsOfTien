@@ -1,0 +1,13 @@
+# bing: glock 21 gen 2 pistol left side
+01.jpg	1800x1184	https://dygtyjqp7pi0m.cloudfront.net/i/71135/55832003_1.jpg?v=8DD58435E0F69C0
+02.jpg	2160x1440	https://cash-for-arms-pictures.s3.amazonaws.com/recSO09EDXSBZCSpG/3.jpg
+03.jpg	2160x1440	https://cash-for-arms-pictures.s3.amazonaws.com/recSO09EDXSBZCSpG/1.jpg
+04.jpg	1800x1358	https://dygtyjqp7pi0m.cloudfront.net/i/71135/55832004_1.jpg?v=8DD5A57E2732510
+05.jpg	1375x1080	https://ctfirearmsauction.com/wp-content/uploads/2022/10/glock-21-gen-2-45-acp-semi-auto-pistol-223_1-1.jpg
+06.jpg	1812x1080	https://ctfirearmsauction.com/wp-content/uploads/2025/04/160_4.jpg
+07.jpg	2160x1440	https://cash-for-arms-pictures.s3.amazonaws.com/rec6dEiOIqOGxdHYN/1.jpg
+08.png	768x484	https://gununiversity.com/wp-content/uploads/2023/02/Glock-21-Gen-5-Review-1-768x484.png
+09.jpg	1690x1800	https://dygtyjqp7pi0m.cloudfront.net/i/71135/55832003_3.jpg?v=8DD58435E0F69C0
+10.jpg	1594x1800	https://dygtyjqp7pi0m.cloudfront.net/i/71135/55832004_3.jpg?v=8DD5A57E2732510
+11.jpg	1024x705	https://ctfirearmsauction.com/wp-content/uploads/2022/10/glock-21-gen-2-45acp-pistol-56_1-1024x705.jpg
+12.jpg	3997x2800	https://cdn.rockislandauction.com/dev_cdn/5010/1023.jpg?cachebust=2025-04-02T20:35:26.000Z

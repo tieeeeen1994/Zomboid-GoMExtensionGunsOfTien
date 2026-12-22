@@ -1,0 +1,25 @@
+# bing: ots-14 groza side view
+01.jpg	1920x1080	https://img-new.cgtrader.com/items/4541484/d50e8ab6ba/ots-14-groza-3d-model-d50e8ab6ba.jpg
+02.jpg	1920x1080	https://cdna.artstation.com/p/assets/images/images/054/957/964/large/vladislav-pyraev-4.jpg?1665763334
+03.jpg	1920x1080	https://media.sketchfab.com/models/402d762908ec4759bf919279d51b0de5/thumbnails/0a6d29ea4bee476b8ecdc59115729a58/d8eda46ff9a94c26995a06f0ed789f63.jpeg
+04.jpg	600x301	https://www.imfdb.org/images/thumb/b/bf/OTs-14_Groza.jpg/600px-OTs-14_Groza.jpg
+05.jpg	1920x1080	https://media.sketchfab.com/models/3d52e0ef522f43a1a81d7a9b7351d42a/thumbnails/4fee562a9d4f4cbea7d4b5bcffb846f9/31a7f0c02d1b4dc4a17edde86892b79a.jpeg
+06.jpg	800x442	https://www.imfdb.org/images/thumb/d/d7/OTS-14.jpg/800px-OTS-14.jpg
+07.jpg	1920x1080	https://cdna.artstation.com/p/assets/covers/images/050/963/128/large/shubham-panchal-shubham-panchal-1-007.jpg?1656101866
+08.jpg	1920x1080	https://img-new.cgtrader.com/items/4188548/fb2886ffe0/stylized-ots-14-groza-low-poly-game-ready-3d-model-fb2886ffe0.jpg
+09.jpg	1920x1080	https://img-new.cgtrader.com/items/4188548/4e8a377cf2/stylized-ots-14-groza-low-poly-game-ready-3d-model-4e8a377cf2.jpg
+10.jpg	1920x1080	https://media.sketchfab.com/models/b9c1b20f9ca84581a2f6d08a1bd4626a/thumbnails/03bc93600ccc4d4587d9d10878502c47/a9953dc8fca4453ea1afd2a675f35a41.jpeg
+11.jpg	1920x1080	https://www.imfdb.org/images/d/d3/Caliber_OTs-14_Groza_in-game_preview.jpg
+12.jpg	1920x1080	https://img1.cgtrader.com/items/4381835/c310d33f8e/ots-14-groza-aaa-gameready-3d-model-c310d33f8e.jpg
+13.jpg	1920x1080	https://p.turbosquid.com/ts-thumb/PD/nZGANM/fG/ots_14_groza_006/png/1685629258/1920x1080/fit_q87/0f6d2f88c5d1b383e99f382c9c8122b6cde0ede2/ots_14_groza_006.jpg
+14.jpg	1920x1080	https://p.turbosquid.com/ts-thumb/xL/hn07UX/TM/zygimantascibulskistbrendercamera1004/jpg/1736953034/1920x1080/fit_q87/f9e4443e13ef9fac81490cc77f6a8f35f8fc950d/zygimantascibulskistbrendercamera1004.jpg
+15.jpg	1920x1080	https://img1.cgtrader.com/items/4381835/b6d8e54bb3/ots-14-groza-aaa-gameready-3d-model-b6d8e54bb3.jpg
+16.webp	910x512	https://download-warehouse.sketchup.com/warehouse/v1.0/content/public/ed80f51c-79c1-4dca-92b0-7cdb21c2cf22
+17.jpg	1920x1080	https://cdnb.artstation.com/p/assets/covers/images/063/265/115/large/pavel-kuzmin-pavel-kuzmin-new2.jpg?1685110065
+18.jpg	1920x1080	https://img-new.cgtrader.com/items/4381835/8abe8fe500/ots-14-groza-aaa-gameready-3d-model-8abe8fe500.jpg
+19.jpg	1600x826	https://vistapointe.net/images/ots14-groza-7.jpg
+20.jpg	1920x1080	https://img-new.cgtrader.com/items/4381835/9c9ef42d9c/ots-14-groza-aaa-gameready-3d-model-9c9ef42d9c.jpg
+21.jpg	1280x720	https://360views.3dmodels.org/original/Weapons/OTs-14_Groza_360_720_50-1.jpg
+22.jpg	1920x1080	https://cdnb.artstation.com/p/assets/covers/images/052/461/001/large/francis-mio-francis-mio-tbrender-viewport-001.jpg?1659868700
+23.jpg	1920x1080	https://cdna.artstation.com/p/assets/covers/images/057/161/074/large/andrii-melnykov-andrii-melnykov-1-004.jpg?1670963655
+24.jpg	1920x1080	https://media.sketchfab.com/models/92b24eb7a2d945b9adb11e0975256fef/thumbnails/193603c5a52b4a92a02bcf79ac4de3fa/f1ef7902a6cc48f9b48a12140bd3051b.jpeg

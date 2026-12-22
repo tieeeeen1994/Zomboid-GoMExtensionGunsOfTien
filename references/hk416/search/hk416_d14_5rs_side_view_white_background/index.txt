@@ -1,0 +1,25 @@
+# bing: hk416 d14.5rs side view white background
+01.png	930x651	https://static.wixstatic.com/media/b36f7a_a9ebb0fb688a483f893ee4ee4a3706eb~mv2.png/v1/fill/w_930,h_651,al_c,q_90,enc_avif,quality_auto/b36f7a_a9ebb0fb688a483f893ee4ee4a3706eb~mv2.png
+02.jpg	546x546	https://palmettostatearmory.com/media/catalog/product/cache/7af8331bf1196ca28793bd1e8f6ecc7b/k/p/kpc_1106.jpg
+03.jpg	996x747	https://bkimg.cdn.bcebos.com/pic/d1a20cf431adcbef76091fcaaafb39dda3cc7dd931f9?x-bce-process=image/format,f_auto/resize,m_lfit,limit_1,h_960
+04.jpg	800x512	https://thumbs.dreamstime.com/b/web-258273318.jpg
+05.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/494929a.jpg
+06.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/494929a_1.jpg
+07.jpg	750x562	https://www.zonamilitare.it/cdn/shop/products/FUCILE_20HEK_20HK416_20D14_5RS_2005_1000x1000.jpg?v=1674332015
+08.jpg	800x600	https://www.maxairsoft.com/getimage/products/4000844429605d.jpg
+09.jpg	800x800	https://airsoftpark.shop/media/image/product/5444/lg/h-k-hk416-d145rs-v2-mosfet-full-power~3.jpg
+10.jpg	1400x980	https://res.cloudinary.com/tmh-trading-gmbh/private_images/s--magdoAz9--/c_fit,h_980,w_1400/f_auto/q_auto/webshop/media/3c/ae/53/1702467297/101606060_2/vfc_h%26k_hk416_d14_5rs_v2_mosfet?_a=AAFIKBs
+11.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/494929a_3.jpg
+12.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/494929a_4.jpg
+13.jpg	1300x750	https://www.kotte-zeller.de/$WS/kotte-zeller-shop/websale8_shop-kotte-zeller-shop/produkte/medien/bilder/gross/494929a_7.jpg
+14.jpg	800x600	https://www.maxairsoft.com/getimage/products/4000844455765f.jpg
+15.jpg	800x800	https://www.dccsoftair.eu/6736-thickbox_default/hk-hk416-d145rs-gbr-gas-scarrellante-umarex.jpg
+16.jpg	800x600	https://www.maxairsoft.com/getimage/products/4000844429605f.jpg
+17.jpg	800x600	https://www.maxairsoft.com/getimage/products/4000844455765d.jpg
+18.jpg	800x600	https://www.maxairsoft.com/getimage/products/4000844429605a.jpg
+19.jpg	800x600	https://www.maxairsoft.com/getimage/products/4000844429605b.jpg
+20.jpg	750x562	https://www.zonamilitare.it/cdn/shop/products/FUCILE_20HEK_20HK416_20D14_5RS_1000x1000.jpg?v=1674332015
+21.jpg	700x500	https://www.popularairsoft.com/files/images/uma_gbr_lhk416145bk_01.jpg
+22.jpg	800x600	https://www.maxairsoft.com/getimage/products/4000844455765b.jpg
+23.jpg	1280x1280	https://airsoftcamp.up.seesaa.net/image/ST_HK416D14RS.jpg
+24.jpg	800x600	https://www.maxairsoft.com/getimage/products/4000844455765a.jpg
