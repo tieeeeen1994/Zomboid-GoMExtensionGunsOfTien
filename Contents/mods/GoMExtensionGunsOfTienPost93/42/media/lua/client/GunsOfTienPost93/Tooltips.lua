@@ -64,6 +64,7 @@ end
 lines[M .. "45Magazine30_GLOCK21"] = { "Uses .45 rounds" }
 lines[M .. "45Magazine40_DRUM"] = { "Uses .45 rounds" }
 lines[M .. "223Magazine65_Mini14"] = { "Uses .223/5.56x45mm NATO rounds." }      -- GoM's Mini-14 magazines' line
+lines[M .. "22LRMagazine25_BX25"] = { "Uses .22 LR rounds." }
 for _, mag in ipairs({ "9x19Magazine33_GLOCK", "9x19Magazine40_GLOCK", "9x19Magazine50_D50", "9x19Magazine100_CMAG" }) do
     lines[M .. mag] = { "Uses 9x19mm rounds" }
 end

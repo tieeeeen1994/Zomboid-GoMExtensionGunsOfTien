@@ -35,7 +35,7 @@ A new calibre, .22 Long Rifle, the small rimfire round of plinkers and small gam
 - Special loads, not found as loot and made with Ammo Maker: Subsonic (quieter and a little weaker; must be racked after each shot in self-loading guns, not in revolvers or bolt, lever and pump actions), Hollow Point, and Hyper Velocity (hits harder, crits harder, louder, and wears the gun a little faster)
 - Every .22 LR gun fires a light, sharp report, well under a 9mm's
 - With Hot Brass its spent casings fly out like any other
-- Fired by the Walther PPK (below) and, with the Post-93 add-on, the HK416 .22 Quad Rail Pistol
+- Fired by the Walther PPK, the .22 LR SP101 and the 10/22s (below) and, with the Post-93 add-on, the HK416 .22 Quad Rail Pistol and the SV-99
 - Plain .22 LR boxes and cartons turn up wherever 9mm boxes and cartons do, homes included
 
 ## 7.62x25mm Tokarev and 9x18mm Makarov
@@ -448,6 +448,22 @@ vz. 82, the Kiparis, the PM-63 RAK, the APS Stechkin and Post-93's PP-91 Kedr th
 - A little more damage and range than the Makarov PM from its longer barrel, slower to raise; automatic fire from a pistol spreads wide
 - A Soviet service pistol: found with Guns of Marz's Russian guns (with Extend Loot Areas, beside its imported pistols), with 9x18mm boxes and now and then its holster-stock
 
+## SP101
+
+- Ruger's small stainless revolver of 1989, in three versions, each with its own cylinder and speedloader
+- SP101 2.25-inch .357 Magnum: five shots of .357 Magnum or .38 Special, small enough for the ankle holster; loud and hard to aim
+- SP101 3-inch .357 Magnum: the same five shots, a little more damage, range and accuracy; too long for the ankle holster
+- SP101 4-inch .22 LR: six shots, an adjustable rear sight, light recoil and a quiet report
+- The .38 / .357 and .22 LR muzzle mounts with their brakes, compensators and flash hiders; no suppressor, as on every revolver, and no rail
+- The .357s turn up with Guns of Marz's civilian and police revolvers (on zombies, in pawn shops, behind bars, in rangers' and police cars), the .22 with the civilian ones only
+
+## 10/22 Carbine and International
+
+- Ruger's .22 LR self-loading rifle of 1964, light, quiet and with next to no recoil, in two versions that shoot alike: the 10/22 Carbine with its barrel band, and the 10/22 International of 1966-69 with its walnut stock to the muzzle
+- Its flush 10-round rotary magazine and curved 25 and 30-round ones; with the Post-93 add-on also Ruger's own BX-25 (2011)
+- A top rail for Guns of Marz's optics; the .22 LR muzzle mount with the small-bore muzzle parts and the TS-6 suppressor
+- Found with Guns of Marz's civilian and hunting rifles (gun stores, hunters' lockers and trucks, ranger stations), with its 10-round magazines and .22 LR boxes; the long magazines turn up loose with Guns of Marz's high-capacity ones
+
 ## Ammo Maker (optional)
 
 Used when it is enabled, as in Guns of Marz. Without it the new rounds cannot be made.
@@ -510,6 +526,7 @@ Enable *GoM Extension: Guns of Tien - Post-93* as well.
 - M250 (2025), the Army's 6.8x51mm automatic rifle (SIG's LMG-6.8), and the M250A1 (2026) with its 13-inch barrel (lighter and handier, a little less range, louder): belt-fed from their own 100 and 50-round pouches (a belt of their own links while Belt-Fed Guns Need Links is on), automatic or single shots at 550 rounds a minute, far lighter and quicker to aim than the M60, a folding bipod, a telescoping stock (steadier pulled out), the M7's flip-up iron sights, the M60's reload, rails for Guns of Marz optics, foregrips, lights and lasers; they take the 6.8x51mm muzzle mount and both suppressors, or the main mod's light machine gun parts (TS-LMG, TB-LMG, TC-LMG, TF-LMG)
 - TsKIB SOO's OTs-14 Groza bullpups of 1994, on the AKS-74U's mechanism, automatic: the Groza-1 (7.62x39mm, long barrel; Guns of Marz's AK-47 magazines and the RPK's 40 and drum; its AK muzzle mount and PBS-1, with which 7.62x39 US Subsonic cycles it; also with a GP-25 grenade launcher, switched to from Gunworks' radial menu like Guns of Marz's M16A2 with M203, firing its 40mm grenades), the compact Groza-2 Prototype (5.45x39mm, held like a pistol, Guns of Marz's AK-74 magazines, its AK muzzle mount and PBS-1) and the Groza-4 (9x39mm, Guns of Marz's AS VAL magazines, a built-in suppressor as on Guns of Marz's AS VAL); Guns of Marz's Picatinny rail fits on the carrying handle for its optics
 - Izhmash SV-98 (2000), the Russian 7.62x54mmR bolt-action sniper rifle in its green plywood thumbhole stock: its own 10-round magazine (and the 20-round one made for the A-91M 54 Prototype), a rail on the receiver for Guns of Marz optics, a bipod that folds back under the forend, worked by hand after every shot
+- Ruger's BX-25 (2011), a 25-round magazine for the main mod's 10/22s: now and then on a found rifle, else with Guns of Marz's high-capacity magazines
 - Izhmash SV-99 (1999), the quiet .22 LR sniper rifle with its straight-pull toggle lever and built-in suppressor, in green plywood with the open butt of its 2009 stock; a 5-round magazine, a rail on the receiver for Guns of Marz optics, a folding bipod
 - KBP 9A-91 (1994), the compact 9x39mm Russian police carbine: automatic or single shots at 700 rounds a minute, its own 20-round magazine, a stock that folds over the receiver, Guns of Marz's AK side mount on the left rail for its optics, its own suppressor on the 9x39mm muzzle mount (as quiet as Guns of Marz's AS VAL)
 - KBP VSK-94 (1995), the 9A-91's sniper version: the same receiver, magazine and suppressor, a skeleton stock, steadier and longer-ranged, automatic or single shots

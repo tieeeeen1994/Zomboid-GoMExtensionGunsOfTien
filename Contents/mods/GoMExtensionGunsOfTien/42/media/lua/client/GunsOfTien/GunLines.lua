@@ -96,6 +96,9 @@ GunLines.MLOK = {
 GunLines.RULES = {
     ["GunsOfTien.M249"] = { "Jam Chance doubled with STANAG magazines" },
     ["GunsOfTien.PPK"] = { "Fits an ankle holster" },
+    ["GunsOfTien.SP101_2"] = { "Compatible with 5-round speedloader", "Fits an ankle holster" },
+    ["GunsOfTien.SP101_3"] = { "Compatible with 5-round speedloader" },
+    ["GunsOfTien.SP101_22"] = { "Compatible with 6-round .22 LR speedloader" },
     ["GunsOfTienPost93.M18"] = { "Fits an ankle holster" },
     -- Post-93's ASh-12 (its ASH12.lua): any optic takes the carrying handle off and folds the front sight
     ["GunsOfTienPost93.ASH12"] = { "Any optic replaces the carrying handle" },

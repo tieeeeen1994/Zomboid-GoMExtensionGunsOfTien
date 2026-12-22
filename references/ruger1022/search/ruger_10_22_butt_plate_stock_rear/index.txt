@@ -1,0 +1,17 @@
+# bing: Ruger 10/22 butt plate stock rear
+01.webp	500x460	https://cdn11.bigcommerce.com/s-68ehg8csas/images/stencil/500x659/products/7467/4430/Ruger1022ExtendedButtplateMISC7431__30550.1568732577.jpg?c=2
+02.jpg	488x650	https://cdn11.bigcommerce.com/s-68ehg8csas/images/stencil/1280x1280/products/7467/4431/Ruger1022ExtendedButtplateMISC7432__32519.1568732571.jpg?c=2
+03.jpg	1600x1200	https://i.ebayimg.com/images/g/560AAOSwyRxoP3HO/s-l1600.jpg
+04.mpo	2560x1920	https://southertonguns.com/wp-content/uploads/2023/11/RUG-085-Ruger-10-22-sa-rifle-butt-plate-1.jpg
+05.jpg	1280x973	https://i.ebayimg.com/images/g/lvYAAeSwl6ZqBLuA/s-l1600.jpg
+06.jpg	960x720	https://i.ebayimg.com/images/g/jDUAAOSwmFRmXi88/s-l960.jpg
+07.jpg	1800x770	https://dygtyjqp7pi0m.cloudfront.net/i/44824/38912131_1.jpg?v=8D8927119182E20
+08.jpg	1800x1350	https://dygtyjqp7pi0m.cloudfront.net/i/44824/38912131_2.jpg?v=8D8927119182E20
+09.jpg	1600x1200	https://i.ebayimg.com/images/g/90EAAeSwDBBprt7j/s-l1600.jpg
+10.jpg	1600x1600	https://i.ebayimg.com/images/g/AT0AAOSwCpVlspKN/s-l1600.jpg
+11.jpg	960x960	https://i.ebayimg.com/images/g/tQ0AAeSwWKNqfS9e/s-l960.jpg
+12.jpg	1600x1200	https://i.ebayimg.com/images/g/Jx4AAeSwK8Np76LP/s-l1600.jpg
+13.jpg	1600x900	https://i.ebayimg.com/images/g/1y4AAOSwjpBlrKLy/s-l1600.jpg
+14.jpg	1600x1200	https://i.ebayimg.com/images/g/Z9QAAOSw1I5lJw4f/s-l1600.jpg
+15.png	500x320	https://i.ebayimg.com/images/g/xkoAAOSwqdFnAGuD/s-l500.png
+16.jpg	720x960	https://i.ebayimg.com/images/g/vpcAAeSwlNtprt7i/s-l960.jpg

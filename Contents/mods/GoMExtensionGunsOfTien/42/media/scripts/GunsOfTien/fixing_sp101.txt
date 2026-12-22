@@ -1,0 +1,14 @@
+module Base {
+    fixing Fix SP101_2 {
+        Require = GunsOfTien.SP101_2,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+    fixing Fix SP101_3 {
+        Require = GunsOfTien.SP101_3,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+    fixing Fix SP101_22 {
+        Require = GunsOfTien.SP101_22,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

@@ -1,0 +1,8 @@
+Ruger 10/22 reference images (collected 2026-12-22; not for shipping, all rights theirs). search/<query>/index.txt
+names the address of every picture. Measured or read closely:
+c1_right.jpg        walnut carbine, right side, 2057 px: auctions.morphyauctions.com (1.982 px a mm from 37 in)
+c2_left.jpg         birch carbine, left side, no scope, 1320 px: Ruger's studio photo, academy.scene7.com
+c3_right_close.jpg  receiver close-up: collectorsfirearms.com
+i1_right.jpg        walnut International (1966-69), right side, 5565 px: photos.cwocauctions.com
+Magazines           search/butler_creek_25_round_hot_lips_magazine_10_22, ram_line_30_round_magazine_10_22,
+                    ruger_bx_1_10_round_rotary_magazine, ruger_bx_25_magazine_*

@@ -1,0 +1,64 @@
+module GunsOfTien {
+
+    model R1022 {
+        mesh     = weapons/firearms/GunsOfTien_R1022|R1022_BODY,
+        texture  = weapons/GunsOfTien/R1022,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3868 0.0096, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.3868 0.0096, rotate = 0.0000 0.0000 0.0000, }
+        attachment magazine { offset = 0.0000 0.0932 0.0036, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0229 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = 0.0193 0.1002 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment rail_up { offset = 0.0000 0.0805 0.0205, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0829 0.0239, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model R1022_BOLT {
+        mesh     = weapons/firearms/GunsOfTien_R1022|R1022_BOLT,
+        texture  = weapons/GunsOfTien/R1022,
+        cullFace = None,
+    }
+
+    model R1022INTL {
+        mesh     = weapons/firearms/GunsOfTien_R1022INTL|R1022INTL_BODY,
+        texture  = weapons/GunsOfTien/R1022INTL,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.3817 0.0096, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.3817 0.0096, rotate = 0.0000 0.0000 0.0000, }
+        attachment magazine { offset = 0.0000 0.0932 0.0036, rotate = 0.0000 0.0000 0.0000, }
+        attachment bolt_fired { offset = 0.0000 -0.0229 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = 0.0193 0.1002 0.0000, rotate = 180.0000 0.0000 180.0000, }
+        attachment rail_up { offset = 0.0000 0.0805 0.0205, rotate = 0.0000 0.0000 0.0000, }
+        attachment scope { offset = 0.0000 0.0829 0.0239, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model R1022INTL_BOLT {
+        mesh     = weapons/firearms/GunsOfTien_R1022INTL|R1022INTL_BOLT,
+        texture  = weapons/GunsOfTien/R1022INTL,
+        cullFace = None,
+    }
+
+    model 22LRMagazine10_R1022 {
+        mesh     = weapons/magazines/GunsOfTien_R1022_magazines|22LRMagazine10_R1022,
+        texture  = weapons/GunsOfTien/22LRMagazines_R1022,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0224 0.0767 -0.0078, rotate = -87.6135 14.7051 -90.4939, }
+    }
+
+    model 22LRMagazine25_R1022 {
+        mesh     = weapons/magazines/GunsOfTien_R1022_magazines|22LRMagazine25_R1022,
+        texture  = weapons/GunsOfTien/22LRMagazines_R1022,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0224 0.0767 -0.0078, rotate = -87.6135 14.7051 -90.4939, }
+    }
+
+    model 22LRMagazine30_R1022 {
+        mesh     = weapons/magazines/GunsOfTien_R1022_magazines|22LRMagazine30_R1022,
+        texture  = weapons/GunsOfTien/22LRMagazines_R1022,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0224 0.0767 -0.0078, rotate = -87.6135 14.7051 -90.4939, }
+    }
+}

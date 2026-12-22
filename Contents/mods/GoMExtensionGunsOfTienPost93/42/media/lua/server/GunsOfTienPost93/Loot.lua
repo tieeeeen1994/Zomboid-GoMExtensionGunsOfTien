@@ -308,6 +308,7 @@ local GUNS = {
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "9x19Magazine100_CMAG", "MarzGuns.9x19_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "762x51Magazine50_HK417", "MarzGuns.762x51_Box"), nil, 2 },
     { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "223Magazine65_Mini14", "MarzGuns.556x45_Box"), nil, 2 },
+    { G .. "World_HighCap_Tactical_Magazine_Spawner", highCap(M .. "22LRMagazine25_BX25", "GunsOfTien.22LR_Box"), nil, 2 },
     -- the HBAR's 50 beside GoM's own 7.62x39 75 (its high-capacity Russian-calibre magazine spawner)
     { G .. "World_HighCap_Russian_Magazine_Spawner", highCap(M .. "762x39Magazine50_AUG", "MarzGuns.762x39_Box"), nil, 2 },
     -- the 20-round 7.62x54R magazine (the SV-98's and the A-91M Prototype's) there too

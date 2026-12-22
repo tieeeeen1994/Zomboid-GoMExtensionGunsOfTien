@@ -1,0 +1,10 @@
+module GunsOfTienPost93 {
+
+    model 22LRMagazine25_BX25 {
+        mesh     = weapons/magazines/GunsOfTienPost93_R1022_BX25|22LRMagazine25_BX25,
+        texture  = weapons/GunsOfTienPost93/22LRMagazine25_BX25,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+        attachment Bip01_Prop2 { offset = 0.0224 0.0767 -0.0078, rotate = -87.6135 14.7051 -90.4939, }
+    }
+}

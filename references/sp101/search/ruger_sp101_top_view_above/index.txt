@@ -1,0 +1,16 @@
+# bing: ruger sp101 top view above
+01.jpg	1320x1320	https://academy.scene7.com/is/image/academy/20873646?$pdp-mobile-gallery-ng$
+02.png	1000x630	https://gununiversity.com/wp-content/uploads/2023/03/Ruger-SP101-5771-Feature-Image.png
+03.jpg	1320x1320	https://academy.scene7.com/is/image/academy/21611288?$pdp-mobile-gallery-ng$
+04.jpg	1320x1320	https://academy.scene7.com/is/image/academy/20873902?$pdp-mobile-gallery-ng$
+05.jpg	800x450	https://i0.wp.com/harrysholsters.com/wp-content/uploads/2021/10/Ruger-SP101-Review-hammer-top.jpg?resize=800%2C450&ssl=1
+06.jpg	1000x405	https://www.americas1stfreedom.org/media/y33c3dvi/lipsey1.jpg?quality=60
+07.png	1800x1254	https://assets.flxpoint.com/account/8417/variants/62797657/images/58102131.png
+08.jpg	1200x628	https://cdn-fastly.thefirearmblog.com/media/2026/05/20/05061/post.jpg?size=1200x628
+09.jpg	690x440	https://storage.googleapis.com/craftholsters-2019/__sized_fe_2021__/cms3-r/rugersp101_review_blog-crop-c0-5__0-5-690x440-70.jpg
+10.jpg	1000x700	https://beta.ruger.com/products/sp101/images/features/transferBar.jpg
+11.jpg	432x576	https://d3j17a2r8lnfte.cloudfront.net/siet/2024/5/medium/-oFg_ESss1kHaOU4PRQ0Xska.jpeg
+12.jpg	1400x425	https://ruger.com/img/family/hero/SP101-hero.jpg
+13.jpg	432x576	https://d3j17a2r8lnfte.cloudfront.net/siet/2024/5/medium/VioC1an2qX20rlNYqhOCVHo5.jpeg
+14.jpg	1540x1600	https://i.ebayimg.com/images/g/WpYAAeSwlxNodbRN/s-l1600.jpg
+15.jpg	950x350	https://storage.googleapis.com/craftholsters-2019/__sized_fe_2021__/cms3-r/rugersp101_review_blog-crop-c0-5__0-5-950x350-70.jpg

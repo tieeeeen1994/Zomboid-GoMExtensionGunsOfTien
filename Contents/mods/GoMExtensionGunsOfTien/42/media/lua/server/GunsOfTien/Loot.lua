@@ -114,6 +114,14 @@
     The P90's ammunition moved here from Post-93 with it (the SP90 and its mount device stayed there), routed as it
     was there: the SS190 box and carton beside vanilla's 9mm box and carton in police, SWAT and gun store lists only (5% of their
     weight, scaled by GoM's LootMultiplier).
+    The SP101s (shared/GunsOfTien/SP101.lua; user, 2026-12-22), a police backup and carry revolver of 1989: the .357s
+    beside GoM's Detective and Python in MarzGuns.Zombie_Civilian_Revolver_Spawner (up to 3 boxes of GoM's .357 or
+    .38) and MarzGuns.Zombie_Police_Revolver_Spawner (2 to 4 of their speedloaders too, as the Python there); the .22
+    is a trail and practice gun, civilians only. The 10/22s (shared/GunsOfTien/R1022.lua; the same day), the .22
+    rifle of every farm and gun shop: one alternative whose gun slot picks either, in
+    MarzGuns.Zombie_Civilian_SemiRifle_Spawner and MarzGuns.Zombie_Hunter_SemiRifles_Spawner, with up to 4 of its
+    10-round magazines and 2 to 4 boxes of .22 LR; the 25 and 30 come loose only, one alternative in
+    MarzGuns.World_HighCap_Tactical_Magazine_Spawner.
     GoM's own high-capacity magazines keep their rate (bug report, 2026-12-18: "drum magazines in the GoM mod do not
     spawn"): a GoM spawner picks one of its alternatives evenly (ItemSpawner.lua, r:random(#entry)), so every magazine
     both mods add to a World_HighCap_*_Magazine_Spawner made GoM's rarer (the MP5 100 drum 1 roll in 8 in plain GoM,
@@ -453,6 +461,35 @@ UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.Zombie_Police_SMG_Spawner"
     { items = { "GunsOfTien.P90" }, maxAmountChance = 1 },
     { items = { "GunsOfTienPost93.57x28Magazine50_P90" }, maxAmountChance = 3 },
     { items = { "GunsOfTienPost93.57x28_Box" }, maxAmountChance = 2 },
+} }
+
+-- the SP101 and 10/22 kits (2026-12-22, see the header)
+local SP101_357 = { "GunsOfTien.SP101_2", "GunsOfTien.SP101_3" }
+local BOXES_357 = { "MarzGuns.357_Box", "MarzGuns.38_Box" }
+UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.Zombie_Civilian_Revolver_Spawner", {
+    { items = SP101_357, maxAmountChance = 1 },
+    { items = BOXES_357, maxAmountChance = 3 },
+} }
+UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.Zombie_Civilian_Revolver_Spawner", {
+    { items = { "GunsOfTien.SP101_22" }, maxAmountChance = 1 },
+    { items = { "GunsOfTien.22LRSpeedLoader6_SP101" }, maxAmountChance = 2 },
+    { items = { "GunsOfTien.22LR_Box" }, maxAmountChance = 3 },
+} }
+UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.Zombie_Police_Revolver_Spawner", {
+    { items = SP101_357, maxAmountChance = 1 },
+    { items = { "GunsOfTien.38357SpeedLoader5_SP101" }, minAmountChance = 2, maxAmountChance = 4 },
+    { items = BOXES_357, maxAmountChance = 3 },
+} }
+for _, spawner in ipairs({ "MarzGuns.Zombie_Civilian_SemiRifle_Spawner", "MarzGuns.Zombie_Hunter_SemiRifles_Spawner" }) do
+    UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { spawner, {
+        { items = { "GunsOfTien.R1022", "GunsOfTien.R1022INTL" }, maxAmountChance = 1 },
+        { items = { "GunsOfTien.22LRMagazine10_R1022" }, maxAmountChance = 4 },
+        { items = { "GunsOfTien.22LR_Box" }, minAmountChance = 2, maxAmountChance = 4 },
+    } }
+end
+UZI_ALTERNATIVES[#UZI_ALTERNATIVES + 1] = { "MarzGuns.World_HighCap_Tactical_Magazine_Spawner", {
+    { items = { "GunsOfTien.22LRMagazine25_R1022", "GunsOfTien.22LRMagazine30_R1022" }, maxAmountChance = 1 },
+    { items = { "GunsOfTien.22LR_Box" }, maxAmountChance = 2 },
 } }
 
 -- GoM's M60 kits get a group of M13 link boxes: { spawner, link boxes } (as many as the kit's belt boxes)

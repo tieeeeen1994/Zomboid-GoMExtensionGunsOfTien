@@ -24,4 +24,7 @@ RateOfFire.RegisterMultipleWeapons({
     -- marksman rifles (GoM's SVD / PSG-1)
     ["GunsOfTien.SR25"] = { rpm = 600, enableSpread = true },
     ["GunsOfTien.SVU"] = { rpm = 600, enableSpread = true },
+    -- .22 rifles (GoM's Mini-14 / Camp Carbine)
+    ["GunsOfTien.R1022"] = { rpm = 600, enableSpread = true },
+    ["GunsOfTien.R1022INTL"] = { rpm = 600, enableSpread = true },
 })

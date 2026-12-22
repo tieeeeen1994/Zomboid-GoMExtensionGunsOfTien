@@ -398,6 +398,56 @@ SpentCasingPhysics.RegisterWeaponParams({
         heightSpread  = 90,
         spinForce     = { 14, 20 },
     },
+    -- The SP101s (2026-12-22): GoM's revolvers' cases, all of them the same.
+    ["GunsOfTien.SP101_2"] = {
+        forwardOffset = 0.10,
+        sideOffset    = 0.0,
+        heightOffset  = 0.30,
+        shellForce    = 0.10,
+        sideSpread    = 50,
+        heightSpread  = { 30, 50 },
+        spinForce     = { 3, 6 },
+    },
+    ["GunsOfTien.SP101_3"] = {
+        forwardOffset = 0.10,
+        sideOffset    = 0.0,
+        heightOffset  = 0.30,
+        shellForce    = 0.10,
+        sideSpread    = 50,
+        heightSpread  = { 30, 50 },
+        spinForce     = { 3, 6 },
+    },
+    ["GunsOfTien.SP101_22"] = {
+        forwardOffset = 0.10,
+        sideOffset    = 0.0,
+        heightOffset  = 0.30,
+        shellForce    = 0.10,
+        sideSpread    = 50,
+        heightSpread  = { 30, 50 },
+        spinForce     = { 3, 6 },
+    },
+    -- The 10/22s (2026-12-22): GoM's Mini-14's throw, the PPK's lighter force for the light .22 case, from a bolt
+    -- 0.083 (game units) nearer the hand.
+    ["GunsOfTien.R1022"] = {
+        forwardOffset = 0.29,
+        sideOffset    = 0.10,
+        heightOffset  = 0.47,
+        shellForce    = 0.45,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 55,
+        spinForce     = { 56, 70 },
+    },
+    ["GunsOfTien.R1022INTL"] = {
+        forwardOffset = 0.29,
+        sideOffset    = 0.10,
+        heightOffset  = 0.47,
+        shellForce    = 0.45,
+        sideSpread    = 60,
+        heightSpread  = 30,
+        ejectAngle    = 55,
+        spinForce     = { 56, 70 },
+    },
     -- The Tokarev TT-33: the Glock 21's throw from a port further ahead of the hand (its centre 83 mm ahead of the
     -- grip's web against the Glock 21's 70).
     ["GunsOfTien.TT33"] = {

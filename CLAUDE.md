@@ -7305,6 +7305,39 @@ taken: PPS-43, CZ 52, PPD-40; PB, CZ 82 / P-64 / PA-63). All four predate 1993: 
   has GoM, Gunworks, Ammo Maker and Hot Brass on disk, `check_refs.py`, `gom_data.py`, `gen_scripts.py`'s GoM
   copies and the loot pages cannot run here.
 
+## SP101 and 10/22 (main mod, BX-25 in Post-93, 2026-12-22; built and wired, models approved by the user that day: "wow these actually look great"; not played)
+
+User, 2026-12-22: "let's add Ruger 10/22 and Sp101 in GoT." Picked from questions: SP101 .357 2.25 in, .357 3 in and
+.22 LR 4 in; 10/22 Carbine and International (not the folding stock); magazines 25, 30 and Ruger's BX-25 beside the
+10-round rotary. Review sheet `docs/review_ruger.jpg`; coverage `docs/sp101_coverage.md`, `docs/ruger1022_coverage.md`.
+
+- **Items**: `SP101_2`, `SP101_3`, `SP101_22`, `38357SpeedLoader5_SP101`, `22LRSpeedLoader6_SP101`, `R1022`, `R1022INTL`,
+  `22LRMagazine10/25/30_R1022`; Post-93 `22LRMagazine25_BX25`. Written by `gen_scripts.py` (`sp101()`, `ruger1022()`)
+  and `gen_post93_guns.py` (`bx25()`); Lua `SP101.lua`, `R1022.lua`, `RugerTooltips.lua`, Post-93 `R1022.lua`.
+- **Facts**: SP101 1989, 7.2 / 8.0 / 9.12 in, 26 / 27 / 33 oz. 10/22 1964, 37 in, 18.5 in barrel, 5 lb; International
+  1966-69, walnut. BX-25 2011. Long 10/22 magazines were sold in the mid-1980s (Wikipedia, Small Arms Review); no dated
+  source for Butler Creek's 25 or Ram-Line's 30 themselves, nor for the first year of the .357 and .22 SP101s.
+- **Two versions that play alike** (the user picked the International knowing it): same numbers, looks only. The BX-25
+  also plays as the 25: no jam difference was invented.
+- **Builders** `build_sp101.py`, `build_ruger1022.py` (points in `*_points.json`; never two bakes at once, they share
+  it), renders `render_sp101.py`, `render_ruger1022.py`, icons `make_2026_12_22_art.py`. The 3 in SP101 is within 0.8
+  mm of its photo, the carbine's top line within about 1.5 mm of the right-side photo and 3 mm of the coarser left one (the rest of the listed differences are the
+  scope in the photo, its shadow and the sling swivel). The 10/22's bolt middle sits at y 0.080, GoM's Mini-14's at
+  0.163: Hot Brass's forwardOffset is 0.29.
+- **Guesses**: SP101 grip, guard, frame and shield widths, crane shape, speedloader sizes (scaled by the cylinder in
+  HKS's photo); 10/22 stock and receiver widths, bolt length and travel (38 mm), magazine curves and widths. Every
+  stat is ours, set against GoM's Detective, Rhino, Camp Carbine and Mini-14. The scope base is modelled on because
+  both photographed rifles have it.
+- **Second pass** (user, same day: "Can you still improve the weak spots you identified?"): textures 1024 px (were 512);
+  `unwrap_gun` (10/22) lays the wood out by hand in long straight strips, so the grain no longer runs in stairs;
+  `weigh_metal` leaves the wood out of the weighted normals, which broke the highlight on the wrist into steps;
+  `text_mask` (SP101) draws the marks with Blender's own font (the 2.25 in barrel's calibre mark is smaller and starts
+  ahead of the frame joint, or it is cut off); `WINDOW` closed onto the cylinder's outline.
+- **Left**: markings are texture only; a 0.4 mm sliver of daylight under the bottom flute of the closed five-shot guns,
+  as on the 2.25 in photo.
+- **Checked 2026-12-22**: all 15 tests, check_refs, attachment_audit, fit_audit (no part floats or sinks more than on
+  GoM's guns), muzzle_fit_audit (0 of 1015 cases hidden).
+
 ## Firearm crits per target (42.22.2, built 2026-11-11, not played; 42.23 rework 2026-12-14)
 
 User, 2026-11-11: "Crit rework" with three choices (default: no change from 42.22.2; old: per target; enhanced: per

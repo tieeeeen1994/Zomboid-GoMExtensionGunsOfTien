@@ -1,0 +1,10 @@
+module Base {
+    fixing Fix R1022 {
+        Require = GunsOfTien.R1022,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+    fixing Fix R1022INTL {
+        Require = GunsOfTien.R1022INTL,
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }
+}

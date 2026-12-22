@@ -1,0 +1,9 @@
+Ruger SP101 reference images (collected 2026-12-22; not for shipping, all rights theirs). search/<query>/index.txt
+names the address of every picture. Measured or read closely:
+a3_right.jpg     .357 3 in, right side, Ruger's photo, 1600 px: apaprepared.com (7.71 px a mm from 8.0 in)
+a2_right.png     .357 2.25 in, right side, spurless hammer, 1280 px: cdn11.bigcommerce.com (6.867 px a mm from 7.2 in)
+b2_left.jpg      .357 2.25 in, left side, 1024 px: i00.eu
+a2_quarter.jpg   .357 2.25 in, three quarters, 3720 px: mpicz.com
+a22_right.jpg    old .22 LR 4 in, right side: collectorsfirearms.com
+a22_left.jpg     old .22 LR 4 in, left side: a dealer's photo, d3j17a2r8lnfte.cloudfront.net
+Speedloaders     search/ruger_sp101_speedloader_5_round_hks (13 HKS's chart: the SP101 under 36-A and 22-J)

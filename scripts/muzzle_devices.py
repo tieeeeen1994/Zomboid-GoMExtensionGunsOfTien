@@ -226,10 +226,13 @@ TURNED = {
     'MarzGuns.P226', 'MarzGuns.PYTHON', 'MarzGuns.RHINO', 'MarzGuns.SW629', 'MarzGuns.TEC9', 'MarzGuns.USP',
     'MarzGuns.VP70M', 'GunsOfTien.APS', 'GunsOfTien.PM63', 'GunsOfTien.SA24', 'GunsOfTien.SA26',
     'GunsOfTienPost93.RSH12', 'GunsOfTienPost93.P50',
+    'GunsOfTien.SP101_2', 'GunsOfTien.SP101_3', 'GunsOfTien.SP101_22',
 }
 TURNED_CANON = {'GunsOfTienPost93.GROZA2'}          # pistol-held, but its `canon` point turns parts upright itself
 
 P93 = 'GunsOfTienPost93.'
+LR22_NEW = ['GunsOfTien.SP101_22', 'GunsOfTien.R1022', 'GunsOfTien.R1022INTL']           # 2026-12-22
+SP101_357 = ['GunsOfTien.SP101_2', 'GunsOfTien.SP101_3']
 NINE_GUNS = ['GunsOfTien.MICROUZI', 'GunsOfTien.MINIUZI', 'GunsOfTien.TMP', 'GunsOfTien.UZI', 'GunsOfTien.UZI_2H',
              P93 + 'AUGPARA', P93 + 'BIZON201', P93 + 'UMP9', P93 + 'VECTOR9', P93 + 'VECTORSDP', P93 + 'VITYAZ',
              'MarzGuns.GLOCK17', 'MarzGuns.HIPOWER', 'MarzGuns.M92FS', 'MarzGuns.M93R', 'MarzGuns.MP5',
@@ -244,7 +247,7 @@ PDW = (56, 52, 58)                                  # brake, compensator, hider 
 PISTOL = (46, 42, 48)
 RIFLE = (60, 55, 62)
 FAMILIES = {f['tag']: f for f in [
-    dict(tag='22', mounts=[LR22_MOUNT], family='.22 LR', guns=['GunsOfTien.PPK', P93 + 'HK416QR22'], bore=5.9,
+    dict(tag='22', mounts=[LR22_MOUNT], family='.22 LR', guns=['GunsOfTien.PPK', P93 + 'HK416QR22'] + LR22_NEW, bore=5.9,
          scale=0.000603, size=(21,) + PISTOL, can=(27, 130)),
     dict(tag='46', mounts=[MP7_MOUNT], family='4.6x30mm', guns=[P93 + 'MP7A1', P93 + 'MP7A2', P93 + 'UCP'], bore=4.9,
          scale=0.000603, size=(21,) + PDW, can=(30, 150)),
@@ -268,7 +271,7 @@ FAMILIES = {f['tag']: f for f in [
     # one family for .38 Special and .357 Magnum (one bore, and a .357 gun fires both), the revolvers and the 1873s
     dict(tag='357', mounts=['GunsOfTien.357_Muzzle_Mount_Device'], family='.38 / .357',
          guns=['MarzGuns.PYTHON', 'MarzGuns.RHINO', 'MarzGuns.DETECTIVE_38', 'MarzGuns.MP412', 'MarzGuns.W1873',
-               'MarzGuns.W1873_CARBINE'], bore=9.3, scale=0.00068, size=(22,) + PISTOL, can=(36, 170)),
+               'MarzGuns.W1873_CARBINE'] + SP101_357, bore=9.3, scale=0.00068, size=(22,) + PISTOL, can=(36, 170)),
     dict(tag='739', mounts=[AK_MOUNT], family='AK', guns=AK762, bore=7.9, scale=0.00064, size=(22,) + RIFLE,
          can=(40, 200)),
     dict(tag='725', mounts=['GunsOfTien.762x25_Muzzle_Mount_Device'], family='7.62x25mm',
@@ -357,7 +360,7 @@ MOUNTS += [
          guns=['MarzGuns.M1895']),
     dict(node='357_Muzzle_Mount_Device', name='.38 / .357 Family Muzzle Mounting Device', family='.38 / .357',
          guns=['MarzGuns.PYTHON', 'MarzGuns.RHINO', 'MarzGuns.DETECTIVE_38', 'MarzGuns.MP412', 'MarzGuns.W1873',
-               'MarzGuns.W1873_CARBINE']),
+               'MarzGuns.W1873_CARBINE'] + SP101_357),
     dict(node='44_Muzzle_Mount_Device', name='.44 Family Muzzle Mounting Device', family='.44',
          guns=['MarzGuns.SW629']),
 ]
@@ -373,7 +376,7 @@ for _m in MOUNTS:
     }.get(_m['node'], [])
 for _m in MOUNTS:                                   # the guns the invented parts bring to the older new mounts
     if _m['node'] == '22LR_Muzzle_Mount_Device':
-        _m['guns'] = ['GunsOfTien.PPK'] + _m['guns']
+        _m['guns'] = ['GunsOfTien.PPK'] + _m['guns'] + LR22_NEW
     if _m['node'] == '9x18_Muzzle_Mount_Device':
         _m['guns'] = ['GunsOfTien.SKORPION', 'GunsOfTien.MAKAROV', 'GunsOfTien.KIPARIS', P93 + 'BIZON'] + _m['guns']
 # bore fronts (muzzle_audit.py) and barrel centres (the muzzle slice's top less its half width; GoM's own muzzle
@@ -396,11 +399,12 @@ CANON.update({
 # screws off, an LMG part covers it)
 CANON_AT_MUZZLE = {'GunsOfTien.PPK': 0.0, 'GunsOfTien.SKORPION': 0.0, 'GunsOfTien.KIPARIS': 0.0, 'GunsOfTien.PPSH41': 0.0,
                    'GunsOfTien.TT33': 0.0, 'GunsOfTien.MAKAROV': 0.0, P93 + 'BIZON': 0.0, P93 + 'BIZON207': 0.0, 'GunsOfTien.RPD': 0.0,
-                   'GunsOfTien.SVU': 0.0, P93 + 'AUGHBAR': 0.0300}
+                   'GunsOfTien.SVU': 0.0, P93 + 'AUGHBAR': 0.0300, 'GunsOfTien.SP101_2': 0.0, 'GunsOfTien.SP101_3': 0.0,
+                   'GunsOfTien.SP101_22': 0.0}
 # revolvers take no suppressor (the cylinder gap; user, 2026-12-01: drop the cans from the revolvers, keep the
 # brake, compensator and flash hider)
 REVOLVERS = {'MarzGuns.PYTHON', 'MarzGuns.RHINO', 'MarzGuns.DETECTIVE_38', 'MarzGuns.MP412', 'MarzGuns.SW629',
-             'MarzGuns.COLT_SINGLE'}
+             'MarzGuns.COLT_SINGLE', 'GunsOfTien.SP101_2', 'GunsOfTien.SP101_3', 'GunsOfTien.SP101_22'}
 _KIND = {'B': ('brake', 'TB', 'Muzzle_Brake', 'Muzzle Brake'), 'C': ('comp', 'TC', 'Compensator', 'Compensator'),
          'H': ('hider', 'TF', 'Flash_Hider', 'Flash Hider'), 'S': ('can', 'TS', 'Suppressor', 'Suppressor')}
 INVENTED_MODELS = {}                                # mesh node -> (mod, mesh, scale) for MODELS

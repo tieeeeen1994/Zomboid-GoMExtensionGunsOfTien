@@ -1,0 +1,21 @@
+module GunsOfTienPost93 {
+
+    item 22LRMagazine25_BX25 {
+        AmmoType         = gunsoftien:bullet_22lr,
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = GunsOfTienPost93_22LRMagazine25_BX25,
+        ItemType         = base:weaponpart,
+        MaxAmmo          = 25,
+        MountOn          = GunsOfTien.R1022;GunsOfTien.R1022INTL,
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:riflemagazine,
+        Weight           = 0.1,
+        WeightModifier   = 0.1,
+        StaticModel      = GunsOfTienPost93.22LRMagazine25_BX25,
+        WorldStaticModel = GunsOfTienPost93.22LRMagazine25_BX25,
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }
+}

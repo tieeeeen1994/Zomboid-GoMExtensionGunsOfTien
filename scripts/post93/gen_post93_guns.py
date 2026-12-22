@@ -6362,6 +6362,23 @@ def mini14_drum():
     write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
 
 
+# Ruger's BX-25 for the main mod's 10/22s (user, 2026-12-22; 2011, so Post-93; mesh: scripts/build_ruger1022.py, registry:
+# shared/GunsOfTienPost93/R1022.lua): 25 rounds, item and hand point written by the main mod's generator.
+def bx25():
+    import gen_scripts as G
+    name = '22LRMagazine25_BX25'
+    bounds = json.load(open(G.R1022_POINTS))['_bounds'][name]
+    write(f'scripts/{M}/models_ruger1022.txt', f"module {M} {{\n" + G.r1022_mag_model(
+        name, f'{M}_R1022_BX25', f'{M}/{name}', bounds) + "}\n")
+    write(f'scripts/{M}/items_ruger1022.txt', f"module {M} {{\n" + G.magazine_item(
+        name, 'gunsoftien:bullet_22lr', 25, ['GunsOfTien.' + g for g in G.R1022_GUNS], 'riflemagazine', '0.1', M)
+        + "}\n")
+    path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(path))
+    names[f'{M}.{name}'] = 'BX-25 25Rds .22 LR Magazine'
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 # TsKIB SOO's VKS / VSSK "Vykhlop" (user, 2026-12-15: "Let's make rsh-12 and VKS or Vykhlop"; model:
 # scripts/post93/build_vks.py, coverage docs/vks_coverage.md; registries: shared/GunsOfTienPost93/VKS.lua). The FSB's
 # 2002 bullpup bolt-action rifle in 12.7x55mm STs-130 (its own family, gen_post93_ammo.py), registered as our SV-98:
@@ -7010,6 +7027,7 @@ if __name__ == '__main__':
     bizon()
     muzzle_devices()
     mini14_drum()
+    bx25()
     import gen_f2000_m17      # the F2000 family and the M17 / M18 (2026-12-19)
     gen_f2000_m17.run(sys.modules[__name__])
     import gen_ar57           # the AR-57 family (2026-12-20)

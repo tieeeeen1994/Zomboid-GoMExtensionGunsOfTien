@@ -30,6 +30,7 @@ GOM_EQUIVALENT = {
     'PKM': 'M60',
     'KIPARIS': 'MAC10',
     'SA26': 'THOMPSON', 'SA24': 'THOMPSON', 'PM63': 'MAC10', 'APS': 'M1911',             # 2026-12-08
+    'SP101_2': 'DETECTIVE_38', 'SP101_3': 'RHINO', 'SP101_22': 'RHINO', 'R1022': 'CAMP_CARBINE',   # 2026-12-22
 }
 SIGHT = {gun: gom_data.sight(gom) for gun, gom in GOM_EQUIVALENT.items()}
 
@@ -6701,6 +6702,298 @@ def makarov_item_text():
     return src[a + len('    item = f"""'):z]
 
 
+# SP101 (user, 2026-12-22: "let's add Ruger 10/22 and Sp101 in GoT"; which three was their pick; meshes and points:
+# scripts/build_sp101.py, icons: scripts/make_2026_12_22_art.py, registries: shared/GunsOfTien/SP101.lua, coverage:
+# docs/sp101_coverage.md). The small-frame revolver of 1989, registered as GoM registers its own: hammer and cylinder as
+# parts, a speedloader of its own. Stats beside GoM's Python (6": 1.0-1.6, hit 50, aim 30, recoil 17), Rhino (4":
+# 0.95-1.4, aim 25, recoil 16) and Detective .38 (0.7-0.9, aim 25, recoil 10):
+# - SP101_2, .357 from 2.25": 0.85-1.35, the light gun's kick (recoil 19, aim 32, hit 44, range 16) and the loudest of
+#   them (sound_model.py's formula: 193 / 55), HolsterSmall as the Detective, so an ankle holster takes it;
+# - SP101_3, .357 from 3": 0.9-1.45, hit 48, aim 28, recoil 18, range 18, 177 / 51, a full holster;
+# - SP101_22, .22 LR from 4": six shots, the PPK's 0.25-0.5 a little up for the barrel (0.27-0.53), adjustable sight
+#   (hit 52), hardly a kick (recoil 8), 91 / 26, and no jams: a revolver.
+# Weights 26 / 27 / 33 oz at GoM's Python's ratio (1.2 for 1.25 kg). No optics, as the Detective: a fixed-sight frame.
+SP101_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sp101_points.json')
+SP101_357_LOADER, SP101_22_LOADER = '38357SpeedLoader5_SP101', '22LRSpeedLoader6_SP101'
+SP101_GUNS = {
+    'SP101_2': dict(name='SP101 2.25-inch .357 Magnum Revolver', min=0.85, max=1.35, crit=20.0, critmult=4.0, hit=44,
+                    aim=32, recoil=19, range=16.0, push=0.3, stop=8.0, door=5, holster='HolsterSmall', weight=0.7,
+                    ammo='swmg:bullet_357', box='MarzGuns.357_Box', shots=5, snd='M625', shot='M625Shoot', radius=193,
+                    volume=55, flash='muzzle_flash_revolver_short', splat=3),
+    'SP101_3': dict(name='SP101 3-inch .357 Magnum Revolver', min=0.9, max=1.45, crit=20.0, critmult=4.0, hit=48,
+                    aim=28, recoil=18, range=18.0, push=0.3, stop=8.5, door=5, holster='Holster', weight=0.73,
+                    ammo='swmg:bullet_357', box='MarzGuns.357_Box', shots=5, snd='M625', shot='M625Shoot', radius=177,
+                    volume=51, flash='muzzle_flash_revolver', splat=3),
+    'SP101_22': dict(name='SP101 4-inch .22 LR Revolver', min=0.27, max=0.53, crit=22.0, critmult=3.0, hit=52,
+                     aim=28, recoil=8, range=18.0, push=0.15, stop=0.6, door=2, holster='Holster', weight=0.89,
+                     ammo='gunsoftien:bullet_22lr', box=Q22['box'], shots=6, snd='M625', shot='GunsOfTien_22LRShoot',
+                     radius=91, volume=26, flash='muzzle_flash_handgun02', splat=2),
+}
+
+
+def sp101():
+    allpts = json.load(open(SP101_POINTS))
+    tex = 'weapons/GunsOfTien'
+    nodes = ('CYLINDER_READY', 'CYLINDER_FIRED', 'CYLINDER_OPEN', 'HAMMER_READY', 'HAMMER_FIRED')
+    models, items, fixing = [f"module {MODULE} {{\n"], [f"module {MODULE} {{\n"], ["module Base {\n"]
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    for gun, g in SP101_GUNS.items():
+        att = ''.join(m249_attachment(n, pt) for n, pt in allpts[gun].items())
+        models.append(f"""
+    model {gun} {{
+        mesh     = weapons/firearms/GunsOfTien_{gun}|{gun}_BODY,
+        texture  = {tex}/{gun},
+        cullFace = None,
+{att}    }}
+""")
+        models += [f"""
+    model {gun}_{node} {{
+        mesh     = weapons/firearms/GunsOfTien_{gun}|{gun}_{node},
+        texture  = {tex}/{gun},
+        cullFace = None,
+    }}
+""" for node in nodes]
+        w = "        ModelWeaponPart             = "
+        lines = '\n'.join(f"{w}MarzGuns.{part} {MODULE}.{gun}_{node} {point} {point}," for part, node, point in (
+            ('Hammer_Close', 'HAMMER_READY', 'hammer'), ('Hammer_Open', 'HAMMER_FIRED', 'hammer'),
+            ('Cylinder_Close', 'CYLINDER_READY', 'cylinder'), ('Cylinder_Open', 'CYLINDER_FIRED', 'cylinder'),
+            ('Cylinder_Reload', 'CYLINDER_OPEN', 'cylinder')))
+        items.append(f"""
+    item {gun} {{
+        MinDamage                   = {g['min']},
+        MaxDamage                   = {g['max']},
+        CriticalChance              = {g['crit']},
+        AimingPerkCritModifier      = 6,
+        CritDmgMultiplier           = {g['critmult']},
+        HitChance                   = {g['hit']},
+        AimingPerkHitChanceModifier = 4,
+        Aimingtime                  = {g['aim']},
+        RecoilDelay                 = {g['recoil']},
+        MaxRange                    = {g['range']},
+        AimingPerkRangeModifier     = 0,
+        MinSightRange               = {SIGHT[gun][0]},
+        MaxSightRange               = {SIGHT[gun][1]},
+        MinRange                    = 0.61,
+        MinAngle                    = 0.95,
+        AimingPerkMinAngleModifier  = 0.05,
+        JamGunChance                = 0,
+        ConditionLowerChanceOneIn   = 200,
+        ConditionMax                = 10,
+        PushBackMod                 = {g['push']},
+        StopPower                   = {g['stop']},
+        DoorDamage                  = {g['door']},
+        Projectilecount             = 1,
+        MaxHitcount                 = 1,
+        DisplayCategory             = Weapon,
+        ItemType                    = base:weapon,
+        SubCategory                 = Firearm,
+        AttachmentType              = {g['holster']},
+        Tags                        = base:hasmetal;base:firearm,
+        Weight                      = {g['weight']},
+        MetalValue                  = 25.0,
+        FireMode                    = Single,
+        FireModePossibilities       = Single,
+        IsAimedFirearm              = true,
+        Ranged                      = true,
+        AmmoType                    = {g['ammo']},
+        AmmoBox                     = {g['box']},
+        ClipSize                    = {g['shots']},
+        MaxAmmo                     = {g['shots']},
+        Reloadtime                  = 30,
+        WeaponReloadType            = revolver,
+        HaveChamber                 = false,
+        ManuallyRemoveSpentRounds   = true,
+        UseEndurance                = false,
+        MinimumSwingtime            = 0.5,
+        Swingtime                   = 0.5,
+        SwingAmountBeforeImpact     = 0.0,
+        Icon                        = GunsOfTien_{gun},
+        RunAnim                     = Run_Weapon2,
+        SwingAnim                   = Handgun,
+        WeaponSprite                = {MODULE}.{gun},
+        AimReleaseSound             = {g['snd']}AimRelease,
+        BreakSound                  = {g['snd']}Break,
+        BringToBearSound            = {g['snd']}BringToBear,
+        ClickSound                  = {g['snd']}Jam,
+        DropSound                   = {g['snd']}Drop,
+        EjectAmmoStartSound         = {g['snd']}EjectAmmoStart,
+        EjectAmmoSound              = {g['snd']}EjectAmmo,
+        EjectAmmoStopSound          = {g['snd']}EjectAmmoStop,
+        EquipSound                  = {g['snd']}Equip,
+        HitSound                    = BulletImpact,
+        ImpactSound                 = null,
+        InsertAmmoStartSound        = {g['snd']}InsertAmmoStart,
+        InsertAmmoSound             = {g['snd']}InsertAmmo,
+        InsertAmmoStopSound         = {g['snd']}InsertAmmoStop,
+        ShellFallSound              = {g['snd']}CartridgeFall,
+        SwingSound                  = {g['shot']},
+        UnequipSound                = {g['snd']}UnEquip,
+        SoundGain                   = 1.5,
+        SoundRadius                 = {g['radius']},
+        SoundVolume                 = {g['volume']},
+        NPCSoundBoost               = 1.5,
+        MuzzleFlashModelKey         = {g['flash']},
+        SplatBloodOnNoDeath         = true,
+        SplatNumber                 = {g['splat']},
+        SplatSize                   = {g['splat']},
+        KnockBackOnNoDeath          = true,
+        OnCreate                    = MarzGuns_OnCreate.AttachParts,
+{lines}
+    }}
+""")
+        fixing.append(f"""    fixing Fix {gun} {{
+        Require = {MODULE}.{gun},
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+""")
+        names[f'{MODULE}.{gun}'] = g['name']
+    # HKS's two loaders for the gun, as GoM's 38357SpeedLoader6 (its item, weight and floor pose)
+    for loader, ammo, shots, guns, label in (
+            (SP101_357_LOADER, 'swmg:bullet_357', 5, ('SP101_2', 'SP101_3'), '5Rds .38 Special/.357 Magnum Speedloader'),
+            (SP101_22_LOADER, 'gunsoftien:bullet_22lr', 6, ('SP101_22',), '6Rds .22 LR Speedloader')):
+        models.append(f"""
+    model {loader} {{
+        mesh     = weapons/magazines/GunsOfTien_SP101_loaders|{loader},
+        texture  = {tex}/{loader},
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+    }}
+""")
+        items.append(magazine_item(loader, ammo, shots, [f'{MODULE}.{g}' for g in guns], 'pistolmagazine', '0.05'))
+        names[f'{MODULE}.{loader}'] = label
+    for part, name in ((models, 'models'), (items, 'items'), (fixing, 'fixing')):
+        write(f'scripts/GunsOfTien/{name}_sp101.txt', ''.join(part) + "}\n")
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
+def magazine_item(name, ammo, rounds, guns, tag, weight, module=MODULE):
+    """A magazine or speedloader item as GoM writes its own."""
+    return f"""
+    item {name} {{
+        AmmoType         = {ammo},
+        CanStack         = false,
+        DisplayCategory  = WeaponMagazine,
+        Icon             = {module}_{name},
+        ItemType         = base:weaponpart,
+        MaxAmmo          = {rounds},
+        MountOn          = {';'.join(guns)},
+        PartType         = Clip,
+        Tags             = base:hasmetal;base:{tag},
+        Weight           = {weight},
+        WeightModifier   = {weight},
+        StaticModel      = {module}.{name},
+        WorldStaticModel = {module}.{name},
+        UseDelta         = 1,
+        CanAttach        = MarzGuns_AttachAndDetach.IsMagazine,
+        CanDetach        = MarzGuns_AttachAndDetach.IsMagazine,
+    }}
+"""
+
+
+# 10/22 Carbine and International (user, 2026-12-22, with the SP101; meshes and points: scripts/build_ruger1022.py, icons:
+# scripts/make_2026_12_22_art.py, registries: shared/GunsOfTien/R1022.lua, coverage: docs/ruger1022_coverage.md). The .22
+# rifle of 1964: GoM's Mini-14 item copied from GoM's own script at every run (the same maker's semi-automatic layout:
+# its handling sounds, reload type, top rail and optics) with a .22's numbers, between Post-93's HK416 .22 (9": 0.3-0.6,
+# crit 25) and SV-99 (bolt action: 0.35-0.65, crit 30, hit 60): 0.33-0.63, crit 27 x3.0, hit 57, aim 28, recoil 6,
+# range 28; 2.2 for 5 lb; sound 57 / 16 (sound_model.py's formula, .22 LR from 18.5"). The International (1966-69) is
+# the same rifle in a full-length stock and plays the same (the user picked it knowing that).
+# Magazines: the 10-round rotary, a 25 and a 30 of the 1980s; Ruger's own BX-25 (2011) is Post-93's
+# (gen_post93_guns.py bx25()). `rail_up` and `scope`: GoM's rail on the tip-off base both photographed rifles wear, the
+# scope over it as on GoM's Mini-14.
+R1022_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ruger1022_points.json')
+R1022_GUNS = {'R1022': '10/22 Carbine', 'R1022INTL': '10/22 International Rifle'}
+R1022_MAGS = [('22LRMagazine10_R1022', 10, '0.05', '10/22 10Rds .22 LR Magazine'),
+              ('22LRMagazine25_R1022', 25, '0.1', '10/22 25Rds .22 LR Magazine'),
+              ('22LRMagazine30_R1022', 30, '0.1', '10/22 30Rds .22 LR Magazine')]
+GOM_MINI14_MAG_PROP2 = {'offset': [0.0259, 0.0852, -0.0075], 'rotate': [-87.6135, 14.7051, -90.4939]}
+GOM_MINI14_MAG10_BOUNDS = ([-0.0058, -0.0209, -0.0344], [0.0059, 0.0184, -0.0004])      # GoM's 10, game frame
+
+
+def r1022_mag_model(name, mesh, texture, bounds):
+    """A 10/22 magazine: its top held where GoM's Mini-14 10-round one is (the longer ones hang lower, as GoM's do)."""
+    top = ([bounds['min'][0], -0.0124, -0.0186], [bounds['max'][0], 0.0124, bounds['max'][2]])  # the rotary's block
+    return f"""
+    model {name} {{
+        mesh     = weapons/magazines/{mesh}|{name},
+        texture  = weapons/{texture},
+        cullFace = None,
+        attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
+{m249_attachment('Bip01_Prop2', prop2_moved(GOM_MINI14_MAG_PROP2, GOM_MINI14_MAG10_BOUNDS, top))}    }}
+"""
+
+
+def ruger1022():
+    import re
+    allpts = json.load(open(R1022_POINTS))
+    rel = 'scripts/MarzWeapons/items/weapons/semi_rifles.txt'
+    path = next(os.path.join(r, rel) for r in gom_data.GOM if os.path.isfile(os.path.join(r, rel)))
+    gom = open(path, encoding='utf-8').read().replace('\r\n', '\n')
+    a = gom.index('    item MINI_14 {')
+    mini = gom[a:gom.index('\n    }\n', a) + 7]
+    w = "        ModelWeaponPart             = "
+    models, items, fixing = [f"module {MODULE} {{\n"], [f"module {MODULE} {{\n"], ["module Base {\n"]
+    names_path = os.path.join(ROOT, 'lua/shared/Translate/EN/ItemName.json')
+    names = json.load(open(names_path))
+    for gun, label in R1022_GUNS.items():
+        pts = {k: v for k, v in allpts[gun].items() if k != 'scope_base_top'}
+        x, y, z = allpts[gun]['scope_base_top']['offset']
+        pts['rail_up'] = dict(offset=[x, y, z], rotate=[0.0, 0.0, 0.0])
+        pts['scope'] = dict(offset=[x, y + 0.0024, z + 0.0034], rotate=[0.0, 0.0, 0.0])
+        att = ''.join(m249_attachment(n, pt) for n, pt in pts.items())
+        models.append(f"""
+    model {gun} {{
+        mesh     = weapons/firearms/GunsOfTien_{gun}|{gun}_BODY,
+        texture  = weapons/GunsOfTien/{gun},
+        cullFace = None,
+{att}    }}
+
+    model {gun}_BOLT {{
+        mesh     = weapons/firearms/GunsOfTien_{gun}|{gun}_BOLT,
+        texture  = weapons/GunsOfTien/{gun},
+        cullFace = None,
+    }}
+""")
+        rep = {'MinDamage': '0.33', 'MaxDamage': '0.63', 'CriticalChance': '27.0', 'CritDmgMultiplier': '3.0',
+               'HitChance': '57', 'Aimingtime': '28', 'RecoilDelay': '6', 'MaxRange': '28.0',
+               'MinSightRange': str(SIGHT['R1022'][0]), 'MaxSightRange': str(SIGHT['R1022'][1]), 'JamGunChance': '0.8',
+               'PushBackMod': '0.15', 'StopPower': '0.6', 'DoorDamage': '2', 'Weight': '2.2', 'MetalValue': '30.0',
+               'AmmoType': 'gunsoftien:bullet_22lr', 'AmmoBox': Q22['box'],
+               'MagazineType': f'{MODULE}.{R1022_MAGS[0][0]}', 'MaxAmmo': '10', 'Icon': f'{MODULE}_{gun}',
+               'WeaponSprite': f'{MODULE}.{gun}', 'SwingSound': 'GunsOfTien_22LRShoot', 'SoundGain': '1.5',
+               'SoundRadius': '57', 'SoundVolume': '16', 'MuzzleFlashModelKey': 'muzzle_flash_handgun02',
+               'SplatNumber': '2', 'SplatSize': '2'}
+        item = mini
+        for k, v in rep.items():
+            item, n = re.subn(r'(\n        %s\s*=\s*)[^,\n]+,' % re.escape(k), lambda m: m.group(1) + v + ',', item)
+            assert n == 1, k
+        item = item.replace('    item MINI_14 {', f'    item {gun} {{')
+        keep = [l for l in item.split('\n') if 'ModelWeaponPart' in l and l.split()[-1] in ('rail_up,', 'scope,')]
+        assert len(keep) == 15, len(keep)
+        lines = [f"{w}MarzGuns.Bolt_Lock {MODULE}.{gun}_BOLT bolt_lock bolt_lock,",
+                 f"{w}MarzGuns.Bolt_Fired {MODULE}.{gun}_BOLT bolt_fired bolt_fired,"]
+        lines += [f"{w}{MODULE}.{m[0]} {MODULE}.{m[0]} magazine magazine," for m in R1022_MAGS] + keep
+        item = '\n'.join(l for l in item.split('\n') if 'ModelWeaponPart' not in l)
+        item = item.replace('        KnockBackOnNoDeath', '\n'.join(lines) + '\n        KnockBackOnNoDeath', 1)
+        assert item.count('ModelWeaponPart') == len(lines), 'KnockBackOnNoDeath'
+        items.append('\n' + re.sub(r'\n(\s*\n)+', '\n', item))
+        fixing.append(f"""    fixing Fix {gun} {{
+        Require = {MODULE}.{gun},
+        Fixer   = MarzGuns.RepairPack; Aiming=3,
+    }}
+""")
+        names[f'{MODULE}.{gun}'] = label
+    for mag, rounds, weight, label in R1022_MAGS:
+        models.append(r1022_mag_model(mag, 'GunsOfTien_R1022_magazines', 'GunsOfTien/22LRMagazines_R1022',
+                                      allpts['_bounds'][mag]))
+        items.append(magazine_item(mag, 'gunsoftien:bullet_22lr', rounds, [f'{MODULE}.{g}' for g in R1022_GUNS],
+                                   'riflemagazine', weight))
+        names[f'{MODULE}.{mag}'] = label
+    for part, name in ((models, 'models'), (items, 'items'), (fixing, 'fixing')):
+        write(f'scripts/GunsOfTien/{name}_ruger1022.txt', ''.join(part) + "}\n")
+    write('lua/shared/Translate/EN/ItemName.json', json.dumps(names, indent=2, ensure_ascii=False) + '\n')
+
+
 if __name__ == '__main__':
     items()
     models()
@@ -6741,6 +7034,8 @@ if __name__ == '__main__':
     kiparis()
     new_smgs()
     aps()
+    sp101()
+    ruger1022()
     ppsh41()
     rpk()
     rpd()

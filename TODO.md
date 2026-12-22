@@ -34,6 +34,34 @@ Read from the code only (no log, no repro); the user asked "can we resolve this?
       commits). GoM's resolver leaves the spawner item on the zombie when the picked gun cannot be made. Needs the
       console.txt error and whether Extend Loot Areas / One Gun Pool were on.
 
+## SP101 and 10/22 (picked and built 2026-12-22, not played, not released; CLAUDE.md has the numbers)
+
+Items: `SP101_2`, `SP101_3`, `SP101_22`, `R1022`, `R1022INTL`, two speedloaders, magazines of 10 / 25 / 30, and the BX-25
+in Post-93. Last checks 2026-12-22: check_refs 0 errors, muzzle_fit_audit 0 of 1015, fit_audit clean, generated scripts
+in step with the generators; all 15 tests passed before the last model pass, which changed no Lua.
+
+- [x] Models approved (user, 2026-12-22, on `docs/review_ruger.jpg`: "wow these actually look great"), then a pass on
+      the weak spots they asked for (lettering, wood grain, daylight round the cylinder, the wrist's highlight).
+- [ ] **User: a look at that last pass** on the refreshed `docs/review_ruger.jpg` (not seen by them yet).
+- [ ] Play, SP101s: GoM's revolver reload with the speedloaders (5 and 6 rounds) and with loose rounds, .38 Special in the
+      .357s, the cylinder swinging out left, the hammer; the ankle holster takes the 2.25 in only; the calibre mount with
+      brake / compensator / flash hider, and no suppressor on any of them.
+- [ ] Play, 10/22s: GoM's Mini-14 reload with the small rotary magazine in the hand, and with the 25, 30 and BX-25; the bolt
+      on a shot and a rack; an optic on the base and the iron sights without one; the .22 LR muzzle parts and TS-6 can,
+      above all on the International's nose cap; casings out of the port with Hot Brass.
+- [ ] Play, all: names, tooltips, icons, the guns on the floor and on the back, finding them and their magazines as loot,
+      repairs. BX-25: only with Post-93 on.
+- [ ] First numbers, ours: every stat, sound and loot place. No dated source for Butler Creek's 25 and Ram-Line's 30, nor
+      for the first year of the .357 and .22 SP101s. Widths and the speedloaders' sizes are guesses (CLAUDE.md lists them).
+- [ ] Release (two guns, so enough for one; 3.38.0): both mod.info versions (still 3.37.2, which is live) and gun counts;
+      changenotes.txt (empty now, the user clears it after each upload); loot pages 33-37, preview41 (the 10/22 takes the
+      TS-6), attachments preview54, a new preview picture of the guns; README / forum lines are written, re-read them; every
+      test, check_refs and both audits again; a real start in game; staged copies off the server; commit; upload; the
+      Steam page's pictures.
+- On another computer: Blender 5.2, GoM subscribed. `iron_sights`, `one_gun_pool`, `stock_ammo` and `stock_pads` tests take
+  the folder holding `lupa` as their argument. Never two bakes of the same builder at once. The script that laid out
+  `docs/review_ruger.jpg` was throwaway; the renders come from `render_sp101.py` and `render_ruger1022.py`.
+
 ## KelTec P50, CMMG Banshee Mk57 and the Five-seveN drum (Post-93; picked 2026-12-20, branch `ar57`)
 
 User, 2026-12-20, from the list of 5.7x28mm guns: "Let's do P50 and Banshee Mk57", then "let's also add extended
@@ -128,11 +156,12 @@ the 5.7x28mm mount device and SP90.
       cases), fit_audit without a flag on the five, gap scans done. No staged copy on the server (its
       `~/Zomboid/Workshop` is empty). Not done: a real start in game; the Steam page (add preview72 and preview73;
       replace 35, 36, 37, 41).
-- [ ] The user committed the guns on `main` (9c0d9ca6, 2026-12-20 17:10). Still to commit: the P50 / Vector 9mm
+- [x] Committed and uploaded (by 3.37.2 at the latest). Was: the user committed the guns on `main` (9c0d9ca6, 2026-12-20 17:10). Still to commit: the P50 / Vector 9mm
       Pistol loot move (Loot.lua, ExtendLootAreas.lua's comment, Sandbox.json, README, forum, changenotes, pages 35 /
       37, these notes). Then upload 3.37.0. Re-checked after that move (user again: "prepare for release."): both
       mod.info 3.37.0, tests 13 of 13, check_refs, muzzle fit audit (998, 0), suppressor data unchanged (page 41
       stands), no staged copy on the server.
+- [ ] Steam page: check that preview72 / 73 are on it and 35, 36, 37, 41 were replaced.
 
 ## FN F2000 family and SIG M17 / M18 (Post-93; picked and built 2026-12-19 in one unreviewed pass, branch `f2000-m17`, not played)
 
@@ -242,7 +271,9 @@ F2000, Mk 48, M17 / M18, Scorpion EVO 3, KSG): "Let's do FN2000, M17 and M18". D
       copy on the server. Re-checked after the LG1's ladder sight (same day, user: "prepare for release."): texts,
       tests, both audits, no staged copy. Not done: a real start in game; the Steam page (add preview70 and preview71; replace 33-37,
       41, 54).
-- [ ] Commit the LG1 ladder sight work (the guns are in commits 1ae2de36 / 21a0ba91), then upload 3.36.0.
+- [x] Commit the LG1 ladder sight work, upload 3.36.0 (went up by 3.37.2 at the latest).
+- [ ] Steam page: check that preview70 / 71 are on it and 33-37, 41, 54 were replaced.
+- [ ] **Play it**: the F2000s and the M17 / M18 (built unplayed; no play report noted).
 
 ## 3.35.1: B-32 like Dragon's Breath, 7.62x54mm names (2026-12-18, not played)
 
@@ -250,7 +281,7 @@ Release prepared 2026-12-18 (user: "prepare for release"): both mod.info 3.35.1,
 lines, every test passing (incendiary_test.py is new), no staged copy on the server. No gun, part or loot place
 changed, so no Steam page pictures.
 
-- [ ] Commit, then upload 3.35.1.
+- [x] Commit, upload 3.35.1 (went up by 3.37.2 at the latest).
 - [ ] **Play it** on the server: a B-32 belt in the PKM into a crowd (every zombie hit lights, 4 a shot, about 10 s,
       no ground fire, server frame time), one zombie hit once and hit again mid-burn.
 
@@ -262,7 +293,7 @@ lines (Colt 635), preview70 re-rendered (the bayonet), new `tests/reload_rules_t
 changed, so no other Steam page picture. The server's staged copies were not checked (no ZF_SERVER on this PC).
 Before / after renders of the four changes approved by the user the same day ("they all look good.").
 
-- [ ] Commit, then upload 3.37.2.
+- [x] Commit (03f60f05), upload 3.37.2 (2026-12-22: Steam's copy on this PC is 3.37.2).
 - [ ] Steam page: replace preview70 (the F2000s).
 - [ ] **Play it**: a Colt 635 emptied (bolt open, the reload ends with the slap); an F2000 with a bayonet; an SV-98
       bolt stroke cut short by running, then a trigger pull and a full rack; a pistol laser's row in the gun tooltip.

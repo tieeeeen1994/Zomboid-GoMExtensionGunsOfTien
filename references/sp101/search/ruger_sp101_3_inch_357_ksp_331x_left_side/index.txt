@@ -1,0 +1,17 @@
+# bing: ruger sp101 3 inch 357 KSP-331X left side
+01.jpg	1600x1600	https://apaprepared.com/wp-content/uploads/2025/12/RUG05719_1.jpg
+02.jpg	800x514	https://cdn11.bigcommerce.com/s-ys1iyxldma/images/stencil/1280x1280/products/3315/127833/259217268__69026.1761306399.jpg?c=1
+03.jpg	920x647	https://one.nbstatic.fr/uploaded/20220212/8865209/00001_Revolver-Ruger-SP101-KSP-331X-cal.357MAG-3----Stainless.jpg
+04.jpg	640x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2016/09/28/5945500_01_ruger_sp101_3_inch_357_mag_640.jpg
+05.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2018/12/10/9256613_01_ruger_sp101_357_3_inch_640.jpg
+06.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/01/29/6389630_01_roger_sp101_357_mag_3_inch_640.jpg
+07.jpg	640x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2018/07/03/8560653_01_ruger_sp101_3_inch_357_magnum__640.jpg
+08.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2020/06/09/11930534_02_ruger_sp101_3_inch_640.jpg
+09.jpg	1500x971	https://www.mpicz.com/images/sortiment/ruger/ruger-ksp-331x/Ruger_KSP_331x_.jpg
+10.jpg	738x415	https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1CAh2K.img?w=800&h=415&q=60&m=2&f=jpg
+11.png	1000x630	https://gununiversity.com/wp-content/uploads/2023/03/Ruger-SP101-Review-Feature-Image.png
+12.jpg	640x480	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2017/01/28/6383476_01_ruger_sp101_357_magnum_3_inch__640.jpg
+13.png	1000x630	https://gununiversity.com/wp-content/uploads/2022/02/Ruger-SP101-with-3-inch-barrel.png
+14.png	1000x630	https://gununiversity.com/wp-content/uploads/2023/03/Ruger-SP101-5771-Feature-Image.png
+15.jpg	640x360	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2016/08/24/5825264_01_ruger_sp101_3_inch_357_magnum_640.jpg
+16.jpg	800x477	https://cdn.rugerforum.com/a/56135-c38e991a5d8ea29fce2f6a327c4db413/KSP331X-574-20106-2.JPG

@@ -1,0 +1,26 @@
+# bing: Ruger SP101 rear hammer view
+01.jpg	1024x777	http://143.244.165.192/wp-content/uploads/2021/01/Ruger-SP101-hammer-spur-1024x777.jpg
+02.jpg	1366x841	https://files.osgnetworks.tv/9/files/2018/07/RugerSPHammer.jpg
+03.jpg	800x450	https://i0.wp.com/harrysholsters.com/wp-content/uploads/2021/10/Ruger-SP101-Review-hammer-top.jpg?resize=800%2C450&ssl=1
+04.jpg	500x500	https://www.kevinsworkbench.com/sp101trigger/images/hammer05a.jpg
+05.jpg	1200x800	https://content.osgnetworks.tv/shootingtimes/content/photos/diy-ruger-sp101-trigger-job-005-1200x800.jpg
+06.jpg	800x450	https://lynxdefense.com/uploads/2025/12/rugersp101-hammer_a54d8ed2.jpg
+07.jpg	1024x759	http://143.244.165.192/wp-content/uploads/2021/01/rear-sight-transfer-bar-on-the-SP101-1024x759.jpg
+08.jpg	640x555	https://s3.amazonaws.com/mgm-content/sites/armslist/uploads/posts/2022/03/19/13855181_04_stainless_ruger_sp101_640.jpg
+09.jpg	1000x405	https://www.americas1stfreedom.org/media/y33c3dvi/lipsey1.jpg?quality=60
+10.jpg	1024x731	http://143.244.165.192/wp-content/uploads/2021/01/Ruger-SP101-muzzle-1024x731.jpg
+11.jpg	1500x1500	https://images.nicindustries.com/cerakote/projects/92288/ruger-sp101-graphite-black.jpg?1689941739&size=1024
+12.jpg	1600x1200	https://i.ebayimg.com/images/g/amgAAeSwutxqRYH0/s-l1600.jpg
+13.png	1000x630	https://gununiversity.com/wp-content/uploads/2023/03/Ruger-SP101-Gun-Features.png
+14.jpg	800x450	https://lynxdefense.com/wp-content/uploads/2022/01/rugersp101-trigger.jpg
+15.jpg	1000x700	https://beta.ruger.com/products/sp101/images/features/transferBar.jpg
+16.jpg	1000x697	https://cdn49.coreware.com/cache/image-full-48346-1f005cf246442bcfae32380ac0255a68.jpg
+17.jpg	1320x1320	https://academy.scene7.com/is/image/academy/20873646?$pdp-mobile-gallery-ng$
+18.jpg	1018x740	http://143.244.165.192/wp-content/uploads/2021/01/Ruger-SP101-front-sight.jpg
+19.jpg	800x450	https://i0.wp.com/harrysholsters.com/wp-content/uploads/2021/10/Ruger-SP101-Review-sights.jpg?w=800&ssl=1
+20.png	1000x630	https://gununiversity.com/wp-content/uploads/2022/02/Ruger-SP101-with-3-inch-barrel.png
+21.jpg	720x960	https://i.ebayimg.com/images/g/UAUAAeSwLedpjQ71/s-l960.jpg
+22.jpg	1600x1600	https://i.ebayimg.com/images/g/VgwAAOSwtdJncssL/s-l1600.jpg
+23.jpg	1000x634	https://libertygunstore.com/wp-content/uploads/2024/11/SAM_1564.jpg
+24.jpg	1269x1600	https://i.ebayimg.com/images/g/FSwAAOSwTSdoSaQ3/s-l1600.jpg
+25.webp	500x500	https://schludershots.com/wp-content/uploads/2024/03/ruger_sp101_hammer_assy_spurless.webp

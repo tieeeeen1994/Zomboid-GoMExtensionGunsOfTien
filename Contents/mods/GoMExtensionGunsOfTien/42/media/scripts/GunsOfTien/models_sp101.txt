@@ -1,0 +1,139 @@
+module GunsOfTien {
+
+    model SP101_2 {
+        mesh     = weapons/firearms/GunsOfTien_SP101_2|SP101_2_BODY,
+        texture  = weapons/GunsOfTien/SP101_2,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.0965 -0.0128, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.0965 -0.0128, rotate = 0.0000 0.0000 0.0000, }
+        attachment cylinder { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment hammer { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = -0.0075 0.0519 0.0000, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model SP101_2_CYLINDER_READY {
+        mesh     = weapons/firearms/GunsOfTien_SP101_2|SP101_2_CYLINDER_READY,
+        texture  = weapons/GunsOfTien/SP101_2,
+        cullFace = None,
+    }
+
+    model SP101_2_CYLINDER_FIRED {
+        mesh     = weapons/firearms/GunsOfTien_SP101_2|SP101_2_CYLINDER_FIRED,
+        texture  = weapons/GunsOfTien/SP101_2,
+        cullFace = None,
+    }
+
+    model SP101_2_CYLINDER_OPEN {
+        mesh     = weapons/firearms/GunsOfTien_SP101_2|SP101_2_CYLINDER_OPEN,
+        texture  = weapons/GunsOfTien/SP101_2,
+        cullFace = None,
+    }
+
+    model SP101_2_HAMMER_READY {
+        mesh     = weapons/firearms/GunsOfTien_SP101_2|SP101_2_HAMMER_READY,
+        texture  = weapons/GunsOfTien/SP101_2,
+        cullFace = None,
+    }
+
+    model SP101_2_HAMMER_FIRED {
+        mesh     = weapons/firearms/GunsOfTien_SP101_2|SP101_2_HAMMER_FIRED,
+        texture  = weapons/GunsOfTien/SP101_2,
+        cullFace = None,
+    }
+
+    model SP101_3 {
+        mesh     = weapons/firearms/GunsOfTien_SP101_3|SP101_3_BODY,
+        texture  = weapons/GunsOfTien/SP101_3,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1091 -0.0128, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.1091 -0.0128, rotate = 0.0000 0.0000 0.0000, }
+        attachment cylinder { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment hammer { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = -0.0075 0.0519 0.0000, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model SP101_3_CYLINDER_READY {
+        mesh     = weapons/firearms/GunsOfTien_SP101_3|SP101_3_CYLINDER_READY,
+        texture  = weapons/GunsOfTien/SP101_3,
+        cullFace = None,
+    }
+
+    model SP101_3_CYLINDER_FIRED {
+        mesh     = weapons/firearms/GunsOfTien_SP101_3|SP101_3_CYLINDER_FIRED,
+        texture  = weapons/GunsOfTien/SP101_3,
+        cullFace = None,
+    }
+
+    model SP101_3_CYLINDER_OPEN {
+        mesh     = weapons/firearms/GunsOfTien_SP101_3|SP101_3_CYLINDER_OPEN,
+        texture  = weapons/GunsOfTien/SP101_3,
+        cullFace = None,
+    }
+
+    model SP101_3_HAMMER_READY {
+        mesh     = weapons/firearms/GunsOfTien_SP101_3|SP101_3_HAMMER_READY,
+        texture  = weapons/GunsOfTien/SP101_3,
+        cullFace = None,
+    }
+
+    model SP101_3_HAMMER_FIRED {
+        mesh     = weapons/firearms/GunsOfTien_SP101_3|SP101_3_HAMMER_FIRED,
+        texture  = weapons/GunsOfTien/SP101_3,
+        cullFace = None,
+    }
+
+    model SP101_22 {
+        mesh     = weapons/firearms/GunsOfTien_SP101_22|SP101_22_BODY,
+        texture  = weapons/GunsOfTien/SP101_22,
+        cullFace = None,
+        attachment muzzle { offset = 0.0000 0.1263 -0.0128, rotate = -90.0000 0.0000 -180.0000, }
+        attachment canon { offset = 0.0000 0.1263 -0.0128, rotate = 0.0000 0.0000 0.0000, }
+        attachment cylinder { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment hammer { offset = 0.0000 0.0000 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment world { offset = -0.0075 0.0519 0.0000, rotate = 0.0000 0.0000 0.0000, }
+    }
+
+    model SP101_22_CYLINDER_READY {
+        mesh     = weapons/firearms/GunsOfTien_SP101_22|SP101_22_CYLINDER_READY,
+        texture  = weapons/GunsOfTien/SP101_22,
+        cullFace = None,
+    }
+
+    model SP101_22_CYLINDER_FIRED {
+        mesh     = weapons/firearms/GunsOfTien_SP101_22|SP101_22_CYLINDER_FIRED,
+        texture  = weapons/GunsOfTien/SP101_22,
+        cullFace = None,
+    }
+
+    model SP101_22_CYLINDER_OPEN {
+        mesh     = weapons/firearms/GunsOfTien_SP101_22|SP101_22_CYLINDER_OPEN,
+        texture  = weapons/GunsOfTien/SP101_22,
+        cullFace = None,
+    }
+
+    model SP101_22_HAMMER_READY {
+        mesh     = weapons/firearms/GunsOfTien_SP101_22|SP101_22_HAMMER_READY,
+        texture  = weapons/GunsOfTien/SP101_22,
+        cullFace = None,
+    }
+
+    model SP101_22_HAMMER_FIRED {
+        mesh     = weapons/firearms/GunsOfTien_SP101_22|SP101_22_HAMMER_FIRED,
+        texture  = weapons/GunsOfTien/SP101_22,
+        cullFace = None,
+    }
+
+    model 38357SpeedLoader5_SP101 {
+        mesh     = weapons/magazines/GunsOfTien_SP101_loaders|38357SpeedLoader5_SP101,
+        texture  = weapons/GunsOfTien/38357SpeedLoader5_SP101,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+
+    model 22LRSpeedLoader6_SP101 {
+        mesh     = weapons/magazines/GunsOfTien_SP101_loaders|22LRSpeedLoader6_SP101,
+        texture  = weapons/GunsOfTien/22LRSpeedLoader6_SP101,
+        cullFace = None,
+        attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
+    }
+}

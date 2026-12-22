@@ -19,6 +19,7 @@ import sys
 import tempfile
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 _HUB = os.path.expanduser("~/ZomboidHub/tools/py")      # the Mac hub's Pillow (python -I ignores PYTHONPATH)
 if os.path.isdir(_HUB):
@@ -42,7 +43,14 @@ def edge_dom(url):
 
 
 def bing(query):
-    dom = edge_dom("https://www.bing.com/images/search?q=" + urllib.parse.quote(query))
+    url = "https://www.bing.com/images/async?first=0&count=35&qft=+filterui:imagesize-large&q=" + urllib.parse.quote(query)
+    try:                                            # Edge 159 prints nothing for --dump-dom (2026-12-22)
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        dom = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "replace")
+    except OSError:
+        dom = ""
+    if "murl" not in dom and EDGE:
+        dom = edge_dom("https://www.bing.com/images/search?q=" + urllib.parse.quote(query))
     if re.search(r"captcha|unusual traffic", dom, re.I):
         print("bing: captcha shown, not retrying")
         return []
@@ -53,7 +61,11 @@ def commons(query, n):
     q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
                                 "gsrsearch": query, "gsrlimit": n, "prop": "imageinfo", "iiprop": "url"})
     req = urllib.request.Request("https://commons.wikimedia.org/w/api.php?" + q, headers={"User-Agent": UA})
-    pages = json.load(urllib.request.urlopen(req, timeout=30)).get("query", {}).get("pages", {})
+    try:
+        pages = json.load(urllib.request.urlopen(req, timeout=30)).get("query", {}).get("pages", {})
+    except OSError as e:                            # 429 after a few searches
+        print("commons: %s" % e)
+        return []
     return [p["imageinfo"][0]["url"] for p in pages.values() if p.get("imageinfo")]
 
 
@@ -104,10 +116,12 @@ def main():
         out = os.path.join(ROOT, "references", a.gun, "search", slug)
         os.makedirs(out, exist_ok=True)
         got, index = [], []
-        for url in dict.fromkeys(urls):
+        urls = list(dict.fromkeys(urls))
+        with ThreadPoolExecutor(8) as pool:
+            found = list(pool.map(fetch, urls))
+        for url, r in zip(urls, found):
             if len(got) >= a.n:
                 break
-            r = fetch(url)
             if not r:
                 continue
             data, im = r

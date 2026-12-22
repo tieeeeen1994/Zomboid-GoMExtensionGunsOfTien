@@ -77,6 +77,21 @@ PHOTOS = {
     # from the side rail block's pitch (37.5 px); no clean mask (grey-green wall, the hand): grids only
     "rsh12m_r": {"file": "references/rsh12/l2_kalash_right.jpg", "s": 3.75, "x0": 1165.0, "y0": 324.5, "dir": -1,
                  "mask": "white", "white": 330},
+    # the SP101 .357 3 in (Ruger's studio photo, serial 574-51514, square 1600 px): the RIGHT side, muzzle right, level;
+    # 7.71 px a mm from the published 8.0 in (1567 px); the barrel then reads 77 mm against 77.7 (3.06 in). L from
+    # the muzzle's crown (x 1587); the bore's row from the cylinder (axis 10 mm under it, a five-shot's chamber circle)
+    "sp101": {"file": "references/sp101/a3_right.jpg", "s": 7.71, "x0": 1587.0, "y0": 477.0, "dir": -1, "mask": "white",
+              "mirror": True},
+    # the SP101 .357 2.25 in: the RIGHT side, muzzle right, in the 3 in gun's frame; 6.867 px a mm from the published 7.2 in (1256 px)
+    "sp101_2": {"file": "references/sp101/a2_right.png", "s": 6.867, "x0": 1413.5, "y0": 356.0, "dir": -1,
+                "mask": "white", "white": 660, "mirror": True},
+    # the walnut 10/22 carbine (an auction house's studio photo, 2057 px): the RIGHT side, muzzle right; 1.982 px a mm
+    # from the published 37 in (1863 px). A scope on its base hides the receiver's top
+    "ruger1022": {"file": "references/ruger1022/c1_right.jpg", "s": 1.982, "x0": 1952.0, "y0": 211.5, "dir": -1,
+                  "mask": "white", "white": 520, "mirror": True},
+    # the birch 10/22 carbine (Ruger's studio photo, 1320 px): the LEFT side, muzzle left, no scope; 1.396 px a mm
+    "ruger1022_l": {"file": "references/ruger1022/c2_left.jpg", "s": 1.396, "x0": 5.0, "y0": 568.5, "dir": 1,
+                    "mask": "white", "white": 640, "mirror": True},
 }
 
 
