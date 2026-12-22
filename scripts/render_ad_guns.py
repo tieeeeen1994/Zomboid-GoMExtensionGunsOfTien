@@ -466,7 +466,7 @@ def m7(gun, mag, short, stock, extra):
     fbx, tex = os.path.join(POST_FIRE, "GunsOfTienPost93_%s.fbx" % gun), os.path.join(TEX, gun + ".png")
     nodes = [("BODY_FD", None), ("BOLT", None), ("CHARGING_HANDLE", None)] + ([("STOCK", "stock")] if stock else [])
     return [(fbx, "%s_%s" % (gun, n), tex, at) for n, at in nodes] + [
-        (os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_M7_magazines.fbx"), mag, M7_PARTS_TEX,
+        (os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_M7_magazines.fbx"), mag, os.path.join(TEX, "M7_magazines.png"),
          "magazine")] + m68_can(short) + list(extra)
 
 
@@ -556,7 +556,7 @@ GUNS = {
               "assembled": [(os.path.join(POST_FIRE, "GunsOfTienPost93_ASH12.fbx"), n, os.path.join(TEX, "ASH12.png"),
                              None) for n in ("ASH12_BODY", "ASH12_BOLT")]
               + [(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_ASH12_magazines.fbx"),
-                  "127x55Magazine20_ASH12", os.path.join(TEX, "ASH12_parts.png"), "magazine")]
+                  "127x55Magazine20_ASH12", os.path.join(TEX, "ASH12_magazines.png"), "magazine")]
               + [(os.path.join(MEDIA, "models_X/weapons/parts/GunsOfTienPost93_ASH12_parts.fbx"), n,
                   os.path.join(TEX, "ASH12_parts.png"), "canon")
                  for n in ("ASH12_Muzzle_Mount_Device", "ASH12_Suppressor")],

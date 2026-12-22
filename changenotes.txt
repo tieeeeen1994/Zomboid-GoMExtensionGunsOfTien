@@ -5,9 +5,10 @@ New guns:
 - 10/22 Carbine and 10/22 International in .22 LR: light, quiet semi-automatic rifles that shoot alike, the International with its walnut stock to the muzzle. 10, 25 and 30-round magazines, Guns of Marz's top rail and optics, the TS-6 suppressor. Found with Guns of Marz's civilian and hunting rifles.
 
 New models:
-- Every gun of the mod was compared with photos of the real one, and 48 of them (13 here, 35 in Post-93) were modelled again. Only their looks change: stats, magazines, attachments and icons are the same, and guns in your save simply show the new model.
+- Every gun of the mod was compared with photos of the real one, and 48 of them (13 here, 35 in Post-93) were modelled again. Only their looks change: stats, magazines and attachments are the same, and guns in your save simply show the new model.
 - Modelled again: AUG A1 and its magazines, Galil ARM and SAR, Glock 21, Kiparis, M249, P90, RPD, SVU, TMP, Uzi, Mini Uzi and Micro Uzi.
-- Every suppressor, muzzle device, mount, choke and rail, in both mods, was modelled again from photos, and the hard cheek pads, butt pads and the APS and RSh-12 stocks have new textures. Sizes, stats and icons are the same.
+- Every suppressor, muzzle device, mount, choke and rail, in both mods, was modelled again from photos, and the hard cheek pads, butt pads and the APS and RSh-12 stocks have new textures. Sizes and stats are the same.
+- New inventory icons for all of these, at the same angle as before.
 - AC-556, PKM, PPSh-41 and RPK-74: small gaps around the trigger and its guard closed.
 
 Post-93:

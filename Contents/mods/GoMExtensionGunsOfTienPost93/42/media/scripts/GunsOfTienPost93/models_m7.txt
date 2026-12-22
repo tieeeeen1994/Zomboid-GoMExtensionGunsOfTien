@@ -146,7 +146,7 @@ module GunsOfTienPost93 {
 
     model 68x51Magazine20_M7 {
         mesh     = weapons/magazines/GunsOfTienPost93_M7_magazines|68x51Magazine20_M7,
-        texture  = weapons/GunsOfTienPost93/M7_parts,
+        texture  = weapons/GunsOfTienPost93/M7_magazines,
         cullFace = None,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
         attachment Bip01_Prop2 { offset = 0.0375 0.0271 -0.0121, rotate = -94.9600 23.4300 -89.8200, }
@@ -154,7 +154,7 @@ module GunsOfTienPost93 {
 
     model 68x51Magazine25_M7 {
         mesh     = weapons/magazines/GunsOfTienPost93_M7_magazines|68x51Magazine25_M7,
-        texture  = weapons/GunsOfTienPost93/M7_parts,
+        texture  = weapons/GunsOfTienPost93/M7_magazines,
         cullFace = None,
         attachment world { offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }
         attachment Bip01_Prop2 { offset = 0.0401 0.0331 -0.0126, rotate = -94.9600 23.4300 -89.8200, }

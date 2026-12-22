@@ -46,8 +46,7 @@ in step with the generators; all 15 tests passed before the last model pass, whi
       suppressor page 41 (140 of 166) changed, 34, 36, 37 and 54 came out the same. Tests 15 of 15, check_refs, attachment,
       muzzle and rail audits clean.
 - [ ] 4.0.0, left: a real start in game; the server's `~/Zomboid/Workshop` must hold no copy of this mod (server not
-      reachable on 2026-12-22, not checked); commit; upload; Steam page: add preview74 and 75, replace 2-4, 6-10, 12, 14-22, 24-28, 31-33, 35, 39-44,
-      46, 49-53, 56-60, 62, 63, 65, 67-70, 72, 73.
+      reachable on 2026-12-22, not checked); commit; upload; Steam page: add preview74 and 75, replace 2-4, 6-10, 12, 14-22, 24-28, 31-37, 39-44, 46, 49-54, 56-60, 62, 63, 65, 67-70, 72, 73.
 - On another computer: Blender 5.2, GoM subscribed. `iron_sights`, `one_gun_pool`, `stock_ammo` and `stock_pads` tests take
   the folder holding `lupa` as their argument. Never two bakes of the same builder at once. The script that laid out
   `docs/review_ruger.jpg` was throwaway; the renders come from `render_sp101.py` and `render_ruger1022.py`.

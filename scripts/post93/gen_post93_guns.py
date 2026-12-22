@@ -4449,7 +4449,7 @@ def ash12():
         out.append(f"""
     model {mag} {{
         mesh     = weapons/magazines/GunsOfTienPost93_ASH12_magazines|{mag},
-        texture  = {TEX}/ASH12_parts,
+        texture  = {TEX}/ASH12_magazines,
         cullFace = None,
         attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
         attachment Bip01_Prop2 {{ offset = {o[0]:.4f} {o[1]:.4f} {o[2]:.4f}, rotate = {r[0]:.4f} {r[1]:.4f} {r[2]:.4f}, }}
@@ -5136,7 +5136,7 @@ def m7():
         out.append(f"""
     model {mag} {{
         mesh     = weapons/magazines/GunsOfTienPost93_M7_magazines|{mag},
-        texture  = {TEX}/M7_parts,
+        texture  = {TEX}/M7_magazines,
         cullFace = None,
         attachment world {{ offset = 0.0000 0.0000 0.0000, rotate = 90.0000 0.0000 -90.0000, }}
         attachment Bip01_Prop2 {{ offset = {o[0]:.4f} {o[1]:.4f} {o[2]:.4f}, rotate = {r[0]:.4f} {r[1]:.4f} {r[2]:.4f}, }}

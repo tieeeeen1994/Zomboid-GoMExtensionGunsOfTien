@@ -122,7 +122,7 @@ def main():
         place(st, g["stock_folded" if folded else "stock"])
         allp.append(st)
     mag = load(os.path.join(MEDIA, "models_X/weapons/magazines/GunsOfTienPost93_M7_magazines.fbx"),
-               os.path.join(TEX, "M7_parts.png"), "68x51Magazine25_M7" if mag25 else "68x51Magazine20_M7")
+               os.path.join(TEX, "M7_magazines.png"), "68x51Magazine25_M7" if mag25 else "68x51Magazine20_M7")
     place(mag, g["magazine"])
     allp.append(mag)
     if optic:

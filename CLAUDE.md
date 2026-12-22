@@ -1454,8 +1454,14 @@ used: `docs/model_audit.md`. 48 were modelled again with a new tool, `scripts/re
   node's `clear()` empties its shells in place, so copy one to keep it.
 - `scripts/audit/render_guns.py` renders any gun as the game puts it together. `fit_audit.py` measures corners only: the
   AimRight on the P90 TR reads 2.8 off while it does clamp the short rail.
-- **Icons stay the old ones** (user, 2026-12-22: icons made from the new side renders "look bad"; folded stocks look better,
-  as on the MP7). A search photo can be a 3D render sold as a photo (the first AUG one was): check the source.
+- **Icons: new models at the old icons' angle, pose and darkness** (user, 2026-12-22: "use the same angles as the old
+  icons and the same states"; ones made from new side renders "look bad"). `py scripts/remodel/icons.py --write
+  [--sheet DIR]` (~20 s) does all of them; never run an old `make_*_art.py` by hand for these, it gives the wrong texture
+  and tone. A gun that gets a texture of its own goes into its `OWN_TEXTURE`.
+- **A texture shared with a mesh that is not being remodelled must not be repainted**: the M7 and ASh-12 magazines used
+  `M7_parts` / `ASH12_parts` and came out garbled (found 2026-12-22 through their icons); they have `M7_magazines` /
+  `ASH12_magazines` (the 3.37.2 pictures) since.
+- A search photo can be a 3D render sold as a photo (the first AUG one was): check the source.
 - **Trigger and guard: a gap only where the real gun has it** (user, 2026-12-22, on the Uzi: "all your models have some gaps
   that I don't want ... Audit all the trigger guards and triggers", "not unless the real one is like that"). Never call a slit
   a real opening without looking at the photo. Both ends of a guard run into the part they are fixed to, the grip meets the

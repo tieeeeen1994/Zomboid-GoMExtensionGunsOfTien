@@ -74,7 +74,12 @@ def _fbx_roots(path):
 def load_game(path, geometry):
     """[(p0, p1, p2), (uv0, uv1, uv2)] in game coordinates."""
     roots = _fbx_roots(path)
-    geo = next(g for g in MA._walk(roots, "Geometry") if g["props"][1].split(b"\x00")[0].decode() == geometry)
+    # by the node's name, as the game does: the mesh inside can be called "UZI_BODY.002" after a remodel
+    nodes = {m["props"][0] for m in MA._walk(roots, "Model") if m["props"][1].split(b"\x00")[0].decode() == geometry}
+    meshes = {c["props"][1] for c in MA._walk(roots, "C") if c["props"][2] in nodes}
+    geos = list(MA._walk(roots, "Geometry"))
+    geo = next((g for g in geos if g["props"][0] in meshes), None) or next(
+        g for g in geos if g["props"][1].split(b"\x00")[0].decode() == geometry)   # GoM's own files
     child = lambda parent, nm: next(c for c in parent["children"] if c["name"] == nm)
     flat = child(geo, "Vertices")["props"][0]
     pvi = child(geo, "PolygonVertexIndex")["props"][0]

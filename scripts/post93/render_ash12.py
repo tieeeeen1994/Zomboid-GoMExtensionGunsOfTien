@@ -115,7 +115,7 @@ def main():
     else:
         body = load(fbx, tex, "ASH12_BODY")
     bolt = load(fbx, tex, "ASH12_BOLT")
-    mag = load(mags, ptex, "127x55Magazine%s_ASH12" % magname[3:])
+    mag = load(mags, os.path.join(TEX, "ASH12_magazines.png"), "127x55Magazine%s_ASH12" % magname[3:])
     place(body)
     place(bolt)
     place(mag, gun["magazine"])
