@@ -182,7 +182,8 @@ def main():
         "muzzle": {"offset": [0.0, g(MUZZLE), g(B)], "rotate": [-90.0, 0.0, -180.0]},
         "canon": {"offset": [0.0, g(MUZZLE), g(B)], "rotate": [0.0, 0.0, 0.0]},
         "scope": {"offset": [0.0, g(SCOPE_Y), round(g(f["top"]) - 0.0032, 4)], "rotate": [0.0, 0.0, 0.0]},
-        "foregrip": {"offset": [0.0, g(420.0 + G), round(g(f["bottom"]) + 0.003, 4)], "rotate": [0.0, 0.0, 0.0]},
+        # the grip under the left hand of GoM's rifle foregrip hold (y 0.218, GripStances.lua)
+        "foregrip": {"offset": [0.0, g(340.0 + G), round(g(f["bottom"]) + 0.003, 4)], "rotate": [0.0, 0.0, 0.0]},
         "bipod": {"offset": [0.0, g(500.0 + G), round(g(f["bottom"]) + 0.003 - 0.0044, 4)], "rotate": [0.0, 0.0, 0.0]},
         "light_left": {"offset": [round(g(f["side"]) + 0.0007, 4), g(470.0 + G), g(f["side_h"])], "rotate": [0.0, 0.0, 0.0]},
         "laser_right": {"offset": [round(-g(f["side"]) - 0.0018, 4), g(470.0 + G), round(g(f["side_h"]) - 0.0008, 4)],

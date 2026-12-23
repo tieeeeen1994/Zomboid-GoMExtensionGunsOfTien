@@ -4,9 +4,10 @@
 
     GoM registers its MP5s, Thompson and FAMAS with Gunworks' GripAnim as { animId = "SMG", variants = { Foregrip =
     "ForegripSMG" } } (its Registries/GripStances.lua): GoM's own SMG idle / move / aim nodes, and their foregrip
-    versions while a registered foregrip is fitted. Every one of our two-handed guns that reloads with GoM's MP5 or
-    FAMAS reload (GoMReloads.lua) is registered the same way, so it is held as GoM holds the gun it already borrows
-    the reload from: here the AUG A1, the SVU and the unused two-handed Uzi (Post-93's GripStances.lua does its own).
+    versions while a registered foregrip is fitted. They only bring the left hand 46 mm further back than the rifle
+    clips, so our two-handed guns with a short front end are registered the same way: here the AUG A1, the SVU, the
+    unused two-handed Uzi, the PPSh-41 and the M3 (Post-93's GripStances.lua does its own). A gun whose foregrip or
+    handguard is further forward stays on the rifle clips, whatever its reload.
     These are GoM's nodes, not ours (CLAUDE.md, "GoM's animations only"); they need Weapon = firearm, a two-handed
     gun in both hands, so our one-handed guns (pistol clips) are left as they are. Other two-handed guns carrying
     GoM's Stub, MKC or MK2 foregrip take GoM's rifle foregrip stance by themselves (Gunworks finds the part).

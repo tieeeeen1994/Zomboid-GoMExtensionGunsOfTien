@@ -11,6 +11,8 @@ module GunsOfTienPost93 {
         attachment canon { offset = 0.0000 0.1966 -0.0350, rotate = 0.0000 0.0000 0.0000, }
         attachment bolt_fired { offset = 0.0000 -0.0099 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment handle_back { offset = 0.0000 -0.0241 0.0000, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.1625 -0.0018, rotate = -180.0000 0.0000 -180.0000, }
+        attachment underbarrel { offset = 0.0000 0.1690 0.0024, rotate = 0.0000 0.0000 0.0000, }
         attachment rifle_back { offset = 0.0000 0.0000 0.0000, rotate = -180.0000 0.0000 -180.0000, }
         attachment rifle_back_bag { offset = 0.0000 0.0000 0.0000, rotate = -180.0000 0.0000 -180.0000, }
     }

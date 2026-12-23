@@ -444,8 +444,9 @@ def points(var, f):
         "stock_folded": {"offset": [0.0, g(hk.STOCK_TRAVEL), 0.0], "rotate": [0.0, 0.0, 0.0]},
         "scope": {"offset": [0.0, g(SCOPE_Y), round(g(f["top"]) - 0.0032, 4)], "rotate": [0.0, 0.0, 0.0]},
         # bipod clamp ending at the rail's front (471.6 + e), foregrip 93 mm behind it, GoM's AR15 spacing (as
-        # build_hk416.py; they went over each other at 390 / 435)
-        "foregrip": {"offset": [0.0, g(355.0 + e), round(g(f["bottom"]) + 0.003, 4)], "rotate": [0.0, 0.0, 0.0]},
+        # build_hk416.py; they went over each other at 390 / 435); the HK417S's grip 80 mm further back, under the left
+        # hand of GoM's rifle foregrip hold (y 0.218, GripStances.lua)
+        "foregrip": {"offset": [0.0, g(355.0 + e - (80.0 if e else 0.0)), round(g(f["bottom"]) + 0.003, 4)], "rotate": [0.0, 0.0, 0.0]},
         "bipod": {"offset": [0.0, g(448.0 + e), round(g(f["bottom"]) + 0.003 - 0.0044, 4)], "rotate": [0.0, 0.0, 0.0]},
         "light_left": {"offset": [round(g(f["side"]) + 0.0007, 4), g(420.0 + e), g(f["side_h"])],
                        "rotate": [0.0, 0.0, 0.0]},

@@ -344,7 +344,7 @@ module GunsOfTienPost93 {
         attachment stock { offset = 0.0000 -0.0386 0.0332, rotate = 0.0000 0.0000 0.0000, }
         attachment stock_folded { offset = -0.0301 -0.0386 0.0332, rotate = 0.0000 0.0000 180.0000, }
         attachment rail_down { offset = 0.0000 0.2264 0.0218, rotate = 0.0000 0.0000 0.0000, }
-        attachment foregrip { offset = 0.0000 0.2569 0.0193, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2268 0.0193, rotate = 0.0000 0.0000 0.0000, }
         attachment bipod { offset = 0.0000 0.3111 0.0169, rotate = 0.0000 0.0000 0.0000, }
     }
 
@@ -366,7 +366,7 @@ module GunsOfTienPost93 {
         attachment stock { offset = 0.0000 -0.0386 0.0332, rotate = 0.0000 0.0000 0.0000, }
         attachment stock_folded { offset = -0.0301 -0.0386 0.0332, rotate = 0.0000 0.0000 180.0000, }
         attachment rail_down { offset = 0.0000 0.2264 0.0218, rotate = 0.0000 0.0000 0.0000, }
-        attachment foregrip { offset = 0.0000 0.2569 0.0193, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2268 0.0193, rotate = 0.0000 0.0000 0.0000, }
         attachment bipod { offset = 0.0000 0.3111 0.0169, rotate = 0.0000 0.0000 0.0000, }
     }
 
@@ -388,7 +388,7 @@ module GunsOfTienPost93 {
         attachment stock { offset = 0.0000 -0.0386 0.0332, rotate = 0.0000 0.0000 0.0000, }
         attachment stock_folded { offset = -0.0301 -0.0386 0.0332, rotate = 0.0000 0.0000 180.0000, }
         attachment rail_down { offset = 0.0000 0.2264 0.0218, rotate = 0.0000 0.0000 0.0000, }
-        attachment foregrip { offset = 0.0000 0.2569 0.0193, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2268 0.0193, rotate = 0.0000 0.0000 0.0000, }
         attachment bipod { offset = 0.0000 0.3111 0.0169, rotate = 0.0000 0.0000 0.0000, }
     }
 

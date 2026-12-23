@@ -49,9 +49,10 @@ GOM = next((p for p in (os.path.expanduser("~/Library/Application Support/Steam/
                         "42.16/media") if os.path.isdir(p)), None)
 K = 0.000653                     # GoM's Mini-14: game units per real mm (its length against Ruger's 946 mm Ranch)
 RAIL_HALF = 0.0378               # GoM's Picatinny_Rail_* meshes: 0.0756 long, origin in the middle
-RAILS = dict(front_gap=0.0040, side_z=0.0145)    # side_z: rail top 0.0221, under the op rod slot (z 0.024)
+RAILS = dict(front_gap=0.0040, side_z=0.0145,    # side_z: rail top 0.0221, under the op rod slot (z 0.024)
+             down_back=0.0192)                   # the bottom rail further back, its grip under the left hand (GripStances.lua)
 # GoM's XM177: foregrip - rail_down, light_left - rail_left, laser_right - rail_right
-ACCESSORY = {"foregrip": ("rail_down", (0.0, 0.0128, -0.0026)), "light_left": ("rail_left", (0.0058, 0.0100, -0.0002)),
+ACCESSORY = {"foregrip": ("rail_down", (0.0, -0.0200, -0.0037)), "light_left": ("rail_left", (0.0058, 0.0100, -0.0002)),
              "laser_right": ("rail_right", (-0.0070, 0.0093, -0.0003))}
 
 
@@ -113,8 +114,9 @@ def rail_points(bm):
     front = max(y / 1000.0 for y in range(150, 360) if (bottom(y / 1000.0) or 1.0) < 0.02)
     yc = front - RAILS["front_gap"] - RAIL_HALF
     a, b = yc - RAIL_HALF + 0.004, yc + RAIL_HALF - 0.004
-    za, zb = bottom(a), bottom(b)
-    out = {"rail_down": {"offset": [0.0, round(yc, 4), round(bottom(yc), 4)],
+    d = RAILS["down_back"]
+    za, zb = bottom(a - d), bottom(b - d)
+    out = {"rail_down": {"offset": [0.0, round(yc - d, 4), round(bottom(yc - d), 4)],
                          "rotate": [round(math.degrees(math.atan2(zb - za, b - a)), 2), 0.0, 0.0]}}
     for name, sign in (("rail_left", 1), ("rail_right", -1)):
         z = RAILS["side_z"]

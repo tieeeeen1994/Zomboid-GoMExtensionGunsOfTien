@@ -8,7 +8,7 @@ build_fiveseven_drum.py. Registries: shared/GunsOfTienPost93/P50Mk57.lua. FIRST 
 Each item is its nearest gun's generated block with the differences written over it, so what GoM's updates change
 there follows by itself:
 - P50 = the P90 TR's block (held as a pistol, the P90's magazine, the 5.7 muzzle parts): Single only, optics on its
-  top rail (a hidden integral part), no side rails. 244 mm barrel against the TR's 263: its round a shade under
+  top rail, foregrips or GoM's pistol lights and lasers on its bottom one (hidden integral parts), no side rails. 244 mm barrel against the TR's 263: its round a shade under
   (0.95-1.45, range 30, 120 / 34); a 1.43 kg pistol with no stock: Hit 52 against 55, quicker up (Aiming Time 30).
 - BANSHEE5 / BANSHEE8 = our HK416's block (GoM's AR bolt, stock in / out, four hidden integral rails on an M-LOK
   handguard: optics, lights, lasers, foregrips, no bipod): 5.7x28mm on the Five-seveN's magazines (20, 30, the
@@ -32,6 +32,7 @@ BANSHEES = {
 }
 DRUM = '57x28Magazine55_FIVESEVEN'
 FS_MAGS = ['57x28Magazine20_FIVESEVEN', '57x28Magazine30_FIVESEVEN', DRUM]
+FOREGRIPS = ['Stub_Foregrip', 'MKC_Foregrip', 'MK2_Foregrip']
 W = "        ModelWeaponPart              = "
 
 
@@ -63,16 +64,23 @@ def p50_item(G):
     t = setkey(setkey(t, 'FireMode', 'Single'), 'FireModePossibilities', 'Single')
     t = setkey(setkey(t, 'Icon', 'GunsOfTienPost93_P50'), 'WeaponSprite', f'{M}.P50')
     assert 'P90TR' not in t, [l for l in t.split("\n") if 'P90TR' in l]
-    return t + """
-    item P50_Integrated_Rail_Up {
+    # the bottom rail: foregrips, or the pistol lights and lasers (one or the other: P50Mk57.lua)
+    lines = [f"{W}MarzGuns.{o} MarzGuns.{o} foregrip foregrip," for o in FOREGRIPS]
+    lines += [f"{W}MarzGuns.{o} MarzGuns.{o} underbarrel underbarrel," for o in G.PISTOL_POINTERS]
+    lines += G.pistol_laser_lines()
+    anchor = f"{W}MarzGuns.LRX12X_Scope MarzGuns.LRX12X_Scope scope scope,"
+    assert t.count(anchor) == 1
+    t = t.replace(anchor, anchor + "\n" + "\n".join(lines))
+    return t + "".join(f"""
+    item P50_Integrated_Rail_{side} {{
         ItemType        = base:weaponpart,
         DisplayCategory = WeaponPart,
         MountOn         = MarzGuns.FakeItem,
-        PartType        = RailUp,
+        PartType        = Rail{side},
         CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
         CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
-    }
-"""
+    }}
+""" for side in ('Up', 'Down'))
 
 
 def banshee_item(G, gun):
@@ -106,8 +114,8 @@ def run(G):
     names = json.load(open(path, encoding='utf-8'))
     out = [f"module {M} {{\n"]
     pts = G.load_points('p50_points.json')
-    out.append(G.gun_model('P50', 'GunsOfTienPost93_P50', 'P50_BODY', pts, ['rifle_back', 'rifle_back_bag'],
-                           texture='P50'))
+    out.append(G.gun_model('P50', 'GunsOfTienPost93_P50', 'P50_BODY', pts,
+                           ['foregrip', 'underbarrel', 'rifle_back', 'rifle_back_bag'], texture='P50'))
     nodes = [('P50', n) for n in ('BOLT', 'HANDLE')]
     for gun in BANSHEES:
         pts = G.load_points(gun.lower() + '_points.json')
@@ -162,7 +170,8 @@ def run(G):
     }}
 """ for g in ['P50'] + list(BANSHEES)) + "}\n")
     names[f'{M}.P50'] = P50['name']
-    names[f'{M}.P50_Integrated_Rail_Up'] = 'P50 Integrated Rail (Up)'
+    for side in ('Up', 'Down'):
+        names[f'{M}.P50_Integrated_Rail_{side}'] = f'P50 Integrated Rail ({side})'
     names[f'{M}.{DRUM}'] = 'Five-SeveN 55Rds 5.7x28mm Drum Magazine'
     for gun, s in BANSHEES.items():
         names[f'{M}.{gun}'] = s['name']

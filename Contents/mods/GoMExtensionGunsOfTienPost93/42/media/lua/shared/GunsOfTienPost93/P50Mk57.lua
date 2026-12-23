@@ -4,7 +4,8 @@
     Marz's registries (scripts/post93/build_p50_mk57.py, build_fiveseven_drum.py, gen_p50_mk57.py).
     - P50 (2021): a pistol on the P90's 50-round magazine, held as one (GoM's MP5K reload, "handgun2", as the P90
       TR), semi-automatic (RealSingleFire.lua), its charging handle back only while racked, GoM's optics on its top
-      rail (a hidden integral part); the 5.7x28mm mount device, SP90 and the main mod's 5.7 muzzle parts.
+      rail, on its bottom one GoM's foregrips or its pistol lights and lasers (no parent needed), one keeping the
+      other off as on the Desert Eagle Auto (both rails hidden integral parts); the 5.7x28mm mount device, SP90 and the main mod's 5.7 muzzle parts.
     - Banshee Mk57, 5 in and 8 in (2018): an AR on the Five-seveN's magazines (the 20, the 30 and the drum),
       semi-automatic, GoM's AR bolt and its AR15 reload, CMMG's RipStock (Gunworks' FoldingStock, the HK416's numbers
       when out), an M-LOK handguard (four hidden integral rail parts: optics, lights, lasers, foregrips; no bipod),
@@ -19,6 +20,7 @@ local FoldingStock = require("WeaponSystems/Utils/FoldingStock")
 local RequiredAttachment = require("WeaponSystems/Utils/RequiredAttachment")
 local PreventRemoval = require("WeaponSystems/Utils/PreventRemovals")
 local Animations = require("WeaponSystems/Utils/Animations")
+local UpgradeExclusives = require("WeaponSystems/Utils/UpgradeExclusives")
 local CSA = require("WeaponSystems/Utils/CustomStatsAttachments")
 local SF = require("WeaponSystems/Utils/StatsFactory")
 local ChargingHandle = require("GunsOfTien/ChargingHandle")
@@ -28,7 +30,7 @@ require("GunsOfTienPost93/Guns")             -- the "5.7x28mm P90" and "5.7x28mm
 
 for _, file in ipairs({ "Ammunition", "Magazines", "RPM", "Stocks", "ReloadsAndAnims/ReloadAnims",
     "ReloadsAndAnims/AnimationsFiring", "AttachmentCustomStats", "AttachmentsRequiredParts",
-    "PermanentAttachments" }) do
+    "PermanentAttachments", "UpgradeExclusives" }) do
     pcall(require, "MarzWeapons/Registries/" .. file)
 end
 
@@ -48,6 +50,8 @@ local OPTICS = {
 local FOREGRIPS = { "MarzGuns.Stub_Foregrip", "MarzGuns.MKC_Foregrip", "MarzGuns.MK2_Foregrip" }
 local LIGHTS = { "MarzGuns.BrightPoint-5_Light", "MarzGuns.SR7_Light" }
 local LASERS = { "MarzGuns.AimRight_Laser", "MarzGuns.LRX-7_Laser" }
+local POINTERS = { "MarzGuns.PJ-3_Laser", "MarzGuns.PX1_Laser", "MarzGuns.TR-1_Laser", "MarzGuns.LP_Light",
+    "MarzGuns.TL_Light" }
 
 local ok, points = pcall(require, "MarzWeapons/OnCreate/AttachmentPointsTable")
 local spawnTable = ok and type(points) == "table" and points.weaponAttachmentTablesAndChances
@@ -61,19 +65,24 @@ Ammo.RegisterMultipleItemsWithFamilies({ ["5.7x28mm"] = { DRUM } })
 -------------------------------------------------
 -- P50
 -------------------------------------------------
-local P50_RAIL = P50 .. "_Integrated_Rail_Up"
+local P50_UP, P50_DOWN = P50 .. "_Integrated_Rail_Up", P50 .. "_Integrated_Rail_Down"
 Magazine.RegisterWeaponWithProfile("5.7x28mm P90", P50)
 Animations.RegisterWeaponWithAnimatedParts(P50, ChargingHandle.ANIMATED_PARTS)
 ReloadAnim.RegisterWeapon(P50, GoMReloads.profile("handgun2"))
-RequiredAttachment.RegisterRequired(OPTICS, { P50_RAIL })
-CSA.RegisterMultipleParts({ [P50_RAIL] = {} })
-PreventRemoval.Register({ P50_RAIL })
+RequiredAttachment.RegisterRequired(OPTICS, { P50_UP })
+RequiredAttachment.RegisterRequired(FOREGRIPS, { P50_DOWN })
+CSA.RegisterMultipleParts({ [P50_UP] = {}, [P50_DOWN] = {} })
+PreventRemoval.Register({ P50_UP, P50_DOWN })
+for _, pointer in ipairs(POINTERS) do UpgradeExclusives.SetExclusives(pointer, FOREGRIPS) end
 if spawnTable then
     spawnTable[P50] = {
-        required = { "MarzGuns.Bolt_Lock", ChargingHandle.FORWARD, P50_RAIL },
+        required = { "MarzGuns.Bolt_Lock", ChargingHandle.FORWARD, P50_UP, P50_DOWN },
         optionals = {
             P90_MAG .. ":60",
             "MarzGuns.EXPS1_Sight:5", "MarzGuns.Aimpoint_Sight:10", "MarzGuns.ReflexS2_Sight:10",
+            -- GoM's pistols' chances; no foregrip, GoM's spawner does not ask UpgradeExclusives
+            "MarzGuns.PJ-3_Laser:5", "MarzGuns.PX1_Laser:5", "MarzGuns.TR-1_Laser:5",
+            "MarzGuns.LP_Light:5", "MarzGuns.TL_Light:5",
         },
     }
 end
@@ -157,7 +166,9 @@ end
 
 local function appendAll()
     for _, part in ipairs(OPTICS) do appendMountOn(part, { P50, BANSHEES[1], BANSHEES[2] }) end
-    for _, list in ipairs({ FOREGRIPS, LIGHTS, LASERS }) do
+    for _, part in ipairs(FOREGRIPS) do appendMountOn(part, { P50, BANSHEES[1], BANSHEES[2] }) end
+    for _, part in ipairs(POINTERS) do appendMountOn(part, { P50 }) end
+    for _, list in ipairs({ LIGHTS, LASERS }) do
         for _, part in ipairs(list) do appendMountOn(part, BANSHEES) end
     end
     for i = 1, 2 do appendMountOn(FS_MAGS[i], BANSHEES) end      -- the drum lists them in its script

@@ -110,6 +110,17 @@ module GunsOfTienPost93 {
         ModelWeaponPart              = MarzGuns.TR06X_Scope MarzGuns.TR06X_Scope scope scope,
         ModelWeaponPart              = MarzGuns.PSO1_Scope MarzGuns.PSO1_Scope scope scope,
         ModelWeaponPart              = MarzGuns.LRX12X_Scope MarzGuns.LRX12X_Scope scope scope,
+        ModelWeaponPart              = MarzGuns.Stub_Foregrip MarzGuns.Stub_Foregrip foregrip foregrip,
+        ModelWeaponPart              = MarzGuns.MKC_Foregrip MarzGuns.MKC_Foregrip foregrip foregrip,
+        ModelWeaponPart              = MarzGuns.MK2_Foregrip MarzGuns.MK2_Foregrip foregrip foregrip,
+        ModelWeaponPart              = MarzGuns.LP_Light MarzGuns.LP_Light underbarrel underbarrel,
+        ModelWeaponPart              = MarzGuns.TL_Light MarzGuns.TL_Light underbarrel underbarrel,
+        ModelWeaponPart             = MarzGuns.PJ-3_Laser MarzGuns.PJ-3_Laser underbarrel underbarrel,
+        ModelWeaponPart             = MarzGuns.PX1_Laser MarzGuns.PX1_Laser underbarrel underbarrel,
+        ModelWeaponPart             = MarzGuns.TR-1_Laser MarzGuns.TR-1_Laser underbarrel underbarrel,
+        ModelWeaponPart             = GunsOfTien.LaserBeam_PJ3_Laser GunsOfTien.LaserBeam_PJ3_Laser underbarrel underbarrel,
+        ModelWeaponPart             = GunsOfTien.LaserBeam_PX1_Laser GunsOfTien.LaserBeam_PX1_Laser underbarrel underbarrel,
+        ModelWeaponPart             = GunsOfTien.LaserBeam_TR1_Laser GunsOfTien.LaserBeam_TR1_Laser underbarrel underbarrel,
     }
 
     item P50_Integrated_Rail_Up {
@@ -117,6 +128,15 @@ module GunsOfTienPost93 {
         DisplayCategory = WeaponPart,
         MountOn         = MarzGuns.FakeItem,
         PartType        = RailUp,
+        CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+        CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
+    }
+
+    item P50_Integrated_Rail_Down {
+        ItemType        = base:weaponpart,
+        DisplayCategory = WeaponPart,
+        MountOn         = MarzGuns.FakeItem,
+        PartType        = RailDown,
         CanAttach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
         CanDetach       = MarzGuns_AttachAndDetach.CannotBeRemoved,
     }

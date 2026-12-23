@@ -269,7 +269,7 @@ def ult_upper(k, black, steel):
     """Panzer Arms' ULT upper (photo u1: references/ar57/u1_ult_right.jpg, the 16 in upper from its right, level,
     3.454 px a mm from the rear rail's pitch, the same (L, H) frame through its pivot lug and bore). The receiver
     and tray are the original's; the rails sit 3.7 mm lower, the handguard is a slim M-LOK one (slots on the side
-    and on the slanting lower flank, a short rail under the nose) and the charging handle is a knob on top."""
+    and on the slanting lower flank, a short rail under it) and the charging handle is a knob on top."""
     T = TRAY_H
     out = TRAY_HALF + WALL
     k.prism(black, mk.chamfered(-RECV_HALF, RECV_HALF, RECV_BOT, 106.0, 2.0), 321.0, 402.0)
@@ -314,7 +314,9 @@ def ult_upper(k, black, steel):
     k.rail(black, 131.65, 101.0, "top", None, ULT_RAIL_OUT + 2.0)
     k.box(black, 127.5, 133.4, T - 1.0, 144.0, -8.0, 8.0)
     k.box(black, 88.0, 127.0, 80.5, 88.0, -9.0, 9.0)
-    k.rail(black, 127.0, 89.0, "bottom", None, 19.0)
+    # the bottom rail: the photo has it under the nose (L 127-89); on the front of the three M-LOK slots there instead,
+    # so its foregrip is under the left hand of GoM's rifle foregrip hold (user, 2026-12-24)
+    k.rail(black, 215.0, 177.0, "bottom", None, 19.0)
     for i in range(5):
         for s in (-1.0, 1.0):
             k.disc(DARK, s * 15.0, 104.0 + 6.5 * i, 128.0, 1.1)
@@ -323,7 +325,7 @@ def ult_upper(k, black, steel):
     return {"top": k.B + ULT_RAIL_OUT + mk.RAIL_BASE[1] + mk.RAIL_TOOTH[1],
             "bottom": k.B - 19.0 - mk.RAIL_BASE[1] - mk.RAIL_TOOTH[1],
             "side": out + 2.0, "side_h": k.Z(110.0), "hg_front": 78.0,
-            "foregrip_L": 108.0, "bipod_L": 108.0, "light_L": 150.0}
+            "foregrip_L": 196.0, "bipod_L": 196.0, "light_L": 150.0}
 
 
 def brake(k, steel, m, r_barrel, r, length, ports):

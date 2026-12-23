@@ -110,7 +110,7 @@
   "foregrip": {
     "offset": [
       0.0,
-      0.272,
+      0.219,
       0.0131
     ],
     "rotate": [
@@ -122,7 +122,7 @@
   "bipod": {
     "offset": [
       0.0,
-      0.272,
+      0.219,
       0.0087
     ],
     "rotate": [
@@ -166,8 +166,8 @@
       "side": 27.5,
       "side_h": 52.74,
       "hg_front": 78.0,
-      "foregrip_L": 108.0,
-      "bipod_L": 108.0,
+      "foregrip_L": 196.0,
+      "bipod_L": 196.0,
       "light_L": 150.0
     },
     "canon_L": -42.0,

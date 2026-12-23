@@ -11,7 +11,7 @@ module GunsOfTienPost93 {
         attachment charging_handle_open { offset = 0.0000 -0.0344 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment canon { offset = 0.0000 0.4432 0.0271, rotate = 0.0000 0.0000 0.0000, }
         attachment scope { offset = 0.0000 0.0935 0.0399, rotate = 0.0000 0.0000 0.0000, }
-        attachment foregrip { offset = 0.0000 0.2744 0.0078, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2262 0.0078, rotate = 0.0000 0.0000 0.0000, }
         attachment bipod { offset = 0.0000 0.3226 0.0034, rotate = 0.0000 0.0000 0.0000, }
         attachment light_left { offset = 0.0200 0.3045 0.0239, rotate = 0.0000 0.0000 0.0000, }
         attachment laser_right { offset = -0.0211 0.3045 0.0231, rotate = 0.0000 0.0000 0.0000, }

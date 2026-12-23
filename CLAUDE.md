@@ -383,9 +383,23 @@ in our mods. Adopt all changes from GoM." GoM's ChangeLog.txt (common/) November
 - **GoM's grip stances** (exception to "No grip registrations" below, GoM's own nodes): GoM registers its MP5s,
   Thompson and FAMAS as `{ animId = "SMG", variants = { Foregrip = "ForegripSMG" } }`; GripStances.lua (both mods)
   registers every two-handed gun of ours that reloads with GoM's MP5 or FAMAS reload the same way (AUG A1 / A3 /
-  Para / HBAR, SVU, UZI_2H, MDRx .223 / .308, PS90, Groza-1 / GL / 4, UMP45 / 9, Vector .45 / CRB). The nodes need
+  Para / HBAR, SVU, UZI_2H, MDRx .223 / .308, PS90, Groza-1 / GL / 4, UMP45 / 9, Vector .45 / CRB); since 2026-12-24
+  by where the front end is instead ("Stance audit" below). The nodes need
   Weapon = firearm, so one-handed guns are left alone; the AUG's deployed grip is a GripAnim foregrip (two-handed),
   the MP7A1's is not. GoM's own foregrips give any other two-handed gun GoM's rifle foregrip stance by themselves.
+- **Stance audit** (user, 2026-12-24: "our AR-57 ULT carbine doesn't match the hands"; not played). GoM's three sets
+  change only the left arm: the hand is pinned to one spot on the gun, so a gun's hold is chosen by where its handguard
+  and foregrip are. Middle of the left hand along the barrel, aimed (game units, y of the gun): vanilla rifle 0.226,
+  `SMG` 0.180, `Foregrip` (any foregrip part on an unlisted gun) 0.218, `ForegripSMG` 0.172. A foregrip point within
+  about 0.02 of the hold's looks right (GoM's own: -0.005 to +0.020). **New gun: put `foregrip` at y 0.21-0.23, or list
+  the gun in GripStances.lua and put it at 0.16-0.19.**
+  - Off the SMG list: AR57, AR57ULTC, VECTORCRB. On it: SCARL, M8, BANSHEE5, BANSHEE8, 9A91, VSK94 and the launcher
+    weapons A91M_GL, A91MPROTO_GL, F2000GL_LG1, GROZAGL_GP25.
+  - `foregrip` moved back: AC556 0.277 to 0.225 (its `rail_down` 0.264 to 0.245), MK11 0.2744 to 0.2262, HK417S 0.2738
+    to 0.2256, SCARH 0.2569 to 0.2268, AR57ULTC 0.272 to 0.219 with its bottom rail (below).
+  - Left: AUGs (folding grip 0.045 behind the hand, bare hand on the barrel), Groza-1 / 4 (bare hand on the barrel),
+    UZI_2H (hidden); no GoM hold fits, they would need left-arm clips of our own ("GoM's animations only"). M249, ASH12,
+    MDR223, M250 are 0.024-0.038 off but touch the grip.
 - Hot Brass's `addCasingToVehicle` gained a 4th argument (`ignoreDespawn`); BeltLinks.lua passes `...` through.
 - GoM's own data left alone: its PSG-1 and SVD spawn tables list foregrips their MountOn refuses
   (attachment_audit.py ISSUE lines, 2026-11-23).
@@ -5149,6 +5163,9 @@ c_002, views, openings), `make_an94_art.py PASSES_DIR` (docs/post93_an94_passes.
   both mods and flags rows no part's point uses; checked rows sit in its `KNOWN` table. First run: only the ASh-12
   had the error. Bodies whose teeth are welded, or rails that are part models (main mod's build_rails.py, GoM's
   optional rails), show no rows; their wiring was checked by slot lists instead (all fine).
+  Until 2026-12-24 any part's point near a row counted, so the P50's magazine point hid its unwired bottom rail; now
+  only accessory points do (`RAIL_POINTS`), and side points not for a centre-line row. That also showed the AR-57's
+  4-tooth front riser and the Vector CRB's receiver bottom rail (its one foregrip slot is on the handguard): `KNOWN`.
 
 ## 6.8x51mm for the M7 and M250 (Post-93, 2026-12-14; built, not played)
 
@@ -6015,7 +6032,7 @@ other two's files, items, names and registrations were removed (never uploaded).
   4.4 so its top is level with the rail's, H 139.7), magazine front L 133.6, rear rail L 407-548, side rails H
   96-117 with five oval windows, six more ovals on the slanting flank, bottom rail faces H 71.8, the front riser's
   rail 2 mm over the rear one. ULT (photo U1, 3.454 px a mm): rails at H 136, slim
-  handguard (ridge at H 104.5, 24 mm flat bottom at H 79), slots H 107-113 and 93-99, a short rail under the nose,
+  handguard (ridge at H 104.5, 24 mm flat bottom at H 79), slots H 107-113 and 93-99, a short rail under the nose (ours sits on the front M-LOK slot, L 177-215, since 2026-12-24, for the left hand),
   thin barrel r 7.3, brake tip L -84. (The dropped 16 in original had GoM's birdcage, tip L -96.6 from photo O2.)
 - **Paint**: the guns keep GoM's M4A1 texture. `flat_patch` picks the most even, least coloured 8 px block as bright
   as the lower's mean texel (`sr.uv_patch` landed on a shadow of the busy 256 px atlas: the upper came out as dark as
@@ -6026,7 +6043,7 @@ other two's files, items, names and registrations were removed (never uploaded).
 - **Points**: `magazine` = the tray's front (the model lies back from its origin), `scope` over the rear rail (L 470),
   `canon` at the step of the original's brake (L 34: at its rear the brake hid our 5.7 muzzle parts whole,
   muzzle_fit_audit) and at the ULT's brake's rear, `foregrip` / `bipod` under the bottom rail (ULT:
-  the nose rail, no bipod), `light_left` / `laser_right` 1.2 mm inside the side rails' faces (fit_audit), GoM's
+  its short rail at L 196, no bipod), `light_left` / `laser_right` 1.2 mm inside the side rails' faces (fit_audit), GoM's
   `bolt_fired` / `world` / `stock_folded`.
 - **gap_scan findings fixed**: the upper's underside is at GoM's own upper's depth (`RECV_BOT` H 80.5, not the
   photo's seam at 85-87: slits over both pins), the tail runs on into the buffer ring, the bottom block reaches the
@@ -6034,8 +6051,8 @@ other two's files, items, names and registrations were removed (never uploaded).
   model's own end caps.
 - **Wiring**: `gen_ar57.py` (called by gen_post93_guns.py after gen_f2000_m17; models_ar57.txt, items_ar57.txt,
   fixing_ar57.txt, names), `shared/GunsOfTienPost93/AR57.lua` (the PS90's registrations in a loop over the two +
-  the HK416's FoldingStock; bipods on the original only), lines in Tooltips.lua, GripStances.lua (FAMAS reload =
-  GoM's SMG stance), HotBrass.lua (the PS90's values: down through the well), Loot.lua (kit `ar57`, one of the two:
+  the HK416's FoldingStock; bipods on the original only), lines in Tooltips.lua, GripStances.lua (GoM's
+  SMG stance until 2026-12-24), HotBrass.lua (the PS90's values: down through the well), Loot.lua (kit `ar57`, one of the two:
   import rifles, the JS-14 replacement list, survivalists), the main mod's GunLines.lua `MLOK` (the ULT's Down / Left
   / Right), `P90_FAMILY` in gen_scripts.py (the magazine's MountOn), the SP90's and mount's MountOn, family "57" in
   muzzle_devices.py. Icons: `make_ar57_icons.py` (the SCARs' rifle camera). Reload: GoM's "famas_rifle" (the PS90's;
@@ -6060,6 +6077,13 @@ other two's files, items, names and registrations were removed (never uploaded).
 
 **Banshee Mk57 model approved** (user, 2026-12-20, after the stock was rounded: "the mk57 looks good already"): the
 skipped photo passes are not owed on it; don't remodel it unasked.
+
+**P50 bottom rail wired** (user, 2026-12-24, after the rail audit of preview72-75: "yes, add them to the P50 and fix
+rail_audit.py"; not played): `P50_Integrated_Rail_Down` (hidden) carries GoM's three foregrips at `foregrip`; its pistol
+lights and lasers (+ our beams) sit at `underbarrel`, no parent. One rail, so either kind keeps the other off
+(`UpgradeExclusives`, as DEAGLEAUTO and the RSh-12). Found guns: each light / laser 5%, no foregrip (GoM's spawner
+ignores the exclusives). Points were trial-fitted: grips 0.4-0.6 / 1000 into the teeth, pointers 0.4-2.8. No grip
+stance of its own.
 
 **P50 and drum, pass 1** (user, 2026-12-20, on the photo-beside-model sheet `docs/review_ar57_p50_drum.jpg` (removed as stale the same day; the AR-57s' fresh one is `docs/review_ar57.jpg`): "P50
 needs more detail and more curves. that looks terrible. ProMag 65 needs more detail"; the drum is the 55-round one,

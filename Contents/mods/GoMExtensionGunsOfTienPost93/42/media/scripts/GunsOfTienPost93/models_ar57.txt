@@ -68,8 +68,8 @@ module GunsOfTienPost93 {
         attachment bolt_fired { offset = 0.0000 -0.0473 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment handle_back { offset = 0.0000 -0.0301 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment stock_folded { offset = 0.0000 0.0538 0.0000, rotate = 0.0000 0.0000 0.0000, }
-        attachment foregrip { offset = 0.0000 0.2720 0.0131, rotate = 0.0000 0.0000 0.0000, }
-        attachment bipod { offset = 0.0000 0.2720 0.0087, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2190 0.0131, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2190 0.0087, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model AR57ULTC_FD {
@@ -86,8 +86,8 @@ module GunsOfTienPost93 {
         attachment bolt_fired { offset = 0.0000 -0.0473 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment handle_back { offset = 0.0000 -0.0301 0.0000, rotate = 0.0000 0.0000 0.0000, }
         attachment stock_folded { offset = 0.0000 0.0538 0.0000, rotate = 0.0000 0.0000 0.0000, }
-        attachment foregrip { offset = 0.0000 0.2720 0.0131, rotate = 0.0000 0.0000 0.0000, }
-        attachment bipod { offset = 0.0000 0.2720 0.0087, rotate = 0.0000 0.0000 0.0000, }
+        attachment foregrip { offset = 0.0000 0.2190 0.0131, rotate = 0.0000 0.0000 0.0000, }
+        attachment bipod { offset = 0.0000 0.2190 0.0087, rotate = 0.0000 0.0000 0.0000, }
     }
 
     model AR57ULTC_BOLT {

@@ -9,8 +9,9 @@ model looks like it has rails tho?"). For every gun of both our mods, its sprite
 M-LOK-style tooth rows: four or more loose blocks of the same size on one line along the barrel (Y), evenly spaced
 3-12 mm (game 0.0018-0.0075). Each row is labelled top / bottom / left (+X) / right from the bore (`canon` or
 `muzzle` point) and checked against the parent points of the gun's ModelWeaponPart lines: a row is used when some
-part's point lies within 0.02 (X-Z) of the row's line and within 0.03 of its ends along Y. Unused rows are the
-error. Bodies whose teeth are welded to the rest of the mesh find no rows (listed as such): check those by eye.
+part's point lies within 0.02 (X-Z) of the row's line and within 0.03 of its ends along Y. Only accessory points count
+(RAIL_POINTS: the P50's magazine point, close above its bottom rail, hid that rail until 2026-12-24), and side points
+(`..._left` / `..._right`) not for a row on the centre line. Unused rows are the error. Bodies whose teeth are welded to the rest of the mesh find no rows (listed as such): check those by eye.
 The model / item parsing is scale_audit.py's.
 """
 
@@ -23,6 +24,7 @@ _g = {"__file__": __file__.replace("rail_audit.py", "scale_audit.py"), "__name__
 exec(compile(_src, "scale_audit.py", "exec"), _g)
 models, items, mesh_of = _g["models"], _g["items"], _g["mesh_of"]
 OURS = ("GunsOfTien.", "GunsOfTienPost93.")
+RAIL_POINTS = ("scope", "rail_", "laser_", "light_", "foregrip", "underbarrel", "bipod", "integrated_bipod")
 # rows checked by hand (2026-12-07): (body prefix, side as labelled) -> why no part uses it
 KNOWN = {
     ("GunsOfTienPost93.ASH12", "top"): "the receiver rail under the carrying handle (ASH12_SC's optics use it)",
@@ -34,6 +36,8 @@ KNOWN = {
     ("GunsOfTienPost93.AN94", "bottom"): "not a rail: the lower handguard's grooves",
     ("GunsOfTienPost93.F2000GL", "bottom"): "the LG1's bracket: its side strips take nothing on the real gun's kit either",
     ("GunsOfTienPost93.A91M", "bottom"): "not a rail: the handguard's 10 ribs",
+    ("GunsOfTienPost93.VECTORCRB", "bottom"): "the receiver's bottom rail: one foregrip slot, on the handguard's rail",
+    ("GunsOfTienPost93.AR57", "top"): "the front riser's short rail, under the folding front sight",
 }
 
 
@@ -121,7 +125,7 @@ for full in sorted(f for f in items if f.startswith(OURS)):
         att = models[body]["att"]
         used_pts = {}
         for part, _pm, _self, parent in it["parts"]:
-            if parent in att:
+            if parent in att and parent.startswith(RAIL_POINTS):
                 used_pts.setdefault(parent, []).append(part.split(".")[-1])
         head = "== %s (%s)" % (full, body)
         if not found:
@@ -129,13 +133,11 @@ for full in sorted(f for f in items if f.startswith(OURS)):
             continue
         lines.append(head)
         for r in found:
-            users = sorted({p for pt, parts in used_pts.items()
-                            for p in parts
-                            if ((att[pt][0][0] - r["x"]) ** 2 + (att[pt][0][2] - r["z"]) ** 2) ** 0.5 < 0.02
-                            and r["y0"] - 0.03 <= att[pt][0][1] <= r["y1"] + 0.03})
-            pts = sorted({pt for pt in used_pts
-                          if ((att[pt][0][0] - r["x"]) ** 2 + (att[pt][0][2] - r["z"]) ** 2) ** 0.5 < 0.02
-                          and r["y0"] - 0.03 <= att[pt][0][1] <= r["y1"] + 0.03})
+            pts = sorted(pt for pt in used_pts
+                         if ((att[pt][0][0] - r["x"]) ** 2 + (att[pt][0][2] - r["z"]) ** 2) ** 0.5 < 0.02
+                         and r["y0"] - 0.03 <= att[pt][0][1] <= r["y1"] + 0.03
+                         and not (abs(r["x"]) < 0.001 and pt.endswith(("_left", "_right"))))
+            users = {p for pt in pts for p in used_pts[pt]}
             known = next((why for (pre, s), why in KNOWN.items() if body.startswith(pre) and s == side(body, r)), None)
             if users:
                 tag = "used at %s (%d parts)" % ("/".join(pts), len(users))

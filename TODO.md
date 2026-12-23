@@ -9,7 +9,7 @@ the Mk 14, Saiga-12K with its drum and the Salvo 12, the AN-94's optic place, th
 Holder, the sawn-off pace, and the stats and loot places picked alone for the Tokarev / Makarov guns): "they're
 good".** Ticked below; my reading is that all of it is done and accepted (say so if an upload is still owed).
 
-## Remodel pass (2026-12-22, not played, goes out with 4.0.0; CLAUDE.md "Remodel pass")
+## Remodel pass (2026-12-22, not played, uploaded in 4.0.0 on 2026-12-22; CLAUDE.md "Remodel pass")
 
 - [x] All 93 guns beside a photo (`docs/model_audit.md`), 48 modelled again, Workshop pages of those guns redone.
 - [x] Gaps at triggers and guards closed on 40 guns (user, 2026-12-22); all 15 tests and the audits pass after it.
@@ -21,6 +21,18 @@ good".** Ticked below; my reading is that all of it is done and accepted (say so
 - [x] Attachments: the Workshop pages that show them redone; tests and audits clean; looks approved by the user (2026-12-22).
 - [ ] Attachments: play them.
 - Not done: magazines were looked at only in the guns, not one by one.
+
+## Left hand on the foregrip (2026-12-24, not played, goes out with 4.0.1; CLAUDE.md "Stance audit")
+
+- [ ] Play: AR-57 ULT, AR-57 PDW, Vector Carbine, SCAR-L, SCAR-H, M8, Banshees, Mk 11, HK417 Marksman and AC-556 with a
+      foregrip, idle, walking and aiming; 9A-91 and VSK-94; the launchers of the A-91Ms, F2000 and Groza.
+- [x] Release work for **4.0.1** (user, 2026-12-24: "prep for release"; nothing played), the P50's bottom rail and the
+      left hands: both mod.info 4.0.1, changenotes.txt, preview72 redone. Loot, attachment and suppressor pages came out
+      the same. Tests 15 of 15, check_refs, attachment, rail, fit and muzzle audits clean. A no-Steam dedicated server
+      on 42.23.0 with only Gunworks, Guns of Marz and both mods started and stopped with no Lua error. The server's
+      `~/Zomboid/Workshop` holds no copy.
+- [ ] 4.0.1, left: upload; Steam page: replace preview72.
+- Not fixed: AUGs, Groza-1 / 4 (no Guns of Marz hold fits; new left-arm clips would be needed, user's call).
 
 ## SP101 and 10/22 (picked and built 2026-12-22, not played, not released; CLAUDE.md has the numbers)
 
@@ -45,8 +57,8 @@ in step with the generators; all 15 tests passed before the last model pass, whi
       both mod.info 4.0.0, changenotes.txt, preview74 (the 10/22s) and preview75 (the SP101s), loot pages 33 and 35 and
       suppressor page 41 (140 of 166) changed, 34, 36, 37 and 54 came out the same. Tests 15 of 15, check_refs, attachment,
       muzzle and rail audits clean.
-- [ ] 4.0.0, left: a real start in game; the server's `~/Zomboid/Workshop` must hold no copy of this mod (server not
-      reachable on 2026-12-22, not checked); commit; upload; Steam page: add preview74 and 75, replace 2-4, 6-10, 12, 14-22, 24-28, 31-37, 39-44, 46, 49-54, 56-60, 62, 63, 65, 67-70, 72, 73.
+- [x] 4.0.0 uploaded 2026-12-22 22:22 (the upload equals commit ce098ccd).
+- [ ] 4.0.0, left: Steam page: add preview74 and 75, replace 2-4, 6-10, 12, 14-22, 24-28, 31-37, 39-44, 46, 49-54, 56-60, 62, 63, 65, 67-70, 72, 73.
 - On another computer: Blender 5.2, GoM subscribed. `iron_sights`, `one_gun_pool`, `stock_ammo` and `stock_pads` tests take
   the folder holding `lupa` as their argument. Never two bakes of the same builder at once. The script that laid out
   `docs/review_ruger.jpg` was throwaway; the renders come from `render_sp101.py` and `render_ruger1022.py`.
@@ -81,6 +93,8 @@ five-seven mags." Answers the same day:
       faces forward, as ours.) User on that sheet: "P50 needs more curves. the drum mag is already good.": **drum
       approved**; P50 pass 2 built (rounded outlines and sections, `docs/p50_pass2.jpg`); trigger traced from the photo after
       "fix the trigger."; user: "this is good." = **P50 approved**.
+- [x] P50 bottom rail: foregrips, or pistol lights and lasers (user, 2026-12-24; `rail_audit.py` had missed it).
+- [ ] In game: P50 with a foregrip in the one-handed hold, a light and a laser (beam) on the bottom rail.
 - [ ] Not sourced, first numbers: every stat, the P50's handle travel and port side. Loot places: see the AR-57
       section (the user left them to me, 2026-12-20).
 - [x] gap_scan.py on every side render (P50 with / without magazine, both Banshees with magazine / drum, 2026-12-20,

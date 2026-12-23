@@ -312,6 +312,10 @@ def build_p50():
         "bolt_fired": {"offset": [0.0, -0.0099, 0.0], "rotate": [0.0, 0.0, 0.0]},
         "handle_back": {"offset": [0.0, g(-40.0), 0.0], "rotate": [0.0, 0.0, 0.0]},
     })
+    # the bottom rail (L 31-96), in the turned gun's space: foregrips 0.4-0.6 / 1000 into its teeth, the pistol lights
+    # and lasers 0.4-2.8 (GoM's own 0.5-1.8; trial fit 2026-12-24)
+    pts["foregrip"] = {"offset": [0.0, 0.1625, -0.0018], "rotate": list(kit.TURN)}
+    pts["underbarrel"] = {"offset": [0.0, 0.169, 0.0024], "rotate": [0.0, 0.0, 0.0]}
     pts["_extras"] = {"k": R, "handgun_hold": True, "photo_origin_mm": [L0, H0], "length_mm": 380.0,
                       "trigger_outline": TRIGGER, "guard_opening": [205.0, 244.0, 19.6, 47.5],
                       "photo_map": "L = (x - 138) / 2.153, H = 100 + (168 - y) / 2.153"}

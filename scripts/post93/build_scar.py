@@ -107,7 +107,7 @@ SH = Gun("SCARH", 756.0, 113.0, 168.0,
          rail_top=216.1, rail_floor=213.4, bottom=140.0, bottom_floor=142.8, seam=158.0, hg_top=180.0,
          side_rail=(218.0, 419.0), side_rail_h=169.0, bottom_rail=(218.0, 543.0), step=421.0,
          w_upper=27.0, w_hg=26.0, w_lower=21.0, w_grip=15.0, w_guard=8.5, w_hinge=26.0,
-         mag=(614.0, 150.0), optic_l=640.0, foregrip_l=330.0, bipod_l=240.0,
+         mag=(614.0, 150.0), optic_l=640.0, foregrip_l=380.0, bipod_l=240.0,    # the grip under GoM's rifle foregrip hold
          handle=(322.0, 350.0, 185.0, 200.0), travel=95.0,
          port=(585.0, 662.0, 178.0, 203.0))
 W_STOCK = 21.0
